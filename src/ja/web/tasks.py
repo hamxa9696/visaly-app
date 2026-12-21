@@ -164,7 +164,11 @@ def _child(task_id, args, progress, every=False, model=True, stage=None):
         env["VISALY_STAGE_FILE"] = stage
     # Model calls that pick a host themselves ("auto") use the candidate's chosen writer, not
     # whichever CLI happens to be first on PATH (which may not be signed in).
-    writer = policy.load(state.folder()).get("writer")
+    # (none chosen yet before set-up is finished: the host decides, as before)
+    try:
+        writer = policy.load(state.folder()).get("writer")
+    except (ValueError, OSError):
+        writer = None
     if writer in ("codex", "claude") and env.get("ROLECRAFT_HOST") in (None, "", "auto"):
         env["ROLECRAFT_HOST"] = writer
     # files, not pipes: a pipe read only at the end stalls the child once it is full, and on

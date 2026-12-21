@@ -45,9 +45,11 @@ def _text(blocks, kinds):
 def sample(folder, size=6):
     """The latest sent applications that kept their documents: job, CV text and letter text."""
     import sqlite3  # noqa: PLC0415
+    from contextlib import closing  # noqa: PLC0415
 
     rows = []
-    with sqlite3.connect(folder / "profile.db") as connection:
+    # closed, not only committed: Windows keeps an open database file locked
+    with closing(sqlite3.connect(folder / "profile.db")) as connection:
         connection.row_factory = sqlite3.Row
         for row in connection.execute(
                 "SELECT a.id, j.job_json, MIN(o.at) AS at FROM applications a JOIN jobs j ON j.id = a.job_id "

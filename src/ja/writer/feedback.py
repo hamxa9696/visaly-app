@@ -8,6 +8,7 @@ light model writes the way the candidate asked.
 
 import json
 import sqlite3
+from contextlib import closing
 import time
 from pathlib import Path
 
@@ -51,7 +52,8 @@ def _sentences(folder):
     if not db.is_file():
         return []
     try:
-        with sqlite3.connect(db) as connection:
+        # closed, not only committed: Windows keeps an open database file locked
+        with closing(sqlite3.connect(db)) as connection:
             return connection.execute(
                 "SELECT text, verdict, note FROM sentence_feedback WHERE verdict IN "
                 "('no', 'cut', 'edit') ORDER BY at DESC LIMIT 20").fetchall()
