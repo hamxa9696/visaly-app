@@ -271,7 +271,7 @@ class NaturalQualityTest(unittest.TestCase):
     def test_first_look_hint_names_honest_skill_phrases(self):
         cv = {"requirements": ["onboarding", "volunteering", "quantum chemistry"]}
         hint = cloud.first_look_hint(cv, ["Onboarding", "volunteering"])[0]
-        self.assertIn("show 3 of the ad phrases", hint)
+        self.assertIn("show 2 of the ad phrases", hint)
         self.assertIn("onboarding, volunteering", hint)
         self.assertNotIn("quantum", hint.split("true:")[1])
 

@@ -562,7 +562,7 @@ def _invoke(host, tier, prompt, config=None):
             except json.JSONDecodeError:
                 envelope = None
             if isinstance(envelope, dict):
-                answer = envelope.get("structured_output") or envelope.get("result") or ""
+                answer = envelope.get("result") or envelope.get("structured_output") or ""
                 if envelope.get("is_error") or completed.returncode:
                     if looks_limited(str(answer) + combined, markers):
                         raise HostLimit(str(answer)[:300])
@@ -598,20 +598,23 @@ def _invoke_structured(host, tier, system, prompt, schema, config=None, timeout=
     markers = config["limits"]["limit_markers"]
     with tempfile.TemporaryDirectory(prefix="visaly-write-") as scratch:
         scratch = Path(scratch)
+        # The shape is asked for in words, never with Codex's --output-schema (it turns Codex's
+        # prompt cache off) or Claude's --json-schema (Claude then answers through a tool and
+        # writes the whole answer a second time: about 1,100 output tokens a letter, twice).
+        # The answer's shape is still checked (`conforms`) and every caller validates it.
+        prompt = (f"{prompt}\n\nReply with one JSON object that follows this JSON schema, "
+                  "and nothing else (no prose, no code fences):\n"
+                  + json.dumps(schema, separators=(",", ":")))
         if host == "claude":
             args = [path, "-p", prompt, "--output-format", "json", "--system-prompt", system,
-                    "--tools", "", "--json-schema", json.dumps(schema),
+                    "--tools", "",
                     "--no-session-persistence", "--strict-mcp-config",
                     "--permission-mode", "dontAsk"]
             if settings.get("model"):
                 args += ["--model", settings["model"]]
+            if settings.get("effort"):  # how long Claude thinks before answering (its output tokens)
+                args += ["--effort", settings["effort"]]
         else:
-            # The shape is asked for in words at the end, not with --output-schema: that option
-            # turns Codex's prompt cache off (0 tokens reused instead of about 8,000 a call).
-            # The answer's shape is still checked (`conforms`) and every caller validates it.
-            prompt = (f"{prompt}\n\nReply with one JSON object that follows this JSON schema, "
-                      "and nothing else (no prose, no code fences):\n"
-                      + json.dumps(schema, separators=(",", ":")))
             args = [path, "exec", "--skip-git-repo-check", "--sandbox", "read-only",
                     "--ephemeral", "--json", "--ignore-user-config",
                     "-c", 'approval_policy="never"',
@@ -649,7 +652,7 @@ def _invoke_structured(host, tier, system, prompt, schema, config=None, timeout=
                          + reported.get("cache_creation_input_tokens", 0),
                          "cached": reported.get("cache_read_input_tokens", 0),
                          "output": reported.get("output_tokens", 0), "reported": True}
-            answer = envelope.get("structured_output") or envelope.get("result") or ""
+            answer = envelope.get("result") or envelope.get("structured_output") or ""
         else:
             if done.returncode or not (scratch / "answer.txt").is_file():
                 if looks_limited(combined, markers):

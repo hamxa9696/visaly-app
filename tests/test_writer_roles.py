@@ -196,3 +196,38 @@ class TenureSequenceTests(unittest.TestCase):
         self.assertTrue(self.problems("I have 6+ years as Delivery Manager."))
         self.assertTrue(self.problems("I spent 12 years at Northwind Tech Inc., first as Sales "
                                       "Executive."))
+
+
+class CareerChangerFirstLookTests(unittest.TestCase):
+    CV = {"requirements": ["Large-scale warehousing", "Logistics", "Manufacturing",
+                           "Team leadership", "Scheduling", "Health and safety"]}
+
+    def test_a_career_changer_is_asked_only_what_they_can_show_honestly(self):
+        self.assertEqual(cloud.reachable(self.CV, ["Scheduling"]), 2)
+        self.assertEqual(cloud.reachable(self.CV, []), 2)
+        self.assertEqual(cloud.reachable(self.CV, ["Scheduling", "Team leadership",
+                                                   "Health and safety"]), 3)
+        self.assertEqual(cloud.reachable(self.CV, self.CV["requirements"]), 5)
+
+    def test_render_uses_the_reachable_count_and_defaults_to_five(self):
+        from ja import render  # noqa: PLC0415
+
+        self.assertEqual(render.phrases_needed({}), 5)
+        self.assertEqual(render.phrases_needed({"first_look_phrases": 3}), 3)
+        self.assertEqual(render.phrases_needed({"first_look_phrases": 0}), 5)
+
+    def test_an_ad_phrase_in_the_profile_is_not_an_unknown_name(self):
+        from ja.writer import tailor  # noqa: PLC0415
+
+        text = ("Saved 200 a month with a shared tracker. Assigns weekly work to 2 colleagues "
+                "and coaches them on procedures, handles daily problems and keeps records "
+                "accurate. Ran daily operations for a programme of 30 students. Now aiming to "
+                "work as a Warehouse Manager, bringing Excellent problem-solving abilities.")
+        _t, _p, skills, problems = tailor.first_look_answer(
+            {"title_line": "Delivery Lead · Applying for Warehouse Manager roles", "profile": text,
+             "skills": ["Excellent problem-solving abilities"]}, held="Delivery Lead",
+            target="Warehouse Manager", allowed=[], ad=["Excellent problem-solving abilities"],
+            source="Saved 200 a month. 2 colleagues. 30 students.", company="Contoso",
+            profile={"evidence": {}})
+        self.assertFalse([p for p in problems if "names not in" in p], problems)
+        self.assertEqual(skills, [])  # an ad phrase is never a skill without the facts

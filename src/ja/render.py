@@ -380,13 +380,19 @@ def verify_document(model, pdf_path, docx_path):
             gaps.append(f"target title '{model['target']}' not visible")
         if len(report["numbers"]) < 2:
             gaps.append(f"{len(report['numbers'])} figures")
-        if len(report["matched"]) < 5:
-            gaps.append(f"{len(report['matched'])} of 5 keywords")
+        if len(report["matched"]) < phrases_needed(model):
+            gaps.append(f"{len(report['matched'])} of {phrases_needed(model)} keywords")
         raise ValueError(
             "CV_FIRST_LOOK: top 35% needs the target title, two numbers and five keywords ("
             + "; ".join(gaps)
             + ")."
         )
+
+
+def phrases_needed(model):
+    """Ad phrases the top third must show: five, or what the writer found the candidate can show
+    honestly (`first_look_phrases`, set for career changers), but always at least one."""
+    return max(1, min(5, int(model.get("first_look_phrases") or 5)))
 
 
 def first_look(model, pdf):
@@ -419,7 +425,7 @@ def first_look(model, pdf):
     matched = [k for k in model["requirements"] if matches(k, seen)]
     title = matches(model["target"], seen)
     return {
-        "ok": title and len(numbers) >= 2 and len(matched) >= 5,
+        "ok": title and len(numbers) >= 2 and len(matched) >= phrases_needed(model),
         "title": title,
         "numbers": numbers,
         "matched": matched,

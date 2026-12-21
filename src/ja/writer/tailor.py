@@ -1628,7 +1628,7 @@ def apply_first_look(cv, title_line, profile_text, skills, skills_first):
     return {**cv, "blocks": blocks}
 
 
-def first_look_answer(answer, *, held, target, allowed, source, company, profile):
+def first_look_answer(answer, *, held, target, allowed, source, company, profile, ad=()):
     """Check a model's CV-top answer. Returns (title_line, profile_text, skills, problems);
     a missing aim is repaired, skills outside the allowed list are dropped."""
     title_line = " ".join(str(answer.get("title_line", "")).split())
@@ -1645,7 +1645,8 @@ def first_look_answer(answer, *, held, target, allowed, source, company, profile
     problems += tenure_problems(text, profile)
     # names may come from the facts or from skills already cleared as evidenced
     # names may also be the job's own title ("seeking a Warehouse Manager role")
-    problems += truth_problems(text, source, " ".join([target, *allowed]), company)
+    # and the ad's own phrases ("bringing excellent problem-solving abilities")
+    problems += truth_problems(text, source, " ".join([target, *allowed, *ad]), company)
     if not 45 <= len(text.split()) <= 90:
         problems.append(f"profile has {len(text.split())} words, needs 50-85")
     if re.search(r"\bI\b|\bmy\b", text):

@@ -58,3 +58,53 @@ class CodexCacheTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ClaudeEffortTests(unittest.TestCase):
+    def args(self, settings):
+        seen = {}
+
+        def run(args, **kwargs):
+            seen["args"] = args
+            envelope = {"structured_output": {"applications": []},
+                        "usage": {"input_tokens": 10, "output_tokens": 5}}
+            return mock.Mock(returncode=0, stdout=json.dumps(envelope), stderr="")
+        config = hosts.routing()
+        config["hosts"]["claude"]["standard"] = settings
+        with mock.patch.object(hosts, "binary", return_value="/usr/bin/claude"), \
+             mock.patch.object(hosts.subprocess, "run", side_effect=run):
+            hosts.invoke_structured("claude", "standard", "S", "P", SCHEMA, config=config)
+        return seen["args"]
+
+    def test_the_routing_effort_reaches_claude(self):
+        args = self.args({"model": "sonnet", "effort": "low"})
+        self.assertEqual(args[args.index("--effort") + 1], "low")
+
+    def test_no_effort_means_claudes_own_default(self):
+        self.assertNotIn("--effort", self.args({"model": "sonnet"}))
+
+
+class ClaudeAnswersOnceTests(unittest.TestCase):
+    def test_no_json_schema_option_and_the_shape_is_asked_in_words(self):
+        seen = {}
+
+        def run(args, **kwargs):
+            seen["args"], seen["input"] = args, kwargs.get("input", "")
+            envelope = {"result": '{"applications": [{"job_id": "j1", "letter": ["x"]}]}',
+                        "usage": {"input_tokens": 10, "output_tokens": 5}}
+            return mock.Mock(returncode=0, stdout=json.dumps(envelope), stderr="")
+        with mock.patch.object(hosts, "binary", return_value="/usr/bin/claude"), \
+             mock.patch.object(hosts.subprocess, "run", side_effect=run):
+            answer, _ = hosts.invoke_structured("claude", "standard", "S", "P", SCHEMA)
+        self.assertNotIn("--json-schema", seen["args"])
+        self.assertIn("follows this JSON schema", " ".join(map(str, seen["args"])) + seen["input"])
+        self.assertEqual(answer["applications"][0]["job_id"], "j1")
+
+    def test_a_wrong_shape_from_claude_is_refused(self):
+        def run(args, **kwargs):
+            envelope = {"result": '{"applications": [{"letter": ["x"]}]}', "usage": {}}
+            return mock.Mock(returncode=0, stdout=json.dumps(envelope), stderr="")
+        with mock.patch.object(hosts, "binary", return_value="/usr/bin/claude"), \
+             mock.patch.object(hosts.subprocess, "run", side_effect=run), \
+             self.assertRaises(hosts.HostError):
+            hosts.invoke_structured("claude", "standard", "S", "P", SCHEMA)

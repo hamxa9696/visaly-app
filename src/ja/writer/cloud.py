@@ -372,12 +372,23 @@ def job_part(n, total, item, example_tags, report=None, draft=None, siblings=(),
     return "\n".join(parts)
 
 
+def reachable(cv, allowed):
+    """How many ad phrases the CV's top third can show honestly: those the candidate's facts back
+    (listed word for word in the skills), at least 2 (the aim and profile can name what they
+    seek) and never above FIRST_LOOK_PHRASES. A career changer has few of the ad's phrases:
+    asking for five made the writer either claim a field they never worked in or, as it rightly
+    did, fail twice and send nothing."""
+    have = {a.casefold() for a in allowed}
+    honest = sum(1 for p in cv["requirements"] if p.casefold() in have)
+    return min(FIRST_LOOK_PHRASES, len(cv["requirements"]), max(2, honest))
+
+
 def first_look_hint(cv, allowed):
     """How the CV reaches the first-look count without stuffing the profile: the ad phrases that
     are honest skills, to list word for word with the skills above the achievements."""
     have = {a.casefold() for a in allowed}
     skills = [p for p in cv["requirements"] if p.casefold() in have]
-    need = min(FIRST_LOOK_PHRASES, len(cv["requirements"]))
+    need = cv.get("first_look_phrases") or reachable(cv, allowed)
     if not skills:
         return [f"- The top third of page one must show {need} of the ad phrases word for word."]
     return [f"- The top third of page one must show {need} of the ad phrases word for word. These "
@@ -544,7 +555,7 @@ def check(answer, *, bank, profile, job, ad_text, context, cv, allowed, banned, 
     title_line, text, skills, cv_problems = tailor.first_look_answer(
         {"title_line": answer.get("cv_title_line", ""), "profile": answer.get("cv_profile", ""),
          "skills": answer.get("cv_skills", [])},
-        held=held, target=cv["target"], allowed=allowed, source=truth,
+        held=held, target=cv["target"], allowed=allowed, source=truth, ad=cv["requirements"],
         company=job["company"], profile=profile,
     )
     stuffed = [r for r in cv["requirements"] if r and r.casefold() in text.casefold()]
@@ -600,9 +611,11 @@ def prepare(folder, bank, profile, job, ad_text, cv, *, links=None, banned=(), h
     cv = aimed(cv, job)  # an earlier letter
     context = tailor.letter_context(bank, profile, job, ad_text, bridges=links)
     plan = planner.build(folder, bank, job, ad_text, context, [*history, *earlier], banned)
+    allowed = allowed_skills(cv, bank, profile, context, ad_text)
+    cv = {**cv, "first_look_phrases": reachable(cv, allowed)}
     return {"folder": folder, "bank": bank, "profile": profile, "job": job, "ad_text": ad_text,
             "cv": cv, "job_id": job_id or job.get("id"), "context": context, "plan": plan,
-            "allowed": allowed_skills(cv, bank, profile, context, ad_text),
+            "allowed": allowed,
             "history": history, "banned": banned, "measure": measure}
 
 
