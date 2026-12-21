@@ -145,7 +145,12 @@ def batches(size=None, per_company=None, any_role=None, place=None, collar=None,
     per_company = max(1, min(int(per_company or dash.get("per_company") or 2), 10))
     any_role = dash.get("any_role", True) if any_role is None else bool(any_role)
     any_role = any_role or collar == "blue"  # hands-on work asked for by name
+    from ..writer import results  # noqa: PLC0415
+
+    changes = results.active(folder)  # what the candidate applied after reviewing their results
     order = fresh.settings(folder)["countries"]
+    first = [c for c in changes["country_first"] if c in order]
+    order = first + [c for c in order if c not in first]
     tried = _tried(folder)
     pool, seen, left_out = [], set(), {}
     own = fit.profile()
@@ -174,12 +179,17 @@ def batches(size=None, per_company=None, any_role=None, place=None, collar=None,
         if same in seen:
             continue
         seen.add(same)
+        if results.matches(card["title"], changes["stop_role"]):
+            why = "you chose to stop applying for these roles (Strategy page)"
+            left_out[why] = left_out.get(why, 0) + 1
+            continue
         match = fit.of(card["id"], card["title"], card["company"], ads.get(card["id"], ""),
                        own=own, country=code, collar=card.get("collar"))
         if not match["fits"]:
             left_out[match["why"]] = left_out.get(match["why"], 0) + 1
             continue
         pool.append({**card, "country": code, "rank": rank, "close": match["close"],
+                     "focus": results.matches(card["title"], changes["focus_role"]),
                      "matched": match["matched"],
                      "region": places.region_of(code, card.get("location"))})
     # the places a batch can be made for, with how many jobs each has
@@ -199,7 +209,8 @@ def batches(size=None, per_company=None, any_role=None, place=None, collar=None,
     # priority: every job with a visa route before any without one (those come once the
     # routes are used up); then your own roles, how close the title is to a role on your CV,
     # how much of the ad your CV supports, and the chance of an interview
-    pool.sort(key=lambda c: (c["lane"] == "open", c["collar"] != "white", -c["close"],
+    # (roles the candidate chose to focus on, on the Strategy page, before other roles)
+    pool.sort(key=lambda c: (c["lane"] == "open", not c["focus"], c["collar"] != "white", -c["close"],
                              -(c["matched"] + c["chance"] / 10), not c["sendable"], c["rank"]))
     out, waiting = [], pool
     while waiting and len(out) < 200:

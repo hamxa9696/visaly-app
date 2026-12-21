@@ -75,6 +75,17 @@ function Install-WithWinget([string]$id, [string[]]$extra = @()) {
     return $true
 }
 
+# --- room on the disk first: Python, the packages and the form browser take about 2 GB while
+# installing; a full disk stopped the install halfway with an error nobody could read
+$drive = (Get-Item -LiteralPath $root).PSDrive
+$needMb = if ($env:JA_MIN_FREE_MB) { [int]$env:JA_MIN_FREE_MB } else { 2048 }
+$freeMb = [math]::Floor($drive.Free / 1MB)
+if ($freeMb -lt $needMb) {
+    Stop-Install ("Only $([math]::Round($freeMb / 1024, 1)) GB is free on drive $($drive.Name):. Visaly needs " +
+        "about $([math]::Round($needMb / 1024, 1)) GB to install. Free some space (empty the Recycle Bin, " +
+        "move large downloads elsewhere), then run the installer again.")
+}
+
 $python = Find-Python
 if (-not $python -and (Install-WithWinget 'Python.Python.3.12' @('--scope', 'user'))) { $python = Find-Python }
 if (-not $python) {
@@ -261,12 +272,17 @@ if (-not @($writers.ready).Count -and -not $env:CI -and $pick -ne 'none') {
 
 # --- start Visaly (once: a copy already running is left alone, its tasks keep going)
 $port = if ($env:VISALY_PORT) { $env:VISALY_PORT } else { '8765' }
-$running = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue
+# a Visaly, not just any program on that port (which Visaly then steps around)
+$running = $false
+if (Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue) {
+    try { $running = $null -ne (Invoke-RestMethod -Uri "http://127.0.0.1:$port/api/setup" -TimeoutSec 5).step } catch { $running = $false }
+}
 if ($NoStart -or $env:CI) {
     Write-Host 'Rolecraft is installed. Double-click Visaly on your desktop to start it.' -ForegroundColor Green
 } elseif ($running) {
     Write-Host "Rolecraft is installed. Visaly is already running at http://127.0.0.1:$port (close its window and double-click Visaly to use this update)." -ForegroundColor Green
 } else {
     Start-Process -FilePath $starter -WorkingDirectory $root
-    Write-Host "Rolecraft is installed. Visaly is starting and opens at http://127.0.0.1:$port ; next time double-click Visaly on your desktop." -ForegroundColor Green
+    # (when another program has port $port, Visaly takes the next free one and opens that)
+    Write-Host "Rolecraft is installed. Visaly is starting and opens in your browser (usually http://127.0.0.1:$port); next time double-click Visaly on your desktop." -ForegroundColor Green
 }

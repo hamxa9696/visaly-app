@@ -47,7 +47,21 @@ def payload(folder):
         "strengths": [v.get("text") for v in base.get("values", [])],
         "patterns": [i.get("claim") for i in base.get("inferences", [])],
         "goals": goals(folder),
+        "results": _results(folder),
     }
+
+
+def _results(folder):
+    """What sent applications got back, from the latest results review, and the changes the
+    candidate applied: the strategy is built with them in mind."""
+    from . import results  # noqa: PLC0415
+
+    latest = (results.load(folder).get("reviews") or [None])[-1]
+    if not latest:
+        return None
+    return {"verdict": latest.get("verdict"), "counts": (latest.get("counts") or {}).get("total"),
+            "findings": [f"{f['title']}: {f['detail']}" for f in latest.get("findings") or []],
+            "applied": [item["title"] for item in results.active_list(folder)]}
 
 
 def check(result, fact_ids, countries):

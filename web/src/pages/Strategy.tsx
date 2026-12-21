@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api, useApi, type Task } from "../api";
 import { PageHeader, Spinner, useToast } from "../components/ui";
+import ResultsReview from "../components/ResultsReview";
 import WritingReview from "../components/WritingReview";
 
 type Fit = "strong" | "good" | "stretch";
@@ -60,7 +61,8 @@ export default function Strategy() {
   const plan = data?.strategy;
   return (
     <div className="max-w-5xl">
-      <PageHeader title="Your strategy" sub="The roles and industries that suit you best, and how your CVs and letters are doing, worked out from what Visaly knows about you and your goals." />
+      <PageHeader title="Your strategy" sub="What your applications are telling you and what to change, the roles and industries that suit you best, and how your CVs and letters are doing." />
+      <ResultsReview onApplied={reload} />
       {!data ? <Spinner /> : !data.can_build && !plan ? (
         <div className="card p-6 text-sm">
           <p className="font-medium">Visaly needs to know you first.</p>

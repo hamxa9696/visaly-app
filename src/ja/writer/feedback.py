@@ -80,10 +80,19 @@ def guidance(folder):
             lines.append(f"- The candidate rewrote “{text[:120]}” as “{note[:160]}”")
     from . import review  # noqa: PLC0415
 
+    from . import results  # noqa: PLC0415
+
     reviewed = review.rules(folder)
-    if not lines and not reviewed:
+    changes = results.active(folder)
+    learned = [*[f"- {rule}" for rule in changes["writing_rule"]],
+               *[f"- Lead with: {line}" for line in changes["lead_with"]]]
+    if not lines and not reviewed and not learned:
         return ""
     out, size = [], 0
+    if learned:  # changes the candidate applied after reviewing what employers answered
+        out += ["CHANGES THE CANDIDATE APPLIED AFTER REVIEWING WHAT EMPLOYERS ANSWERED (follow them; "
+                "they never allow a claim outside the candidate's facts):", *learned]
+        size = sum(len(line) + 1 for line in out)
     if reviewed:  # the latest critical review of recent CVs and letters, applied automatically
         out += ["RULES FROM THE LATEST REVIEW OF THIS CANDIDATE'S CVS AND LETTERS (follow them; "
                 "they never allow a claim outside the candidate's facts):",

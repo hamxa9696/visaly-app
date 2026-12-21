@@ -35,3 +35,50 @@ jobs:
         run: python -m ja.writer_check || [ $? -eq 3 ]
       - name: A brand-new user can start Visaly
         run: python tests/smoke_start.py
+
+  # What a new user runs: the real installers on clean machines, with another program already
+  # on Visaly's usual port, so Visaly must take the next free one and answer there.
+  installer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONIOENCODING: utf-8
+      JA_NO_NOTIFY: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Another program on port 8765
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/other" && cd "$RUNNER_TEMP/other"
+          nohup python3 -m http.server 8765 --bind 127.0.0.1 > /dev/null 2>&1 &
+          sleep 2
+      - name: Install and start (Mac)
+        if: runner.os == 'macOS'
+        run: env -u CI BROWSER=true ./install.sh | tee "$RUNNER_TEMP/install.log"
+      - name: Install (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File .\install.ps1 -Writer none -NoStart
+      - name: Start (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Start-Process -FilePath .\.venv\Scripts\visaly.exe -ArgumentList '--no-browser' -WindowStyle Hidden
+      - name: Visaly answers at its first set-up step, beside the other program
+        shell: bash
+        run: |
+          for try in $(seq 1 90); do
+            for port in 8765 8766 8767; do
+              if curl -fsS "http://127.0.0.1:$port/api/setup" 2>/dev/null | grep -q '"step": *"start"'; then
+                echo "Visaly is on port $port"
+                test "$port" != 8765
+                curl -fsS -o /dev/null "http://127.0.0.1:$port/"
+                exit 0
+              fi
+            done
+            sleep 2
+          done
+          echo "Visaly did not answer"; cat "$HOME/job-apply-data/visaly.log" 2>/dev/null || true; exit 1

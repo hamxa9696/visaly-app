@@ -462,6 +462,16 @@ class JobFit(unittest.TestCase):
         self.assertEqual({"V-1", "V-2", "V-3", "V-4"}, set(plan(place="GB,IE")))
         self.assertEqual(["V-3"], plan(place="IE", collar="white", routes="only"))
 
+        # the changes applied on the Strategy page: a role stopped, a role and a country first
+        cards["GB"].append({**card(5, "GB", "visa", "white"), "title": "Senior Project Manager"})
+        cards["IE"].append({**card(6, "IE", "visa", "white"), "title": "Project Coordinator"})
+        changes = {"stop_role": ["Senior Project Manager"], "focus_role": ["Project Coordinator"],
+                   "country_first": ["IE"], "writing_rule": [], "lead_with": []}
+        with mock.patch("ja.writer.results.active", return_value=changes):
+            chosen = plan()
+        self.assertNotIn("V-5", chosen)
+        self.assertEqual("V-6", chosen[0])
+
 
 class BatchReading(unittest.TestCase):
     def test_one_call_reads_every_ad_and_each_job_reuses_its_reading(self):

@@ -36,6 +36,49 @@ function SetupBanner() {
   );
 }
 
+type UpdateStatus = { available: boolean; behind: number; can_update: boolean; why: string | null; updating: boolean };
+
+/** A newer Visaly is ready: one button pulls it, installs it and starts Visaly again. */
+function UpdateBanner() {
+  const { data } = useApi<UpdateStatus>("/update", 30 * 60 * 1000);
+  const [phase, setPhase] = useState<"idle" | "updating" | "failed">("idle");
+  const [error, setError] = useState<string | null>(null);
+  if (!data?.can_update && phase === "idle" && !data?.updating) return null;
+  const update = async () => {
+    setError(null);
+    try { await api("/update", {}); } catch (e) { setError((e as Error).message); return; }
+    setPhase("updating");
+    // Visaly stops, installs and starts again: the page comes back once it answers again
+    const started = Date.now();
+    let gone = false;
+    const look = async () => {
+      try {
+        const res = await fetch("/api/setup", { cache: "no-store" });
+        if (res.ok && gone) { window.location.reload(); return; }
+        if (!res.ok) gone = true;
+      } catch { gone = true; }
+      if (Date.now() - started > 10 * 60 * 1000) { setPhase("failed"); return; }
+      setTimeout(look, 3000);
+    };
+    setTimeout(look, 3000);
+  };
+  const busy = phase === "updating" || !!data?.updating;
+  return (
+    <div className="mb-6 flex flex-wrap items-center gap-3 rounded-2xl bg-teal-50 px-4 py-3 text-sm ring-1 ring-inset ring-teal-200/70" role="status">
+      <p className="min-w-[220px] flex-1 text-ink/80">
+        {phase === "failed"
+          ? <><b className="font-semibold">Visaly did not come back after updating.</b> Start it again with <code>visaly</code> (or the Visaly icon on your desktop).</>
+          : busy
+            ? <><b className="font-semibold">Updating Visaly…</b> It restarts by itself; this page comes back in a minute or two.</>
+            : <><b className="font-semibold">A newer Visaly is ready.</b> Updating takes a minute or two and keeps everything you have done.</>}
+        {error && <span className="mt-1 block text-rose-700">{error}</span>}
+      </p>
+      {!busy && phase !== "failed" && <button onClick={update} className="btn btn-primary h-9">Update now</button>}
+      {busy && <Spinner />}
+    </div>
+  );
+}
+
 const NAV = [
   { to: "/", label: "Today", icon: Sun },
   { to: "/jobs", label: "Jobs", icon: Compass },
@@ -151,6 +194,7 @@ export default function Layout() {
           </NavLink>
         )}
         <div key={location.pathname} className="fade-in mx-auto max-w-[1180px] px-5 pb-24 pt-8 md:px-10">
+          <UpdateBanner />
           <SetupBanner />
           <Outlet />
         </div>

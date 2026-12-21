@@ -204,6 +204,13 @@ class ScheduleTests(unittest.TestCase):
 
 
 class DesktopTests(unittest.TestCase):
+    def test_visaly_restarted_after_an_update_outlives_the_old_one_on_windows(self):
+        # its own process group and no console: closing the old Visaly's window keeps it running
+        with WIN:
+            self.assertEqual({"creationflags": 0x00000008 | 0x00000200}, desktop.detached())
+        with mock.patch.object(sys, "platform", "darwin"):
+            self.assertEqual({"start_new_session": True}, desktop.detached())
+
     def test_windows_notification_is_a_powershell_toast_with_text_as_data(self):
         runner = mock.Mock(return_value=done())
         with WIN, mock.patch.dict(os.environ, {}, clear=False), \
@@ -650,6 +657,14 @@ class InstallerTests(unittest.TestCase):
         boot = (root / "bootstrap.ps1").read_text(encoding="utf-8")
         self.assertIn("Git.Git", boot)
         self.assertIn("pull --ff-only", boot)  # an existing copy is updated, not cloned twice
+
+    def test_a_full_disk_and_a_busy_port_are_said_plainly(self):
+        text = self.SCRIPT.read_text(encoding="utf-8")
+        # the free space is checked before Python or anything else is downloaded
+        self.assertLess(text.index("$drive.Free / 1MB"), text.index("Install-WithWinget 'Python.Python.3.12'"))
+        self.assertIn("Visaly needs \" +\n        \"about", text)
+        # only a Visaly on the port counts as "already running", not another program there
+        self.assertIn('Invoke-RestMethod -Uri "http://127.0.0.1:$port/api/setup"', text)
 
     def test_python_code_given_to_python_has_no_double_quotes(self):
         # Windows PowerShell 5.1 strips double quotes from a program's arguments, so

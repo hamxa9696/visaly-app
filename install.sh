@@ -17,6 +17,16 @@ for arg in "$@"; do
 done
 if [[ -n "${JA_NO_START:-}" || -n "${CI:-}" ]]; then start=0; fi
 
+# room on the disk first: Python packages and the form browser take about 2 GB while installing;
+# a full disk stopped the install halfway with an error nobody could read
+need_mb="${JA_MIN_FREE_MB:-2048}"
+free_mb="$(df -Pk "$root" | awk 'NR==2 {print int($4 / 1024)}')"
+if [[ -n "$free_mb" && "$free_mb" -lt "$need_mb" ]]; then
+  printf 'Only %s MB is free on this disk; Visaly needs about %s MB to install.\n' "$free_mb" "$need_mb" >&2
+  printf 'Free some space (empty the Bin, move large downloads elsewhere), then run ./install.sh again.\n' >&2
+  exit 2
+fi
+
 # Python 3.11 or newer: JA_PYTHON, else the newest one found (a Mac's own python3 is often 3.9)
 fits() { "$1" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' >/dev/null 2>&1; }
 find_python() {
@@ -135,13 +145,17 @@ if [[ "$start" == 1 ]]; then
   # started in the background, so it keeps running after this installer (and an agent's
   # shell) ends; its log is in the data folder
   log="${JA_DATA_HOME:-$HOME/job-apply-data}/visaly.log"
-  nohup "$venv/bin/visaly" > "$log" 2>&1 < /dev/null &
+  PYTHONUNBUFFERED=1 nohup "$venv/bin/visaly" > "$log" 2>&1 < /dev/null &
+  # the address it says it uses: another program on the usual port moves it to the next one
+  url="http://127.0.0.1:$port"
   for _ in $(seq 1 60); do
-    if curl -fsS -o /dev/null "http://127.0.0.1:$port/api/setup" 2>/dev/null; then break; fi
+    said="$(grep -oE 'http://127\.0\.0\.1:[0-9]+' "$log" 2>/dev/null | head -1 || true)"
+    if [[ -n "$said" ]]; then url="$said"; fi
+    if curl -fsS -o /dev/null "$url/api/setup" 2>/dev/null; then break; fi
     sleep 1
   done
-  if curl -fsS -o /dev/null "http://127.0.0.1:$port/api/setup" 2>/dev/null; then
-    printf '\nVisaly is running: http://127.0.0.1:%s (opened in your browser). Set-up starts there.\n' "$port"
+  if curl -fsS -o /dev/null "$url/api/setup" 2>/dev/null; then
+    printf '\nVisaly is running: %s (opened in your browser). Set-up starts there.\n' "$url"
   else
     printf '\nVisaly did not start; its log: %s\n' "$log" >&2
     exit 4

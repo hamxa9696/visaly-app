@@ -18,7 +18,7 @@ from pathlib import Path
 from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 
-from .. import desktop, discovery, keystore, library, naming, policy, run, sponsors, tracking
+from .. import desktop, discovery, hosts, keystore, library, naming, policy, run, sponsors, tracking
 from ..roles import resolve_family
 from ..writer import crystalbank
 from . import (assistant, autopilot, campaign, daily, decline, desk, firstrun, formanswers, fresh, handoff, inbox, places, sources, state,
@@ -809,6 +809,65 @@ def review_rule(body: dict = Body(...)):
     return review_view()
 
 
+@app.get("/api/strategy/results")
+def results_view():
+    """What sent applications got back: the latest review's findings and suggestions, the
+    changes in force, and which model does which job."""
+    from ..writer import results  # noqa: PLC0415
+
+    folder = state.folder()
+    saved = results.load(folder)
+    rows = results.gather(folder)
+    with state.db() as connection:
+        last = connection.execute("SELECT status, error, progress FROM web_tasks WHERE kind='results' "
+                                  "ORDER BY created_at DESC LIMIT 1").fetchone()
+    latest = (saved.get("reviews") or [None])[-1]
+    cited = {i for f in (latest or {}).get("findings") or [] for i in f.get("evidence") or []}
+    return {"latest": latest, "applied": results.active_list(folder),
+            "counts": results.counts(rows), "not_ready": results.ready(rows),
+            "applications": {r["id"]: {k: r[k] for k in ("title", "company", "country", "status")}
+                             for r in rows if r["id"] in cited},
+            "models": results.models(folder), "task": dict(last) if last else None}
+
+
+@app.post("/api/strategy/results")
+def results_now(body: dict = Body(default={})):
+    from ..writer import results  # noqa: PLC0415
+
+    why = results.ready(results.gather(state.folder()))
+    if why:
+        fail(why)
+    host = body.get("host") if body.get("host") in hosts.HOSTS else None
+    return {"task": tasks.add("results", None, {"host": host} if host else {})}
+
+
+@app.post("/api/strategy/results/apply")
+def results_apply(body: dict = Body(...)):
+    """Apply the chosen suggestions; the strategy is then built again with the results in mind."""
+    from ..writer import results, strategy  # noqa: PLC0415
+
+    folder = state.folder()
+    try:
+        results.apply(folder, [str(i) for i in body.get("ids") or []][:20])
+    except ValueError as error:
+        fail(str(error))
+    rebuilt = None
+    if strategy.load(folder)["can_build"]:
+        rebuilt = tasks.add("strategy")
+    return {**results_view(), "rebuilding": rebuilt}
+
+
+@app.post("/api/strategy/results/undo")
+def results_undo(body: dict = Body(...)):
+    from ..writer import results  # noqa: PLC0415
+
+    try:
+        results.undo(state.folder(), str(body.get("id") or ""))
+    except ValueError as error:
+        fail(str(error), 404)
+    return results_view()
+
+
 @app.post("/api/strategy/build")
 def strategy_build():
     from ..writer import strategy  # noqa: PLC0415
@@ -1501,6 +1560,26 @@ def settings_discovery(body: dict = Body(...)):
     return data["discovery"]
 
 
+# --- a newer Visaly: shown at the top of every page, put in place with one button -----------
+
+
+@app.get("/api/update")
+def update_status():
+    from . import update  # noqa: PLC0415
+
+    return update.status()
+
+
+@app.post("/api/update")
+def update_now():
+    from . import update  # noqa: PLC0415
+
+    began, why = update.start(PORT)
+    if not began:
+        fail(why, 409)
+    return {"updating": True}
+
+
 # --- first-run setup (the same steps as `ja setup`, inside the app) -------------------------
 
 
@@ -1619,11 +1698,51 @@ def spa(path: str):
 
 def _running():
     """True when Visaly already answers on its port (started earlier, or by another window)."""
+    return _taken(PORT)
+
+
+def _taken(port):
+    """True when some program listens on this port of this computer."""
     import socket  # noqa: PLC0415
 
     with socket.socket() as probe:
         probe.settimeout(0.5)
-        return probe.connect_ex(("127.0.0.1", PORT)) == 0
+        return probe.connect_ex(("127.0.0.1", port)) == 0
+
+
+def _is_visaly(port):
+    """True when the program on this port is a Visaly (its set-up answers as Visaly's does)."""
+    import urllib.request  # noqa: PLC0415
+
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/setup", timeout=5) as reply:  # noqa: S310
+            return "step" in json.loads(reply.read().decode("utf-8"))
+    except (OSError, ValueError, AttributeError, TypeError):
+        return False
+
+
+PORTS_TRIED = 20
+
+
+def choose_port(first):
+    """(port, already running): a Visaly already running on `first` or the ports after it is
+    used again; else the first free port. Another program on the usual port (a second app on
+    8765) once showed the candidate its own "404 Not Found" page instead of Visaly."""
+    ports = range(first, first + PORTS_TRIED)
+    taken = [port for port in ports if _taken(port)]
+    for port in taken:
+        if _is_visaly(port):
+            return port, True
+    return next((port for port in ports if port not in taken), first), False
+
+
+def _use_port(port):
+    """Visaly answers on `port` from now on: its own address, the form helper's, and the
+    `ja` commands and tasks it starts."""
+    global PORT  # noqa: PLW0603
+    PORT = handoff.PORT = port
+    LOCAL_HOSTS.update({f"127.0.0.1:{port}", f"localhost:{port}"})
+    os.environ["VISALY_PORT"] = str(port)
 
 
 def _open_later(url, seconds=4):
@@ -1642,15 +1761,20 @@ def main():
     rerun = desktop.utf8_rerun("ja.web.app", [*args, *(["--open"] if show else ["--no-browser"])])
     if rerun is not None:
         raise SystemExit(rerun)
+    port, already = choose_port(PORT)
+    if port != PORT and not already:
+        print(f"Another program is using port {PORT}, so Visaly uses port {port}.", flush=True)
+    _use_port(port)
     url = f"http://127.0.0.1:{PORT}"
-    if _running():
-        print(f"Visaly is already running: {url}")
+    if already:
+        print(f"Visaly is already running: {url}", flush=True)
         if show:
             _open_later(url, 0)
         return
     import uvicorn  # noqa: PLC0415
 
-    print(f"Visaly is starting at {url} (keep this window open while you use it; Ctrl+C stops it).")
+    # at once, not when the buffer fills: the installer reads the address from its log
+    print(f"Visaly is starting at {url} (keep this window open while you use it; Ctrl+C stops it).", flush=True)
     if show:
         _open_later(url)
     uvicorn.run(app, host="127.0.0.1", port=PORT, log_level="warning")

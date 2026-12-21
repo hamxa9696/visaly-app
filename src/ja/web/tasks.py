@@ -24,7 +24,7 @@ from . import sources, state
 ROOT = Path(__file__).resolve().parents[3]
 MODEL_KINDS = {"prepare", "write"}
 KINDS = MODEL_KINDS | {"search", "careers", "submit", "jobbank", "kb", "daily", "read_ads", "write_ahead",
-                       "handover", "workable", "eures", "boards", "s1jobs", "strategy", "review",
+                       "handover", "workable", "eures", "boards", "s1jobs", "strategy", "review", "results",
                        "fill_details", "fill_salary", "fill_common", "local_setup", "ahead"}
 STOP_BELOW = 8  # % free memory: stop a model child before the Mac starts swapping hard
 BATCH_MAX = 5  # cloud writes that share one Codex/Claude call
@@ -135,7 +135,7 @@ AI_DOING = {  # what a task's AI calls are doing, in the candidate's words
     "prepare": "writing a CV and cover letter", "write": "writing CVs and cover letters for your batch",
     "write_ahead": "writing CVs and cover letters for your batch", "read_ads": "reading the job ads of your batch",
     "kb": "organising what Visaly knows from your documents", "review": "reviewing your recent CVs and letters",
-    "strategy": "working out which roles suit you", "fill_details": "filling in your set-up answers",
+    "results": "reviewing what your applications got back", "strategy": "working out which roles suit you", "fill_details": "filling in your set-up answers",
     "fill_salary": "estimating your salary", "fill_common": "answering common questions from your documents",
     "submit": "answering questions on another application", "daily": "reading replies from employers",
     "ahead": "answering the form questions of a written application ahead",
@@ -337,6 +337,10 @@ def _run(task):
     if kind == "ahead":  # the form's published questions, answered before it is opened
         progress("Answering the form's questions ahead...")
         return _child(task["id"], ["ja.web.ahead", ref], progress, model=False)
+    if kind == "results":  # the best model reads what sent applications got back
+        progress("Reading what your applications got back...")
+        args = ["ja.writer.results"] + (["--host", payload["host"]] if payload.get("host") in hosts.HOSTS else [])
+        return _child(task["id"], args, progress, model=False)
     if kind == "strategy":  # one strong-model call: which roles and industries suit them
         progress("Working out which roles and industries suit you best...")
         return _child(task["id"], ["ja.writer.strategy"], progress, model=False)
@@ -451,7 +455,7 @@ OPEN_KINDS = ("handover",)
 
 
 RESUMABLE = {"daily", "jobbank", "boards", "workable", "eures", "s1jobs", "careers", "search", "kb",
-             "read_ads", "strategy", "review", "fill_details", "fill_salary", "fill_common"}
+             "read_ads", "strategy", "review", "results", "fill_details", "fill_salary", "fill_common"}
 
 
 def resume(cut):

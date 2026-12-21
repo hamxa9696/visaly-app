@@ -12,6 +12,7 @@ tasks:                                 # default tier per task type
   career_strategy: top             # once after the knowledge base changes
   style_review: top
   document_review: top             # the best model reviews recent CVs and letters, weekly
+  results_review: top              # the best model reads what sent applications got back, and suggests changes
   extract_details: standard         # personal details read from the CV during set-up
   salary_estimate: standard         # market salary for the target roles and countries
   common_answers: standard          # common form questions answered from the documents

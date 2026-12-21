@@ -123,6 +123,19 @@ def quiet_flags():
     return {"creationflags": NO_WINDOW} if windows() else {}
 
 
+DETACHED = 0x00000008  # DETACHED_PROCESS
+NEW_GROUP = 0x00000200  # CREATE_NEW_PROCESS_GROUP
+
+
+def detached():
+    """subprocess keyword arguments for a program that keeps running after the one that started
+    it stops, and after its window or terminal is closed (Visaly starting itself again after an
+    update): its own session on a Mac or Linux, its own process group and no console on Windows."""
+    if windows():
+        return {"creationflags": DETACHED | NEW_GROUP}  # detached: no console window either
+    return {"start_new_session": True}
+
+
 TOAST = """
 $ErrorActionPreference = 'Stop'
 [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] > $null
