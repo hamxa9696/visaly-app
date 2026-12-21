@@ -606,12 +606,16 @@ def _invoke_structured(host, tier, system, prompt, schema, config=None, timeout=
             if settings.get("model"):
                 args += ["--model", settings["model"]]
         else:
-            (scratch / "schema.json").write_text(json.dumps(schema), "utf-8")
+            # The shape is asked for in words at the end, not with --output-schema: that option
+            # turns Codex's prompt cache off (0 tokens reused instead of about 8,000 a call).
+            # The answer's shape is still checked (`conforms`) and every caller validates it.
+            prompt = (f"{prompt}\n\nReply with one JSON object that follows this JSON schema, "
+                      "and nothing else (no prose, no code fences):\n"
+                      + json.dumps(schema, separators=(",", ":")))
             args = [path, "exec", "--skip-git-repo-check", "--sandbox", "read-only",
                     "--ephemeral", "--json", "--ignore-user-config",
                     "-c", 'approval_policy="never"',
                     *[part for name in CODEX_OFF for part in ("-c", f"features.{name}=false")],
-                    "--output-schema", str(scratch / "schema.json"),
                     "-o", str(scratch / "answer.txt")]
             if settings.get("effort"):
                 args += ["-c", f'model_reasoning_effort="{settings["effort"]}"']
@@ -672,7 +676,36 @@ def _invoke_structured(host, tier, system, prompt, schema, config=None, timeout=
     parsed = answer if isinstance(answer, dict) else parse_json(answer)
     if not isinstance(parsed, dict):
         raise HostError(f"{host} did not return a JSON object.")
+    wrong = conforms(parsed, schema)
+    if wrong:
+        raise HostError(f"{host}'s answer does not have the asked shape: {wrong}")
     return parsed, usage
+
+
+def conforms(value, schema, where="answer"):
+    """What in `value` breaks the schema's types and required fields, or '' when nothing does
+    (the parts of JSON Schema Visaly's writing calls use)."""
+    kind = schema.get("type")
+    types = {"object": dict, "array": list, "string": str, "boolean": bool, "integer": int,
+             "number": (int, float)}
+    if kind in types and (not isinstance(value, types[kind])
+                          or (kind in ("integer", "number") and isinstance(value, bool))):
+        return f"{where} should be {kind}"
+    if kind == "object":
+        for key in schema.get("required", []):
+            if key not in value:
+                return f"{where} has no '{key}'"
+        for key, sub in (schema.get("properties") or {}).items():
+            if key in value:
+                wrong = conforms(value[key], sub, f"{where}.{key}")
+                if wrong:
+                    return wrong
+    if kind == "array" and schema.get("items"):
+        for n, item in enumerate(value):
+            wrong = conforms(item, schema["items"], f"{where}[{n}]")
+            if wrong:
+                return wrong
+    return ""
 
 
 def record(connection, kind, ref, host, tier, est_in, est_out, outcome):

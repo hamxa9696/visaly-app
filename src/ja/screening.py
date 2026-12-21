@@ -650,6 +650,8 @@ def rule_answer(category, field, facts):
             # "Notice period (in weeks)": a number in the unit the question names
             unit = re.search(r"\b(?:in )?(weeks?|days?|months?)\b", input_key(field.get("label", "")))
             amount = re.search(r"(\d+(?:\.\d+)?)\s*(day|week|month)", str(said), re.I)
+            if unit and re.match(r"\s*(immediate|none|now|no notice)", str(said), re.I):
+                return "0"
             if unit and amount:
                 days = float(amount.group(1)) * {"day": 1, "week": 7, "month": 30}[amount.group(2).lower()]
                 per = {"day": 1, "week": 7, "month": 30}[unit.group(1).rstrip("s")]
@@ -705,12 +707,52 @@ def rule_answer(category, field, facts):
     return questions.answer(category, field, facts)
 
 
-# the same answer in a form's other words ("Male" on one form, "Man" on another)
-SAME_AS = {"male": ["man", "male"], "man": ["male", "man"], "female": ["woman", "female"],
-           "woman": ["female", "woman"]}
+# The same gender in a form's other words: "Male" on one form, "Man", "A man", "Cisgender man"
+# or "I identify as a man" on another. Words in other languages forms use, too.
+GENDER_WORDS = {
+    "man": {"man", "male", "men", "m", "homme", "masculin", "mann", "mannlich", "maennlich",
+            "hombre", "masculino", "uomo", "maschio"},
+    "woman": {"woman", "female", "women", "f", "femme", "feminin", "frau", "weiblich", "vrouw",
+              "mujer", "femenino", "donna", "femmina"},
+}
+# words that make an option a different answer from a plain "man" or "woman"
+GENDER_OTHER = {"trans", "transgender", "non", "nonbinary", "binary", "intersex", "genderqueer",
+                "fluid", "agender", "two", "spirit", "other", "self", "describe"}
 
 
-def sensitive_answer(category, field, facts):
+def gender_group(value):
+    words = set(input_key(value).split())
+    groups = [g for g, names in GENDER_WORDS.items() if words & names]
+    return groups[0] if len(groups) == 1 else None
+
+
+def gender_option(options, standing):
+    """The option that says the candidate's gender, whatever words the form uses; the plainest
+    one when several do ("Man" before "Man (including trans man)")."""
+    group = gender_group(standing)
+    if not group:
+        return None
+    own = set(input_key(standing).split())
+    fits = []
+    for option in options:
+        if PREFER_NOT.search(option):
+            continue
+        words = set(input_key(option).split())
+        if gender_group(option) != group:
+            continue
+        if words & GENDER_OTHER - own and not own & GENDER_OTHER:
+            continue  # "Transgender man" is not the answer for a candidate who said "Man"
+        fits.append((len(words), option))
+    return min(fits)[1] if fits else None
+
+
+def speaks_gender(options):
+    """The choices are genders (not Yes/No about something else): an answer the candidate gave
+    must be found among them, never swapped for "prefer not to say"."""
+    return any(gender_group(o) for o in options if not PREFER_NOT.search(o))
+
+
+def sensitive_answer(category, field, facts, bank=None):
     options = field.get("options") or []
     standing = (facts.get("sensitive_answers") or {}).get(category)
     if category == "national_identity" and not standing and facts.get("nationality"):
@@ -724,20 +766,33 @@ def sensitive_answer(category, field, facts):
         if other:
             return other[0]
     if standing:
-        chosen = pick_option(options, standing)
-        for other in SAME_AS.get(input_key(standing), []) if not chosen else []:
-            chosen = next((o for o in options if input_key(o) in (other, f"{other}s")
-                           or input_key(o).startswith(f"{other} ")), None)
-            if chosen:
-                break
+        chosen = None
+        if category == "gender" and options:
+            chosen = gender_option(options, standing)
+        chosen = chosen or pick_option(options, standing)
+        if chosen and category == "gender" and options and gender_group(standing) \
+                and gender_group(chosen) not in (None, gender_group(standing)):
+            chosen = None  # never "Female" for "Male" because one word sits inside the other
         if chosen:
             return chosen
+    own = own_bank_answer(bank, field, options)
+    if own:
+        return own  # the candidate answered this very question before, in their own words
+    if standing and not PREFER_NOT.search(str(standing)) and category == "gender" \
+            and speaks_gender(options):
+        return None  # the candidate said who they are: ask them, never "prefer not to say"
     for option in options:
         if PREFER_NOT.search(option):
             return option
-    if not options and field.get("type") in ("text", "textarea") and not field.get("required"):
-        return None
     return None
+
+
+def own_bank_answer(bank, field, options):
+    """An answer the candidate (not the AI) saved for this exact question."""
+    entry = (bank or {}).get(input_key(field.get("label") or ""))
+    if not entry or not entry.get("value") or str(entry.get("source", "")).startswith("model"):
+        return None
+    return pick_option(options, entry["value"]) if options else entry["value"]
 
 
 # Words that do not change what a question asks ("Are you fluent in Dutch?" and "Do you speak
@@ -1114,7 +1169,7 @@ def resolve(fields, facts, *, host=None, invoker=hosts.invoke, log=None, earlier
             note_sponsorship_question(field, facts)
         sensitive = sensitive_category(key)
         if sensitive:
-            value = sensitive_answer(sensitive, field, facts)
+            value = sensitive_answer(sensitive, field, facts, bank)
             if value:
                 answers[field["label"]] = value
                 report["rules"] += 1

@@ -1887,7 +1887,7 @@ Estimates are in focused working days (one engineer plus an agent). IDs are refe
 
 | ID | Task | Output |
 |---|---|---|
-| P0.1 | Create a dedicated repo folder (outside the Musubi workspace), `git init`, private remote (optional) | repo |
+| P0.1 | Create a dedicated repo folder (outside the old shared workspace), `git init`, private remote (optional) | repo |
 | P0.2 | Move `standards/`, `PLAN.md` and `docs/` in | — |
 | P0.3 | `pyproject.toml`, package skeleton, `ja doctor` stub, pre-commit (ruff, black) | skeleton |
 

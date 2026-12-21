@@ -13,6 +13,7 @@ import Layout from "./components/Layout";
 import { ToastProvider } from "./components/ui";
 import Activity from "./pages/Activity";
 import ApplicationDetail from "./pages/ApplicationDetail";
+import DocumentEditor from "./pages/DocumentEditor";
 import Applications from "./pages/Applications";
 import Documents from "./pages/Documents";
 import Jobs from "./pages/Jobs";
@@ -45,6 +46,7 @@ const router = createBrowserRouter([
       { path: "applications", element: <Applications /> },
       { path: "sent", element: <Navigate to="/applications" replace /> },
       { path: "applications/:id", element: <ApplicationDetail /> },
+      { path: "applications/:id/edit", element: <DocumentEditor /> },
       { path: "jobs/apply", element: <Navigate to="/jobs" replace /> },
       { path: "run", element: <Navigate to="/jobs" replace /> },
       { path: "queue", element: <Navigate to="/jobs" replace /> },

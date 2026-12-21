@@ -61,6 +61,35 @@ EXTRA_BANNED = ["i am applying", "i am excited", "i am thrilled", "i am confiden
 
 
 ACTIVE_FOLDER = None  # set by the writer: the candidate's own preferences override the standard
+# the letter lengths a candidate can pick in Settings: body words and paragraphs
+LENGTHS = {"short": ([250, 320], [3, 5]), "standard": ([340, 410], [4, 6]),
+           "long": ([540, 640], [5, 8])}
+
+
+def letter_length(folder):
+    """'short', 'standard' or 'long': the candidate's choice, or the nearest to their own words."""
+    own = Path(folder) / "writer" / "letter-style.yaml"
+    data = (yaml.safe_load(own.read_text("utf-8")) or {}) if own.is_file() else {}
+    words = data.get("words")
+    if not words:
+        return "standard"
+    middle = sum(words) / 2
+    return min(LENGTHS, key=lambda k: abs(sum(LENGTHS[k][0]) / 2 - middle))
+
+
+def set_letter_length(folder, length):
+    """Keep the candidate's choice in writer/letter-style.yaml; their other preferences stay."""
+    from .. import desktop  # noqa: PLC0415
+
+    if length not in LENGTHS:
+        raise ValueError("Pick short, standard or long.")
+    own = Path(folder) / "writer" / "letter-style.yaml"
+    data = (yaml.safe_load(own.read_text("utf-8")) or {}) if own.is_file() else {}
+    data["words"], data["paragraphs"] = LENGTHS[length]
+    text = ("# The candidate's letter preferences (Settings: letter length). Other keys stay.\n"
+            + yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=100))
+    desktop.write_private(own, text)
+    return length
 
 
 def style():
@@ -203,6 +232,12 @@ def expanded_figures(source):
     return figures
 
 
+OWN_PAST = re.compile(r"\b(I|we|my|our)\b(?!['’](?:d|ll)\b)", re.IGNORECASE)
+LATER = re.compile(r"\b(would|will|could|can|want|hope|keen|plan|intend|learn|learning|"
+                   r"look forward|interests? me|draws? me|appeal)\b|\bI['’](?:d|ll)\b",
+                   re.IGNORECASE)
+
+
 def borrowed_details(text, source, details, company):
     """Ad names (teams, products, methods) the candidate has no facts for may only be used as the
     employer's ('your Applied ML team'), never as the candidate's own experience."""
@@ -215,9 +250,12 @@ def borrowed_details(text, source, details, company):
             if detail.casefold() not in sentence.casefold():
                 continue
             theirs = re.search(
-                rf"\b(your|you|their|{re.escape(company.split()[0])}'s)\b", sentence, re.IGNORECASE
-            )
-            if not theirs:
+                rf"\b(your|you|their|{re.escape(company.split()[0])}(?:'s)?)\b", sentence,
+                re.IGNORECASE)
+            # only a sentence where the candidate speaks of their own past work claims it:
+            # "the teams across Central Scotland" or "I'd compare PortsDirect fees" do not
+            claims = OWN_PAST.search(sentence) and not LATER.search(sentence)
+            if claims and not theirs:
                 problems.append(
                     f"uses '{detail}' from the ad as if it were the candidate's experience; "
                     f"refer to it as theirs ('your {detail}') or leave it out"
@@ -1477,10 +1515,14 @@ def first_look_facts(bank, context):
     return out
 
 
+SEQUENCE = re.compile(r"\b(first|initially|then|now|later|currently|today)\s+as\b", re.I)
+
+
 def tenure_problems(text, profile):
     """'6+ years as Delivery Manager' must fit the time actually spent under that title."""
     problems = []
     today = date.today()
+    employers = employer_years(profile)
     for role in (e for e in profile["evidence"].values() if e.get("type") == "role"):
         if not role.get("title") or not role.get("start"):
             continue
@@ -1494,6 +1536,16 @@ def tenure_problems(text, profile):
                 rf"(?:an?\s+)?{re.escape(title)}"
             )
             for found in re.finditer(pattern, text, re.I):
+                between = found.group(0)
+                # "6+ years at Contoso Ltd, first as Analyst and now as Manager": the years are the
+                # company's, told as a sequence of titles; they must fit the time at the company
+                at = [y for name, y in employers.items()
+                      if re.search(rf"(?<!\w){re.escape(name.rstrip('.'))}(?!\w)", between.casefold())]
+                if at and SEQUENCE.search(between):
+                    if int(found.group(1)) > max(at) + 0.5:
+                        problems.append(f"'{between}' is more years than the role dates allow "
+                                        "at the employer named")
+                    continue
                 if int(found.group(1)) > held_years + 0.5:
                     problems.append(
                         f"'{found.group(0)}' is untrue: {title} only since {role['start']}; "
@@ -1521,6 +1573,10 @@ def employer_years(profile):
             for name, (first, last) in spans.items()}
 
 
+ABBREVIATION = re.compile(r"\b(?:Inc|Ltd|Co|Corp|Plc|PLC|LLC|LLP|Pty|GmbH|Bros|St|Dr|Mr|Ms|"
+                          r"Mrs|No|Dept|Univ|Intl)\.(?= )")
+
+
 def years_where_problems(text, profile):
     """'N+ years' says where: an employer named in the same sentence, and no more years than
     the candidate spent there. ('2+ years as an adviser at Contoso Retail' and 'at Contoso
@@ -1528,12 +1584,15 @@ def years_where_problems(text, profile):
     turned a correct CV away twice.)"""
     employers = employer_years(profile)
     problems = []
+    # "Inc." or "Ltd." inside a sentence does not end it ("6+ years at Northwind Tech Inc. leading
+    # delivery" once lost its employer and was turned away): the same length, so places agree
+    masked = ABBREVIATION.sub(lambda m: m.group(0).replace(".", "\u2024"), text)
     for found in re.finditer(r"\b(\d+)\+?\s*years?\b(?!\s+(?:of\s+)?experience\b)", text):
-        start = max(text.rfind(". ", 0, found.start()) + 1, 0)
-        end = text.find(". ", found.end())
+        start = max(masked.rfind(". ", 0, found.start()) + 1, 0)
+        end = masked.find(". ", found.end())
         sentence = text[start:end if end >= 0 else len(text)].casefold()
         named = [years for name, years in employers.items()
-                 if re.search(rf"(?<!\w){re.escape(name)}(?!\w)", sentence)]
+                 if re.search(rf"(?<!\w){re.escape(name.rstrip('.'))}(?!\w)", sentence)]
         if not named:
             problems.append(
                 f"'{found.group(0)}' must say where (e.g. '6+ years at Northwind Ltd'); "
@@ -1585,7 +1644,8 @@ def first_look_answer(answer, *, held, target, allowed, source, company, profile
         title_line = f"{held} · Applying for {target} roles"
     problems += tenure_problems(text, profile)
     # names may come from the facts or from skills already cleared as evidenced
-    problems += truth_problems(text, source, " ".join(allowed), company)
+    # names may also be the job's own title ("seeking a Warehouse Manager role")
+    problems += truth_problems(text, source, " ".join([target, *allowed]), company)
     if not 45 <= len(text.split()) <= 90:
         problems.append(f"profile has {len(text.split())} words, needs 50-85")
     if re.search(r"\bI\b|\bmy\b", text):

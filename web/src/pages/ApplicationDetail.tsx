@@ -59,6 +59,7 @@ export default function ApplicationDetail() {
             <p className="mt-0.5 text-sm text-muted">{data.job.company}{data.job.city ? ` · ${data.job.city}` : ""}{data.job.country ? `, ${data.job.country}` : ""}</p>
           </div>
           <div className="flex flex-wrap gap-2">
+            {data.files.includes("cv.pdf") && <Link to={`/applications/${id}/edit`} className="btn btn-ghost"><Pencil className="size-4 text-teal" />Edit CV and letter</Link>}
             <button onClick={() => write(false)} className="btn btn-ghost"><Wand2 className="size-4 text-teal" />Write documents</button>
             <button onClick={apply} className="btn btn-primary"><Globe2 className="size-4" />Open the filled form</button>
             <OutcomeMenu onPick={record} />

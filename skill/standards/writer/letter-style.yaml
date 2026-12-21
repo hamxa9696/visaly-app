@@ -1,7 +1,7 @@
 # How a whole cover letter should read (English-language markets). Shared by every candidate.
 # The letter makes six moves, in this order. Code builds an outline of them from the knowledge base
 # and the bridge lines; the model writes the prose. The skeleton shows shape only, never wording.
-words: [300, 440]
+words: [340, 410]   # about 375 words; the candidate picks short, standard or long in Settings
 paragraphs: [4, 6]
 moves:
   - "HOOK: one or two sentences on what this role really is, in the employer's terms (who relies on this person, for what), then say plainly that this is the candidate's job now, with their exact title, employer and dates. Never open with 'I am applying' or 'I am writing'."

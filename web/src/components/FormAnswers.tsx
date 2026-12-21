@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { api, useApi } from "../api";
 import { Spinner, useToast } from "./ui";
 
-type Field = { key: string; label: string; type: "number" | "text" | "yesno"; hint?: string; value: any; filled?: boolean };
+type Field = { key: string; label: string; type: "number" | "text" | "yesno" | "choice" | "longtext"; hint?: string; options?: string[]; value: any; filled?: boolean };
 type Saved = { question: string; value: string; source?: string; asked?: string; evidence?: string | null };
 type FillState = { jobs: Record<"details" | "salary" | "common", { state: string; error: string | null }> };
 type Data = { fields: Field[]; saved: Saved[] };
@@ -32,6 +32,29 @@ function YesNo({ value, onChange, label }: { value: unknown; onChange: (v: boole
           className={`min-w-16 rounded-lg px-4 py-1.5 text-sm font-semibold transition ${value === v
             ? "bg-white text-teal-800 shadow-sm ring-1 ring-inset ring-teal-500/40" : "text-muted hover:text-ink"}`}>{text}</button>
       ))}
+    </div>
+  );
+}
+
+const OWN = "__own__";
+
+/** A listed answer, or the candidate's own words when none of them fits. */
+function Choice({ field, value, onChange }: { field: Field; value: unknown; onChange: (v: string) => void }) {
+  const options = field.options ?? [];
+  const text = value === null || value === undefined ? "" : String(value);
+  const listed = text === "" || options.includes(text);
+  const [own, setOwn] = useState(!listed);
+  useEffect(() => { if (!listed) setOwn(true); }, [listed]);
+  return (
+    <div className="flex w-full flex-col gap-2 sm:w-72">
+      <select aria-label={field.label} className="input w-full" value={own ? OWN : text}
+        onChange={(e) => { if (e.target.value === OWN) { setOwn(true); } else { setOwn(false); onChange(e.target.value); } }}>
+        <option value="">Not answered</option>
+        {options.map((o) => <option key={o} value={o}>{o}</option>)}
+        <option value={OWN}>In my own words…</option>
+      </select>
+      {own && <input aria-label={`${field.label}, in your own words`} className="input w-full" value={text}
+        placeholder="Type your answer" autoFocus={listed} onChange={(e) => onChange(e.target.value)} />}
     </div>
   );
 }
@@ -103,6 +126,12 @@ export default function FormAnswers() {
                       </div>
                       {f.type === "yesno"
                         ? <YesNo label={f.label} value={draft[f.key]} onChange={(v) => setDraft((d) => ({ ...d, [f.key]: v }))} />
+                        : f.type === "choice"
+                        ? <Choice field={f} value={draft[f.key]} onChange={(v) => setDraft((d) => ({ ...d, [f.key]: v }))} />
+                        : f.type === "longtext"
+                        ? <textarea aria-label={f.label} className="input min-h-24 w-full py-2 sm:w-96" rows={4}
+                            value={draft[f.key] ?? ""} placeholder={f.hint?.replace(/^For example: /, "") ?? ""}
+                            onChange={(e) => setDraft((d) => ({ ...d, [f.key]: e.target.value }))} />
                         : <input aria-label={f.label} className="input w-full sm:w-72" type={f.type === "number" ? "number" : "text"} inputMode={f.type === "number" ? "numeric" : undefined}
                             value={draft[f.key] ?? ""} placeholder={f.type === "number" ? "For example: 60000" : f.hint?.replace(/^For example: /, "") ?? ""}
                             onChange={(e) => setDraft((d) => ({ ...d, [f.key]: e.target.value }))} />}

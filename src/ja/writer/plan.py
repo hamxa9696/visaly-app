@@ -95,9 +95,17 @@ BOILERPLATE = re.compile(
 )
 
 
+HANDS_ON = "hands_on"  # the angle of every hands-on job, and of no other
+
+
 def pick_angle(job, ad_text):
     """The job type. A title that names one decides; the ad breaks ties. Returns (key, angle)."""
-    table = angles()
+    from . import roles  # noqa: PLC0415
+
+    everything = angles()
+    if roles.of(job) == "blue" and HANDS_ON in everything:
+        return HANDS_ON, everything[HANDS_ON]  # hands-on work: the blue-collar director's angle
+    table = {k: a for k, a in everything.items() if k != HANDS_ON}
     title = {key: hits(a["words"], job["title"]) for key, a in table.items()}
     best = max(title.values())
     shortlist = [key for key in table if title[key] == best]  # every angle when the title is silent
@@ -220,8 +228,11 @@ def build(folder, bank, job, ad_text, context, history, banned=()):
         "lead": lead,
         "mission": mission,
         "opening": kind,
-        "positioning": (f"{own}, shown through {focus}" if own
-                        else f"the candidate's strongest experience in {focus}"),
+        "positioning": (
+            "the candidate's real experience of organising people and keeping work moving, told "
+            "in hands-on terms" if key == HANDS_ON  # their office thesis is not the lead here
+            else f"{own}, shown through {focus}" if own
+            else f"the candidate's strongest experience in {focus}"),
         "stories": [{"id": s["id"], "story": story_text(s)} for s in chosen],
         "do_not_use": [s["id"] for s in left_out],
         "do_not_use_text": [story_text(s)[:90] for s in left_out],

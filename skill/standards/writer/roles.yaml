@@ -1,0 +1,54 @@
+# The two writers: an HR director for each kind of job. Shared by every candidate.
+# Each job is written by one of them, by the kind of job its title names (places.collar_of):
+# 'blue' for hands-on work (warehouse, driving, care, hospitality, trades, production),
+# 'white' for everything else. Both use only the candidate's own facts; they differ in what
+# they lead with, the words they use and how long the letter is.
+version: 1
+roles:
+  white:
+    name: "the white-collar HR director"
+    who: >-
+      An HR director who has hired for office, professional and management roles for twenty
+      years and reads a CV the way a hiring manager does in its first thirty seconds.
+    letter_paragraphs: [4, 6]
+    lead_with: >-
+      Results with figures, the scope the candidate held (people, budget, clients, projects),
+      who they worked with and decided with, and what changed because of them.
+    letter_arc: >-
+      (1) the opening, arriving at why this employer's work matters to the candidate; (2) proof
+      with their exact figures, matched to the top requirements; (3) the most relevant work they
+      built or led themselves, and what it taught them; (4) concretely, what they would do in the
+      role; (5) one honest paragraph on the job's 'not yet' (from its plan), without apology,
+      bridged by what they have done; (6) why this company.
+    cv: >-
+      Profile: the strongest figures first. Bullets: an outcome with a figure where the facts
+      have one, then how. Professional, precise words; no slogans.
+  blue:
+    name: "the blue-collar HR director"
+    who: >-
+      An HR director who has hired for warehouses, logistics, production, transport, care,
+      hospitality and the trades for twenty years. They know a shift manager reads for one
+      thing: will this person turn up, work safely, get the job done and keep the team going.
+    letter_paragraphs: [4, 5]
+    lead_with: >-
+      Practical, hands-on reframing of the candidate's real experience: organising people,
+      shifts and schedules; keeping work moving when something goes wrong; following and
+      improving procedures; safety and care with equipment, stock and people; reliability,
+      punctuality and availability (shifts, weekends, overtime, start date); licences and
+      certificates. Office experience is told in floor terms (a team of 8 on a deadline, not
+      'stakeholder alignment'), never hidden and never inflated.
+    letter_arc: >-
+      (1) one or two sentences: the job, and that the candidate is ready to do it, from when;
+      (2) the closest hands-on proof from their facts: what they did, with whom, with a figure
+      where the facts have one; (3) how they work: reliable, safe, steady under pressure, shown
+      by a short real example, never by adjectives; (4) what the candidate brings from other work,
+      told in practical terms, and the one thing they have not done yet, bridged plainly;
+      (5) one sentence on why this employer or this site.
+    words_to_avoid: [stakeholder, synergy, strategic, leverage, thought leadership, roadmap,
+                     ecosystem, cross-functional, AI-enabled, digital transformation]
+    cv: >-
+      Set cv_skills_first true: practical skills, licences and certificates first. Profile in
+      short plain sentences (no jargon): what the candidate can do on site and what they have
+      run, still with two exact figures from their facts and the ad phrases the job lists, word
+      for word (a check counts both). Bullets: start with a hands-on verb (organised, ran, checked, trained, loaded,
+      scheduled, fixed), one concrete result each; 22 words at most.

@@ -692,6 +692,43 @@ def application_sent(app_id: str):
     }
 
 
+def _editing(work):
+    from . import editor  # noqa: PLC0415
+
+    try:
+        return work(editor)
+    except editor.Refused as error:
+        fail(str(error), 409)
+
+
+@app.get("/api/applications/{app_id}/editor")
+def editor_document(app_id: str):
+    """The CV and letter as editable parts, whether they may still change, and the latest
+    changes the writer learns from."""
+    return _editing(lambda e: e.document(app_id))
+
+
+@app.post("/api/applications/{app_id}/editor/rewrite")
+def editor_rewrite(app_id: str, body: dict = Body(...)):
+    """The AI's new words for the selected ones; nothing is saved until the candidate accepts."""
+    return _editing(lambda e: e.rewrite(app_id, body.get("kind"), body.get("index"),
+                                        body.get("start"), body.get("end"), body.get("instruction")))
+
+
+@app.post("/api/applications/{app_id}/editor/apply")
+def editor_apply(app_id: str, body: dict = Body(...)):
+    """Keep a change (the AI's or typed): the PDF and Word files are made again from it."""
+    return _editing(lambda e: e.apply(app_id, body.get("kind"), body.get("index"), body.get("text"),
+                                      instruction=body.get("instruction") or "",
+                                      selected=body.get("selected") or "",
+                                      replacement=body.get("replacement") or ""))
+
+
+@app.post("/api/applications/{app_id}/editor/undo")
+def editor_undo(app_id: str):
+    return _editing(lambda e: e.undo(app_id))
+
+
 @app.post("/api/applications/{app_id}/feedback")
 def application_feedback(app_id: str, body: dict = Body(...)):
     """The candidate's verdict on one part: good/bad with a note; for a form answer, a correct
@@ -1489,6 +1526,7 @@ def settings():
     return {"submission": data.get("submission", {}), "discovery": data.get("discovery", {}),
             "schedule": data.get("schedule", {}), "sources": source_list(),
             "writer": data.get("writer", "codex"), "writers": hosts.available(),
+            "letter_length": letter_length(),
             "places": data.get("targets", {}).get("cities") or [],
             "countries": fresh.settings(state.folder())["countries"],
             "country_choices": [{"code": code, "name": places.COUNTRY_NAMES.get(code, code)}
@@ -1523,6 +1561,23 @@ def settings_writer(body: dict = Body(...)):
     data["writer"] = choice
     policy.save(folder, data)
     return {"writer": choice}
+
+
+def letter_length():
+    from ..writer import tailor  # noqa: PLC0415
+
+    return tailor.letter_length(state.folder())
+
+
+@app.post("/api/settings/letter-length")
+def settings_letter_length(body: dict = Body(...)):
+    """Short (about 285 words), standard (about 375) or long (about 590) cover letters."""
+    from ..writer import tailor  # noqa: PLC0415
+
+    try:
+        return {"letter_length": tailor.set_letter_length(state.folder(), body.get("length"))}
+    except ValueError as error:
+        fail(str(error))
 
 
 @app.post("/api/settings/places")

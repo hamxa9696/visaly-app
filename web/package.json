@@ -15,6 +15,7 @@
     "@fontsource-variable/plus-jakarta-sans": "^5.2.0",
     "cobe": "^0.6.5",
     "country-flag-emoji-polyfill": "^0.1.10",
+    "diff": "^8.0.4",
     "lucide-react": "^0.500.0",
     "motion": "^15.0.2",
     "react": "^19.1.0",

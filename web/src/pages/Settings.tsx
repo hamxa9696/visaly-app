@@ -9,6 +9,7 @@ type Settings = {
   discovery: { remote_only?: boolean; roles_only?: boolean; allow_unspecified?: boolean };
   sources: { id: string; label: string; key: boolean; ready: boolean }[];
   writer: "codex" | "claude" | "local";
+  letter_length?: "short" | "standard" | "long";
   writers: { codex: boolean; claude: boolean };
   places?: string[];
   countries?: string[];
@@ -92,6 +93,7 @@ export default function SettingsPage() {
         <p className="mb-3 text-sm text-muted">Who writes the letter and CV text. Visaly does the research, checks every figure and claim, builds the PDFs and fills the forms.</p>
         <WriterPicker onPicked={reload} />
         <p className="mt-2 text-xs text-faint">If the chosen one hits its plan limit or isn't signed in, Visaly uses the other.</p>
+        <LetterLength value={data?.letter_length ?? "standard"} onPicked={reload} />
       </section>
       <section className="card mb-4 p-5">
         <h2 className="mb-3 font-semibold">Search preferences</h2>
@@ -120,6 +122,29 @@ export default function SettingsPage() {
             <code className="mt-1 inline-block rounded bg-canvas px-1.5 py-0.5 text-[11px] text-ink">security add-generic-password -s visaly-adzuna -a app_id -w</code> and the same with <code className="rounded bg-canvas px-1 text-[11px] text-ink">-a app_key</code>.</p>
         )}
       </section>
+    </div>
+  );
+}
+
+const LENGTHS = [["short", "Short", "about 285 words"], ["standard", "Standard", "about 375 words"], ["long", "Long", "about 590 words"]] as const;
+
+/** How long cover letters are. Both writers keep to it. */
+function LetterLength({ value, onPicked }: { value: string; onPicked: () => void }) {
+  const toast = useToast();
+  async function pick(length: string) {
+    try { await api("/settings/letter-length", { length }); toast("Your next letters use this length."); onPicked(); }
+    catch (e) { toast((e as Error).message, "error"); }
+  }
+  return (
+    <div className="mt-4">
+      <div className="text-sm font-medium">Cover letter length</div>
+      <div role="radiogroup" aria-label="Cover letter length" className="mt-2 inline-flex flex-wrap rounded-xl bg-canvas p-1 ring-1 ring-inset ring-line">
+        {LENGTHS.map(([key, name, words]) => (
+          <button key={key} type="button" role="radio" aria-checked={value === key} onClick={() => pick(key)}
+            className={`rounded-lg px-4 py-1.5 text-left text-sm transition ${value === key ? "bg-white font-semibold text-teal-800 shadow-sm ring-1 ring-inset ring-teal-500/40" : "text-muted hover:text-ink"}`}>
+            {name} <span className="text-xs font-normal text-faint">{words}</span></button>
+        ))}
+      </div>
     </div>
   );
 }

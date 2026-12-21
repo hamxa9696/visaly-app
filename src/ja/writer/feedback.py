@@ -61,9 +61,30 @@ def _sentences(folder):
         return []
 
 
+def edits(folder):
+    """Changes the candidate made to a CV or letter in the browser and kept (not undone)."""
+    rows = load(folder)
+    undone = {r.get("undoes") for r in rows if r.get("verdict") == "undone"}
+    return [r for r in rows if r.get("verdict") == "edit" and r.get("id") not in undone]
+
+
+def _edit_line(row):
+    where = "CV" if row.get("part") == "cv" else "letter"
+    before, after = str(row.get("before") or "")[:140], str(row.get("after") or "")[:180]
+    note = str(row.get("note") or "").strip()
+    if note:
+        return (f"- On a {where} the candidate asked: {note} (changed “{before}” to “{after}”)")
+    return f"- On a {where} the candidate rewrote “{before}” as “{after}”"
+
+
 def guidance(folder):
     """A few plain lines from the candidate's feedback, newest first; empty when there is none."""
     lines, seen = [], set()
+    for row in reversed(edits(folder)[-12:]):  # the candidate's own changes, newest first
+        line = _edit_line(row)
+        if line.casefold() not in seen:
+            seen.add(line.casefold())
+            lines.append(line)
     for row in reversed(latest_notes(folder)):
         note = row["note"].strip()
         if note.casefold() in seen:
@@ -116,4 +137,5 @@ def guidance(folder):
 def latest_notes(folder):
     """Notes on CVs, letters and whole applications that say something, oldest first."""
     return [r for r in load(folder) if r.get("part") in ("overall", "cv", "letter")
+            and r.get("verdict") not in ("edit", "undone")
             and str(r.get("note") or "").strip()][-12:]

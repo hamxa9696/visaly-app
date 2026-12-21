@@ -1,0 +1,60 @@
+"""Codex's prompt cache stays on: the answer's shape is asked for in words, never with
+--output-schema (which turns the cache off), and the shape is still checked."""
+import json
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from ja import hosts
+
+SCHEMA = {"type": "object", "required": ["applications"], "properties": {"applications": {
+    "type": "array", "items": {"type": "object", "required": ["job_id", "letter"], "properties": {
+        "job_id": {"type": "string"}, "letter": {"type": "array", "items": {"type": "string"}},
+        "first": {"type": "boolean"}}}}}}
+
+
+def fake_codex(answer):
+    seen = {}
+
+    def run(args, **kwargs):
+        seen["args"] = args
+        seen["input"] = kwargs.get("input", "")
+        Path(kwargs["cwd"], "answer.txt").write_text(json.dumps(answer), "utf-8")
+        usage = {"type": "turn.completed", "usage": {"input_tokens": 9000,
+                                                     "cached_input_tokens": 8192,
+                                                     "output_tokens": 50}}
+        return mock.Mock(returncode=0, stdout=json.dumps(usage), stderr="")
+    return run, seen
+
+
+class CodexCacheTests(unittest.TestCase):
+    def call(self, answer):
+        run, seen = fake_codex(answer)
+        with mock.patch.object(hosts, "binary", return_value="/usr/bin/codex"), \
+             mock.patch.object(hosts.subprocess, "run", side_effect=run):
+            result = hosts.invoke_structured("codex", "standard", "SYSTEM", "PROMPT", SCHEMA)
+        return result, seen
+
+    def test_no_output_schema_option_and_the_shape_is_asked_in_words(self):
+        (answer, usage), seen = self.call({"applications": [{"job_id": "j1", "letter": ["x"]}]})
+        self.assertNotIn("--output-schema", seen["args"])
+        whole = " ".join(map(str, seen["args"])) + seen["input"]
+        self.assertIn('"required":["job_id","letter"]', whole)
+        self.assertEqual(usage["cached"], 8192)
+        self.assertEqual(answer["applications"][0]["job_id"], "j1")
+
+    def test_an_answer_of_the_wrong_shape_is_refused(self):
+        for wrong in ({"apps": []}, {"applications": [{"job_id": "j1"}]},
+                      {"applications": [{"job_id": "j1", "letter": "one string"}]},
+                      {"applications": [{"job_id": 3, "letter": []}]}):
+            with self.subTest(wrong=wrong), self.assertRaises(hosts.HostError):
+                self.call(wrong)
+
+    def test_conforms(self):
+        self.assertEqual(hosts.conforms({"applications": []}, SCHEMA), "")
+        self.assertIn("first", hosts.conforms(
+            {"applications": [{"job_id": "a", "letter": [], "first": "yes"}]}, SCHEMA))
+
+
+if __name__ == "__main__":
+    unittest.main()

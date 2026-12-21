@@ -22,6 +22,7 @@ tasks:                                 # default tier per task type
   guide_browser: small              # which button to press, when no known name is on the page
   choose_option: small              # which of a list's choices says the same as an answer
   operate_control: standard         # steps that set a form box the reader cannot read
+  rewrite_part: standard            # the words the candidate selected in a CV or letter, rewritten as they asked
 prompt_files:                      # task types that share a prompt
   answer_question_long: answer_question
 hosts:

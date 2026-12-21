@@ -43,3 +43,17 @@ angles:
       Lead with keeping and growing clients: client retention and renewals, winning back an
       unhappy client, account expansion, onboarding and training users, and any teaching or
       programme background the facts show. Commercial figures support it.
+  hands_on:
+    # Only for hands-on jobs (writer/roles.py says which): never picked by a job's words.
+    label: Hands-on work
+    words: [team, teams, shift, shifts, rota, schedule, schedules, scheduling, daily, "day-to-day",
+            operations, staff, colleagues, assigned, assign, trained, train, coached, supervised,
+            organised, organized, procedures, process, processes, safety, "health and safety",
+            stock, orders, deadline, deadlines, "on time", checked, check, follow up, fixed,
+            problem, problems, customers, site, equipment, quality, reliable, weekly]
+    lead: >-
+      Lead with the hands-on side of the candidate's real experience: the people they organised
+      and the work they kept moving day to day, problems they put right on the spot, procedures
+      they followed or improved, safety and care, and how reliably they turned up and delivered.
+      Office achievements support it, told in practical terms; no product, sales or technology
+      jargon.

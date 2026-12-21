@@ -492,3 +492,34 @@ def publish(folder, application, models):
         (scratch / "doc-source.sha256").write_text(source_digest, encoding="utf-8")
         scratch.rename(destination)
     return destination
+
+
+def republish(folder, application, models, kinds=("cv", "letter")):
+    """One application's documents again after the candidate changed them in the browser: each
+    changed one is fitted, rendered and checked in a scratch folder first, then put in place of
+    its old files. The other files (answers, pictures, the unchanged document) stay as they are.
+    Returns the fitted models."""
+    if not all(dependencies()[key] for key in ("docx", "pypdf")):
+        raise ValueError("Install the render extra to generate PDF and DOCX.")
+    models = plain_quotes(models)
+    destination = Path(folder) / "applications" / application
+    fitted = dict(models)
+    with tempfile.TemporaryDirectory(prefix=".render-", dir=destination.parent) as temp:
+        scratch = Path(temp)
+        attempts = scratch / "attempts"
+        attempts.mkdir(mode=0o700)
+        for kind in kinds:
+            model, pdf_attempt, _report = fit(
+                models[kind], lambda m, path: render_pdf(html(m), path), attempts)
+            pdf_attempt.rename(scratch / f"{kind}.pdf")
+            render_docx(model, scratch / f"{kind}.docx")
+            verify_document(model, scratch / f"{kind}.pdf", scratch / f"{kind}.docx")
+            fitted[kind] = model
+        serialized = encode(fitted) + "\n"
+        (scratch / "doc-model.json").write_text(serialized, encoding="utf-8")
+        (scratch / "doc-source.sha256").write_text(
+            hashlib.sha256(serialized.encode()).hexdigest(), encoding="utf-8")
+        names = [f"{kind}.{ext}" for kind in kinds for ext in ("pdf", "docx")]
+        for name in [*names, "doc-model.json", "doc-source.sha256"]:
+            os.replace(scratch / name, destination / name)
+    return fitted

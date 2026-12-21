@@ -15,7 +15,8 @@ FIELDS = [
     {"key": "salary_floor.GBP", "label": "Expected salary in the UK (GBP a year)", "type": "number"},
     {"key": "salary_floor.EUR", "label": "Expected salary in Europe (EUR a year)", "type": "number"},
     {"key": "salary_floor.USD", "label": "Expected salary in the United States (USD a year)", "type": "number"},
-    {"key": "notice_period", "label": "Notice period", "type": "text", "hint": "For example: 30 days"},
+    {"key": "notice_period", "label": "Notice period", "type": "choice", "hint": "For example: 30 days",
+     "options": ["Immediately", "1 week", "2 weeks", "30 days", "2 months", "3 months"]},
     {"key": "earliest_start", "label": "When you can start", "type": "text",
      "hint": "For example: 30 days after an offer"},
     {"key": "needs_sponsorship.default", "label": "You need visa sponsorship", "type": "yesno"},
@@ -28,9 +29,9 @@ FIELDS = [
     {"key": "needs_sponsorship.CA", "label": "You need sponsorship to work in Canada", "type": "yesno"},
     {"key": "needs_sponsorship.GB", "label": "You need sponsorship to work in the UK", "type": "yesno"},
     {"key": "needs_sponsorship.NL", "label": "You need sponsorship to work in the Netherlands", "type": "yesno"},
-    {"key": "sponsorship_support", "label": "What you tell employers about sponsorship", "type": "text",
+    {"key": "sponsorship_support", "label": "What you tell employers about sponsorship", "type": "longtext",
      "hint": "Added to cover letters, application emails and written sponsorship answers"},
-    {"key": "canada_references", "label": "Your references in Canada", "type": "text",
+    {"key": "canada_references", "label": "Your references in Canada", "type": "longtext",
      "hint": "Added for jobs in Canada"},
     {"key": "security_clearance", "label": "Security clearance you hold", "type": "text",
      "hint": "Left empty, forms are answered with: None"},
@@ -42,7 +43,7 @@ FIELDS = [
     {"key": "postcode", "label": "Your postcode", "type": "text",
      "hint": "Postal or ZIP code, for forms that ask for it"},
     {"key": "background_check_ok", "label": "You agree to background, reference and security checks", "type": "yesno"},
-    {"key": "interview_adjustments", "label": "Adjustments you need at interviews", "type": "text",
+    {"key": "interview_adjustments", "label": "Adjustments you need at interviews", "type": "longtext",
      "hint": "Left empty, forms are answered with: none needed at this stage"},
     {"key": "willing_to_travel", "label": "You are willing to travel for work", "type": "yesno"},
     {"key": "driving_licence", "label": "You hold a valid driving licence", "type": "yesno"},
@@ -58,18 +59,22 @@ FIELDS = [
      "type": "yesno"},
     {"key": "current_salary", "label": "What you earn now", "type": "text",
      "hint": "With its currency and period, for example: 1,000 USD a month"},
-    # equal-opportunity questions: given only as the candidate words them here; a form
-    # without its own answer gets "Prefer not to say" where it offers that
-    {"key": "sensitive_answers.gender", "label": "Your gender", "type": "text"},
+    # equal-opportunity questions: given only as the candidate answers them here (a listed choice
+    # or their own words); left empty, a form gets "Prefer not to say" where it offers that
+    {"key": "sensitive_answers.gender", "label": "Your gender", "type": "choice",
+     "options": ["Man", "Woman", "Non-binary", "Prefer not to say"]},
     {"key": "sensitive_answers.ethnicity", "label": "Your ethnic background", "type": "text",
      "hint": "In your own words, for example: Asian or Asian British - Pakistani"},
-    {"key": "sensitive_answers.religion", "label": "Your religion or belief", "type": "text"},
-    {"key": "sensitive_answers.sexual_orientation", "label": "Your sexual orientation", "type": "text",
+    {"key": "sensitive_answers.religion", "label": "Your religion or belief", "type": "choice",
+     "options": ["No religion", "Buddhist", "Christian", "Hindu", "Jewish", "Muslim", "Sikh",
+                 "Prefer not to say"]},
+    {"key": "sensitive_answers.sexual_orientation", "label": "Your sexual orientation", "type": "choice",
+     "options": ["Heterosexual or straight", "Gay or lesbian", "Bisexual", "Prefer not to say"],
      "hint": "Leave empty to answer \"Prefer not to say\" where a form offers it"},
-    {"key": "sensitive_answers.disability", "label": "A disability or long-term condition", "type": "text",
-     "hint": "For example: No"},
-    {"key": "sensitive_answers.caring", "label": "Your caring responsibilities", "type": "text",
-     "hint": "For example: None"},
+    {"key": "sensitive_answers.disability", "label": "A disability or long-term condition", "type": "choice",
+     "options": ["No", "Yes", "Prefer not to say"]},
+    {"key": "sensitive_answers.caring", "label": "Your caring responsibilities", "type": "choice",
+     "options": ["None", "Yes", "Prefer not to say"]},
 ]
 
 
@@ -124,7 +129,10 @@ def save(changes):
             value = int(value) if str(value).strip() else None
         elif field["type"] == "yesno":
             value = None if value in (None, "") else bool(value)
-        else:
+        elif field["type"] == "longtext":  # a few sentences: kept as written, line breaks too
+            value = "\n".join(" ".join(line.split()) for line in str(value or "").strip()
+                               .splitlines()).strip()[:1500] or None
+        else:  # text, or a choice (a listed option or the candidate's own words)
             value = " ".join(str(value or "").split())[:300] or None
         target, *rest = key.split(".")
         if rest:

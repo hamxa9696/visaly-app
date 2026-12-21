@@ -179,7 +179,7 @@ loop:
 ## 3. Folder structure
 
 ```
-job-acquisition-skill/                  repo (to move out of the Musubi workspace)
+job-acquisition-skill/                  repo (to move out of the old shared workspace)
   skill/                                linked into both hosts
     SKILL.md                            short: purpose, entry points, run loop, rules, done criteria
     standards/                          market-standards.yaml, research-decisions.md
@@ -295,7 +295,7 @@ discover → dedupe → resolve market → hard filters (country, language, spon
 - **Test candidate:** CV, example CV and letters, certificates, and a photo (optional; Swiss email dossiers only). Needed at the start of Phase 1.
 - **Python:** confirm Python 3.11+ on the machine, and that installing a local virtual environment and Playwright's Chromium is acceptable.
 - **Codex version:** `codex --version`, to check skill support (otherwise the `AGENTS.md` fallback is used).
-- **Repo location:** a dedicated folder or private git repo instead of the Musubi workspace.
+- **Repo location:** a dedicated folder or private git repo instead of the old shared workspace.
 - **Gmail:** the route for Phase 4.
 
 ## 8. Known limits
