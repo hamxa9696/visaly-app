@@ -141,6 +141,8 @@ def route_of(sponsorship, country):
         return (f"{name} · the ad offers sponsorship" if tier == 1 else name), "programme"
     if kind == "jobbank_lmia":
         return "Job Bank: the employer asked to hire a foreign worker (LMIA)", "ad"
+    if kind == "jobbank_abroad":
+        return "Job Bank: the employer accepts applicants from abroad", "ad"
     if kind == "country_rule":
         return "Gulf: the employer arranges the work visa", "register"
     if kind == "employer_register" or tier == 4:

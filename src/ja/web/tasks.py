@@ -248,10 +248,17 @@ def _run(task):
             for key in stored:
                 stored[key] += got.get(key, 0)
         try:
-            rows = jobbank.collect(payload.get("provinces") or jobbank.PROVINCES,
-                                   int(payload.get("pages") or 1), progress, frozenset(known),
-                                   abroad_only=payload.get("abroad_only", True), seen=seen,
-                                   keep=keep)
+            if payload.get("roles"):  # the candidate's own kinds of role, LMIA or not
+                from . import fresh  # noqa: PLC0415
+
+                rows = jobbank.collect_roles(fresh.settings(state.folder())["categories"],
+                                             int(payload.get("pages") or 1), progress,
+                                             frozenset(known), seen=seen, keep=keep)
+            else:
+                rows = jobbank.collect(payload.get("provinces") or jobbank.PROVINCES,
+                                       int(payload.get("pages") or 1), progress, frozenset(known),
+                                       abroad_only=payload.get("abroad_only", True), seen=seen,
+                                       keep=keep)
         finally:
             seen_file.write_text(json.dumps(sorted(seen)), "utf-8")
         return {**stored, "found": len(rows)}
@@ -563,6 +570,8 @@ def find_jobs():
     countries = state.search_countries()
     if "CA" in countries:  # Canada's Job Bank: read only for someone looking in Canada
         add("jobbank", "daily", {"pages": 1})
+        # and the candidate's own kinds of role from employers open to applicants abroad
+        add("jobbank", "roles", {"roles": True, "pages": 2})
     first = add("daily")
     # the wider search: Workable's job site, and the job boards of employers on the official
     # sponsor lists (40 more checked each time, then every board found so far is read). Without

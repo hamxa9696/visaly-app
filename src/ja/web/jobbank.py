@@ -8,6 +8,11 @@ whose aim is to relocate. Employers on an immigration programme list (Atlantic I
 Program, NB pilots) are recognised through the same official lists as everywhere else.
 
 Job Bank's robots.txt asks for five seconds between requests; every read here waits that long.
+Beside the LMIA postings, `collect_roles` searches the candidate's own kinds of role across
+all of Job Bank, keeping postings whose employer accepts "other candidates, with or without a
+valid Canadian work permit" (Job Bank's "Canadians and international candidates" filter). The ad
+may say nothing about a visa; the employer has said it will consider someone abroad.
+
 Applying is read later, per posting, at send time (`how_to_apply`): most postings take an email
 with a CV and cover letter; "Direct Apply" needs the candidate's own Job Bank sign-in.
 """
@@ -24,6 +29,16 @@ BASE = "https://www.jobbank.gc.ca"
 AGENT = "Mozilla/5.0 (Visaly personal job search)"
 DELAY = 5.0  # seconds, from Job Bank's robots.txt
 LMIA_FILTER = "32"  # Job Bank's search filter for postings with an LMIA requested or approved
+ABROAD_FILTER = "fglo"  # Job Bank's "Canadians and international candidates" filter (=1)
+# Job Bank search words for each kind of role a candidate can choose (places.CATEGORIES)
+ROLE_TERMS = {
+    "sales": ("account executive", "sales representative", "business development",
+              "sales manager", "account manager"),
+    "customer_success": ("customer success", "account manager", "client services"),
+    "delivery": ("project manager", "project coordinator", "program manager", "implementation"),
+    "coordination": ("coordinator", "office manager", "administrative assistant",
+                     "customer service representative"),
+}
 # Atlantic provinces first: they run the Atlantic Immigration Program.
 PROVINCES = ("NB", "NS", "NL", "PE", "ON", "BC", "AB", "MB", "SK", "QC")
 PROVINCE_NAMES = {"NB": "New Brunswick", "NS": "Nova Scotia", "NL": "Newfoundland and Labrador",
@@ -52,9 +67,15 @@ def _text(fragment):
     return re.sub(r"[ \t]+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
 
 
-def search(province, page=1):
-    """One page (25) of LMIA postings in a province, newest first: [{id, title, company, ...}]."""
-    query = urlencode({"fprov": province, "fsrc": LMIA_FILTER, "sort": "D", "page": page})
+def search(province, page=1, term=None):
+    """One page (25) of LMIA postings in a province, newest first: [{id, title, company, ...}].
+    With `term`: postings for those words open to international candidates, LMIA or not, in
+    the province or (province None) all of Canada."""
+    if term:
+        query = urlencode({"searchstring": term, ABROAD_FILTER: "1", "sort": "D", "page": page,
+                           **({"fprov": province} if province else {})})
+    else:
+        query = urlencode({"fprov": province, "fsrc": LMIA_FILTER, "sort": "D", "page": page})
     body = _get(f"{BASE}/jobsearch/jobsearch?{query}")
     out = []
     for article in re.findall(r"(?s)<article[^>]*>(.*?)</article>", body):
@@ -70,7 +91,7 @@ def search(province, page=1):
                     "method": method.group(1).strip() if method else "", "title": html.unescape(title.group(1)).strip(),
                     "company": html.unescape(company.group(1)).strip(),
                     "location": html.unescape(location.group(1)).strip() if location else "",
-                    "lmia": lmia.group(1).lower() if lmia else "requested"})
+                    "lmia": lmia.group(1).lower() if lmia else None if term else "requested"})
     return out
 
 
@@ -136,7 +157,8 @@ def how_to_apply(job_id, path="jobpostingtfw"):
 
 
 def vacancy(row, detail):
-    """A Job Bank posting as an engine vacancy, with its LMIA as the visa route."""
+    """A Job Bank posting as an engine vacancy, with its LMIA as the visa route (or, with no
+    LMIA, the employer's acceptance of applicants without a Canadian work permit)."""
     region = detail["region"] or ""
     location = ", ".join(filter(None, [detail["city"] or row["location"].split("(")[0].strip(),
                                        region, "Canada"]))
@@ -152,30 +174,39 @@ def vacancy(row, detail):
     current = record["sponsorship"]
     if current.get("category") == "D":
         return record
-    evidence = (f"Job Bank: LMIA {row['lmia']}. The employer has applied to hire a foreign "
-                "worker for this job.")
-    if detail["abroad"]:
-        evidence += " It accepts applicants without a Canadian work permit."
     programme = current.get("programme")
-    record["sponsorship"] = {
-        "category": "A", "tier": 1 if programme else 3, "kind": "jobbank_lmia",
-        "evidence": evidence, **({"programme": programme} if programme else {}),
-    }
+    if row.get("lmia"):
+        evidence = (f"Job Bank: LMIA {row['lmia']}. The employer has applied to hire a foreign "
+                    "worker for this job.")
+        if detail["abroad"]:
+            evidence += " It accepts applicants without a Canadian work permit."
+        record["sponsorship"] = {
+            "category": "A", "tier": 1 if programme else 3, "kind": "jobbank_lmia",
+            "evidence": evidence, **({"programme": programme} if programme else {}),
+        }
+    elif detail["abroad"] and current.get("category") != "A" and not programme:
+        # the ad may say nothing of a visa; the employer said it takes applicants from abroad
+        record["sponsorship"] = {
+            "category": "B", "tier": 4, "kind": "jobbank_abroad",
+            "evidence": "Job Bank: the employer accepts applicants without a Canadian work "
+                        "permit, so it is open to hiring from abroad.",
+        }
     record["jobbank"] = {"id": row["id"], "path": row.get("path", "jobpostingtfw"),
                          "method": row.get("method", ""), "lmia": row["lmia"], "abroad": detail["abroad"], "until": detail["until"],
                          "salary": detail["salary"], "who": detail["who"]}
     return record
 
 
-def _page(province, page, progress, wait=None):
+def _page(province, page, progress, wait=None, term=None):
     """One results page, tried twice: a dropped connection (WinError 10054, seen on a Windows
     PC) ended the whole search and lost every posting read before it. None when both failed."""
     for attempt in (1, 2):
         try:
-            return search(province, page)
+            return search(province, page, term) if term else search(province, page)
         except (OSError, ValueError) as error:
             if attempt == 2:
-                progress(f"Job Bank: skipped {PROVINCE_NAMES.get(province, province)} ({str(error)[:60]})")
+                where = f'"{term}"' if term else PROVINCE_NAMES.get(province, province)
+                progress(f"Job Bank: skipped {where} ({str(error)[:60]})")
                 return None
             (wait or time.sleep)(30)
     return None
@@ -210,6 +241,48 @@ def collect(provinces=PROVINCES, pages=2, progress=lambda message: None, known=f
                 if record:
                     out.append(record)
                     if keep:  # saved at once: `seen` already counts it as read
+                        keep(record)
+            if len(rows) < 25:
+                break
+    return out
+
+
+def collect_roles(categories, pages=1, progress=lambda message: None, known=frozenset(),
+                  seen=None, keep=None):
+    """Postings for the candidate's kinds of role (`categories`, as in places.CATEGORIES)
+    across Canada, from employers that accept applicants without a Canadian work permit.
+    Only titles of those kinds are read; postings from partner sites (no "Who can apply") and
+    those open only to people already in Canada are left."""
+    from .places import category_of  # noqa: PLC0415
+
+    wanted = [c for c in categories if c in ROLE_TERMS]
+    terms = list(dict.fromkeys(t for c in wanted for t in ROLE_TERMS[c]))
+    out = []
+    for term in terms:
+        for page in range(1, pages + 1):
+            progress(f'Job Bank: "{term}", open to international candidates, page {page}...')
+            rows = _page(None, page, progress, term=term)
+            if rows is None:
+                break
+            for row in rows:
+                if row["id"] in known or (seen is not None and row["id"] in seen):
+                    continue
+                if category_of(row["title"]) not in wanted:
+                    continue  # another kind of role: not read at all
+                progress(f"Job Bank: reading {row['title']} at {row['company']}...")
+                try:
+                    detail = posting(row["id"], row["path"])
+                except (OSError, ValueError) as error:
+                    progress(f"Job Bank: skipped {row['id']} ({str(error)[:60]})")
+                    continue
+                if seen is not None:
+                    seen.add(row["id"])
+                if not detail["abroad"]:
+                    continue
+                record = vacancy(row, detail)
+                if record:
+                    out.append(record)
+                    if keep:
                         keep(record)
             if len(rows) < 25:
                 break

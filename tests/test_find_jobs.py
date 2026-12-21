@@ -14,7 +14,7 @@ class FindJobsTests(unittest.TestCase):
         # employer boards and showed a few dozen jobs
         queued = self.queue(["CA", "NL", "IE"])
         kinds = [kind for kind, _, _ in queued]
-        self.assertEqual(["jobbank", "daily", "workable", "eures", "boards"], kinds)
+        self.assertEqual(["jobbank", "jobbank", "daily", "workable", "eures", "boards"], kinds)
         boards = queued[kinds.index("boards")]
         self.assertEqual(40, boards[2]["limit"])
         self.assertIsNone(boards[2]["countries"])  # the candidate's own countries
@@ -185,6 +185,62 @@ class JobBankSavesAsItReadsTests(unittest.TestCase):
                 mock.patch.object(jobbank, "vacancy", side_effect=lambda r, d: {"id": r["id"]}):
             jobbank.collect(["ON"], pages=1, keep=kept.append, seen=set())
         self.assertEqual([{"id": "1"}], kept)
+
+
+class JobBankRolesTests(unittest.TestCase):
+    """Job Bank searched for the candidate's own kinds of role, LMIA or not, from employers that
+    take applicants without a Canadian work permit."""
+
+    ARTICLE = ('<article><a href="/jobsearch/jobposting/{id}?source=searchresults">'
+               '<span class="noctitle"> {title} </span><li class="business">Northwind Ltd</li>'
+               '<li class="location"><span>Location</span> Halifax (NS)</li>{badge}</article>')
+
+    def test_the_search_asks_for_international_candidates_and_reads_no_lmia_into_a_posting(self):
+        page = (self.ARTICLE.format(id="1", title="account manager", badge="") +
+                self.ARTICLE.format(id="2", title="sales manager", badge="<span>LMIA requested</span>"))
+        asked = []
+        with mock.patch.object(jobbank, "_get", side_effect=lambda url, *a: asked.append(url) or page):
+            rows = jobbank.search(None, 1, "account manager")
+        self.assertIn("searchstring=account+manager", asked[0])
+        self.assertIn("fglo=1", asked[0])
+        self.assertNotIn("fsrc", asked[0])  # not only LMIA postings
+        self.assertEqual([None, "requested"], [row["lmia"] for row in rows])
+
+    def test_only_the_candidate_s_kinds_of_role_open_to_people_abroad_are_kept(self):
+        rows = [{"id": n, "path": "jobposting", "title": title, "company": "Northwind Ltd",
+                 "location": "", "method": "", "lmia": None}
+                for n, title in (("1", "account executive"), ("2", "welder"), ("3", "sales representative"))]
+        read = []
+
+        def posting(job_id, path):
+            read.append(job_id)
+            return {"abroad": job_id == "1"}
+        with mock.patch.object(jobbank, "search", return_value=rows), \
+                mock.patch.object(jobbank, "posting", side_effect=posting), \
+                mock.patch.object(jobbank, "vacancy", side_effect=lambda r, d: {"id": r["id"]}):
+            kept = jobbank.collect_roles(["sales"], pages=1, seen=set())
+        self.assertEqual([{"id": "1"}], kept)  # 3 takes only people already in Canada
+        self.assertNotIn("2", read)  # another kind of role: never read
+
+    def test_a_posting_open_to_people_abroad_is_a_visa_lead_and_an_lmia_stays_one(self):
+        from ja.web import places  # noqa: PLC0415
+
+        detail = {"description": "Manage client accounts across Atlantic Canada. " * 20,
+                  "who": "other candidates, with or without a valid Canadian work permit",
+                  "abroad": True, "city": "Halifax", "region": "NS", "until": None, "salary": ""}
+        row = {"id": "51000001", "path": "jobposting", "title": "account manager",
+               "company": "Northwind Ltd", "location": "Halifax (NS)", "method": "", "lmia": None}
+        found = jobbank.vacancy(row, detail)
+        self.assertEqual("jobbank_abroad", found["sponsorship"]["kind"])
+        self.assertEqual("ad", places.route_of(found["sponsorship"], "CA")[1])
+        # sent like any Job Bank posting: by email when the employer takes email
+        self.assertEqual("https://www.jobbank.gc.ca/jobsearch/jobposting/51000001", found["apply_url"])
+        lmia = jobbank.vacancy({**row, "lmia": "approved"}, detail)
+        self.assertEqual("jobbank_lmia", lmia["sponsorship"]["kind"])
+
+    def test_the_daily_search_also_searches_the_candidate_s_roles(self):
+        queued = FindJobsTests.queue(FindJobsTests(), ["CA"])
+        self.assertIn(("jobbank", "roles", {"roles": True, "pages": 2}), queued)
 
 
 class KnownBoardsTests(unittest.TestCase):
