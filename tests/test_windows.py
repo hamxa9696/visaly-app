@@ -578,6 +578,9 @@ class WriterFindingTests(unittest.TestCase):
     def test_the_local_writer_asks_for_ollama_on_windows(self):
         from ja.web import localmodel
 
+        # the answer is kept for five minutes per system: on a real Windows PC an earlier
+        # test's answer would still be kept (on the Mac the patched platform misses it)
+        localmodel._known["value"] = None
         with WIN, self.env, mock.patch.object(localmodel, "apple_silicon", return_value=False), \
                 mock.patch.object(localmodel, "_ollama_models", return_value=None), \
                 mock.patch("shutil.which", return_value=None):

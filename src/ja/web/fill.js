@@ -78,6 +78,17 @@ async (data) => {
     spin.textContent = '@keyframes visaly-spin{to{transform:rotate(360deg)}}';
     box.appendChild(spin);
 
+    // the AI cannot work now: said at once, with what to do about it
+    if (trouble) {
+      var bad = el('div', 'margin:0 14px 10px;padding:10px 12px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca;');
+      bad.appendChild(el('div', 'font-size:12px;font-weight:700;color:#b91c1c;', 'The AI is not working'));
+      bad.appendChild(el('div', 'margin-top:2px;font-size:13px;color:#7f1d1d;', trouble.say));
+      (trouble.do || []).forEach(function (line) {
+        bad.appendChild(el('div', 'margin-top:4px;font-size:12.5px;color:#991b1b;', '\u2022 ' + line));
+      });
+      box.appendChild(bad);
+    }
+
     // what was done, as small chips
     if ((more.stats || []).length) {
       var chips = el('div', 'display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px 50px;');
@@ -119,13 +130,31 @@ async (data) => {
     if ((more.left || []).length) {
       var list = el('div', 'margin:0 14px 10px;border:1px solid #fde68a;border-radius:12px;overflow:hidden;');
       list.appendChild(el('div', 'padding:7px 12px;background:#fffbeb;font-size:12px;font-weight:700;color:#92400e;',
-        'Left for you (outlined in orange) \u00b7 click one to go there'));
+        'You need to fill these (outlined in orange) \u00b7 click one to go there'));
       more.left.forEach(function (item, i) {
         var row = el('button', 'display:block;width:100%;padding:7px 12px;background:#fff;cursor:pointer;' +
           'border-top:' + (i ? '1px solid #fef3c7' : '0') + ';text-align:left;');
         row.type = 'button';
         row.appendChild(el('span', 'display:block;font-size:13px;font-weight:600;', item.name + '  \u2192'));
         if (item.why) { row.appendChild(el('span', 'display:block;font-size:12px;color:#64748b;', item.why)); }
+        if (item.suggest) {  // the AI's best answer from what Visaly knows: used only when pressed
+          var idea = el('span', 'display:flex;align-items:flex-start;gap:8px;margin-top:5px;padding:6px 8px;' +
+            'border-radius:8px;background:#eff6ff;');
+          var said = el('span', 'display:block;flex:1;min-width:0;font-size:12.5px;color:#1e3a8a;');
+          said.appendChild(el('span', 'display:block;font-weight:600;color:#1e3a8a;',
+            'Suggested: ' + String(item.suggest.value).slice(0, 160) + (String(item.suggest.value).length > 160 ? '\u2026' : '')));
+          if (item.suggest.why) { said.appendChild(el('span', 'display:block;font-size:11.5px;color:#475569;', item.suggest.why)); }
+          idea.appendChild(said);
+          var use = el('span', 'flex:none;padding:3px 10px;border-radius:999px;background:#2563eb;color:#fff;' +
+            'font-size:12px;font-weight:700;cursor:pointer;', 'Use');
+          use.setAttribute('role', 'button');
+          use.onclick = function (e) { e.stopPropagation(); useSuggestion(item.name, item.suggest.value); };
+          idea.appendChild(use);
+          row.appendChild(idea);
+        } else if (item.thinking) {
+          row.appendChild(el('span', 'display:block;margin-top:3px;font-size:11.5px;color:#2563eb;',
+            'Working out a suggested answer\u2026'));
+        }
         row.onclick = function () {
           var target = goTo(item.name, 'data-visaly-goto') || [].slice.call(document.querySelectorAll('[data-visaly-left]')).filter(function (x) {
             return String(x.getAttribute('data-visaly-left')).indexOf(item.name.replace(/\s*\(.*$/, '')) === 0;
@@ -185,6 +214,15 @@ async (data) => {
     var foot = el('div', 'display:flex;align-items:center;justify-content:space-between;gap:10px;' +
       'padding:10px 14px;border-top:1px solid #eef2f4;background:#f8fafb;');
     foot.appendChild(el('div', 'font-size:13px;font-weight:600;color:#0f2a37;', more.next || ''));
+    if (data.app && !more.noAI) {
+      var redo = el('button', 'flex:none;cursor:pointer;padding:6px 11px;border-radius:999px;background:#2563eb;' +
+        'color:#fff;font-size:12.5px;font-weight:700;', forcing ? 'Filling\u2026' : 'Fill with AI');
+      redo.type = 'button';
+      redo.id = 'visaly-fill-ai';
+      redo.title = 'Other Visaly work waits; the AI fills every empty box from what Visaly knows about you';
+      redo.onclick = function () { fillWithAI(); };
+      foot.appendChild(redo);
+    }
     var show = el('button', 'flex:none;cursor:pointer;color:#2563eb;font-size:12.5px;font-weight:600;' +
       'text-decoration:underline;background:none;', 'Show the Visaly panel');
     show.type = 'button';
@@ -514,12 +552,37 @@ async (data) => {
     try { ask('/trace', {app: data.app || '', host: location.hostname, stage: stage, more: String(more == null ? '' : more)}, 5); } catch (e) { /* no log */ }
   };
   var askAI = async function (path, body, most) {
-    var until = Date.now() + (most || 330) * 1000, reply = await ask(path, body, 30);
+    var began = Date.now(), until = began + (most || 330) * 1000, reply = await ask(path, body, 30);
     while (reply && reply.pending && Date.now() < until) {
+      slowAI(reply, Date.now() - began);
       await wait(2500);
       reply = await ask(path, body, 30);
     }
+    if (trouble && trouble.slow && reply && !reply.pending) {  // it answered after all
+      trouble = null;
+      if (lastReport) { again(); }
+    }
     return reply && reply.pending ? null : reply;
+  };
+  // The AI has not started on this form within 30 seconds, or runs 30 seconds past its usual
+  // time: said on the card at once, with what else is using it and what to do
+  var SLOW = (data.slow_after || 30) * 1000, slowSeen = false;
+  var slowAI = function (reply, waited) {
+    if (trouble || waited < SLOW) { return; }
+    var doing = (reply.doing || []).filter(Boolean);
+    var also = doing.length ? ' Visaly is also ' + doing[0] + '.' : '';
+    if (!reply.started) {
+      trouble = {slow: true, say: 'The AI has not started on your form after ' + Math.round(waited / 1000) + ' seconds.' + also,
+                 do: [doing.length ? 'Stop the other work (Today) or press Fill with AI to put this form first.'
+                        : 'Your AI writer may be stuck: restart Visaly, or check Settings, Writer.',
+                      'Visaly keeps waiting meanwhile, and fills the form if the AI answers.']};
+    } else if (waited > ((reply.expected || 60) * 1000 + SLOW)) {
+      trouble = {slow: true, say: 'The AI is taking much longer than usual on your form.' + also,
+                 do: ['Wait a little, or fill the boxes yourself.', 'If it never answers, restart Visaly.']};
+    }
+    if (!trouble) { return; }
+    slowSeen = true;
+    if (lastReport) { again(); } else { note(['Visaly is waiting for the AI\u2026'], 'warn'); }
   };
   var shown = function (el) {
     var box = el.getBoundingClientRect();
@@ -1513,7 +1576,7 @@ async (data) => {
       var own = f.type === 'radio' ? byId(f.id + ':0') : byId(f.id);
       if (own && own.getAttribute && own.getAttribute('data-visaly-repeat')) { return false; }  // an entry's block
       return f.type !== 'file' && f.type !== 'password' && key(f.label) && empty(f) &&
-        !(f.named && !f.required && !f.auto && !best) && (!answers[key(f.label)] || f.tried || best);
+        !(f.named && !f.required && !f.auto && !(best || againMode)) && (!answers[key(f.label)] || f.tried || best || againMode);
     });
     trace('more', need.length + ' of ' + list.length);
     if (!need.length || !data.app) { return {answers: {}}; }
@@ -1532,11 +1595,13 @@ async (data) => {
       } catch (error) { /* asked without its choices */ }
     }
     trace('more-ask', need.length);
-    var reply = await askAI('/answer/' + data.app, {best: !!best, fields: need.map(function (f) {
+    var reply = await askAI('/answer/' + data.app, {best: !!(best || againMode), fields: need.map(function (f) {
       return Object.assign({label: f.label, type: f.type === 'listbox' ? 'combobox' : f.type,
               options: f.options || [], required: !!f.required, named: !!f.named,
               auto: f.auto || '', code: f.code || ''}, context(f));
     })}, 330);
+    if (!reply || reply.ai_failed) { setTrouble(reply && reply.writer, !reply); }
+    else if (Object.keys(reply.sources || {}).some(function (l) { return reply.sources[l] === 'model'; })) { trouble = null; }  // the AI answered: working again
     trace('more-reply', reply ? Object.keys(reply.answers || {}).length + (reply.pending ? ' pending' : '') : 'none');
     Object.keys((reply && reply.answers) || {}).slice(0, 30).forEach(function (l) {  // what Visaly answered, in its log
       trace('answer', String(l).slice(0, 80) + ' = ' + String(reply.answers[l]).slice(0, 100) +
@@ -1586,6 +1651,7 @@ async (data) => {
   // `more` true: a later round (a follow-up question, the next step of the form).
   var report = function (filled, attached, left, reasons, opts) {
     opts = opts || {};
+    lastReport = [filled, attached, left, reasons, opts];
     var names = left.filter(function (n, i) { return left.indexOf(n) === i; });
     var waiting = opts.waiting && aiBusy;
     var stats = [];
@@ -1601,12 +1667,130 @@ async (data) => {
     note(lines, waiting ? 'wait' : names.length ? 'warn' : 'ok', {
       stats: stats,
       wait: waiting ? {doing: aiBusy.doing, left: aiBusy.left} : null,
-      left: names.slice(0, 5).map(function (n) { return {name: n, why: reasons && reasons[n]}; }),
-      extra: Math.max(0, names.length - 5),
+      left: names.slice(0, 8).map(function (n) {
+        return {name: n, why: reasons && reasons[n], suggest: suggestions[n], thinking: !!asking[n] && !suggestions[n]};
+      }),
+      extra: Math.max(0, names.length - 8),
       ai: aiNow(),
-      rest: data.app && names.length && !waiting ? fillRest : null,
+      rest: data.app && names.length && !waiting ? function () { return fillWithAI(); } : null,
       next: 'Check everything, then press Submit yourself.'
     });
+    suggestFor(names.slice(0, 8), reasons || {});
+  };
+  // what the card last showed: shown again when suggestions arrive or one is used
+  var lastReport = null;
+  var again = function () { if (lastReport) { report.apply(null, lastReport); } };
+  // The AI's suggested answers for what is left to the candidate, asked once per question
+  var suggestions = {}, asking = {}, askedOnce = {};
+  var suggestFor = async function (names, reasons) {
+    if (!data.app || trouble) { return; }
+    var fresh = names.filter(function (n) { return !asking[n] && !suggestions[n] && !askedOnce[n]; });
+    if (!fresh.length) { return; }
+    var fields = [], byLabel = {};
+    fresh.forEach(function (n) {
+      asking[n] = true;
+      askedOnce[n] = true;  // one suggestion request a question, whatever comes of it
+      var f = findField(n);
+      var label = f ? f.label : n;
+      byLabel[label] = n;
+      fields.push({label: label, type: f ? (f.type === 'listbox' ? 'combobox' : f.type) : 'text',
+                   options: f ? (f.options || []) : [], why: reasons[n] || ''});
+    });
+    again();  // "working out a suggested answer…"
+    var reply = await askAI('/suggest/' + data.app, {fields: fields}, 240);
+    if (!reply || reply.failed) { setTrouble(reply && reply.writer, !reply); }
+    if (reply && Object.keys(reply.suggestions || {}).length) { trouble = null; }  // the AI answered
+    Object.keys((reply && reply.suggestions) || {}).forEach(function (label) {
+      var n = byLabel[label];
+      if (n) { suggestions[n] = reply.suggestions[label]; }
+    });
+    fresh.forEach(function (n) { delete asking[n]; });
+    again();
+  };
+  // a question the card names, on the page as it is now
+  var findField = function (name) {
+    var now = marks(inspect());
+    var hit = now.filter(function (f) { return leftName(f) === name; })[0] ||
+      now.filter(function (f) { return key(f.label) === key(name); })[0] ||
+      now.filter(function (f) { return key(f.label).indexOf(key(name)) === 0 || key(name).indexOf(key(f.label)) === 0; })[0];
+    return hit || null;
+  };
+  // the candidate pressed Use: the suggestion goes in, marked as the AI's for them to check
+  var useSuggestion = async function (name, value) {
+    var f = findField(name);
+    if (!f) { return; }
+    delete handled[mark(f)];
+    answers[key(f.label)] = value;
+    aiWrote[key(f.label)] = true;
+    var out = await step([f], true);
+    var box = boxesOf(f)[0];
+    if (box && !empty(f)) {  // the AI's answer, outlined in blue for the candidate to check
+      box = f.type === 'radio' ? (box.closest('fieldset, [role=radiogroup], [role=group]') || box) : box;
+      box.style.outline = '2px dashed #3b82f6';
+      box.style.outlineOffset = '2px';
+      box.setAttribute('title', AI_TITLE);
+      box.setAttribute('data-visaly-ai', leftName(f));
+      box.removeAttribute('data-visaly-left');
+    }
+    if (lastReport && !empty(f)) {
+      lastReport[2] = lastReport[2].filter(function (n) { return n !== name; });
+      lastReport[0] = (lastReport[0] || 0) + out.filled;
+    }
+    again();
+  };
+  // The AI cannot work now (no writer, signed out, used up, no answer): said on the card at
+  // once, with what the candidate can do about it
+  var trouble = null;
+  var troubleSteps = function (said) {
+    said = String(said || '').toLowerCase();
+    if (/signed out/.test(said)) { return ['Open Visaly, Settings, Writer, and sign in to your AI writer again.', 'Then press Fill with AI here.']; }
+    if (/limit/.test(said)) { return ['Your AI writer has used up its allowance for now; it is free again later.', 'Fill the boxes yourself now, or press Fill with AI later.']; }
+    if (/set up/.test(said)) { return ['Open Visaly, Settings, Writer, and set up Claude or Codex.', 'Then press Fill with AI here.']; }
+    return ['Close other Visaly work that uses the AI (Today: stop writing), or restart Visaly.', 'Then press Fill with AI here.'];
+  };
+  var setTrouble = function (writer, silent) {
+    if (writer && writer.ready === false) {
+      var why = String(writer.say || 'the AI cannot work now');
+      trouble = {say: why.charAt(0).toUpperCase() + why.slice(1) + '.', do: writer.do || troubleSteps(why)};
+    } else if (silent) {
+      trouble = {say: 'The AI did not answer. It may be stuck, or busy with other Visaly work.', do: troubleSteps('')};
+    }
+  };
+  // "Fill with AI": other Visaly work that uses the AI waits; every empty box is asked for
+  // again (also questions the AI could not answer before, and optional ones) and filled
+  var forcing = false, againMode = false;
+  var fillWithAI = async function () {
+    if (forcing || !data.app) { return; }
+    forcing = true;
+    note(['Putting your form first\u2026', 'Other Visaly work that uses the AI waits until your form is done.'], 'ok', {noAI: true});
+    try {
+      var put = await ask('/priority/' + data.app, {}, 30);
+      if (!put) {
+        trouble = {say: 'Visaly did not answer.', do: ['Check that Visaly is open, then press Fill with AI again.']};
+        return;
+      }
+      if (put.ready === false) { setTrouble(put); return; }
+      trouble = null;
+      aiSaid = {};
+      var now = marks(inspect()).filter(function (f) {
+        return f.type !== 'password' && f.type !== 'file' && key(f.label) && empty(f);
+      });
+      now.forEach(function (f) { delete handled[mark(f)]; delete answers[key(f.label)]; });
+      note(['Visaly is filling your form with the AI\u2026', now.length + (now.length === 1 ? ' empty box' : ' empty boxes') + ' to fill.'], 'ok', {noAI: true});
+      againMode = true;
+      var out = await step(now, false);
+      againMode = false;
+      var leftNow = out.left.filter(function (n, i) { return out.left.indexOf(n) === i; });
+      lastReport = [(lastReport ? lastReport[0] : 0) + out.filled, lastReport ? lastReport[1] : [], leftNow,
+                    out.reasons, {waiting: out.waiting}];
+    } catch (error) {
+      trouble = trouble || {say: 'Something on the page stopped the AI from filling it.', do: ['Fill the boxes left yourself, or press Fill with AI again.']};
+    } finally {
+      againMode = false;
+      forcing = false;
+      try { await ask('/priority/' + data.app, {done: true}, 15); } catch (e) { /* the hold ends by itself */ }
+      again();
+    }
   };
   // The candidate's button: the AI fills every box still empty, with its most reasonable
   // answers from what Visaly knows about them (outlined in blue for them to check)
@@ -2919,6 +3103,7 @@ async (data) => {
     return names.filter(function (n, i) { return n && names.indexOf(n) === i; });
   };
 
+  if (data.app && data.writer && data.writer.ready === false) { setTrouble(data.writer); }
   note(['Visaly is filling in the form…'], 'ok');
   marks(fields);
   var result = await step(fields, true);
@@ -2971,6 +3156,6 @@ async (data) => {
             why: 'Visaly found the form but could not fill any of it.', host: location.hostname, opened: openedWith};
   }
   report(filled, attached, left, result.reasons, {waiting: result.waiting, needsCv: needsCv});
-  return {ok: true, filled: filled, attached: attached, left: left, reasons: result.reasons || {}, ai: aiNow(),
+  return {ok: true, filled: filled, attached: attached, left: left, reasons: result.reasons || {}, ai: aiNow(), ai_slow: slowSeen,
           needs_cv: needsCv, driven: navigator.webdriver === true, host: location.hostname, opened: openedWith};
 }

@@ -48,7 +48,7 @@ for name in CONTROLS:
 
 # the browser and the fake Visaly come from the helper's own browser tests
 SHARED_PARTS = ("setUpClass", "start", "tearDownClass", "resolver", "launch", "fill", "page",
-                "setUp", "later", "busy", "fields", "advisor", "matcher")
+                "setUp", "later", "busy", "fields", "advisor", "matcher", "facts", "calls")
 
 
 @unittest.skipUnless(os.environ.get("JA_TEST_RENDER"), "Set JA_TEST_RENDER for browser tests")

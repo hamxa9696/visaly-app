@@ -364,7 +364,7 @@ class FillButtonTests(unittest.TestCase):
         self.assertEqual("", seen["city"])  # the inside of a widget is left to the widget
         self.assertNotEqual("SENT", seen["title"])
         self.assertIn("CV attached", seen["note"])
-        self.assertIn("Left for you (outlined in orange)", seen["note"])
+        self.assertIn("You need to fill these (outlined in orange)", seen["note"])
         self.assertIn("Phone", seen["note"])
         self.assertIn("press Submit yourself", seen["note"])
         self.assertEqual((True, ["CV"], ["Phone"]), (

@@ -77,7 +77,13 @@ INSPECT = r"""() => {
     (node.getRootNode && node.getRootNode() instanceof ShadowRoot ? node.getRootNode().host : null);
   const rootOf = el => (el && el.getRootNode && el.getRootNode().getElementById) ? el.getRootNode() : document;
   const squash = s => (s || '').replace(/\s+/g, ' ').trim();
-  const text = el => el ? squash(el.textContent) : '';
+  const text = el => {
+    if (!el) return '';
+    if (!el.querySelector || !el.querySelector('style, script')) return squash(el.textContent);
+    const copy = el.cloneNode(true);
+    copy.querySelectorAll('style, script, noscript').forEach(node => node.remove());
+    return squash(copy.textContent);
+  };
   const visible = el => {
     const r = el.getBoundingClientRect(); const s = getComputedStyle(el);
     return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
@@ -97,7 +103,8 @@ INSPECT = r"""() => {
   const labelOf = el => {
     let t = [...(el.labels || [])].map(label => {
       const copy = label.cloneNode(true);
-      copy.querySelectorAll('input, select, textarea, option, svg').forEach(node => node.remove());
+      // a page's own style or script text inside a label (Remix: ".remix-css-…{…}") is no word of it
+      copy.querySelectorAll('input, select, textarea, option, svg, style, script, noscript').forEach(node => node.remove());
       return copy.textContent;
     }).join(' ');
     t = squash(t) || byIds(el.getAttribute('aria-labelledby'), el);
@@ -262,7 +269,9 @@ INSPECT = r"""() => {
     el.setAttribute('data-rc', String(id));
     out.push({
       id, type, label: framed(el) ? frameLabel(framed(el)) : fieldLabel(el), required, accepts: el.getAttribute('accept') || '',
-      named: nameOnly(el) && !asked.has(el),
+      // a list a person sees, its question in the words over it (s1jobs: "Your location" over
+      // select name=location), is a question, not a coded box
+      named: nameOnly(el) && !asked.has(el) && !(tag === 'SELECT' && question(el)),
       // what the page coded the box as, for browsers' autofill: read when its label is weak
       auto: (el.getAttribute('autocomplete') || '').toLowerCase().slice(0, 60),
       code: squash((el.getAttribute('name') || '') + ' ' + (el.id || '')).slice(0, 80),

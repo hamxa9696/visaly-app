@@ -436,11 +436,40 @@ def form_waiting(on=True):
         pass
 
 
+HOLD_SECONDS = 600  # "Fill with AI": other AI work waits this long at most for the form
+
+
+def hold_for_form(seconds=HOLD_SECONDS):
+    """The candidate pressed "Fill with AI" on an open form: every other AI call not yet
+    started waits until the hold ends or is lifted (a call already running finishes)."""
+    try:
+        (_calls() / "form-hold").write_text(str(time.time() + seconds), "utf-8")
+    except OSError:
+        pass
+
+
+def lift_hold():
+    try:
+        (_calls() / "form-hold").unlink(missing_ok=True)
+    except OSError:
+        pass
+
+
+def held():
+    """Seconds left on the form's hold, or 0."""
+    try:
+        return max(0.0, float((_calls() / "form-hold").read_text("utf-8")) - time.time())
+    except (OSError, ValueError):
+        return 0.0
+
+
 def _yield_to_form():
     try:
         path = _calls() / "form-waiting"
         until = time.time() + YIELD_MAX
         while time.time() < until and path.is_file() and time.time() - path.stat().st_mtime < FORM_FRESH:
+            time.sleep(2)
+        while held():  # the candidate put their form first
             time.sleep(2)
     except OSError:
         pass

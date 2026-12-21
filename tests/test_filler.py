@@ -12,6 +12,7 @@ import os
 import re
 import shutil
 import tempfile
+import types
 import threading
 import time
 import unittest
@@ -94,13 +95,18 @@ class HelperRulesTests(unittest.TestCase):
         self.assertIsNone(handoff.answers("APP-1", good))
 
     def test_the_helper_never_presses_submit_and_its_loader_only_relays(self):
+        # a pass may hold "__" (token_urlsafe uses "_"): only a placeholder left unfilled is wrong
+        token = Path(self.root.name) / "browser" / "filler.token"
+        token.parent.mkdir(parents=True, exist_ok=True)
+        token.write_text("pass__with_underscores-0123456789", "utf-8")
         for home in handoff.FOLDERS:
             folder, build = handoff.helper(home)
             loader = (folder / "loader.js").read_text("utf-8")
             agent = (folder / "agent.js").read_text("utf-8")
             fill = (folder / "fill.js").read_text("utf-8")
             self.assertIn(f'BUILD = "{build}"', loader)
-            self.assertNotIn("__", loader)
+            self.assertNotRegex(loader, r"__[A-Z]+__")  # every placeholder filled in
+            self.assertIn('"pass__with_underscores-0123456789"', loader)
             self.assertNotIn("reload", loader)  # a helper that reloads itself stays dead
             self.assertTrue(fill.startswith("globalThis.visalyFill = async (data) => {"))
             for code in (loader, agent, fill):
@@ -308,6 +314,52 @@ class HelperRulesTests(unittest.TestCase):
             finally:
                 handoff._signin.pop(app, None)
         self.assertEqual({"First name": "Alex"}, found["answers"])
+
+    def test_fill_with_ai_holds_other_ai_work_or_says_what_to_do(self):
+        good, app = handoff.token(), "APP-0123456789abcdef"
+        handoff._slots[app] = {"data": {}, "at": time.time(), "result": None, "home": "window"}
+        self.addCleanup(handoff._slots.pop, app, None)
+        calls = Path(self.root.name) / ".ai-calls"
+        calls.mkdir()
+        with mock.patch.object(handoff.hosts, "_calls", return_value=calls):
+            with mock.patch.object(handoff.hosts, "ready", return_value={
+                    "ready": False, "say": "your AI writer is signed out (Settings, Writer)"}):
+                said = handoff.priority(app, good)
+            self.assertFalse(said["ready"])
+            self.assertIn("sign in", said["do"][0])
+            self.assertEqual(0, handoff.hosts.held())  # nothing held for a writer that cannot work
+            with mock.patch.object(handoff.hosts, "ready", return_value={"ready": True}):
+                said = handoff.priority(app, good)
+            self.assertTrue(said["ready"])
+            self.assertGreater(handoff.hosts.held(), 500)  # other AI work waits for the form
+            handoff.priority(app, good, done=True)
+            self.assertEqual(0, handoff.hosts.held())
+        self.assertIsNone(handoff.priority(app, "guess"))
+
+    def test_suggestions_never_cover_codes_or_sensitive_questions_and_copy_a_choice_exactly(self):
+        good, app = handoff.token(), "APP-0123456789abcdef"
+        handoff._slots[app] = {"data": {}, "at": time.time(), "result": None, "home": "window"}
+        self.addCleanup(handoff._slots.pop, app, None)
+        asked = []
+
+        def ai(kind, payload, validate, **_):
+            asked.extend(q["label"] for q in payload["questions"])
+            with self.assertRaises(ValueError):  # a choice not on the list is refused
+                validate({"suggestions": [{"label": "Notice period", "value": "four weeks"}]})
+            return validate({"suggestions": [{"label": "Notice period", "value": "1 month", "why": "from your CV"},
+                                             {"label": "Start date", "value": "UNKNOWN"}]}), "standard"
+
+        with mock.patch.object(handoff, "_ai_host", return_value=("codex", None)), \
+                mock.patch.object(handoff.hosts, "ask", side_effect=ai), \
+                mock.patch.object(handoff.screening, "facts_for", return_value=mock.Mock(job={})), \
+                mock.patch.object(handoff.screening, "candidate_brief", return_value={}):
+            found = handoff.suggest(app, {"fields": [
+                {"label": "Notice period", "type": "select", "options": ["1 month", "3 months"]},
+                {"label": "Start date", "type": "date"},
+                {"label": "Verification code", "type": "text"},
+                {"label": "What is your gender?", "type": "text"}]}, good)
+        self.assertEqual(["Notice period", "Start date"], asked)
+        self.assertEqual({"Notice period": {"value": "1 month", "why": "from your CV"}}, found["suggestions"])
 
     def test_the_form_is_told_when_the_ai_is_busy_and_gets_each_questions_context(self):
         good, app = handoff.token(), "APP-0123456789abcdef"
@@ -684,7 +736,7 @@ root.innerHTML = '<label>First name <input name=first required></label><label>Em
 </script>""",
     # a list drawn as a button that opens a menu (Teamtailor), its real box hidden
     "menu": """<title>Job</title><h1>Apply</h1><form onsubmit="document.title='SENT'; return false">
-<label>Full name <input name=name></label><label>Email <input type=email name=email></label>
+<label>Full name <input name=name></label><label><style>.remix-css-x1{color:red}</style>Email <input type=email name=email></label>
 <label>Phone <input type=tel name=phone></label>
 <div><span id=vl>Do you need a visa?</span>
 <input class=sr-only required tabindex=-1 aria-hidden=true name=visa style="position:absolute;width:1px;height:1px;opacity:0">
@@ -702,6 +754,9 @@ function pick(o) { document.getElementById('vs').textContent = o.textContent; o.
     "noanswer": """<title>Job</title><h1>Apply</h1><form onsubmit="document.title='SENT'; return false">
 <label>Full name <input name=name></label><label>Email <input type=email name=email></label>
 <label>Phone <input type=tel name=phone></label>
+<div><h4>Your location</h4><p>The recruiter asks for the country you live in.</p>
+<select name=location><option disabled selected value="">Select country</option>
+<option>United Kingdom</option><option>Scotland</option></select></div>
 <label>Are you a former employee?* <select name=former><option value=resumator_no_selection>-- No answer --</option>
 <option value=1>Yes</option><option value=0>No</option></select></label>
 <button>Send</button></form>""",
@@ -825,6 +880,12 @@ customElements.define('x-pick', class extends HTMLElement {
   }
 });
 </script>""",
+    # a form with a question only the candidate (or the AI, when asked) can answer
+    "yours": """<title>Job</title><h1>Apply</h1><form onsubmit="document.title='SENT'; return false">
+<label>First name <input name=first></label><label>Email <input type=email name=email></label>
+<label>Phone <input type=tel name=phone></label>
+<label>Notice period * <input name=notice required></label>
+<button>Send</button></form>""",
     # a form that only waits for Submit: never pressed, whatever the button is called
     "trap": """<title>Job</title><form onsubmit="document.title='SENT'; return false">
 <label><input type=checkbox name=ok> I agree</label><button>Submit application</button></form>""",
@@ -1052,6 +1113,11 @@ class Site(BaseHTTPRequestHandler):
             told = json.loads(body or b"{}")
             return self.answer(handoff.more(path.rsplit("/", 1)[1], told.get("fields"), given,
                                             best=told.get("best") is True))
+        if path.startswith("/api/filler/priority/"):
+            told = json.loads(body or b"{}")
+            return self.answer(handoff.priority(path.rsplit("/", 1)[1], given, done=told.get("done") is True))
+        if path.startswith("/api/filler/suggest/"):
+            return self.answer(handoff.suggest(path.rsplit("/", 1)[1], json.loads(body or b"{}"), given))
         if path.startswith("/api/filler/guide/"):
             return self.answer(handoff.guide(path.rsplit("/", 1)[1], json.loads(body or b"{}"), given))
         if path.startswith("/api/filler/choose/"):
@@ -1119,6 +1185,11 @@ class HelperInABrowserTests(unittest.TestCase):
             mock.patch.object(handoff, "_ai_host", return_value=("codex", None)),
             mock.patch("ja.guide.advisor", side_effect=cls.advisor),
             mock.patch.object(handoff.hosts, "ask", side_effect=cls.matcher),
+            # suggestions read what Visaly knows of the candidate; the hold is kept in this
+            # test's own folder, never the computer's Visaly
+            mock.patch.object(handoff.screening, "facts_for", side_effect=cls.facts),
+            mock.patch.object(handoff.screening, "candidate_brief", return_value={"name": "Alex Testcase"}),
+            mock.patch.object(handoff.hosts, "_calls", side_effect=cls.calls),
         ]
         for patch in cls.patches:
             patch.start()
@@ -1147,11 +1218,15 @@ class HelperInABrowserTests(unittest.TestCase):
     @classmethod
     def resolver(cls, app):
         """Stands in for the answer bank, rules and AI: answers what the test knows."""
+        if cls.delay:  # the AI is slow to answer (never started, as far as the form can see)
+            time.sleep(cls.delay)
         busy = cls.busy > 0  # another Visaly task is using the AI: nothing from it this time
         if busy:
             cls.busy -= 1
 
         def answer(fields, best=False):
+            if best:  # "Fill with AI": every empty box asked, past what the AI gave up on
+                cls.agains.append(app)
             cls.asked.extend(f["label"] for f in fields)
             if busy:
                 return {}
@@ -1167,6 +1242,16 @@ class HelperInABrowserTests(unittest.TestCase):
         return answer
 
     @classmethod
+    def facts(cls, folder, app_id):
+        return types.SimpleNamespace(job={"title": "Analyst", "company": "Acme"})
+
+    @classmethod
+    def calls(cls):
+        folder = Path(cls.root) / ".ai-calls"
+        folder.mkdir(exist_ok=True)
+        return folder
+
+    @classmethod
     def advisor(cls, host, log=None):
         def advise(looking_for, controls, page):
             cls.offered.append(controls)
@@ -1177,6 +1262,10 @@ class HelperInABrowserTests(unittest.TestCase):
     def matcher(cls, kind, payload, validate, **_):
         if kind == "operate_control":
             return cls.operator(payload, validate)
+        if kind == "suggest_answer":
+            cls.suggested.extend(q["label"] for q in payload["questions"])
+            return validate({"suggestions": [{"label": q["label"], "value": cls.ideas[q["label"]], "why": "from your CV"}
+                                             for q in payload["questions"] if q["label"] in cls.ideas]}), "standard"
         cls.matched.extend(payload["fields"])
         return validate({"choices": {f["label"]: cls.means.get(f["answer"]) for f in payload["fields"]}}), "small"
 
@@ -1192,6 +1281,8 @@ class HelperInABrowserTests(unittest.TestCase):
                                    {"do": "verify_value", "index": box}]}), "standard"
 
     opens, means, offered, matched, operated = None, {}, [], [], []
+    ideas, suggested, agains = {}, [], []  # suggested answers the stand-in AI gives; Fill with AI
+    delay = 0
 
     @classmethod
     def launch(cls, home, url, folder):
@@ -1215,6 +1306,8 @@ class HelperInABrowserTests(unittest.TestCase):
         type(self).sources = {}
         type(self).opens, type(self).means, type(self).offered, type(self).matched = None, {}, [], []
         type(self).operated = []
+        type(self).ideas, type(self).suggested, type(self).agains = {}, [], []
+        type(self).delay = 0
         self.sent.clear()
         for page in self.context.pages:
             page.close()
@@ -1502,7 +1595,7 @@ class HelperInABrowserTests(unittest.TestCase):
         kept = {}
         for _ in range(16):  # kept within seconds, before the form is sent (never lost)
             kept = screening.load_bank(Path(self.root)).get(screening.input_key("Phone"), {})
-            if kept.get("value"):
+            if kept.get("value") == "0311 7654321":  # an earlier test's phone may be kept already
                 break
             time.sleep(0.5)
         self.assertEqual("0311 7654321", kept.get("value"))
@@ -2018,6 +2111,58 @@ class HelperInABrowserTests(unittest.TestCase):
         self.assertTrue(result["ok"])
         self.assertTrue(any("former employee" in label for label in self.asked))
         self.assertEqual("0", self.page("/noanswer/0a0a0a").input_value("[name=former]"))
+        # a visible list whose question is only the heading over it is asked too (s1jobs)
+        self.assertTrue(any(label.startswith("Your location") for label in self.asked))
+
+    def test_what_is_left_says_it_is_yours_with_a_suggested_answer_to_use(self):
+        type(self).ideas = {"Notice period *": "1 month", "Notice period": "1 month"}
+        result = self.fill("5a6e01", "/yours/5a6e01")
+        self.assertIn("Notice period", " ".join(result["left"]))
+        page = self.page("/yours/5a6e01")
+        page.wait_for_function("() => /Suggested: 1 month/.test(document.getElementById('visaly-note').innerText)",
+                               timeout=20_000)
+        self.assertIn("You need to fill these", page.evaluate(STATE)["note"])
+        self.assertEqual("", page.input_value("[name=notice]"))  # never put in by itself
+        page.get_by_text("Use", exact=True).click()
+        page.wait_for_function("() => document.querySelector('[name=notice]').value === '1 month'", timeout=15_000)
+        # outlined in blue as the AI's, once Visaly has read the box back
+        page.wait_for_function("() => document.querySelector('[name=notice]').hasAttribute('data-visaly-ai')",
+                               timeout=15_000)
+        self.assertNotIn("Notice period", page.evaluate(STATE)["note"].split("Written by the AI")[0].split("You need")[-1])
+
+    def test_the_card_says_at_once_when_the_ai_cannot_work_and_what_to_do(self):
+        self.fill("5a6e02", "/yours/5a6e02",
+                  writer={"ready": False, "say": "your AI writer is signed out (Settings, Writer)"})
+        note = self.page("/yours/5a6e02").evaluate(STATE)["note"]
+        self.assertIn("The AI is not working", note)
+        self.assertIn("Your AI writer is signed out", note)
+        self.assertIn("sign in to your AI writer again", note)
+
+    def test_an_ai_that_has_not_started_is_said_at_once_and_the_form_still_fills_when_it_answers(self):
+        type(self).known = {"Notice period *": "1 month", "Notice period": "1 month"}
+        type(self).delay = 14  # past the 6 seconds a request waits: the form polls, and sees no AI call
+        result = self.fill("5a6e04", "/yours/5a6e04", slow_after=3)
+        self.assertTrue(result["ai_slow"])  # "The AI has not started on your form" was on the card
+        page = self.page("/yours/5a6e04")
+        self.assertEqual("1 month", page.input_value("[name=notice]"))  # and it filled once the AI answered
+        self.assertNotIn("has not started", page.evaluate(STATE)["note"])
+
+    def test_fill_with_ai_puts_the_form_first_and_asks_again_for_what_was_left(self):
+        result = self.fill("5a6e03", "/yours/5a6e03")
+        self.assertIn("Notice period", " ".join(result["left"]))
+        page = self.page("/yours/5a6e03")
+        type(self).known = {"Notice period *": "1 month", "Notice period": "1 month"}
+        held = []
+        with mock.patch.object(handoff.hosts, "ready", return_value={"ready": True}), \
+                mock.patch.object(handoff.hosts, "hold_for_form", side_effect=lambda *a: held.append("on")), \
+                mock.patch.object(handoff.hosts, "lift_hold", side_effect=lambda: held.append("off")):
+            page.click("#visaly-fill-ai")
+            page.wait_for_function("() => document.querySelector('[name=notice]').value === '1 month'", timeout=30_000)
+            page.wait_for_function("() => !/Filling/.test((document.getElementById('visaly-fill-ai') || {}).innerText || '')",
+                                   timeout=15_000)
+        self.assertEqual(["on", "off"], held)  # other AI work waited, then went on
+        self.assertIn("APP-5a6e03", self.agains)  # asked again, past what the AI gave up on
+        self.assertNotEqual("SENT", page.title())
 
     def test_a_consent_step_before_the_form_is_left_to_the_candidate(self):
         with self.assertRaisesRegex(ValueError, "consent"):

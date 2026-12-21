@@ -308,7 +308,36 @@ def _answerer(ai_host, log):
             log["ai"].append({"step": "choose", "asked": [(f["label"][:60], f["answer"]) for f in fields],
                               "picked": picked})
             return {"status": 200, "json": {"choices": picked}}
+        if path.startswith("/operate/"):
+            return {"status": 200, "json": {"steps": operate(body)}}
         return {"status": 200, "json": {"ok": True}}
+
+    def operate(body):
+        """The AI's plan for a box the reader cannot read, checked as Visaly checks it; not kept
+        as a recipe (the answers are made up)."""
+        from . import formlearn  # noqa: PLC0415
+        from .web.handoff import PRIVATE  # noqa: PLC0415
+
+        label, kind = " ".join(str(body.get("label") or "").split())[:300], str(body.get("kind") or "text")
+        if not ai_host or not label or PRIVATE.search(label) or formlearn.NEVER_OPERATE.search(label) \
+                or kind not in ("text", "choice"):
+            return None
+        try:
+            nodes = formlearn.clean_nodes(body.get("nodes"))
+        except ValueError:
+            return None
+        private = formlearn.sensitive(label)
+        answer = str(body.get("answer") or "")[:300]
+        asked = {"question": label, "kind": kind, "answer": None if private else answer or None,
+                 "answer_withheld": private, "nodes": nodes}
+        try:
+            steps = hosts.ask("operate_control", asked, lambda result: formlearn.validate_plan(
+                result, nodes, answer=None if private else answer, private=private), host=ai_host)[0]
+        except Exception as error:  # noqa: BLE001 - as in Visaly: the box is left
+            log["ai"].append({"step": "operate", "error": str(error)[:200]})
+            return None
+        log["ai"].append({"step": "operate", "label": label[:60] if steps else None})
+        return steps
 
     return ask
 
@@ -403,7 +432,10 @@ def run(items, out, *, ai=True, headless=False, say=print, patience=45):
                     record["gone"] = True
                     raise StopIteration
                 data = {"app": f"APP-{number:06x}", "company": item.get("company", "Northwind Ltd"), "url": target,
-                        "site": "", "start": handoff.forms.recipe_for(None, target)[2]["start"],
+                        "site": "", "start": list(dict.fromkeys([*handoff.forms.recipe_for(None, target)[2]["start"],
+                                                                  *formtypes.starts(target)])),
+                        "platform": formtypes.of(target)["id"], "starts_by_site": formtypes.starts_by_site(),
+                        "writer": True,
                         "answers": ANSWERS, "withdrawn": [], "patience": patience, "signin_wait": 15, "files": files}
                 for _hop in range(4):
                     try:

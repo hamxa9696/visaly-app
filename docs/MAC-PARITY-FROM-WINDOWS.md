@@ -6,6 +6,44 @@ says which of those changes the Mac already has, and which behaviours the Mac mu
 Review the branch (`git log main..windows-fixes`), run the tests on the Mac, then do part B
 in the same branch or one cut from it.
 
+## install.sh installs Python with Homebrew, after a yes (16 Dec 2026)
+
+Like install.ps1 with winget: when no Python 3.11+ is found (JA_PYTHON, python3.14..3.11,
+python3, Homebrew's own folder), a Mac with Homebrew is offered `brew install python@3.12`:
+asked at the prompt; with no prompt (Claude Code or Codex running it) it stops with "Homebrew
+can install it. Ask first, then run: JA_INSTALL_PYTHON=1 ./install.sh", and AGENTS.md step 1
+tells the agent to ask the user. Never in CI or with JA_NO_AUTO_INSTALL; Linux and a Mac
+without Homebrew get the exact line to run. Written and tried on Windows with stand-in
+programs only: please run `tests/test_install_python.py` and one real install on the Mac.
+
+## The form card: what is yours, suggested answers, the AI's trouble, Fill with AI (16 Dec 2026)
+
+Shared code only (`fill.js`, `handoff.py`, `hosts.py`, `screening.py`, `app.py`); nothing
+system-specific. What the candidate sees on the card in Visaly's browser:
+
+- **What is theirs, plainly:** "You need to fill these (outlined in orange)", up to 8 listed.
+- **A suggested answer for each** (`POST /api/filler/suggest/{app}`, prompt
+  `skill/prompts/suggest_answer.md`, routing `suggest_answer: standard`): the AI's best answer
+  from the candidate's facts, with one line on what it rests on ("a guess: ..."). Never put in
+  by itself: a Use button puts it in, outlined in blue as the AI's. Codes, passwords and
+  sensitive questions (screening.sensitive_category) get none; a choice is copied exactly.
+  Asked once per question.
+- **The AI's trouble, said at once** (a red panel, "The AI is not working"): no writer set
+  up, signed out, used up (from `hosts.ready()` in the form's data, at the start); a call that
+  failed (`ai_failed` from screening.resolve, with `writer` and `do` steps); and, 30 seconds
+  in, an AI that has **not started** on the form (no form call note in `hosts.ai_calls()`,
+  sent as `started`/`doing` on each pending reply) or runs 30 s past its usual time. Each
+  says what to do. Cleared only when the AI answers again.
+- **Fill with AI** (the card's button, `POST /api/filler/priority/{app}`): when a writer is
+  ready, `hosts.hold_for_form()` makes every other AI call not yet started wait (up to 10
+  minutes; a call already running finishes), then every empty box is asked for again, past
+  what the AI gave up on before and optional ones too (`again` -> `resolver_for(again=True)`,
+  `resolve(eager=True)`), and filled; `{done: true}` lifts the hold. When no writer is ready,
+  it says why and what to do instead.
+
+Check on the Mac: `tests/test_filler.py` (pages `yours`; HelperRulesTests for priority and
+suggest), with `JA_TEST_RENDER=1`.
+
 ## Merged on the Mac (15 Dec 2026)
 
 `windows-fixes` (up to b59377e) is merged into the Mac's branch and `main`. Where both sides had

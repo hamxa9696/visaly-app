@@ -1301,6 +1301,7 @@ def resolve(fields, facts, *, host=None, invoker=hosts.invoke, log=None, earlier
             )
         except hosts.TaskFailed:
             result, tier = {}, None
+            report["ai_failed"] = True  # said on the open form at once, with what to do
         for question in questions:
             item = result.get(question["key"])
             if item and automation_check(question["label"], question.get("options"), item.get("value")):
@@ -1365,6 +1366,23 @@ def limit_in(error):
         return 10**6
     figure = int(re.sub(r"[,.]", "", found.group(1) or found.group(2)) or 0)
     return max(figure - max(20, figure // 50), 1) if figure else 10**6
+
+
+def facts_for(folder, app_id):
+    """What Visaly knows for one application: the candidate's profile as applied with, the
+    job, the letter and the CV's summary."""
+    with transaction(folder) as connection:
+        row = connection.execute(
+            "SELECT j.job_json, p.profile_json FROM applications a JOIN jobs j ON j.id = a.job_id "
+            "JOIN profile_revisions p ON p.digest = a.profile_digest WHERE a.id = ?",
+            (app_id,),
+        ).fetchone()
+    if row is None:
+        raise ValueError("Unknown application.")
+    facts = Facts(folder, json.loads(row["profile_json"]), json.loads(row["job_json"]),
+                  letter_text(folder, app_id))
+    facts.cv_summary = cv_summary(folder, app_id)
+    return facts
 
 
 def resolver_for(folder, app_id, *, host, invoker=hosts.invoke):

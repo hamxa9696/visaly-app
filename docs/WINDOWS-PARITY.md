@@ -159,6 +159,31 @@ still show, one job each:
 | Step-by-step record of each fill (`form_runs`, `field_events`, migration 0010; never answers) and `ja forms report` | `.venv\Scripts\python -m ja forms report` prints the fill rate and the reasons boxes were left. |
 | Boxes Visaly cannot read: the AI plans a few safe steps (click, type the answer, pick, toggle, wait, check); a plan that worked is kept in `browser\recipes.json` and reused; `ja forms learn` writes `learned.json` | A second form on the same system fills that box without the AI. The three files are written through `desktop.replace` (retries on a Windows file lock): run `ja forms learn` while Visaly is open and check nothing is lost. |
 
+**Checked on a Windows PC (16 Dec 2026, `main` at 4041acd merged into `windows-fixes`):**
+
+- Unit tests 639 OK once two tests stopped depending on what an earlier test left behind (the
+  local writer's status kept for five minutes per system: on a real Windows PC an earlier
+  test's answer was still kept; a phone number kept by an earlier filler test). Browser tests:
+  only the two Windows CV-file-name failures that were there before.
+- Both writers found and signed in: Claude Code inside the desktop app's folder, Codex from
+  the Microsoft Store (`WindowsApps\OpenAI.Codex_…\codex.exe`).
+- `ja forms report` and `ja forms learn` run while Visaly is open; `learned.json` written.
+- `ja formcheck` on 34 fresh live forms and 22 s1jobs jobs with this code: Greenhouse,
+  Personio, Workable, JazzHR and Teamtailor forms fill through. s1jobs: most jobs ask for the
+  candidate's email first ("Fast Access"), said as such and left to them; jobs with s1jobs's
+  own form fill through. Found and fixed on the way:
+  - a visible list whose question is the heading over it (s1jobs "Your location" over
+    `select name=location`) was taken for a coded box and skipped, under "The form is filled
+    in": now asked;
+  - a page's own style text inside a label (Remix: `.remix-css-…{…}`) was read as the
+    question: style and script text are left out of labels.
+- Open: BambooHR's date picker ("Date Available", placeholder mm/dd/yyyy) drops a date set
+  by script, even in its own shape; it is listed for the candidate ("the page changed
+  Visaly's answer"), not silent. Typing it key by key would likely hold.
+- Not yet checked on this PC: the items that need a real application of the candidate's
+  (answers kept across a restart, a minimised window's pace, writer fall-back when one is
+  signed out).
+
 Windows specifics worth a look while checking: `hosts.signed_in` reads `%USERPROFILE%\.claude`
 and `%USERPROFILE%\.codex` (or `CLAUDE_CONFIG_DIR`, `CODEX_HOME`); the Store and npm-shim Codex
 paths in `hosts.binary` decide whether the other writer counts as installed for the fallback.

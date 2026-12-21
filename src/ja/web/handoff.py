@@ -557,7 +557,13 @@ def _job(key, work, typical=60):
         with _lock:
             _jobs.pop(key, None)
         return job["result"]
-    return {"pending": True, "seconds": max(5, round(job["seconds"] - (time.time() - job["at"])))}
+    # whether the AI has started on the form at all, and what else is using it: the form
+    # says so at once when the AI has not started (or is far slower than usual)
+    calls = hosts.ai_calls()
+    return {"pending": True, "seconds": max(5, round(job["seconds"] - (time.time() - job["at"]))),
+            "expected": round(job["seconds"]),
+            "started": any(c["kind"] == hosts.FORM for c in calls),
+            "doing": [c["label"] for c in calls if c["kind"] != hosts.FORM][:2]}
 
 
 def _key(*parts):
@@ -661,10 +667,103 @@ def more(app_id, fields, given, best=False):
                 "sources": {label: source_of(label, report, record) for label in values},
                 # why a question is left to the candidate, where Visaly can say more
                 "why": {p["label"]: p["why"] for p in report.get("parked", []) if p.get("why")},
-                "busy": getattr(answer, "busy", None) or False}
+                "busy": getattr(answer, "busy", None) or False,
+                **({"ai_failed": True, "writer": {**hosts.ready(), "do": ai_steps(hosts.ready().get("say") or "")}}
+                   if report.get("ai_failed") else {})}
 
     kind = "answer_question_long" if any(q["type"] == "textarea" for q in asked) else "answer_question"
     return _job(_key("answer" + ("-best" if best else ""), app_id, asked), work, hosts.typical_seconds(kind))
+
+
+def priority(app_id, given, done=False):
+    """The candidate pressed "Fill with AI" on their open form: other AI work waits (a call
+    already running finishes), and the form is told whether the AI can work now and, if not,
+    what to do about it."""
+    if not _live(app_id, given):
+        return None
+    if done:  # the form is filled: other work goes on
+        hosts.lift_hold()
+        return {"held": 0}
+    status = hosts.ready()
+    if status.get("ready"):
+        hosts.hold_for_form()
+    running = [c for c in hosts.ai_calls() if c["kind"] != hosts.FORM]
+    return {**status, "held": round(hosts.held()), "running": [c["label"] for c in running][:3],
+            "do": [] if status.get("ready") else ai_steps(status.get("say") or "")}
+
+
+def ai_steps(said):
+    """What the candidate can do when the AI cannot work, in their words."""
+    said = said.lower()
+    if "signed out" in said:
+        return ["Open Visaly, Settings, Writer, and sign in to your AI writer again.",
+                "Then press Fill with AI here."]
+    if "limit" in said:
+        return ["Your AI writer has used up its allowance for now; it is free again later.",
+                "Fill the boxes yourself now, or press Fill with AI again later."]
+    if "set up" in said:
+        return ["Open Visaly, Settings, Writer, and set up Claude or Codex.",
+                "Then press Fill with AI here."]
+    return ["Close other Visaly work that uses the AI (Today: stop writing), or restart Visaly.",
+            "Then press Fill with AI here."]
+
+
+SUGGEST_MAX = 20  # questions a form asks suggestions for at once
+
+
+def suggest(app_id, body, given):
+    """For questions left to the candidate: the AI's best answer from what Visaly knows about
+    them, for them to check and use. Never put in the form by itself. Codes, passwords and
+    sensitive questions (health, ethnicity, beliefs) get no suggestion."""
+    if not _live(app_id, given) or not isinstance(body, dict):
+        return None
+    asked = []
+    for field in (body.get("fields") or [])[:SUGGEST_MAX]:
+        if not isinstance(field, dict):
+            continue
+        label = _plain(field.get("label"), 300)
+        if not label or PRIVATE.search(label) or screening.sensitive_category(screening.input_key(label)):
+            continue
+        asked.append({"label": label, "type": str(field.get("type") or "text")[:20],
+                      "options": [_plain(o, 200) for o in (field.get("options") or [])][:60],
+                      "why_left": _plain(field.get("why"), 200)})
+    if not asked:
+        return {"suggestions": {}}
+    host, _busy = _ai_host()
+    if not host:
+        return {"suggestions": {}, "writer": hosts.ready()}
+    by = {q["label"]: q for q in asked}
+
+    def validate(result):
+        kept = {}
+        for item in (result.get("suggestions") or []):
+            label, value = item.get("label"), item.get("value")
+            if label not in by or not isinstance(value, str) or not value.strip() or value.strip() == "UNKNOWN":
+                continue
+            options = by[label]["options"]
+            if options and value not in options:
+                raise ValueError(f"{value!r} is not one of the options of {label!r}: copy one exactly")
+            kept[label] = {"value": value.strip()[:2000], "why": _plain(item.get("why"), 200)}
+        return kept
+
+    def work():
+        with _asking, hosts.purpose("suggesting answers on your open form", hosts.FORM):
+            try:
+                facts = screening.facts_for(state.folder(), app_id)
+                payload = {"job": {"title": facts.job.get("title"), "company": facts.job.get("company")},
+                           "candidate": screening.candidate_brief(facts, letter=False), "questions": asked}
+            except Exception:  # noqa: BLE001 - nothing known to suggest from: no suggestions, no alarm
+                return {"suggestions": {}}
+            try:
+                found, _tier = hosts.ask("suggest_answer", payload, validate, host=host, ref=app_id,
+                                         log=_ai_log)
+            except (hosts.TaskFailed, hosts.HostError, hosts.HostLimit):
+                found = None
+            hosts.form_waiting(False)
+        return {"suggestions": found or {}, **({} if found is not None else {"writer": hosts.ready(),
+                                                                              "failed": True})}
+
+    return _job(_key("suggest", app_id, asked), work, hosts.typical_seconds("suggest_answer"))
 
 
 def _aliased(asked):

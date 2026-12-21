@@ -80,7 +80,9 @@ async def local_only(request: Request, call_next):
                                                                    "/api/filler/guide/",
                                                                    "/api/filler/choose/",
                                                                    "/api/filler/operate/",
-                                                                   "/api/filler/operated/")))
+                                                                   "/api/filler/operated/",
+                                                                   "/api/filler/priority/",
+                                                                   "/api/filler/suggest/")))
                 and handoff.known(request.headers.get("x-visaly"))):
             return JSONResponse({"detail": "Cross-site request refused."}, 403)
     try:
@@ -1060,6 +1062,24 @@ def filler_answer(app_id: str, request: Request, body: dict = Body(...)):
     """From the helper: questions on the live form that the saved answers do not cover."""
     found = handoff.more(app_id, body.get("fields"), request.headers.get("x-visaly"),
                           best=body.get("best") is True)
+    if found is None:
+        fail("Unknown.", 404)
+    return found
+
+
+@app.post("/api/filler/priority/{app_id}")
+def filler_priority(app_id: str, request: Request, body: dict = Body(default={})):
+    """From the helper: the candidate pressed "Fill with AI": their form goes before other AI work."""
+    found = handoff.priority(app_id, request.headers.get("x-visaly"), done=(body or {}).get("done") is True)
+    if found is None:
+        fail("Unknown.", 404)
+    return found
+
+
+@app.post("/api/filler/suggest/{app_id}")
+def filler_suggest(app_id: str, request: Request, body: dict = Body(...)):
+    """From the helper: the AI's suggested answers for the questions left to the candidate."""
+    found = handoff.suggest(app_id, body, request.headers.get("x-visaly"))
     if found is None:
         fail("Unknown.", 404)
     return found
