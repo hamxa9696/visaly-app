@@ -1,0 +1,57 @@
+<title>Searchable lists</title><h1>Apply: Project Manager</h1>
+<script id="expect" type="application/json">{
+ "Full name": "Alex Rivera", "Email address": "alex@example.com",
+ "Seniority": "Senior",
+ "Location (city)": "London",
+ "How did you hear about this job?": "LinkedIn"
+}</script>
+<!-- An ARIA combobox drawn as React Select and MUI draw theirs: the list opens on a press,
+     filters as you type, sits at the end of the page (a portal), and only a pressed option
+     sets the value; what was typed is cleared when the box loses focus. -->
+<form onsubmit="document.title='SENT'; return false" id="form">
+ <label for="fn">Full name</label><input id="fn" required>
+ <label for="em">Email address</label><input id="em" type="email" required></form>
+<style>.opt{padding:4px;cursor:pointer}.opt:hover{background:#eee}.box{border:1px solid #999;padding:4px;width:300px}</style>
+<script>
+ function combo(id, label, choices, remote) {
+   var form = document.getElementById('form'), wrap = document.createElement('div');
+   wrap.innerHTML = '<div id="' + id + '-l">' + label + '</div><div class="select__control box">' +
+     '<div class="select__single-value" id="' + id + '-v"></div>' +
+     '<input role="combobox" aria-expanded="false" aria-autocomplete="list" aria-labelledby="' + id + '-l" ' +
+     'aria-controls="' + id + '-list" id="' + id + '"></div>';
+   form.appendChild(wrap);
+   var input = document.getElementById(id), value = '', list = null, timer = null;
+   var close = function () { if (list) { list.remove(); list = null; } input.setAttribute('aria-expanded', 'false'); };
+   var draw = function (shown) {
+     if (!list) { list = document.createElement('div'); list.id = id + '-list'; list.setAttribute('role', 'listbox');
+       list.className = 'box'; document.body.appendChild(list); }
+     list.innerHTML = '';
+     shown.forEach(function (c) { var o = document.createElement('div'); o.className = 'opt';
+       o.setAttribute('role', 'option'); o.textContent = c;
+       o.addEventListener('mousedown', function (e) { e.preventDefault(); });
+       o.addEventListener('click', function () { value = c; document.getElementById(id + '-v').textContent = c;
+         input.value = ''; close(); });
+       list.appendChild(o); });
+     input.setAttribute('aria-expanded', 'true');
+   };
+   var search = function () {
+     var q = input.value.toLowerCase();
+     var hits = choices.filter(function (c) { return c.toLowerCase().indexOf(q) >= 0; });
+     if (!remote) { draw(hits); return; }
+     if (!q) { draw([]); return; }  // a list from the server: nothing until something is typed
+     clearTimeout(timer); draw(['Loading...']); list.firstChild.removeAttribute('role');
+     timer = setTimeout(function () { draw(hits.slice(0, 5)); }, 500);
+   };
+   input.addEventListener('mousedown', function () { if (input.getAttribute('aria-expanded') === 'true') { close(); } else { search(); } });
+   input.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' && !list) { search(); } if (e.key === 'Escape') { close(); } });
+   input.addEventListener('input', search);
+   input.addEventListener('blur', function () { input.value = ''; setTimeout(close, 100); });
+   benchField(label, function () { return value; });
+ }
+ combo('lvl', 'Seniority', ['Junior', 'Mid-level', 'Senior', 'Lead', 'Principal']);
+ combo('city', 'Location (city)', ['Leeds', 'Lisbon', 'London', 'London, Ontario', 'Londonderry', 'Los Angeles'], true);
+ combo('src', 'How did you hear about this job?', ['Company website', 'Employee referral', 'Indeed', 'LinkedIn', 'Other']);
+ var b = document.createElement('button'); b.textContent = 'Submit application'; document.getElementById('form').appendChild(b);
+ benchControlled(document.getElementById('fn'), 'Full name');
+ benchControlled(document.getElementById('em'), 'Email address');
+</script>

@@ -1,0 +1,459 @@
+# Locked CV + cover letter standards
+# version 1.0 — locked 2026-12-09
+# Every rule is tagged in research-decisions.md as SOURCED (official/vendor/university) or DEFAULT
+# (no official source found; conservative choice). Change only via a new version.
+
+version: "1.0"
+locked: "2026-12-09"
+
+# ---------------------------------------------------------------------------
+# GLOBAL — applies to every market unless a market overrides it
+# ---------------------------------------------------------------------------
+global:
+  precedence: [employer_instructions, market_rule, global_rule]
+
+  render:
+    columns: 1
+    font: "Arial"
+    size_pt: { body: 11, heading: 12, name: 18 }
+    margins_mm: 19
+    text_color: "#000000"
+    align: left
+    line_spacing: 1.1
+    tables: false
+    text_boxes: false
+    icons_or_graphics: false
+    content_in_word_header_footer: false
+    date_format: "MM/YYYY – MM/YYYY"        # current role: "MM/YYYY – {present_word}"
+    section_order_rule: "experience_before_education"   # experienced candidate (NCS)
+
+  files:
+    render: [pdf, docx]
+    upload_default: pdf                     # docx only when the portal asks for it
+    pdf_text_selectable: true
+    embed_fonts: true
+    password_protected: false
+    size_target_kb: 500
+    size_hard_max_kb: 1000                  # Taleo default 1 MB; SmartRecruiters API 2 MB; Greenhouse parse cap 2.5 MB
+    cv_and_letter_separate_files: true      # Recruitee: combined files pull wrong contact data
+    file_name: "{Firstname}_{Lastname}_{DocType}_{Company}"
+
+  content:
+    company_names: "full name incl. Ltd / Inc / GmbH"      # Greenhouse
+    job_titles: "unabbreviated (Senior, not Sr.)"          # Greenhouse
+    locations: "real city names, never regions"            # Lever
+    cv_pronouns: none                                      # Job Bank, UBC, Leiden, Metropolia
+    keywords: "from the vacancy, only where backed by evidence"
+    location_line: "{current_city}, {current_country} · Relocating to {target_city}, {target_country}"
+
+  photo:
+    default: omit                           # Greenhouse/Recruitee: photos & graphics impair parsing
+
+  language:
+    document_language: vacancy_language
+    min_candidate_level: "B2"               # below B2 in the vacancy language → skip, or apply in English
+                                            # only if the ad explicitly accepts English
+    oracle_taleo: "prefer English where the ad allows (Oracle warns non-English parsing may be unsupported)"
+
+  validation:
+    - page_count
+    - paper_size
+    - single_column_no_tables_no_textboxes
+    - images_only_if_market_allows
+    - headings_match_locale
+    - personal_fields_match_policy
+    - date_format_consistent
+    - pdf_text_extraction_roundtrip
+    - reading_order
+    - accented_characters_roundtrip
+    - file_size
+    - letter_fits_one_page
+    - salutation_closing_pair_valid
+    - banned_words_for_market
+    - document_language_matches_vacancy
+    - every_claim_has_evidence_id
+
+# ---------------------------------------------------------------------------
+# EXPERIENCE WRITING STYLES
+# ---------------------------------------------------------------------------
+bullet_styles:
+  harvard:
+    pattern: "Action verb + what you did (scope) + measurable result"
+    pronouns: none
+  understated:
+    pattern: "Action verb + task + factual result; no superlatives"
+    banned_words: &hype [outstanding, exceptional, world-class, visionary, rockstar, ninja, passionate,
+                         unparalleled, best-in-class, extraordinary, game-changing, guru]
+  swiss_task:
+    pattern: "Responsibility stated plainly, figure embedded in the sentence; no marketing language"
+    banned_words: *hype
+  quebec_duties:
+    pattern: "Infinitive verb or action noun first; max 5 lines per role"
+  france_paragraph:
+    pattern: "One short paragraph per role covering responsibilities, tasks, results and skills used"
+    max_lines: 4
+
+# ---------------------------------------------------------------------------
+# MARKETS
+# ---------------------------------------------------------------------------
+markets:
+
+  uk:
+    locale: en-GB
+    cv:
+      paper: A4
+      max_pages: 2
+      personal: { photo: omit, date_of_birth: omit, nationality: omit, marital_status: omit, address: city_only }
+      references: omit
+      sections: [contact, profile, key_skills, experience, education, certifications, projects, languages]
+      headings: { profile: "Professional Profile", key_skills: "Key Skills", experience: "Work Experience",
+                  education: "Education", certifications: "Certifications", projects: "Selected Projects",
+                  languages: "Languages" }
+      bullet_style: harvard
+      bullets_per_role: { recent: "3-5", older: "2-3" }
+    letter:
+      length: "1 page, 250-400 words"
+      layout: formal_letter
+      header: [sender_contact, date, recipient_name_title_company, role_title_and_reference]
+      salutation_named: "Dear {Title} {Surname},"
+      closing_named: "Yours sincerely,"
+      salutation_unknown: "Dear Hiring Manager,"
+      closing_unknown: "Yours faithfully,"
+      rule: "always try to find a named recipient first"
+      structure: [opening, evidence, motivation, close]
+      signature: typed_name
+
+  scotland:
+    extends: uk
+    notes:
+      - "Public-sector roles (myjobscotland, jobs.gov.scot) use application forms / supporting statements → form workflow, not CV workflow."
+
+  ireland:
+    extends: uk
+    locale: en-IE
+    cv:
+      bullets_per_role: { recent: "3-6", older: "2-3" }
+    letter:
+      length: "1 page"
+      rule: "address a named person; name the position; state CV is enclosed"
+
+  canada_en:
+    locale: en-CA
+    cv:
+      paper: Letter
+      max_pages: 2
+      personal: { photo: omit, date_of_birth: omit, nationality: omit, marital_status: omit, address: city_only }
+      references: omit_entirely
+      interests: omit_unless_relevant
+      sections: [contact, summary, core_skills, experience, education, certifications, projects, languages]
+      headings: { summary: "Professional Summary", core_skills: "Core Skills", experience: "Professional Experience",
+                  education: "Education", certifications: "Certifications", projects: "Selected Projects",
+                  languages: "Languages" }
+      bullet_style: harvard
+      bullets_per_role: { recent: "4-6", older: "2-3" }
+      history_window_years: 15
+    letter:
+      length: "1 page, 250-350 words"
+      layout: formal_letter
+      header: [sender_contact, date, recipient_name_title_company, role_title_and_reference]
+      salutation_named: "Dear {Title} {Surname},"
+      salutation_unknown: "Dear Hiring Manager,"
+      closing: "Sincerely,"
+      structure: [introduction, evidence, employer_fit, close]
+      signature: typed_name
+
+  quebec:
+    locale: fr-CA
+    english_ads: canada_en            # English-language Quebec postings use canada_en
+    cv:
+      extends: canada_en
+      cv_type: mixed                  # skills summary + reverse-chronological experience
+      history_window_years: 10
+      sections: [contact, objective, skills, experience, education, certifications, languages]
+      headings: { objective: "Objectif de carrière", skills: "Compétences", experience: "Expérience professionnelle",
+                  education: "Formation", certifications: "Certifications", languages: "Langues" }
+      objective_length: "1-2 sentences"
+      bullet_style: quebec_duties
+      bullets_per_role: { max: 5 }
+      present_word: "aujourd'hui"
+    letter:
+      length: "1 page, single-spaced"
+      layout: formal_letter
+      header: [sender_contact, place_and_date, recipient_name_title_address, objet]
+      salutation_named: "Madame {Nom}, / Monsieur {Nom},"
+      salutation_unknown: "Madame, Monsieur,"
+      closing: "Veuillez agréer, Madame, Monsieur, mes salutations distinguées."
+      structure: [how_you_heard, experience_vs_requirements, thanks_and_availability]
+      footer: "Pièce jointe : curriculum vitæ"
+      signature: typed_name
+
+  netherlands:
+    locale: nl-NL
+    cv:
+      paper: A4
+      max_pages: 2
+      personal: { photo: omit, date_of_birth: omit, nationality: omit, marital_status: omit, address: city_only }
+      references: "Referenties op aanvraag"   # English docs: "References available on request"
+      sections: [contact, profile, experience, education, skills, languages]
+      headings: { profile: "Profiel", experience: "Werkervaring", education: "Opleiding",
+                  skills: "Vaardigheden", languages: "Talen" }
+      profile_length: "max 5 lines"
+      bullet_style: understated
+      bullets_per_role: { recent: "2-3", older: "1-2" }
+      languages_scale: CEFR
+      present_word: "heden"
+    letter:
+      length: "1 A4 page"
+      layout: formal_letter
+      header: [sender_contact, recipient_company_address, place_and_date, "Betreft: Sollicitatie {functie}"]
+      salutation_named: "Geachte heer {Achternaam}, / Geachte mevrouw {Achternaam},"
+      salutation_unknown: "Geachte heer/mevrouw,"
+      closing: "Met vriendelijke groet,"
+      english_closing: "Kind regards,"
+      structure: [why_this_vacancy, suitability_and_motivation, interview_close]
+      signature: typed_name
+
+  finland:
+    locale: fi-FI
+    cv:
+      paper: A4
+      max_pages: 2
+      personal: { photo: omit, date_of_birth: omit, nationality: omit, marital_status: omit, address: city_only }
+      references: "Suosittelijat pyydettäessä"   # English: "References available on request"
+      sections: [contact, profile, experience, education, skills, languages]
+      headings: { profile: "Profiili", experience: "Työkokemus", education: "Koulutus",
+                  skills: "Osaaminen", languages: "Kielitaito" }
+      bullet_style: understated
+      bullets_per_role: { recent: "3-4", older: "2" }
+      languages_scale: CEFR
+    letter:
+      length: "1 A4 page"
+      layout: formal_letter
+      header: [sender_contact, date, recipient_company, "Hakemus: {tehtävänimike}"]
+      salutation_named: "Hei {Etunimi},"
+      salutation_unknown: "Hei,"
+      closing: "Ystävällisin terveisin,"
+      english_closing: "Kind regards,"
+      structure: [why_applying, how_you_meet_criteria, why_choose_you, close]
+      no_bullet_lists: true
+      signature: typed_name
+
+  finland_sv:
+    extends: finland
+    locale: sv-FI
+    use_when: "vacancy is written in Swedish"
+    cv:
+      headings: { profile: "Profil", experience: "Arbetserfarenhet", education: "Utbildning",
+                  skills: "IT-kunskaper och kompetenser", languages: "Språkkunskaper" }
+      references: "Referenser lämnas på begäran"
+    letter:
+      salutation_unknown: "Hej,"
+      closing: "Med vänliga hälsningar,"
+
+  switzerland_de:
+    locale: de-CH
+    cv:
+      paper: A4
+      max_pages: 2
+      personal:
+        photo: on_request             # SECO: "sur demande"; turn on for email dossiers or when the ad asks
+        date_of_birth: include
+        nationality: include
+        work_permit: include          # e.g. "Requires work permit (B)"
+        marital_status: omit
+        address: city_only
+      signature_on_cv: false
+      sharp_s: forbidden              # write "ss", never "ß"
+      references: "Referenzen auf Anfrage"
+      sections: [contact_personal, profile, experience, education, skills, languages]
+      headings: { profile: "Kurzprofil", experience: "Berufserfahrung", education: "Aus- und Weiterbildung",
+                  skills: "Kompetenzen", languages: "Sprachkenntnisse" }
+      bullet_style: swiss_task
+      bullets_per_role: { recent: "2-4", older: "2" }
+      gap_free_history: true
+      languages_scale: CEFR
+      present_word: "heute"
+      dossier_attachments: [diplomas, work_certificates]   # one combined PDF, separate from CV
+    letter:
+      length: "1 A4 page"
+      layout: formal_letter
+      header: [sender_contact, recipient_address, place_and_date, "Bewerbung als {Funktion}"]
+      salutation_named: "Sehr geehrte Frau {Nachname} / Sehr geehrter Herr {Nachname}"
+      salutation_unknown: "Sehr geehrte Damen und Herren"
+      closing: "Freundliche Grüsse"
+      structure: [introduction, qualifications, added_value, close]
+      signature: typed_name
+
+  switzerland_fr:
+    extends: switzerland_de
+    locale: fr-CH
+    cv:
+      references: "Références sur demande"
+      headings: { profile: "Profil", experience: "Expérience professionnelle", education: "Formation",
+                  skills: "Compétences", languages: "Langues" }
+      present_word: "aujourd'hui"
+    letter:
+      header: [sender_contact, recipient_address, place_and_date, "Candidature au poste de {poste}"]
+      salutation_named: "Madame {Nom}, / Monsieur {Nom},"
+      salutation_unknown: "Madame, Monsieur,"
+      closing: "Veuillez agréer, Madame, Monsieur, mes salutations distinguées."
+
+  switzerland_it:
+    extends: switzerland_de
+    locale: it-CH
+    cv:
+      references: "Referenze su richiesta"
+      headings: { profile: "Profilo professionale", experience: "Esperienza professionale",
+                  education: "Istruzione e formazione", skills: "Competenze", languages: "Competenze linguistiche" }
+      present_word: "oggi"
+    letter:
+      header: [sender_contact, recipient_address, place_and_date, "Candidatura per la posizione di {ruolo}"]
+      salutation_named: "Gentile Signora {Cognome}, / Egregio Signor {Cognome},"
+      salutation_unknown: "Gentili Signore e Signori,"
+      closing: "Distinti saluti"
+
+  italy:
+    locale: it-IT
+    cv:
+      paper: A4
+      max_pages: 2
+      personal: { photo: omit, date_of_birth: omit, nationality: omit, marital_status: omit, address: city_only }
+      references: omit
+      sections: [contact, profile, experience, education, skills, languages, privacy_clause]
+      headings: { profile: "Profilo professionale", experience: "Esperienza professionale",
+                  education: "Istruzione e formazione", skills: "Competenze", languages: "Competenze linguistiche" }
+      bullet_style: understated
+      bullets_per_role: { recent: "3-4", older: "2" }
+      languages_scale: CEFR
+      present_word: "oggi"
+      privacy_clause:
+        enabled: true                 # not legally required (Art. 111-bis), but conventional; EURES Italy expects it
+        text: "Autorizzo il trattamento dei dati personali contenuti nel mio CV per finalità di reclutamento e selezione, ai sensi del Regolamento UE 2016/679 (GDPR) e del D.Lgs. 196/2003 e s.m.i."
+        followed_by: [place_and_date, typed_name]
+        font_pt: 9
+    letter:
+      length: "1 page, short"
+      layout: formal_letter
+      header: [date, sender_contact, "Spettabile {Azienda}", company_address, "c.a. {Nome Selezionatore}",
+               "Oggetto: Candidatura per la posizione di {ruolo}"]
+      salutation_named: "Gentile Dott./Dott.ssa {Cognome},"
+      salutation_unknown: "Spettabile Ufficio Risorse Umane,"
+      closing: "Distinti saluti"
+      structure: [position_and_motivation, experience_and_fit, contribution_and_close]
+      formal_address: "Lei (capitalised)"
+      signature: typed_name
+
+  france:
+    locale: fr-FR
+    cv:
+      paper: A4
+      max_pages: 2                    # 1 preferred when it fits
+      personal: { photo: omit, date_of_birth: omit, nationality: omit, marital_status: omit, address: city_only }
+      references: omit
+      headline: "target job title"    # replaces "Curriculum Vitae" at the top
+      sections: [contact, headline, accroche, experience, education, skills, languages, interests]
+      headings: { accroche: "Profil", experience: "Expérience professionnelle", education: "Formation",
+                  skills: "Compétences", languages: "Langues", interests: "Centres d'intérêt" }
+      accroche_length: "2-3 lines"
+      bullet_style: france_paragraph
+      languages_scale: CEFR
+      present_word: "aujourd'hui"
+      interests: "optional, specific only"
+    letter:
+      length: "1 page"
+      font: "Arial 12"
+      layout: formal_letter
+      header: [sender_contact_left, recipient_right, place_and_date, "Objet : Candidature au poste de {poste}"]
+      salutation_named: "Madame {Nom}, / Monsieur {Nom},"
+      salutation_unknown: "Madame, Monsieur,"
+      closing: "Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées."
+      structure: [vous, moi, nous, close]
+      handwritten: "only if the ad asks → route to manual"
+      signature: typed_name
+
+  germany:
+    locale: de-DE
+    cv:
+      paper: A4
+      max_pages: 2
+      personal: { photo: omit, date_of_birth: omit, nationality: omit, marital_status: omit, address: city_only }
+      references: omit
+      sections: [contact, profile, experience, education, skills, languages]
+      headings: { profile: "Profil", experience: "Berufserfahrung", education: "Ausbildung",
+                  skills: "Kenntnisse", languages: "Sprachen" }
+      bullet_style: understated
+      bullets_per_role: { recent: "3-4", older: "2" }
+      languages_scale: CEFR
+    letter:
+      length: "1 A4 page"
+      layout: formal_letter
+      header: [sender_contact, recipient_company_address, place_and_date, "Bewerbung als {Stelle}"]
+      salutation_named: "Sehr geehrte Frau {Nachname}, / Sehr geehrter Herr {Nachname},"
+      salutation_unknown: "Sehr geehrte Damen und Herren,"
+      closing: "Mit freundlichen Grüßen"
+      english_closing: "Kind regards,"
+      structure: [why_this_vacancy, suitability_and_motivation, availability_and_salary, interview_close]
+      signature: typed_name
+
+  sweden:
+    extends: germany
+    locale: sv-SE
+    cv: { headings: { profile: "Profil", experience: "Arbetslivserfarenhet", education: "Utbildning",
+                      skills: "Kompetenser", languages: "Språk" } }
+    letter:
+      header: [sender_contact, date, recipient_company, "Ansökan: {tjänst}"]
+      salutation_named: "Hej {Förnamn},"
+      salutation_unknown: "Hej,"
+      closing: "Med vänliga hälsningar,"
+      structure: [why_applying, how_you_meet_criteria, why_choose_you, close]
+
+  norway:
+    extends: sweden
+    locale: nb-NO
+    cv: { headings: { profile: "Profil", experience: "Arbeidserfaring", education: "Utdanning",
+                      skills: "Kompetanse", languages: "Språk" } }
+    letter:
+      header: [sender_contact, date, recipient_company, "Søknad: {stilling}"]
+      closing: "Med vennlig hilsen,"
+
+  denmark:
+    extends: sweden
+    locale: da-DK
+    cv: { headings: { profile: "Profil", experience: "Erhvervserfaring", education: "Uddannelse",
+                      skills: "Kompetencer", languages: "Sprog" } }
+    letter:
+      header: [sender_contact, date, recipient_company, "Ansøgning: {stilling}"]
+      closing: "Med venlig hilsen,"
+
+  luxembourg:
+    extends: germany
+    locale: fr-LU
+    cv: { headings: { profile: "Profil", experience: "Expérience professionnelle", education: "Formation",
+                      skills: "Compétences", languages: "Langues" } }
+    letter:
+      header: [sender_contact, recipient_company_address, place_and_date, "Objet : Candidature au poste de {poste}"]
+      salutation_named: "Madame, Monsieur,"
+      salutation_unknown: "Madame, Monsieur,"
+      closing: "Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées."
+
+  portugal:
+    extends: germany
+    locale: pt-PT
+    cv: { headings: { profile: "Perfil", experience: "Experiência profissional", education: "Formação",
+                      skills: "Competências", languages: "Línguas" } }
+    letter:
+      header: [sender_contact, recipient_company_address, place_and_date, "Assunto: Candidatura a {função}"]
+      salutation_named: "Exmo(a). Sr(a). {Apelido},"
+      salutation_unknown: "Exmos. Senhores,"
+      closing: "Com os melhores cumprimentos,"
+
+  gulf:
+    extends: uk
+    locale: en-AE
+    cv:
+      personal: { photo: omit, date_of_birth: omit, nationality: include, marital_status: omit, address: city_only }
+      note: "Gulf employers expect nationality, current location, notice period and visa status near the top; a photo is common but left out by default."
+    letter:
+      salutation_unknown: "Dear Hiring Manager,"
+      closing_named: "Kind regards,"
+      closing_unknown: "Kind regards,"

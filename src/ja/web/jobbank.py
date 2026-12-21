@@ -1,0 +1,216 @@
+"""Canada's Job Bank (jobbank.gc.ca): jobs whose employer has asked to hire a foreign worker.
+
+Job Bank is the Government of Canada's job board. A posting marked "LMIA requested" or
+"LMIA approved" is one for which the employer has applied for a Labour Market Impact
+Assessment: the permission to hire someone from abroad for that job. Those postings cover every
+kind of work (farm, food, trades, care, retail, office), which is the point for a candidate
+whose aim is to relocate. Employers on an immigration programme list (Atlantic Immigration
+Program, NB pilots) are recognised through the same official lists as everywhere else.
+
+Job Bank's robots.txt asks for five seconds between requests; every read here waits that long.
+Applying is read later, per posting, at send time (`how_to_apply`): most postings take an email
+with a CV and cover letter; "Direct Apply" needs the candidate's own Job Bank sign-in.
+"""
+
+import html
+import re
+import time
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+from . import sources
+
+BASE = "https://www.jobbank.gc.ca"
+AGENT = "Mozilla/5.0 (Visaly personal job search)"
+DELAY = 5.0  # seconds, from Job Bank's robots.txt
+LMIA_FILTER = "32"  # Job Bank's search filter for postings with an LMIA requested or approved
+# Atlantic provinces first: they run the Atlantic Immigration Program.
+PROVINCES = ("NB", "NS", "NL", "PE", "ON", "BC", "AB", "MB", "SK", "QC")
+PROVINCE_NAMES = {"NB": "New Brunswick", "NS": "Nova Scotia", "NL": "Newfoundland and Labrador",
+                  "PE": "Prince Edward Island", "ON": "Ontario", "BC": "British Columbia",
+                  "AB": "Alberta", "MB": "Manitoba", "SK": "Saskatchewan", "QC": "Quebec"}
+SECTIONS = ("description", "responsibilities", "qualification", "experienceRequirements",
+            "educationRequirements", "skills", "specialCommitments", "jobBenefits")
+_last = [0.0]
+
+
+def _get(url, data=None, headers=None):
+    wait = DELAY - (time.time() - _last[0])
+    if wait > 0:
+        time.sleep(wait)
+    request = Request(url, data=data, headers={"User-Agent": AGENT, **(headers or {})})
+    try:
+        with urlopen(request, timeout=60) as response:  # noqa: S310 - fixed https host
+            return response.read(sources.MAX_BYTES).decode("utf-8", "replace")
+    finally:
+        _last[0] = time.time()
+
+
+def _text(fragment):
+    fragment = re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", fragment)
+    fragment = re.sub(r"(?i)<(br|/p|/li|/h\d|/div)\b[^>]*>", "\n", fragment)
+    return re.sub(r"[ \t]+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def search(province, page=1):
+    """One page (25) of LMIA postings in a province, newest first: [{id, title, company, ...}]."""
+    query = urlencode({"fprov": province, "fsrc": LMIA_FILTER, "sort": "D", "page": page})
+    body = _get(f"{BASE}/jobsearch/jobsearch?{query}")
+    out = []
+    for article in re.findall(r"(?s)<article[^>]*>(.*?)</article>", body):
+        found = re.search(r"(jobposting(?:tfw)?)/(\d+)", article)
+        title = re.search(r'class="noctitle"[^>]*>\s*([^<]+)', article)
+        company = re.search(r'class="business"[^>]*>\s*([^<]+)', article)
+        if not (found and title and company):
+            continue
+        location = re.search(r'(?s)class="location".*?</span>\s*([^<]+)', article)
+        lmia = re.search(r"LMIA (requested|approved)", article, re.I)
+        method = re.search(r'class="appmethod"[^>]*>\s*([^<]+)', article)
+        out.append({"id": found.group(2), "path": found.group(1),
+                    "method": method.group(1).strip() if method else "", "title": html.unescape(title.group(1)).strip(),
+                    "company": html.unescape(company.group(1)).strip(),
+                    "location": html.unescape(location.group(1)).strip() if location else "",
+                    "lmia": lmia.group(1).lower() if lmia else "requested"})
+    return out
+
+
+def posting(job_id, path="jobpostingtfw"):
+    """The posting's own text: what the job is and who may apply."""
+    body = _get(f"{BASE}/jobsearch/{path}/{job_id}")
+    parts = []
+    for name in SECTIONS:
+        for match in re.finditer(rf'(?s)property="{name}"[^>]*>(.*?)</(?:div|ul|span|p)>', body):
+            text = _text(match.group(1))
+            if text and text not in parts:
+                parts.append(text)
+    page = _text(body)
+    region = re.search(r'property="addressRegion"[^>]*>\s*([^<]+)', body)
+    city = re.search(r'property="addressLocality"[^>]*>\s*([^<]+)', body)
+    who = re.search(r"Who can apply for this job\?(.{0,400}?)(Show how to apply|Advertised until)",
+                    page, re.S)
+    until = re.search(r"Advertised until\s+(\d{4}-\d{2}-\d{2})", page)
+    salary = re.search(r"(\$[\d,.]+(?: to \$[\d,.]+)? (?:hourly|annually|weekly|monthly)[^.\n]{0,40})",
+                       page)
+    return {
+        "description": "\n\n".join(parts) or page[:6000],
+        "who": " ".join(who.group(1).split()) if who else "",
+        "abroad": bool(who and "without a valid Canadian work permit" in who.group(1)),
+        "city": city.group(1).strip() if city else "",
+        "region": region.group(1).strip() if region else "",
+        "until": until.group(1) if until else None,
+        "salary": salary.group(1).strip() if salary else "",
+    }
+
+
+def how_to_apply(job_id, path="jobpostingtfw"):
+    """What Job Bank shows behind "Show how to apply": email address, website, Direct Apply,
+    and what the employer asks applicants to include."""
+    url = f"{BASE}/jobsearch/{path}/{job_id}"
+    _get(url)  # Job Bank answers the request below only within a visit to the posting
+    fields = {
+        "seekeractivity:jobid": job_id, "seekeractivity_SUBMIT": "1",
+        "jakarta.faces.ViewState": "stateless", "jakarta.faces.source": "seekeractivity",
+        "jakarta.faces.partial.event": "click", "jakarta.faces.partial.execute": "jobid",
+        "jakarta.faces.partial.render": "applynow markappliedgroup",
+        "jakarta.faces.behavior.event": "action", "action": "applynowbutton",
+        "jakarta.faces.partial.ajax": "true",
+    }
+    body = _get(url, urlencode(fields).encode(),
+                {"Faces-Request": "partial/ajax", "X-Requested-With": "XMLHttpRequest",
+                 "Content-Type": "application/x-www-form-urlencoded"})
+    text = " ".join(_text(body).split())
+    email = re.search(r"By email\s+([\w.+-]+@[\w-]+(?:\.[\w-]+)+)", text)
+    website = re.search(r'href="(https?://(?!www\.jobbank)[^"]+)"[^>]*>[^<]*</a>', body)
+    include = re.search(r"What you must include in your application:(.*?)(?:What might be required|"
+                        r"Advertised until|$)", text)
+    questions = re.search(r"screening questions:(.*?)(?:What might be required|Advertised until|$)",
+                          text)
+    return {
+        "email": email.group(1) if email else None,
+        "website": website.group(1) if website and "By website" in text else None,
+        "direct_apply": "Direct Apply" in text,
+        "include": " ".join(include.group(1).split())[:600] if include else "",
+        "questions": [q.strip() + "?" for q in (questions.group(1) if questions else "").split("?")
+                      if q.strip()][:12],
+    }
+
+
+def vacancy(row, detail):
+    """A Job Bank posting as an engine vacancy, with its LMIA as the visa route."""
+    region = detail["region"] or ""
+    location = ", ".join(filter(None, [detail["city"] or row["location"].split("(")[0].strip(),
+                                       region, "Canada"]))
+    record = sources.vacancy(
+        "jobbank", f"jobbank:{region or 'CA'}", row["id"], row["title"], row["company"],
+        location, detail["description"], f"{BASE}/jobsearch/{row.get('path', 'jobpostingtfw')}/{row['id']}",
+        False, posted=row.get("date"), closes=detail.get("until"))
+    if not record:
+        return None
+    if not record.get("structured_location"):
+        record["structured_location"] = {"country": "ca", "region": region.lower() or None,
+                                         "city": detail["city"] or None}
+    current = record["sponsorship"]
+    if current.get("category") == "D":
+        return record
+    evidence = (f"Job Bank: LMIA {row['lmia']}. The employer has applied to hire a foreign "
+                "worker for this job.")
+    if detail["abroad"]:
+        evidence += " It accepts applicants without a Canadian work permit."
+    programme = current.get("programme")
+    record["sponsorship"] = {
+        "category": "A", "tier": 1 if programme else 3, "kind": "jobbank_lmia",
+        "evidence": evidence, **({"programme": programme} if programme else {}),
+    }
+    record["jobbank"] = {"id": row["id"], "path": row.get("path", "jobpostingtfw"),
+                         "method": row.get("method", ""), "lmia": row["lmia"], "abroad": detail["abroad"], "until": detail["until"],
+                         "salary": detail["salary"], "who": detail["who"]}
+    return record
+
+
+def _page(province, page, progress, wait=None):
+    """One results page, tried twice: a dropped connection (WinError 10054, seen on a Windows
+    PC) ended the whole search and lost every posting read before it. None when both failed."""
+    for attempt in (1, 2):
+        try:
+            return search(province, page)
+        except (OSError, ValueError) as error:
+            if attempt == 2:
+                progress(f"Job Bank: skipped {PROVINCE_NAMES.get(province, province)} ({str(error)[:60]})")
+                return None
+            (wait or time.sleep)(30)
+    return None
+
+
+def collect(provinces=PROVINCES, pages=2, progress=lambda message: None, known=frozenset(),
+            abroad_only=True, seen=None, keep=None):
+    """LMIA postings across provinces. Postings already stored (`known` ids) are not re-read.
+    `abroad_only` keeps those that accept applicants without a Canadian work permit: many LMIA
+    postings are the local advertising the LMIA requires and turn away applicants abroad."""
+    out = []
+    for province in provinces:
+        for page in range(1, pages + 1):
+            progress(f"Job Bank: {PROVINCE_NAMES.get(province, province)}, page {page}...")
+            rows = _page(province, page, progress)
+            if rows is None:  # the site dropped the connection twice: the next province
+                break
+            for row in rows:
+                if row["id"] in known or (seen is not None and row["id"] in seen):
+                    continue
+                progress(f"Job Bank: reading {row['title']} at {row['company']}...")
+                try:
+                    detail = posting(row["id"], row["path"])
+                except (OSError, ValueError) as error:
+                    progress(f"Job Bank: skipped {row['id']} ({str(error)[:60]})")
+                    continue
+                if seen is not None:
+                    seen.add(row["id"])
+                if abroad_only and not detail["abroad"]:
+                    continue
+                record = vacancy(row, detail)
+                if record:
+                    out.append(record)
+                    if keep:  # saved at once: `seen` already counts it as read
+                        keep(record)
+            if len(rows) < 25:
+                break
+    return out

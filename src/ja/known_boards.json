@@ -1,0 +1,104 @@
+[
+ {
+  "adapter": "greenhouse",
+  "board": "mobsquad",
+  "company": "10380008 Canada Inc. o/a MobSquad",
+  "country": "CA"
+ },
+ {
+  "adapter": "smartrecruiters",
+  "board": "dominos",
+  "company": "3267865 Nova Scotia Limited o/a Domino's",
+  "country": "CA"
+ },
+ {
+  "adapter": "workday",
+  "board": "accenture/wd103/AvanadeCareers",
+  "company": "Accenture Inc.",
+  "country": "CA"
+ },
+ {
+  "adapter": "smartrecruiters",
+  "board": "ayming",
+  "company": "Ayming Canada",
+  "country": "CA"
+ },
+ {
+  "adapter": "smartrecruiters",
+  "board": "cobsbread",
+  "company": "Cripps Family Investments LTD o/a COBS Bread Bedford Place Mall and Tacoma Plaza",
+  "country": "CA"
+ },
+ {
+  "adapter": "greenhouse",
+  "board": "databricks",
+  "company": "Databricks Canada ULC",
+  "country": "CA"
+ },
+ {
+  "adapter": "greenhouse",
+  "board": "dialpad",
+  "company": "Dialpad Canada",
+  "country": "CA"
+ },
+ {
+  "adapter": "ashby",
+  "board": "float",
+  "company": "Float Financial Solutions Inc",
+  "country": "CA"
+ },
+ {
+  "adapter": "lever",
+  "board": "fullscript",
+  "company": "Fullscript",
+  "country": "CA"
+ },
+ {
+  "adapter": "workday",
+  "board": "lumentum/wd5/LITE",
+  "company": "Lumentum",
+  "country": "CA"
+ },
+ {
+  "adapter": "greenhouse",
+  "board": "nasdaq",
+  "company": "Nasdaq Canada Inc.",
+  "country": "CA"
+ },
+ {
+  "adapter": "workday",
+  "board": "salesforce/wd12/Mulesoft_Careersite",
+  "company": "Salesforce.com Canada Corp.",
+  "country": "CA"
+ },
+ {
+  "adapter": "smartrecruiters",
+  "board": "sodexo",
+  "company": "Servomation Inc. o/a Sodexo Live!",
+  "country": "CA"
+ },
+ {
+  "adapter": "smartrecruiters",
+  "board": "tristar",
+  "company": "Tri-Star Industries Limited",
+  "country": "CA"
+ },
+ {
+  "adapter": "workday",
+  "board": "analogdevices/wd1/External",
+  "company": "Analog Devices International Unlimited Company",
+  "country": "IE"
+ },
+ {
+  "adapter": "recruitee",
+  "board": "12build",
+  "company": "12Build Sales B.V.",
+  "country": "NL"
+ },
+ {
+  "adapter": "teamtailor",
+  "board": "abacusmedicine",
+  "company": "Abacus Medicine B.V.",
+  "country": "NL"
+ }
+]

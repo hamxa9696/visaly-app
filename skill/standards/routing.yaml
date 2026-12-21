@@ -1,0 +1,39 @@
+# Model routing for unattended runs (docs/V2-AUTONOMY.md §3).
+# Change model names here; code reads tiers only.
+version: 1
+billing: plan          # plan = use the claude/codex login (Pro/Max/ChatGPT plan); api = keep API keys
+tiers: [small, standard, top]          # escalation order
+tasks:                                 # default tier per task type
+  extract_job: small
+  write_letter: standard
+  compile_profile: top
+  compile_kb: top
+  compile_bridges: top
+  career_strategy: top             # once after the knowledge base changes
+  style_review: top
+  document_review: top             # the best model reviews recent CVs and letters, weekly
+  extract_details: standard         # personal details read from the CV during set-up
+  salary_estimate: standard         # market salary for the target roles and countries
+  common_answers: standard          # common form questions answered from the documents
+  answer_question: small            # short screening answers
+  answer_question_long: standard    # includes an open-ended textarea
+  classify_reply: small             # only employer emails the rules can't settle
+  guide_browser: small              # which button to press, when no known name is on the page
+  choose_option: small              # which of a list's choices says the same as an answer
+  operate_control: standard         # steps that set a form box the reader cannot read
+prompt_files:                      # task types that share a prompt
+  answer_question_long: answer_question
+hosts:
+  claude:
+    small:    {model: haiku}
+    standard: {model: sonnet}
+    top:      {model: opus}
+  codex:
+    small:    {effort: low, model: gpt-6-luna}  # short form answers: the light model
+    standard: {effort: medium}
+    top:      {effort: high}
+limits:
+  timeout_seconds: 300
+  parallel_writes: 4                # a batch's employers written in calls side by side, at most this many at once
+  write_timeout_seconds: 120        # one job answers in about 35 s (+45 s per extra job); a call the service leaves unanswered is cut and retried
+  limit_markers: ["usage limit", "rate limit", "limit reached", "quota", "too many requests"]

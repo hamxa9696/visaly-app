@@ -1,0 +1,27 @@
+# Cover letter for English-language markets (UK, Ireland, Canada). The model fills one slot at a time.
+close: "I would welcome a conversation about how I could contribute to the team. Thank you for your time."
+banned: [passionate, dynamic, synergy, synergies, leverage, rockstar, ninja, "I am writing to", "to whom it may concern", "dream job", "go-getter", "think outside the box", "hit the ground running", "perfect fit", "wealth of experience", "proven track record", spearheaded, "results-driven", "detail-oriented", "team player", delve, tapestry, "fast-paced environment", "excited to apply", "thrilled", leveraging, leveraged, seasoned, "cutting-edge", seamless, seamlessly, "perfectly", "aligns perfectly", "significantly", "key role", "value-adding", "I am confident", "unique blend"]
+slots:
+  - id: opening
+    words: [35, 65]
+    purpose: "Say which role at which company, name what the role needs (use the job phrases), and state in one sentence what the candidate brings."
+    pattern: "[Role] at [Company] needs [need from job phrases]. I bring [value], built through my work as [current title]."
+    example: "The Sales Development Representative role at Northwind needs someone who can turn inbound interest and outbound campaigns into qualified meetings. I bring structured qualification and steady follow-up, built through my work as an account executive for software buyers."
+  - id: evidence
+    link: true
+    words: [45, 85]
+    purpose: "Tell the main story in the candidate's past work: situation, what the candidate did, the result with its figure. Do not name the company being applied to; code adds the link sentence."
+    pattern: "[Situation]. I [action]. [Result with figure]."
+    example: "Buyers arrived with vague ideas and long decision chains. I ran each deal from the first call and discovery through pricing and negotiation to the handoff to engineers, and kept every next step written down. That work closed more than $1M in contracts."
+  - id: second
+    link: true
+    words: [30, 70]
+    purpose: "Tell a second, different story from the candidate's past work. Do not name the company being applied to; code adds the link sentence."
+    pattern: "[Situation]. I [action], and [result]."
+    example: "Customer records were spread across inboxes and spreadsheets. I set up a shared tracker so every follow-up had an owner and a date, and deals stopped slipping between conversations."
+  - id: fit
+    code_only: true  # company fact + the candidate's confirmed motivation line; nothing for a model to add
+    words: [30, 60]
+    purpose: "Why this company: use the company fact, then the motivation line. Do not thank, do not close the letter, do not mention visas."
+    pattern: "[Company fact in own words]. [Motivation line]."
+    example: "Northwind's tools already run inside thousands of engineering teams, so the conversations start from real usage. Selling technology that people already rely on is the commercial work I want to grow in."

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "note": "Built-in portal recipes. Labels are tried in order before the generic patterns. Learned recipes per host live in the candidate folder and are tried first.",
+  "portals": {
+    "workday": {
+      "host_suffixes": ["myworkdayjobs.com", "myworkdaysite.com"],
+      "post_suffixes": ["myworkdayjobs.com", "myworkdaysite.com", "workday.com"],
+      "start": ["Apply Manually", "Apply"],
+      "avoid": ["Autofill with Resume", "Use My Last Application", "Apply with LinkedIn"],
+      "next": ["Save and Continue", "Next", "Continue"],
+      "submit": ["Submit"],
+      "account": "session"
+    },
+    "smartrecruiters": {
+      "host_suffixes": ["smartrecruiters.com"],
+      "post_suffixes": ["smartrecruiters.com"],
+      "start": ["I'm interested", "Apply now", "Apply"],
+      "next": ["Next", "Continue"],
+      "submit": ["Submit", "Send"],
+      "account": "none"
+    },
+    "personio": {
+      "host_suffixes": ["jobs.personio.de", "jobs.personio.com"],
+      "post_suffixes": ["personio.de", "personio.com"],
+      "start": ["Apply for this position", "Apply now", "Jetzt bewerben"],
+      "next": ["Next", "Weiter"],
+      "submit": ["Send application", "Submit application", "Bewerbung absenden"],
+      "account": "none"
+    },
+    "teamtailor": {
+      "host_suffixes": ["teamtailor.com"],
+      "post_suffixes": ["teamtailor.com"],
+      "start": ["Apply for this job", "Apply"],
+      "next": ["Next", "Continue"],
+      "submit": ["Send application", "Submit application", "Submit"],
+      "account": "none"
+    },
+    "recruitee": {
+      "host_suffixes": ["recruitee.com"],
+      "post_suffixes": ["recruitee.com"],
+      "start": ["Apply for this job", "Apply"],
+      "next": ["Next", "Continue"],
+      "submit": ["Send", "Submit application", "Submit"],
+      "account": "none"
+    },
+    "workable": {
+      "host_suffixes": ["apply.workable.com", "jobs.workable.com"],
+      "post_suffixes": ["workable.com", "workable-application-form.s3.us-east-1.amazonaws.com"],
+      "robot_check": true,
+      "start": ["Apply now", "Apply for this job", "Apply"],
+      "next": ["Next", "Continue"],
+      "submit": ["Submit application", "Submit"],
+      "account": "none"
+    },
+    "bamboohr": {
+      "host_suffixes": ["bamboohr.com"],
+      "post_suffixes": ["bamboohr.com"],
+      "start": ["Apply for This Job", "Apply"],
+      "next": ["Next"],
+      "submit": ["Submit Application", "Submit"],
+      "account": "none"
+    },
+    "generic": {
+      "host_suffixes": [],
+      "post_suffixes": [],
+      "start": ["Apply manually", "Apply now", "Apply for this job", "Apply", "Start application",
+                "Postuler", "Je postule", "Postuler maintenant", "Jetzt bewerben", "Bewerben",
+                "Solliciteer", "Solliciteer nu", "Solliciteren", "Candidati", "Candidati ora",
+                "Inscríbete", "Aplicar", "Candidatar-me"],
+      "next": ["Save and continue", "Next", "Continue", "Proceed", "Weiter", "Volgende", "Suivant"],
+      "submit": ["Submit application", "Send application", "Submit", "Apply", "Send",
+                 "Bewerbung absenden", "Absenden", "Verzenden", "Envoyer ma candidature", "Envoyer"],
+      "account": "none"
+    }
+  }
+}

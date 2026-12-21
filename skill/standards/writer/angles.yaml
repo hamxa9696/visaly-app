@@ -1,0 +1,45 @@
+# Job-type angles for the cloud writer (src/ja/writer/cloud.py).
+# The job title picks the angle when it names one; otherwise the ad's words decide. The writer is told
+# which experience leads. The angle changes order and emphasis only, never the facts.
+version: 1
+angles:
+  ai_implementation:
+    label: AI implementation
+    all_projects: true
+    words: [ai, llm, llms, "machine learning", genai, "generative ai", "applied ai", agents,
+            automation, implementation, integration, integrations, deploy, deployment, api, apis,
+            "solutions engineer", "solutions architect", "forward deployed", technical, prototype,
+            "proof of concept", rag, models]
+    lead: >-
+      Lead with the AI or technical systems the candidate has designed or built, if their facts
+      show any (name the most relevant and what each does), then the delivery and client work
+      that shows they can take them into real organisations. CV: technical skills near the top.
+  project_delivery:
+    label: Project and delivery management
+    words: ["project manager", "project management", "program manager", "programme manager",
+            delivery, "delivery manager", pmo, scope, timeline, timelines, milestones, budget,
+            risk, agile, scrum, stakeholders, "stakeholder management", implementation,
+            "cross-functional", planning, coordination, governance]
+    lead: >-
+      Lead with delivery: what was delivered or coordinated and how much at once, scope,
+      timelines, stakeholder and cross-functional coordination, and problems put right; mention
+      a project management certificate only if the candidate's facts show one. Other strengths
+      support it, not lead.
+  sales:
+    label: Sales and new business
+    words: ["account executive", sales, "new business", quota, quotas, pipeline, prospecting,
+            closing, close, deals, revenue, "sales cycle", "business development", outbound,
+            negotiation, "go-to-market", gtm, territory, bookings, arr]
+    lead: >-
+      Lead with commercial results the candidate's facts show: contract value closed, expansion
+      revenue, deal sizes and cycles, the full sales cycle, and opening a new market. Product or
+      technical knowledge, where they have it, shows they understand what they would sell.
+  customer_success:
+    label: Customer success and account management
+    words: ["customer success", adoption, retention, onboarding, renewal, renewals, churn,
+            enablement, "account management", "account manager", expansion, nps, "customer
+            outcomes", "trusted advisor", training, workshops, "change management"]
+    lead: >-
+      Lead with keeping and growing clients: client retention and renewals, winning back an
+      unhappy client, account expansion, onboarding and training users, and any teaching or
+      programme background the facts show. Commercial figures support it.

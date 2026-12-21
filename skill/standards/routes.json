@@ -1,0 +1,108 @@
+{
+  "checked": "2026-12-15",
+  "note": "Legal salary floors for the main employer-sponsored route per country (docs/PATHWAYS.md). A job below the floor keeps its tier but is flagged and ranked lower; nothing is deleted. Re-check every January.",
+  "hours_per_year": 1950,
+  "countries": {
+    "GB": {
+      "route": "Skilled Worker",
+      "floor": {"amount": 41700, "currency": "GBP", "per": "year"},
+      "title_flags": {
+        "pattern": "\\b(co-?ordinator|project support|administrator|assistant)\\b",
+        "flag": "UK_ROLE_LEVEL",
+        "why": "Coordinator, project support and assistant roles (SOC 3543 and similar) are no longer eligible for new Skilled Worker visas; PM (2440) and BD manager (3556) roles are."
+      }
+    },
+    "IE": {
+      "route": "General Employment Permit",
+      "floor": {"amount": 36605, "currency": "EUR", "per": "year"},
+      "title_flags": {
+        "pattern": "\\b(sales administrator|telesales|telephone sales|customer service|sales supervisor)\\b",
+        "flag": "IE_INELIGIBLE_ROLE",
+        "why": "On Ireland's Ineligible Occupations List for employment permits."
+      }
+    },
+    "NL": {
+      "route": "Highly skilled migrant (kennismigrant)",
+      "floor": {"amount": 4357, "currency": "EUR", "per": "month"},
+      "why_floor": "Lowest band (under 30); €5,942/month applies from age 30."
+    },
+    "FI": {
+      "route": "Specialist permit / EU Blue Card",
+      "floor": {"amount": 3937, "currency": "EUR", "per": "month"}
+    },
+    "FR": {
+      "route": "Talent – EU Blue Card",
+      "floor": {"amount": 59373, "currency": "EUR", "per": "year"}
+    },
+    "CH": {
+      "route": "Non-EU B/L permit (quota)",
+      "floor": null,
+      "always_flag": {
+        "flag": "CH_LONG_SHOT",
+        "why": "Employer must prove no Swiss or EU/EFTA candidate; generic PM and sales roles are rarely approved."
+      }
+    },
+    "IT": {
+      "route": "EU Blue Card",
+      "floor": null,
+      "why_floor": "About €36,300/year, not confirmed from an official source; not enforced."
+    },
+    "CA": {
+      "route": "AIP / provincial nominee / LMIA",
+      "floor": null,
+      "why_floor": "AIP has no wage rule; LMIA streams depend on the provincial median wage."
+    },
+    "DE": {
+      "route": "EU Blue Card",
+      "floor": {"amount": 50700, "currency": "EUR", "per": "year"},
+      "why_floor": "2026 standard threshold; EUR 45,934.20 for shortage occupations and graduates of the last three years."
+    },
+    "SE": {
+      "route": "Work permit",
+      "floor": {"amount": 34470, "currency": "SEK", "per": "month"},
+      "why_floor": "90% of the median salary (SEK 38,300) for new applications from 1 June 2026."
+    },
+    "NO": {
+      "route": "Skilled worker permit",
+      "why_floor": "Pay must be at Norwegian level; UDI raised its minimums from 1 May 2026 (amounts not yet checked), so no floor is applied."
+    },
+    "DK": {
+      "route": "Pay Limit Scheme",
+      "floor": {"amount": 552000, "currency": "DKK", "per": "year"},
+      "why_floor": "2026 minimum; DKK 446,000 under the Supplementary Pay Limit Scheme."
+    },
+    "LU": {
+      "route": "EU Blue Card",
+      "floor": {"amount": 65652, "currency": "EUR", "per": "year"},
+      "why_floor": "For applications from 3 March 2026."
+    },
+    "PT": {
+      "route": "Highly qualified activity visa / EU Blue Card",
+      "why_floor": "About 1.5 times the national average salary; the 2026 amount differs between sources, so no floor is applied."
+    },
+    "AE": {
+      "route": "Employment visa sponsored by the employer",
+      "why_floor": "Employers arrange the work visa of every foreign hire; no national salary floor applies."
+    },
+    "SA": {
+      "route": "Employment visa sponsored by the employer",
+      "why_floor": "Employers arrange the work visa of every foreign hire; no national salary floor applies."
+    },
+    "QA": {
+      "route": "Employment visa sponsored by the employer",
+      "why_floor": "Employers arrange the work visa of every foreign hire; no national salary floor applies."
+    },
+    "KW": {
+      "route": "Employment visa sponsored by the employer",
+      "why_floor": "Employers arrange the work visa of every foreign hire; no national salary floor applies."
+    },
+    "OM": {
+      "route": "Employment visa sponsored by the employer",
+      "why_floor": "Employers arrange the work visa of every foreign hire; no national salary floor applies."
+    },
+    "BH": {
+      "route": "Employment visa sponsored by the employer",
+      "why_floor": "Employers arrange the work visa of every foreign hire; no national salary floor applies."
+    }
+  }
+}

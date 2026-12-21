@@ -1,0 +1,496 @@
+{
+  "version": "development-2",
+  "profiles": {
+    "uk": {
+      "english_locale": "en-GB",
+      "paper": "A4",
+      "cv_layout": "cv-standard",
+      "letter_layout": "letter-anglo",
+      "references": null,
+      "letter": {
+        "letter_date": "{day} {month} {year}",
+        "closing_named": "Yours sincerely,",
+        "closing_unknown": "Yours faithfully,",
+        "slots": {
+          "opening": [
+            40,
+            60
+          ],
+          "evidence": [
+            110,
+            150
+          ],
+          "motivation": [
+            60,
+            90
+          ]
+        },
+        "close": "I would welcome a conversation about the role and the team’s priorities. Thank you for considering my application and the experience I could bring to the work.",
+        "total": [
+          250,
+          340
+        ]
+      }
+    },
+    "canada_en": {
+      "english_locale": "en-CA",
+      "paper": "Letter",
+      "cv_layout": "cv-standard",
+      "letter_layout": "letter-anglo",
+      "references": null,
+      "letter": {
+        "letter_date": "{month} {day}, {year}",
+        "closing_named": "Sincerely,",
+        "closing_unknown": "Sincerely,",
+        "slots": {
+          "introduction": [
+            40,
+            60
+          ],
+          "evidence": [
+            110,
+            150
+          ],
+          "employer_fit": [
+            50,
+            80
+          ]
+        },
+        "close": "I would welcome the chance to discuss your team’s priorities. Thank you for taking the time to consider my application.",
+        "total": [
+          250,
+          320
+        ]
+      }
+    },
+    "scotland": {
+      "extends": "uk"
+    },
+    "ireland": {
+      "extends": "uk",
+      "english_locale": "en-IE"
+    },
+    "quebec": {
+      "paper": "Letter",
+      "english_locale": "en-CA",
+      "local_locale": "fr-CA",
+      "cv_layout": "cv-quebec",
+      "letter_layout": "letter-french",
+      "references": null,
+      "letter": {
+        "letter_date": "{day} {month} {year}",
+        "closing_named": "Kind regards,",
+        "closing_unknown": "Kind regards,",
+        "slots": {
+          "how_heard": [
+            30,
+            50
+          ],
+          "fit": [
+            130,
+            170
+          ],
+          "thanks": [
+            25,
+            40
+          ]
+        },
+        "evidence_slot": "fit",
+        "subject": "Application for {role}",
+        "close": "",
+        "total": [
+          200,
+          260
+        ]
+      }
+    },
+    "finland": {
+      "paper": "A4",
+      "english_locale": "en-GB",
+      "local_locale": "fi-FI",
+      "cv_layout": "cv-understated",
+      "letter_layout": "letter-nordic-dutch",
+      "references": "References available on request",
+      "letter": {
+        "letter_date": "{day} {month} {year}",
+        "closing_named": "Kind regards,",
+        "closing_unknown": "Kind regards,",
+        "slots": {
+          "why": [
+            40,
+            60
+          ],
+          "criteria": [
+            90,
+            120
+          ],
+          "why_you": [
+            50,
+            70
+          ]
+        },
+        "evidence_slot": "criteria",
+        "subject": "Application for {role}",
+        "close": "Thank you for considering my application. I would welcome the opportunity to discuss the role and the service measures your team needs.",
+        "total": [
+          210,
+          270
+        ]
+      }
+    },
+    "finland_sv": {
+      "extends": "finland",
+      "local_locale": "sv-FI"
+    },
+    "netherlands": {
+      "paper": "A4",
+      "english_locale": "en-GB",
+      "cv_layout": "cv-understated",
+      "letter_layout": "letter-nordic-dutch",
+      "references": "References available on request",
+      "local_locale": "nl-NL",
+      "letter": {
+        "letter_date": "{day} {month} {year}",
+        "closing_named": "Kind regards,",
+        "closing_unknown": "Kind regards,",
+        "slots": {
+          "why": [
+            50,
+            70
+          ],
+          "suitability": [
+            110,
+            140
+          ]
+        },
+        "evidence_slot": "suitability",
+        "subject": "Application for {role}",
+        "close": "I would welcome a conversation about how the role can support your delivery teams. Thank you for taking the time to consider my application.",
+        "total": [
+          190,
+          240
+        ]
+      }
+    },
+    "switzerland_de": {
+      "paper": "A4",
+      "english_locale": "en-GB",
+      "local_locale": "de-CH",
+      "cv_layout": "cv-swiss",
+      "letter_layout": "letter-swiss-de",
+      "references": null,
+      "letter": {
+        "letter_date": "{day} {month} {year}",
+        "closing_named": "Kind regards,",
+        "closing_unknown": "Kind regards,",
+        "slots": {
+          "intro": [
+            40,
+            60
+          ],
+          "qualifications": [
+            100,
+            130
+          ],
+          "value": [
+            50,
+            70
+          ]
+        },
+        "evidence_slot": "qualifications",
+        "subject": "Application for {role}",
+        "close": "Thank you for considering my application. I would welcome a conversation about the role, including the team’s delivery priorities and how I could contribute.",
+        "total": [
+          220,
+          290
+        ]
+      }
+    },
+    "switzerland_fr": {
+      "extends": "switzerland_de",
+      "local_locale": "fr-CH",
+      "letter_layout": "letter-french"
+    },
+    "switzerland_it": {
+      "extends": "switzerland_de",
+      "local_locale": "it-CH"
+    },
+    "italy": {
+      "paper": "A4",
+      "english_locale": "en-GB",
+      "local_locale": "it-IT",
+      "cv_layout": "cv-understated",
+      "letter_layout": "letter-italian",
+      "references": null,
+      "letter": {
+        "letter_date": "{day} {month} {year}",
+        "closing_named": "Kind regards,",
+        "closing_unknown": "Kind regards,",
+        "slots": {
+          "position_motivation": [
+            50,
+            70
+          ],
+          "experience_fit": [
+            100,
+            130
+          ],
+          "contribution_close": [
+            40,
+            60
+          ]
+        },
+        "evidence_slot": "experience_fit",
+        "subject": "Application for {role}",
+        "close": "",
+        "total": [
+          190,
+          250
+        ]
+      }
+    },
+    "france": {
+      "paper": "A4",
+      "english_locale": "en-GB",
+      "local_locale": "fr-FR",
+      "cv_layout": "cv-france",
+      "letter_layout": "letter-french",
+      "references": null,
+      "letter": {
+        "letter_date": "{day} {month} {year}",
+        "closing_named": "Kind regards,",
+        "closing_unknown": "Kind regards,",
+        "slots": {
+          "vous": [
+            50,
+            70
+          ],
+          "moi": [
+            90,
+            120
+          ],
+          "nous": [
+            50,
+            70
+          ],
+          "close": [
+            20,
+            35
+          ]
+        },
+        "evidence_slot": "moi",
+        "subject": "Application for {role}",
+        "close": "",
+        "total": [
+          220,
+          290
+        ]
+      }
+    },
+    "germany": {
+      "paper": "A4",
+      "english_locale": "en-GB",
+      "cv_layout": "cv-understated",
+      "letter_layout": "letter-nordic-dutch",
+      "references": null,
+      "letter": {
+        "letter_date": "{day} {month} {year}",
+        "closing_named": "Kind regards,",
+        "closing_unknown": "Kind regards,",
+        "slots": {
+          "why": [
+            50,
+            70
+          ],
+          "suitability": [
+            110,
+            140
+          ]
+        },
+        "evidence_slot": "suitability",
+        "subject": "Application for {role}",
+        "close": "I would welcome a conversation about how the role can support your delivery teams. Thank you for taking the time to consider my application.",
+        "total": [
+          190,
+          240
+        ]
+      }
+    },
+    "sweden": {
+      "paper": "A4",
+      "english_locale": "en-GB",
+      "cv_layout": "cv-understated",
+      "letter_layout": "letter-nordic-dutch",
+      "references": "References available on request",
+      "letter": {
+        "letter_date": "{day} {month} {year}",
+        "closing_named": "Kind regards,",
+        "closing_unknown": "Kind regards,",
+        "slots": {
+          "why": [
+            50,
+            70
+          ],
+          "suitability": [
+            110,
+            140
+          ]
+        },
+        "evidence_slot": "suitability",
+        "subject": "Application for {role}",
+        "close": "I would welcome a conversation about how the role can support your delivery teams. Thank you for taking the time to consider my application.",
+        "total": [
+          190,
+          240
+        ]
+      }
+    },
+    "norway": {
+      "paper": "A4",
+      "english_locale": "en-GB",
+      "cv_layout": "cv-understated",
+      "letter_layout": "letter-nordic-dutch",
+      "references": "References available on request",
+      "letter": {
+        "letter_date": "{day} {month} {year}",
+        "closing_named": "Kind regards,",
+        "closing_unknown": "Kind regards,",
+        "slots": {
+          "why": [
+            50,
+            70
+          ],
+          "suitability": [
+            110,
+            140
+          ]
+        },
+        "evidence_slot": "suitability",
+        "subject": "Application for {role}",
+        "close": "I would welcome a conversation about how the role can support your delivery teams. Thank you for taking the time to consider my application.",
+        "total": [
+          190,
+          240
+        ]
+      }
+    },
+    "denmark": {
+      "paper": "A4",
+      "english_locale": "en-GB",
+      "cv_layout": "cv-understated",
+      "letter_layout": "letter-nordic-dutch",
+      "references": "References available on request",
+      "letter": {
+        "letter_date": "{day} {month} {year}",
+        "closing_named": "Kind regards,",
+        "closing_unknown": "Kind regards,",
+        "slots": {
+          "why": [
+            50,
+            70
+          ],
+          "suitability": [
+            110,
+            140
+          ]
+        },
+        "evidence_slot": "suitability",
+        "subject": "Application for {role}",
+        "close": "I would welcome a conversation about how the role can support your delivery teams. Thank you for taking the time to consider my application.",
+        "total": [
+          190,
+          240
+        ]
+      }
+    },
+    "luxembourg": {
+      "paper": "A4",
+      "english_locale": "en-GB",
+      "cv_layout": "cv-understated",
+      "letter_layout": "letter-nordic-dutch",
+      "references": "References available on request",
+      "letter": {
+        "letter_date": "{day} {month} {year}",
+        "closing_named": "Kind regards,",
+        "closing_unknown": "Kind regards,",
+        "slots": {
+          "why": [
+            50,
+            70
+          ],
+          "suitability": [
+            110,
+            140
+          ]
+        },
+        "evidence_slot": "suitability",
+        "subject": "Application for {role}",
+        "close": "I would welcome a conversation about how the role can support your delivery teams. Thank you for taking the time to consider my application.",
+        "total": [
+          190,
+          240
+        ]
+      }
+    },
+    "portugal": {
+      "paper": "A4",
+      "english_locale": "en-GB",
+      "cv_layout": "cv-understated",
+      "letter_layout": "letter-nordic-dutch",
+      "references": "References available on request",
+      "letter": {
+        "letter_date": "{day} {month} {year}",
+        "closing_named": "Kind regards,",
+        "closing_unknown": "Kind regards,",
+        "slots": {
+          "why": [
+            50,
+            70
+          ],
+          "suitability": [
+            110,
+            140
+          ]
+        },
+        "evidence_slot": "suitability",
+        "subject": "Application for {role}",
+        "close": "I would welcome a conversation about how the role can support your delivery teams. Thank you for taking the time to consider my application.",
+        "total": [
+          190,
+          240
+        ]
+      }
+    },
+    "gulf": {
+      "english_locale": "en-GB",
+      "paper": "A4",
+      "cv_layout": "cv-standard",
+      "letter_layout": "letter-anglo",
+      "references": null,
+      "letter": {
+        "letter_date": "{day} {month} {year}",
+        "closing_named": "Kind regards,",
+        "closing_unknown": "Kind regards,",
+        "slots": {
+          "opening": [
+            40,
+            60
+          ],
+          "evidence": [
+            110,
+            150
+          ],
+          "motivation": [
+            60,
+            90
+          ]
+        },
+        "close": "I would welcome a conversation about the role and the team’s priorities. Thank you for considering my application and the experience I could bring to the work.",
+        "total": [
+          250,
+          340
+        ]
+      }
+    }
+  }
+}

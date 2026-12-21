@@ -1,0 +1,539 @@
+# The kinds of job application form in use, and how Visaly handles each. `hosts` are host name
+# endings. `handling`:
+#   automatic   Visaly fills and submits (a robot check on a given employer sends it to a tab)
+#   tab         Visaly fills the form in a ready tab; the candidate presses Submit
+#   account     the site needs the candidate's own account first: Visaly opens the tab, the
+#               candidate signs in, then the form is filled there
+#   email       the employer takes applications by email: Visaly writes and sends the email
+# `shape` says what to expect; `notes` are the quirks worth knowing before filling.
+#
+# The platform database: what the code reads, per platform (formtypes.py):
+#   start       the buttons that open the form, in the languages seen on real boards; the
+#               employer's page is searched for these (after "Apply manually" and the general list)
+#   form_path   [pattern, replacement] on the job page's path: the form's own page, opened at once
+#               (no button to find). Only rules checked on live boards.
+#   gate        what stands before the form: none | account (sign in) | email_first (an email
+#               makes an account) | code (a code is emailed) | robot_check (on Submit) |
+#               consent (a data-consent step before the form)
+#   fields      the field types its forms use (field-types.yaml), so a new kind shows up in tests
+#   checked     the last live check: date, result (stress run: fake data, nothing sent)
+version: 1
+types:
+  - id: greenhouse
+    name: Greenhouse
+    hosts: [boards.greenhouse.io, job-boards.greenhouse.io, boards.eu.greenhouse.io, job-boards.eu.greenhouse.io]
+    also: "any careers page with ?gh_jid= (the Greenhouse form is embedded)"
+    handling: automatic
+    shape: one page; name, email, phone, CV and cover letter uploads, custom questions, EEO block
+    notes: [invisible reCAPTCHA on Submit (some employers refuse automated sends), may email a security code, comboboxes are typed-and-picked]
+    start: ["Apply", "Apply for this job", "Apply now"]
+    form_path: null
+    gate: robot_check
+    fields: [text, email, phone_with_country, file_upload, select_custom, select_native, radio_native, checkbox, typeahead]
+    checked: {date: '2026-12-15', result: 'form check: 17 forms: 12 filled, 2 left for you, 2 could not load, 1 did not open (robot: 2)'}
+  - id: lever
+    name: Lever
+    hosts: [jobs.lever.co, jobs.eu.lever.co]
+    handling: automatic
+    shape: one page at /apply; CV upload parses into fields; custom cards of questions
+    notes: [hCaptcha appears on some boards, optional EEO survey at the end]
+    start: ["Apply for this job", "Apply"]
+    form_path: ["^/([^/]+)/([0-9a-f-]{36})/?$", "/\\1/\\2/apply"]
+    gate: robot_check
+    fields: [text, email, phone, file_upload, typeahead, radio_native, checkbox, select_native, textarea]
+    checked: {date: '2026-12-15', result: 'form check: 4 forms: 3 filled, 1 partly filled'}
+  - id: ashby
+    name: Ashby
+    hosts: [jobs.ashbyhq.com]
+    handling: automatic
+    shape: one page at /application without a form element; Yes/No buttons; unlabeled location lookup
+    notes: [Submit waits on a reCAPTCHA score and may send nothing, some boards email a code]
+    start: ["Apply for this job", "Application"]
+    form_path: ["^/([^/]+)/([0-9a-f-]{36})/?$", "/\\1/\\2/application"]
+    gate: robot_check
+    fields: [text, email, phone, file_upload, radio_drawn, typeahead, textarea]
+    checked: {date: '2026-12-15', result: 'form check: 8 forms: 8 filled'}
+  - id: workable
+    name: Workable
+    hosts: [apply.workable.com, jobs.workable.com]
+    handling: tab
+    shape: one page; CV autofill; question blocks; consent tick
+    notes: [Cloudflare Turnstile before Submit]
+    start: ["Apply for this job", "Apply now", "Apply", "Auf diese Stelle bewerben", "Bewerbung", "Postuler", "Solliciteer"]
+    form_path: ["^/([^/]+)/j/([0-9A-F]+)/?$", "/\\1/j/\\2/apply/"]
+    gate: robot_check
+    fields: [text, email, phone, file_upload, radio_drawn, checkbox, textarea, select_custom]
+    checked: {date: '2026-12-15', result: 'form check: 9 forms: 7 filled, 2 partly filled'}
+  - id: smartrecruiters
+    name: SmartRecruiters
+    hosts: [jobs.smartrecruiters.com, careers.smartrecruiters.com]
+    handling: tab
+    shape: multi-step (details, screening questions, consent); one-click apply variants
+    notes: [the screening step loads after the first Next, consent boxes per country]
+    start: ["I'm interested", "Apply now", "Apply", "Ich bin interessiert", "Je suis intéressé", "Ik ben geïnteresseerd"]
+    form_path: null
+    gate: robot_check
+    fields: [shadow_dom, text, email, phone_with_country, file_upload, typeahead, checkbox]
+    checked: {date: '2026-12-15', result: 'form check: 6 forms: 4 left for you, 2 partly filled (robot: 4)'}
+  - id: recruitee
+    name: Recruitee
+    hosts: [recruitee.com]
+    handling: tab
+    shape: one page under /o/<job>/c/new; CV, letter, open questions
+    notes: [GDPR consent tick is required]
+    start: ["Apply for this job", "Apply", "Solliciteer", "Solliciteer nu", "Jetzt bewerben", "Postuler"]
+    form_path: ["^/o/([^/]+)/?$", "/o/\\1/c/new"]
+    gate: none
+    fields: [text, email, phone, file_upload, checkbox_consent, textarea, select_native]
+    checked: {date: '2026-12-15', result: 'form check: 8 forms: 6 filled, 2 partly filled'}
+  - id: teamtailor
+    name: Teamtailor
+    hosts: [teamtailor.com]
+    handling: tab
+    shape: one page; often a motivation box instead of a cover letter upload
+    notes: [connect-with-LinkedIn prompt can be skipped, consent tick]
+    start: ["Apply for this job", "Apply", "Ansök", "Bewerben", "Solliciteer"]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload, textarea, checkbox_consent]
+    checked: {date: '2026-12-15', result: 'form check: 2 forms: 2 partly filled'}
+  - id: personio
+    name: Personio
+    hosts: [jobs.personio.de, jobs.personio.com]
+    handling: tab
+    shape: one page; documents in one upload area with a category per file
+    notes: [salary expectation and earliest start are usual, German labels on many boards]
+    start: ["Apply for this job", "Apply for this position", "Apply now", "Jetzt bewerben", "Bewerben", "Postuler"]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload, date_native, select_native, checkbox_consent]
+    checked: {date: '2026-12-15', result: 'form check: 7 forms: 6 filled, 1 closed'}
+  - id: bamboohr
+    name: BambooHR
+    hosts: [bamboohr.com]
+    handling: tab
+    shape: one page; address block, desired pay, date available, links
+    notes: [address fields are often required]
+    start: ["Apply for This Job", "Apply"]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload, date_native, select_native, textarea]
+    checked: {date: '2026-12-15', result: 'form check: 4 forms: 4 filled'}
+  - id: jobvite
+    name: Jobvite
+    hosts: [jobs.jobvite.com]
+    handling: tab
+    shape: one or two pages; CV upload first, then questions
+    notes: [country and work-authorisation dropdowns]
+    start: ["Apply", "Apply Now", "Apply for this job"]
+    form_path: null
+    gate: consent
+    fields: [text, email, phone, file_upload, select_native]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 left for you (consent: 1)'}
+  - id: breezy
+    name: Breezy HR
+    hosts: [breezy.hr]
+    handling: tab
+    shape: one page; summary box, CV, questionnaire
+    notes: []
+    start: ["Apply to Position", "Apply"]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload, textarea]
+    checked: {date: '2026-12-15', result: 'form check: 3 forms: 3 filled'}
+  - id: pinpoint
+    name: Pinpoint
+    hosts: [pinpointhq.com]
+    handling: tab
+    shape: one page; equality monitoring section
+    notes: []
+    start: ["Apply for this job", "Apply"]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload, select_native]
+    checked: {date: '2026-12-15', result: 'form check: 2 forms: 2 partly filled'}
+  - id: join
+    name: JOIN
+    hosts: [join.com]
+    handling: tab
+    shape: two steps; CV then questions
+    notes: [email confirmation link after applying]
+    start: ["Apply", "Jetzt bewerben", "Bewerben", "Apply now"]
+    form_path: null
+    gate: email_first
+    fields: [email, text, phone, file_upload]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 left for you (gate: 1)'}
+  - id: workday
+    name: Workday
+    hosts: [myworkdayjobs.com, myworkdaysite.com]
+    handling: account
+    shape: account per employer, then five to seven steps (my information, experience, questions, disclosures, self-identify, review)
+    notes: [a new account for every employer, CV autofill is unreliable and work history must be checked, how-did-you-hear is required, date pickers are split fields]
+    start: ["Apply Manually", "Apply"]
+    form_path: null
+    gate: account
+    fields: [text, email, phone, file_upload, select_custom, date_parts, checkbox, radio_native]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 did not open'}
+  - id: successfactors
+    name: SAP SuccessFactors
+    hosts: [successfactors.com, successfactors.eu, sapsf.com, sapsf.eu]
+    handling: account
+    shape: account, then a long single page profile and job-specific questions
+    notes: [password rules are strict, session expires quickly]
+    start: ["Apply now", "Apply"]
+    form_path: null
+    gate: account
+    fields: [text, email, file_upload, select_native]
+    checked: {date: '2026-12-15', result: 'an account first (ESA, Royal Caribbean)'}
+  - id: taleo
+    name: Oracle Taleo
+    hosts: [taleo.net]
+    handling: account
+    shape: account, then many short steps with Save and continue
+    notes: [old pages that time out, uploads on their own step]
+    start: ["Apply", "Apply Online"]
+    form_path: null
+    gate: account
+    fields: [text, email, file_upload, select_native]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 did not open'}
+  - id: oraclecloud
+    name: Oracle Recruiting Cloud
+    hosts: [oraclecloud.com]
+    handling: account
+    shape: email verification code, then one long page in sections
+    notes: [a code is emailed before the form opens]
+    start: ["Apply Now", "Apply"]
+    form_path: null
+    gate: code
+    fields: [text, email, phone, file_upload, select_custom]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 left for you (gate: 1)'}
+  - id: icims
+    name: iCIMS
+    hosts: [icims.com]
+    handling: account
+    shape: account or social sign-in, then steps inside an iframe
+    notes: [the form sits in an iframe, hCaptcha at sign-up]
+    start: ["Apply for this job online", "Apply"]
+    form_path: null
+    gate: account
+    fields: [text, email, file_upload, select_native]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 did not open'}
+  - id: adp
+    name: ADP Workforce Now
+    hosts: [workforcenow.adp.com, recruiting.adp.com]
+    handling: account
+    shape: account, then steps
+    notes: []
+    start: ["Apply", "Apply Now"]
+    form_path: null
+    gate: account
+    fields: [text, email, file_upload]
+    checked: {date: '2026-12-15', result: Apply did not open a form here (an account follows)}
+  - id: ukg
+    name: UKG / UltiPro
+    hosts: [ultipro.com, ukg.com]
+    handling: account
+    shape: account, then steps with a review page
+    notes: []
+    start: ["Apply Now", "Apply"]
+    form_path: null
+    gate: account
+    fields: [text, email, file_upload]
+    checked: {date: '2026-12-15', result: Apply did not open a form here}
+  - id: dayforce
+    name: Dayforce
+    hosts: [dayforcehcm.com]
+    handling: account
+    shape: account, then steps
+    notes: []
+    start: ["Apply", "Apply Now"]
+    form_path: null
+    gate: account
+    fields: [text, email, file_upload]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 did not open'}
+  - id: linkedin
+    name: LinkedIn Easy Apply
+    hosts: [linkedin.com]
+    handling: account
+    shape: the candidate's LinkedIn sign-in, then a short dialog of steps
+    notes: [automation is against LinkedIn's terms: the candidate applies themselves]
+    start: []
+    form_path: null
+    gate: account
+    fields: []
+    checked: null
+  - id: indeed
+    name: Indeed Apply
+    hosts: [indeed.com]
+    handling: account
+    shape: the candidate's Indeed sign-in, then steps
+    notes: [robot checks at sign-in]
+    start: []
+    form_path: null
+    gate: account
+    fields: []
+    checked: null
+  - id: jobbank
+    name: Job Bank (Canada)
+    hosts: [jobbank.gc.ca]
+    handling: email
+    shape: the posting says how to apply (email with documents and screening questions, the employer's website, or Direct Apply with a Job Bank account)
+    notes: [Direct Apply needs the candidate's own Job Bank Plus sign-in]
+    start: []
+    form_path: null
+    gate: none
+    fields: []
+    checked: {date: 2026-12-15, result: "no form: email or the employer's site, as the posting says", forms: 1}
+  - id: rippling
+    name: Rippling
+    hosts: [ats.rippling.com]
+    handling: tab
+    shape: one page at /apply
+    notes: []
+    start: [Apply, Apply now]
+    form_path: ['^/([^/]+)/jobs/([0-9a-f-]{36})/?$', /\1/jobs/\2/apply]
+    gate: none
+    fields: [text, email, phone, file_upload, select_custom, radio_drawn]
+    checked: {date: '2026-12-15', result: 'form check: 2 forms: 2 partly filled'}
+  - id: jazzhr
+    name: JazzHR
+    hosts: [applytojob.com]
+    handling: tab
+    shape: one page
+    notes: []
+    start: [Apply for this position, Apply, Apply now]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload, select_native, radio_native, textarea]
+    checked: {date: '2026-12-15', result: 'form check: 2 forms: 2 filled'}
+  - id: gem
+    name: Gem
+    hosts: [jobs.gem.com]
+    handling: tab
+    shape: one page
+    notes: []
+    start: [Apply, Apply now]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 filled'}
+  - id: dover
+    name: Dover
+    hosts: [jobs.dover.com, app.dover.com]
+    handling: tab
+    shape: one page
+    notes: []
+    start: [Apply, Apply now]
+    form_path: null
+    gate: none
+    fields: [text, email, file_upload]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 filled'}
+  - id: comeet
+    name: Comeet
+    hosts: [comeet.com, comeet.co]
+    handling: tab
+    shape: the form opens in a frame from comeet.co after Apply
+    notes: []
+    start: [Apply for this job, Apply]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 did not open'}
+  - id: jobylon
+    name: Jobylon
+    hosts: [jobylon.com]
+    handling: tab
+    shape: one page, often Nordic languages
+    notes: []
+    start: [Søk her, Søk nå, Sök tjänsten, Ansök, Ansøg, Hae nyt, Hae paikkaa, Apply, Apply now]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload, checkbox_consent]
+    checked: {date: '2026-12-15', result: 'form check: 2 forms: 1 filled, 1 did not open'}
+  - id: softgarden
+    name: softgarden
+    hosts: [softgarden.io, softgarden.de]
+    handling: tab
+    shape: the form on a page of its own
+    notes: []
+    start: [Online bewerben, Jetzt bewerben, Apply online, Apply now]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload, select_native]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 filled'}
+  - id: dvinci
+    name: d.vinci
+    hosts: [dvinci-hr.com, dvinci.de]
+    handling: tab
+    shape: one long page
+    notes: []
+    start: [Bewerbungsformular ausfüllen, Jetzt bewerben, Online bewerben]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload, select_native, date_native, checkbox_consent]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 partly filled'}
+  - id: factorial
+    name: Factorial
+    hosts: [factorialhr.com, factorial.com]
+    handling: tab
+    shape: one page
+    notes: []
+    start: [Apply, Apply now, Aplicar]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload, textarea]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 filled'}
+  - id: hibob
+    name: HiBob
+    hosts: [careers.hibob.com]
+    handling: tab
+    shape: an Application tab beside the job, at /apply
+    notes: []
+    start: [Application, Apply]
+    form_path: ['^/jobs/([0-9a-f-]{36})/?$', /jobs/\1/apply]
+    gate: none
+    fields: [text, email, phone, file_upload, checkbox_consent]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 filled'}
+  - id: freshteam
+    name: Freshteam
+    hosts: [freshteam.com]
+    handling: tab
+    shape: one page
+    notes: []
+    start: [Apply Now, Apply]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 filled'}
+  - id: zohorecruit
+    name: Zoho Recruit
+    hosts: [zohorecruit.com, zohorecruit.eu, zohorecruit.in]
+    handling: tab
+    shape: one page after I'm interested
+    notes: []
+    start: [I'm interested, Apply, Apply now]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload, select_native, date_native]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 filled'}
+  - id: manatal
+    name: Manatal
+    hosts: [careers-page.com]
+    handling: tab
+    shape: one page
+    notes: []
+    start: [Apply for Position, Apply]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 filled'}
+  - id: polymer
+    name: Polymer
+    hosts: [jobs.polymer.co]
+    handling: tab
+    shape: one page, the form below the posting (#apply)
+    notes: []
+    start: [Apply, Apply now]
+    form_path: null
+    gate: none
+    fields: [text, email, file_upload, select_custom]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 filled'}
+  - id: cornerstone
+    name: Cornerstone
+    hosts: [csod.com]
+    handling: tab
+    shape: one page
+    notes: []
+    start: [Apply, Apply now]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 filled'}
+  - id: avature
+    name: Avature
+    hosts: [avature.net]
+    handling: account
+    shape: an account first (Login page)
+    notes: []
+    start: [Apply, Apply now]
+    form_path: null
+    gate: account
+    fields: [text, email, file_upload]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 left for you (sign-in: 1)'}
+  - id: eightfold
+    name: Eightfold
+    hosts: [eightfold.ai]
+    handling: tab
+    shape: a panel over the posting
+    notes: []
+    start: [Apply, Apply now, I'm interested]
+    form_path: null
+    gate: none
+    fields: [text, email, file_upload]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 did not open'}
+  - id: paylocity
+    name: Paylocity
+    hosts: [recruiting.paylocity.com]
+    handling: tab
+    shape: one page at /Apply
+    notes: []
+    start: [Apply, Apply now]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload]
+    checked: {date: '2026-12-15', result: the test could not load it}
+  - id: umantis
+    name: Umantis (Abacus)
+    hosts: [umantis.com]
+    handling: account
+    shape: an account or a password first
+    notes: []
+    start: [Jetzt bewerben, Bewerben, Apply]
+    form_path: null
+    gate: account
+    fields: [text, email, file_upload]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 left for you (sign-in: 1)'}
+  - id: rexx
+    name: rexx systems
+    hosts: [rexx-systems.com]
+    handling: tab
+    shape: one page
+    notes: []
+    start: [Jetzt bewerben, Online bewerben, Bewerben]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload, select_native]
+    checked: {date: '2026-12-15', result: 'form check: 1 form: 1 filled'}
+  - id: nhsjobs
+    name: NHS Jobs
+    hosts: [jobs.nhs.uk]
+    handling: account
+    shape: an NHS Jobs account first
+    notes: []
+    start: [Apply for this job, Apply]
+    form_path: null
+    gate: account
+    fields: []
+    checked: {date: '2026-12-15', result: 'refused automated browsers (403): open it yourself'}
+  - id: gcjobs
+    name: GC Jobs (Canada)
+    hosts: [emploisfp-psjobs.cfp-psc.gc.ca, jobs.gc.ca]
+    handling: account
+    shape: a GC Jobs account first
+    notes: []
+    start: [Apply online, Apply]
+    form_path: null
+    gate: account
+    fields: []
+    checked: {date: '2026-12-15', result: 'the AI found ''Apply online''; sign-in follows: left for you'}
+  - id: generic
+    name: Employer's own form
+    hosts: []
+    handling: automatic
+    shape: anything; read field by field
+    notes: [when it cannot be finished it is opened in a ready tab]
+    start: ["Apply manually", "Apply now", "Apply for this job", "Apply", "Apply on company website", "Apply on employer website", "Apply on employer's website", "Apply on the company website", "Apply on company site", "Apply externally", "Apply on external site", "Start application", "Apply online", "Online bewerben", "Hae nyt", "Ansök", "Søk nå", "Postuler", "Je postule", "Postuler maintenant", "Jetzt bewerben", "Bewerben", "Solliciteer", "Solliciteer nu", "Solliciteren", "Candidati", "Candidati ora", "Inscríbete", "Aplicar", "Candidatar-me"]
+    form_path: null
+    gate: none
+    fields: [text, email, phone, file_upload, select_native, select_custom, radio_native, radio_drawn, checkbox, textarea, date_native, typeahead, shadow_dom, rich_text]
+    checked: {date: '2026-12-15', result: 'form check: 7 forms: 3 partly filled, 3 filled, 1 did not open'}

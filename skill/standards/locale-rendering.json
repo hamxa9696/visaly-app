@@ -1,0 +1,53 @@
+{
+  "fr-CA": {
+    "subject": "Objet : Candidature au poste de {role}", "date": "{day} {month} {year}",
+    "months": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre",
+    "present": "aujourd'hui"
+  },
+  "fr-FR": {
+    "subject": "Objet : Candidature au poste de {role}", "date": "{day} {month} {year}",
+    "months": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre",
+    "present": "aujourd'hui"
+  },
+  "fr-CH": {
+    "subject": "Candidature au poste de {role}", "date": "{day} {month} {year}",
+    "months": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre",
+    "close": "Je vous remercie de l’attention portée à ma candidature. Je serais heureux de pouvoir échanger sur les priorités de votre équipe et sur ma contribution au poste.",
+    "present": "aujourd'hui", "personal_labels": ["Date de naissance", "Nationalité", "Permis de travail"]
+  },
+  "de-CH": {
+    "subject": "Bewerbung als {role}", "date": "{day}. {month} {year}",
+    "months": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember",
+    "close": "Vielen Dank für die Prüfung meiner Bewerbung. Gerne erläutere ich in einem persönlichen Gespräch, wie ich Ihr Team bei den beschriebenen Aufgaben unterstützen kann.",
+    "present": "heute", "personal_labels": ["Geburtsdatum", "Nationalität", "Arbeitsbewilligung"]
+  },
+  "it-CH": {
+    "subject": "Candidatura per la posizione di {role}", "date": "{day} {month} {year}",
+    "months": "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre",
+    "close": "La ringrazio per l’attenzione dedicata alla mia candidatura. Resto a disposizione per un colloquio in cui approfondire le esigenze del Suo team e il contributo che potrei offrire.",
+    "present": "oggi", "personal_labels": ["Data di nascita", "Nazionalità", "Permesso di lavoro"]
+  },
+  "it-IT": {
+    "subject": "Oggetto: Candidatura per la posizione di {role}", "date": "{day} {month} {year}",
+    "months": "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre",
+    "present": "oggi"
+  },
+  "nl-NL": {
+    "subject": "Betreft: Sollicitatie {role}", "date": "{day} {month} {year}",
+    "months": "januari februari maart april mei juni juli augustus september oktober november december",
+    "close": "Ik licht mijn motivatie graag toe in een gesprek over de werkzaamheden en de prioriteiten van uw team. Dank u voor uw tijd en aandacht.",
+    "present": "heden"
+  },
+  "fi-FI": {
+    "subject": "Hakemus: {role}", "date": "{day}. {month} {year}",
+    "months": "tammikuuta helmikuuta maaliskuuta huhtikuuta toukokuuta kesäkuuta heinäkuuta elokuuta syyskuuta lokakuuta marraskuuta joulukuuta",
+    "close": "Kiitos, että käsittelette hakemukseni. Keskustelen mielelläni siitä, miten voisin auttaa tiimiänne tehtävän tavoitteiden saavuttamisessa ja mitä odotatte uudelta työntekijältä perehdytyksen aikana.",
+    "present": "nykyhetki"
+  },
+  "sv-FI": {
+    "subject": "Ansökan: {role}", "date": "{day} {month} {year}",
+    "months": "januari februari mars april maj juni juli augusti september oktober november december",
+    "close": "Tack för att ni överväger min ansökan. Jag berättar gärna mer om mitt arbetssätt och diskuterar hur jag kan bidra till teamets arbete i ett samtal.",
+    "present": "pågående"
+  }
+}

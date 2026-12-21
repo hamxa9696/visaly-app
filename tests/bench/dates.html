@@ -1,0 +1,41 @@
+<title>Dates and phone</title><h1>Apply: Project Manager</h1>
+<script id="expect" type="application/json">{
+ "Full name": "Alex Rivera", "Email address": "alex@example.com",
+ "Date of birth": "1990-04-15",
+ "Mobile number": "+44 7700 900123",
+ "Available from": ["2027-03-01", "01/03/2027"]
+}</script>
+<form onsubmit="document.title='SENT'; return false">
+ <label for="fn">Full name</label><input id="fn" required>
+ <label for="em">Email address</label><input id="em" type="email" required>
+ <!-- a date as three lists (many own sites) -->
+ <fieldset><legend>Date of birth</legend>
+  <select aria-label="Day" id="dd"><option value="">Day</option></select>
+  <select aria-label="Month" id="mm"><option value="">Month</option></select>
+  <select aria-label="Year" id="yy"><option value="">Year</option></select></fieldset>
+ <!-- a phone with its country code apart -->
+ <fieldset><legend>Mobile number</legend>
+  <select aria-label="Country code" id="cc"><option value="">Code</option><option value="+353">Ireland +353</option>
+   <option value="+44">United Kingdom +44</option><option value="+1">United States +1</option></select>
+  <input type="tel" aria-label="Mobile number" id="ph"></fieldset>
+ <!-- a text date with a format of its own -->
+ <label for="af">Available from</label><input id="af" placeholder="DD/MM/YYYY">
+ <button>Submit application</button>
+</form>
+<script>
+ for (var d = 1; d <= 31; d++) { dd.add(new Option(String(d), String(d))); }
+ ['January','February','March','April','May','June','July','August','September','October','November','December']
+   .forEach(function (m, i) { mm.add(new Option(m, String(i + 1))); });
+ for (var y = 2008; y >= 1950; y--) { yy.add(new Option(String(y), String(y))); }
+ var pad = function (v) { return ('0' + v).slice(-2); };
+ benchField('Date of birth', function () {
+   return yy.value && mm.value && dd.value ? yy.value + '-' + pad(mm.value) + '-' + pad(dd.value) : ''; });
+ var num = ''; ph.addEventListener('input', function () { num = ph.value; });
+ benchField('Mobile number', function () {
+   var n = num.replace(/\s+/g, ''); if (!n) { return ''; }
+   if (n.charAt(0) === '+') { return cc.value && n.indexOf(cc.value) !== 0 ? 'code ' + cc.value + ' with ' + n : n; }
+   return cc.value ? cc.value + n.replace(/^0/, '') : 'no code: ' + n; });
+ benchControlled(af, 'Available from');
+ benchControlled(document.getElementById('fn'), 'Full name');
+ benchControlled(document.getElementById('em'), 'Email address');
+</script>

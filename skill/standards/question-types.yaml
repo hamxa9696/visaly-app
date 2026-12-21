@@ -1,0 +1,192 @@
+# Question types found on job application forms, beyond the identity, visa, salary and notice
+# rules in src/ja/screening.py. Each type has the wordings forms use (regular expressions over
+# the question folded to lower-case words) and how it is answered. `answer` names a function in
+# src/ja/questions.py. Types are tried in this order; the first match wins.
+#
+# kinds:  essay    written from the cover letter and CV already made for this job (no AI call)
+#         profile  read from the confirmed profile
+#         standing the candidate's own standing answer (Profile, Form answers); when it is not
+#                  set, the question goes on to the answer bank, the AI, or the candidate
+version: 1
+# a written-answer type never takes a question about leaving a job, a gap, a weakness or a failure
+not_essay: "\\b(leav(e|ing)|left|quit|resign|gap|fired|terminat|weakness|fail|mistake|conflict|challenge)"
+types:
+  # ---- written answers: the letter's substance, in the space the form gives -------------
+  - id: why_interested
+    kind: essay
+    answer: motivation
+    patterns:
+      - "why (are you|do you|would you|did you) (interested|want|like|wish|apply|applying|choose)"
+      - "why (this|the) (role|position|job|company|team|opportunity)"
+      - "why (us|here)\\b|^why [a-z0-9 ]{2,30}$"
+      - "what (interests|attracts|excites|draws|motivates) you"
+      - "what (made|makes) you (apply|want)"
+      - "(your )?(motivation|interest) (for|in|to) (this|the|apply|join|work)"
+      - "reasons? for applying|tell us why|motivation letter|motivationsschreiben|lettre de motivation"
+      - "what do you know about (us|our)"
+      - "^(message|cover note|note|comments|remarks)( (to|for) (the |our )?(hiring|recruit)\\w*( team| manager)?)?$"
+    examples:
+      - "Why are you interested in this role?"
+      - "Why do you want to work at Cohere?"
+      - "What excites you about this opportunity?"
+  - id: why_fit
+    kind: essay
+    answer: fit
+    patterns:
+      - "(why|what makes) (are )?you (a |the )?(good|great|strong|right|best|ideal|suitable)"
+      - "why should we (hire|choose|consider) you"
+      - "what (can|could|would|will) you (bring|contribute|add)"
+      - "(describe|tell us about|summari[sz]e|outline) your (relevant |related |professional |work )?(experience|background|skills|qualifications)( (for|relevant to) (this|the) (role|position|job))?$"
+      - "^relevant experience$|how (do|does) your (experience|background|skills) (match|fit|relate|align|make)"
+      - "what (sets|makes) you (apart|stand out|unique|different)"
+      - "(greatest|biggest|key|main|proudest) (strengths?|achievements?|accomplishments?)"
+    examples:
+      - "What makes you a good fit for this position?"
+      - "Describe your relevant experience."
+      - "Why should we hire you?"
+  - id: about_you
+    kind: essay
+    answer: about
+    patterns:
+      - "tell us (a bit |a little |more )?about yourself|about you$|introduce yourself"
+      - "^(professional |short |brief |personal )?(summary|bio|biography|introduction|pitch)$|^(professional|personal) profile$"
+      - "describe yourself|who are you"
+    examples:
+      - "Tell us about yourself."
+      - "Professional summary"
+  - id: additional_information
+    kind: essay
+    answer: additional
+    patterns:
+      - "(anything|something) else (you|we)|anything (you would|you'd|you d) like (to add|us to know)"
+      - "additional (information|info|comments|notes|details)|other (information|comments)"
+      - "^(additional )?notes$"
+      - "is there anything"
+    examples:
+      - "Is there anything else you would like us to know?"
+      - "Additional information"
+
+  # ---- from the profile -------------------------------------------------------------------
+  - id: current_company
+    kind: profile
+    answer: current_company
+    patterns: ["^(what is |name of )?(your )?(current|present|most recent|latest|last) (company|employer|organi[sz]ation)( name)?$", "^(company|employer)( name)?$", "^where do you (currently )?work$"]
+    examples: ["Current company", "Most recent employer"]
+  - id: current_title
+    kind: profile
+    answer: current_title
+    patterns: ["^(what is )?(your )?(current|present|most recent|latest|last) (job |position )?(title|role|position)$", "^(job )?title$", "^headline$"]
+    examples: ["Current job title", "Title"]
+  - id: education_level
+    kind: profile
+    answer: education_level
+    patterns: ["(highest|level of|completed) (level of )?(education|degree|qualification)", "^(education|degree|qualification)( level)?$", "do you (have|hold) an? (bachelor s?|university|college|undergraduate)( degree)?$"]
+    examples: ["Highest level of education completed", "Do you have a bachelor's degree?"]
+  - id: school
+    kind: profile
+    answer: school
+    patterns: ["^(school|university|college|institution)( name| attended)?$", "(name of|which) (school|university|college|institution)"]
+    examples: ["University", "School name"]
+  - id: field_of_study
+    kind: profile
+    answer: field_of_study
+    patterns: ["field of study|^(major|discipline|course|subject)$|area of study|degree subject"]
+    examples: ["Field of study", "Major"]
+  - id: graduation_year
+    kind: profile
+    answer: graduation_year
+    patterns: ["(graduation|graduated|completion) (year|date)|year of graduation|when did you graduate"]
+    examples: ["Graduation year"]
+  - id: language_level
+    kind: profile
+    answer: language_level
+    patterns:
+      - "(english|french|dutch|german|italian|spanish|urdu|japanese|arabic|hindi) (language )?(proficiency|level|skills?|fluency)"
+      - "(proficiency|level|fluency|fluent) (in|of) (english|french|dutch|german|italian|spanish|urdu|japanese)"
+      - "(do|can) you (speak|read|write|communicate in) (english|french|dutch|german|italian|spanish|urdu|japanese)"
+      - "(are you|you are) (fluent|proficient) in (english|french|dutch|german|italian|spanish)"
+    examples: ["English proficiency", "Do you speak Dutch?", "Are you fluent in French?"]
+  - id: languages
+    kind: profile
+    answer: languages
+    patterns: ["^languages?( spoken| you speak| skills)?$|(which|what) (other )?languages (do|can) you speak"]
+    examples: ["Languages spoken"]
+  - id: address
+    kind: profile
+    answer: address
+    patterns: ["^(your |home |street |postal |mailing |current |residential |full )?address( line( 1)?)?( optional)?$|^what is your (full |home |current )?address$|^where do you (currently )?live$"]
+    examples: ["Address", "Home address", "Address line 1"]
+  - id: country_of_residence
+    kind: profile
+    answer: country_of_residence
+    patterns: ["country (of|where) (residence|you (currently )?(live|reside))|^country$|^current country$|which country (do you|are you)|country you (currently )?(live|reside|are based) in$"]
+    examples: ["Country", "Country of residence"]
+  - id: over_18
+    kind: profile
+    answer: adult
+    patterns: ["(at least|over|above|older than) (18|eighteen|21)|18 (years|or older|or over|\\+)|of legal (working )?age|legal age to work"]
+    examples: ["Are you at least 18 years old?"]
+
+  # ---- the candidate's standing answers ---------------------------------------------------
+  - id: background_check
+    kind: standing
+    answer: yes_no
+    key: background_check_ok
+    patterns: ["(background|reference|criminal record|credit|employment|education) (check|screening|verification)|pre employment (check|screening)|drug (test|screen)"]
+    examples: ["Are you willing to undergo a background check?"]
+  - id: interview_adjustments
+    kind: standing
+    answer: adjustments
+    patterns: ["(reasonable )?adjustments? (that )?(you|we|do you)|adjustments? (to|for|during|throughout) (the|our) (interview|recruitment|application|selection|hiring)|(require|need) (any )?(reasonable )?(adjustments?|accommodations?)|accommodations? (to|for|during|throughout) (the|our) (interview|recruitment|application|selection|hiring)|accessibility (needs|requirements)"]
+    examples: ["Please inform us of any reasonable adjustments that you need throughout the interview process", "Do you require any accommodations for the interview?"]
+  - id: travel
+    kind: standing
+    answer: yes_no
+    key: willing_to_travel
+    patterns: ["(willing|able|open|prepared|comfortable) to travel|travel (up to|required|requirement)|\\d+ ?(%|percent) travel"]
+    examples: ["Are you willing to travel up to 25% of the time?"]
+  - id: driving_licence
+    kind: standing
+    answer: yes_no
+    key: driving_licence
+    patterns: ["driv(er|ing)( s|'s)? licen[sc]e|valid licen[sc]e to drive|permis de conduire|f[uü]hrerschein|rijbewijs"]
+    examples: ["Do you hold a valid driving licence?"]
+  - id: shifts
+    kind: standing
+    answer: yes_no
+    key: shifts_ok
+    patterns: ["(work|working|available) (on |for )?(shifts?|weekends?|evenings?|nights?|overtime|holidays)|shift work|flexible (hours|schedule)|rotating schedule"]
+    examples: ["Are you able to work weekends and evenings?"]
+  - id: full_time
+    kind: standing
+    answer: yes_no
+    key: full_time_ok
+    patterns: ["(available|able|looking|seeking|willing) (to work |for )?(full[- ]?time|40 hours|permanent)|full[- ]?time (basis|position|employment)\\?*$"]
+    examples: ["Are you available to work full-time?"]
+  - id: relatives
+    kind: standing
+    answer: yes_no
+    key: relatives_at_employers
+    patterns: ["(relatives?|family members?|related to) .{0,40}(work|employ|company|organi[sz]ation|staff)|conflict of interest"]
+    examples: ["Do you have any relatives working at this company?"]
+  - id: non_compete
+    kind: standing
+    answer: yes_no
+    key: non_compete
+    patterns: ["non[- ]?compete|non[- ]?solicit|restrictive covenant|agreement that (would|could|may) (restrict|limit|prevent)"]
+    examples: ["Are you bound by a non-compete agreement?"]
+  - id: currently_employed
+    kind: profile
+    answer: currently_employed
+    patterns: ["^(are you )?currently (employed|working)$", "^(what is your )?(current )?employment status$"]
+    examples: ["Are you currently employed?"]
+  - id: referral
+    kind: standing
+    answer: referral
+    patterns: ["(were|have) you (been )?referred|referred by|employee referral|referral name|who referred you|name of (the )?(employee|person) who referred"]
+    examples: ["Were you referred by a current employee?"]
+  - id: talent_pool
+    kind: standing
+    answer: consent
+    patterns: ["(keep|retain|store|hold) (my|your) (details|data|information|application|cv|resume|profile)|future (opportunities|roles|vacancies|positions)|talent (pool|community|network)"]
+    examples: ["May we keep your details for future opportunities?"]

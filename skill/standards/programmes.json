@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-09",
+  "note": "Hand-checked programme employer lists whose official pages cannot be read automatically. Re-check each quarter.",
+  "programmes": {
+    "CA-NB-CWP": {
+      "name": "New Brunswick Critical Worker Pilot",
+      "source": "https://www2.gnb.ca/content/gnb/en/corporate/promo/immigration/critical-worker-pilot.html",
+      "status": "Closed to new employers; candidates apply only through these employers.",
+      "employers": [
+        "J.D. Irving, Limited",
+        "Cooke Aquaculture Inc.",
+        "Groupe Savoie Inc.",
+        "Groupe Westco Inc.",
+        "Imperial Manufacturing Group Inc."
+      ],
+      "unverified": ["McCain Foods Limited appears on one official page and not another; left out until confirmed."]
+    }
+  }
+}

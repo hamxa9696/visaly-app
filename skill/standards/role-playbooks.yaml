@@ -1,0 +1,162 @@
+# Role playbooks v0.1
+# Drafted 2026-12-09, NOT locked. Evidence: role-research.md.
+#
+# How the skill uses this file:
+#   - It adds role-specific content (keywords, metric types, certification handling,
+#     letter angles) on top of the market rules in market-standards.yaml.
+#   - Where the two disagree, market-standards.yaml wins on format, structure,
+#     personal data and tone.
+#
+# Tags:
+#   S = SOURCED (recruiter, government, university or professional-body page)
+#   J = observed in real job ads (21 opened, 2026-12-09)
+#   D = DEFAULT (design judgement, no source)
+
+version: "0.1"
+
+# ---------------------------------------------------------------------------
+# Rules for both role families
+# ---------------------------------------------------------------------------
+shared:
+  - Tailor every CV to the ad and mirror its wording for skills and tools. [S: Michael Page, Hays, Robert Half, IrishJobs, APEC]
+  - Lead with results, not duties. Do not list duties the job title already implies. [S: Hays, Randstad, Job Bank]
+  - "Avoid weak verbs: 'was involved in', 'assisted', 'helped with'. [S: Hays NL]"
+  - When no exact figure exists, state the scope or outcome instead (clients, projects, deliverables). Never invent numbers. [S: Robert Half Canada]
+  - "State certifications exactly: issuer + level + year, e.g. 'IPMA Level C (2025)', 'PMP, PMI (2024)'. [S: PMI blog snippet, jobs.ch snippet]"
+  - Never overstate language levels. Spoken ability is tested early. [S: Michael Page IT]
+  - Letter adds one concrete story and the reason for this employer. It never repeats the CV. [S: Randstad UK, Hays CH, Randstad IT, Duunitori]
+  - Unedited, generic AI text is flagged by recruiters. Every letter must carry specifics. [S: APEC]
+
+# ---------------------------------------------------------------------------
+# Family A: project, delivery and implementation
+# ---------------------------------------------------------------------------
+families:
+
+  project_delivery:
+    titles:   # treated as one family for matching [J]
+      en: [Project Coordinator, Project Co-ordinator, Project Manager, Delivery Manager,
+           Implementation Project Manager, Implementation Manager, Implementation Specialist,
+           Implementation Consultant, Onboarding Consultant, Technical Project Manager,
+           Project & Implementation Manager, PMO Analyst, Client Delivery Manager,
+           Project Development Manager, Project Development Coordinator, Project Developer,
+           Programme Manager, Program Manager, Project Officer]
+      fr: [coordinateur de projet, chargé de projet, chef de projet, chef de projet implémentation]
+      fr_ca: [coordonnateur de projet, chargé de projet, gestionnaire de projet]
+      nl: [projectcoördinator, projectleider, projectmanager, implementatieconsultant]
+      de: [Projektkoordinator, Projektleiter, Projektmanager]
+      it: [coordinatore di progetto, project manager, responsabile di progetto]
+      fi: [projektikoordinaattori, projektipäällikkö]
+    title_levels:
+      - coordinator = support and execution; manager = owns decisions and delivery. [S snippet: NL and FR blogs]
+      - Quebec public service "chargé de projet TI" = day-to-day lead supporting the project director, closer to lead PM than senior PM. [S: quebec.ca]
+      - UK government digital teams treat "Delivery Manager" as an equivalent of project manager. [S snippet: gov.uk blogs]
+      - Swiss Projektleiter come in junior, standard and senior grades; mid and senior grades own budget and strategy. [S: Randstad CH, jobs.ch]
+    implementation_is_the_entry_point: >
+      Implementation, onboarding and client-delivery titles in SaaS ask for 0-5 years.
+      They value client-facing communication over certifications. [J: SwiftConnect, Re-Leased, RELEX, Clearwater]
+    keywords:
+      must_rank_high: [stakeholder management, client-facing, cross-functional, scope, milestones,
+                       status reporting, risk, escalation, onboarding, training, implementation,
+                       requirements, prioritisation, communication]          # [J: soft-skill and verb counts]
+      tools_when_evidenced: [Jira, Confluence, CRM, Salesforce, Excel, MS Project, Gantt]   # [J] only 3 of 7 ads named any tool
+      methods_when_evidenced: [Agile, Scrum, PRINCE2, PMP, Waterfall, Kanban]
+      fr: [méthodes de gestion de projet, planning, budget, indicateurs, animation d'équipe,
+           compréhension des besoins utilisateurs]                         # [S snippet: APEC]
+      quebec_fr: [planification, gestion des risques, gestion du changement, suivi des coûts,
+                  échéanciers, qualité, portée, reddition de comptes]       # [S: quebec.ca]
+      de_ch: [Agile, Scrum, Kanban, Stakeholder-Management, Risikomanagement, KPIs,
+              Budget- und Ressourcenplanung]                                # [S: jobs.ch]
+    certifications:
+      uk: { valued: [PRINCE2, APM PFQ/PMQ, Agile/Scrum], mid_level_required: false }   # [S snippet: APM; J]
+      ireland: { valued: [Agile CSM/PSM in tech, PRINCE2/PMP in gov and large corporates] }  # [S snippet, secondary]
+      canada: { valued: [PMP], quebec: "PMP often an asset or alternative to a PM master's" }  # [S snippet: PMI; J]
+      netherlands: { valued: [IPMA D/C, PRINCE2] }                         # [S snippet]
+      switzerland: { valued: [HERMES (public sector), IPMA, PMP, PRINCE2] } # [S: Randstad CH, jobs.ch]
+      italy: { valued: [ISIPM, PMI, IPMA, PRINCE2] }                        # [S snippet: Ingenio]
+      france: { valued: [PMP] }                                             # [S snippet, weak]
+      finland: { valued: [IPMA via PRYSERT] }                               # [S snippet]
+      rule: "Google PM Certificate is listed, never presented as PMP/PRINCE2-equivalent. [D]"
+    metric_types:   # pick only ones the evidence contains [S: Randstad UK, Hays, UWV, Job Bank]
+      - projects delivered (count, parallel)
+      - budget managed
+      - team / stakeholder count
+      - clients onboarded
+      - on-time / on-budget delivery
+      - timeline or cycle-time reduction
+      - adoption / training reach
+    bullet_pattern: "verb + what you owned (scope, client type) + scale + outcome"   # [S: Hays NL; D wording]
+    summary_pattern: "title + years + delivery context (SaaS, client-facing) + 1-2 strongest results"  # [S: Hays IE; D]
+    letter_angle:
+      - P1 role + where seen + one-line fit. P2 one delivery story with figures. P3 fit with team and how you communicate. [S: Randstad UK]
+      - Emphasise communicating at all levels, prioritising, on time and on budget. [S: Randstad UK]
+      - "Avoid: personal gain (commute, career growth), overconfidence, repeating the CV. [S: Randstad UK]"
+      - "Switzerland: motivation opening, fit with one success story, why this company, invite a conversation. [S: Hays CH]"
+    mistakes:
+      - Cluttered CV signals a disorganised PM. [S snippet]
+      - Inconsistent dates or titles across documents. [S: Hays CH]
+
+  # ---------------------------------------------------------------------------
+  # Family B: business development, sales and commercial coordination
+  # ---------------------------------------------------------------------------
+  business_development_sales:
+    titles:
+      en: [Business Development Executive, Business Development Manager, Business Development Representative,
+           Sales Executive, Account Executive, Account Manager, Key Account Manager, Commercial Coordinator,
+           Business Coordinator, Sales Coordinator, Sales Operations, Partnerships Manager,
+           Business Development Officer, Business Development Coordinator, Business Development Specialist]
+      fr: [business developer, chargé d'affaires, ingénieur commercial, ingénieur d'affaires, assistant commercial]
+      fr_ca: [représentant des ventes, agent commercial, représentant de services aux entreprises]   # [S: quebec.ca]
+      nl: [business developer, accountmanager, commercieel medewerker binnendienst, inside sales medewerker]  # [S: Randstad NL]
+      de: [Key Account Manager, Business Development Manager, Kundenbetreuer, Verkaufsinnendienst]       # [S snippet: Michael Page CH]
+      it: [business developer, account manager, addetto commerciale]
+      fi: [myyntipäällikkö, account manager, myyntikoordinaattori]           # [S: Työmarkkinatori]
+    title_levels:
+      - "AE wins new business; Account Manager keeps and grows existing accounts. Varies by company, so follow the ad's duties. [S snippet; Michael Page]"
+      - "AE ads ask 2-5 years of quota-carrying experience, enterprise 5+. [J]"
+    language_gate: >
+      Client-facing sales roles in NL, FR, IT, Quebec and most Finnish roles require
+      the local language. That was true for 6 of 8 non-English-market ads opened. [J; S: Randstad NL]
+      Rule: in those markets, reject a sales role unless the candidate meets the
+      ad's language, or the ad says English-only.
+    keywords:
+      must_rank_high: [pipeline, prospecting, outbound, full-cycle, closing, negotiation, account growth,
+                       relationship building, CRM, forecasting, discovery, proposals, consultative selling]  # [J]
+      tools_when_evidenced: [Salesforce, HubSpot, LinkedIn Sales Navigator, Outreach, Gong]   # [J: Salesforce 8/14]
+      methods_when_evidenced: [MEDDPICC, MEDDIC, Command of the Message, Challenger, SPIN, Sandler]  # [J: MEDDPICC 8/14]
+      fr: [prospection commerciale, techniques de vente et de négociation, conduite de projets]  # [S snippet: APEC]
+      quebec_fr: [prospection, négociation, écoute active, rédaction de contrats, service après-vente, bilinguisme]  # [S: quebec.ca]
+      nl: [inside sales, sales support, offertes, orderverwerking, klantrelaties]  # [S: Randstad NL]
+    metric_types:
+      with_revenue: ["% of quota/target", revenue or turnover, new accounts, deal size, retention/repeat business,
+                     team size + combined revenue, awards]   # [S: Michael Page, Randstad, IrishJobs, Hays NL, APEC]
+      without_revenue:   # [S: Robert Half CA principle; specific items D]
+        - proposals prepared (count, value band if known)
+        - discovery calls / demos run
+        - clients managed or onboarded
+        - deals supported to close
+        - pipeline stages or CRM process introduced
+        - markets researched
+    bullet_pattern: "verb + what you sold/did + to whom + measurable outcome"   # [S: HEC CAR; Michael Page]
+    summary_pattern: "title + years + B2B context + what you sell + strongest result"  # [S: Michael Page, Hays CA]
+    letter_angle:
+      - Pitch yourself in the opening, lead with the most relevant achievement, match the ad's duties. [S: Michael Page UK]
+      - One client relationship you built and one opportunity you spotted and followed through, linked to commercial goals. [S: Randstad UK]
+      - Confident without arrogance. [S: Randstad UK, Duunitori]
+      - "Finland: forward-looking; name three things you would bring; avoid too much self-focus. [S: Duunitori]"
+      - "France: show how your background meets this company's specific need. [S snippet: APEC]"
+    mistakes:
+      - Generic job descriptions that do not show selling. [S: Randstad UK]
+      - CVs with no figures. [S snippet: APEC]
+      - Wording far from the ad. Missing dates, gaps, job-hopping, too much old detail. [S: Michael Page]
+
+# ---------------------------------------------------------------------------
+# Cross-family: which titles a candidate can target
+# ---------------------------------------------------------------------------
+title_bridges:
+  - candidate_evidence: [client delivery, requirements, onboarding, demos, coordination]
+    strongest_targets: [Implementation Manager, Implementation Specialist, Onboarding Consultant,
+                        Client Delivery Manager, Project Coordinator]         # [J: 0-5 yrs, client-facing]
+    stretch_targets: [Project Manager, Technical Project Manager]             # [J: 4-9 yrs, certs more often]
+  - candidate_evidence: [proposals, discovery, pipeline, client relationships]
+    strongest_targets: [Business Development Executive, Commercial Coordinator, Account Manager]
+    stretch_targets: [Account Executive (quota-carrying)]                     # [J: quota history expected]

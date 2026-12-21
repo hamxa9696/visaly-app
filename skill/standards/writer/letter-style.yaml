@@ -1,0 +1,24 @@
+# How a whole cover letter should read (English-language markets). Shared by every candidate.
+# The letter makes six moves, in this order. Code builds an outline of them from the knowledge base
+# and the bridge lines; the model writes the prose. The skeleton shows shape only, never wording.
+words: [300, 440]
+paragraphs: [4, 6]
+moves:
+  - "HOOK: one or two sentences on what this role really is, in the employer's terms (who relies on this person, for what), then say plainly that this is the candidate's job now, with their exact title, employer and dates. Never open with 'I am applying' or 'I am writing'."
+  - "PROOF: take the employer's top one or two requirements and prove them with the candidate's evidence: how they actually work, day to day, with specifics (how many projects, what they produce, how they keep people aligned)."
+  - "PROBLEM-SOLVING AND INITIATIVE: one or two short stories where something went wrong or no one asked, what the candidate did, and what changed. Pick stories from the INITIATIVE section."
+  - "TRANSFERABLE AND HONEST: what the candidate's other experience adds to this role (use the figures exactly), then name the one thing the role asks for that they have not done, in one plain sentence, and bridge it with completed learning and things they have built. Never apologise and never list several gaps."
+  - "VALUE: what the candidate would do in their first months, in concrete terms built from the methods proven above (a plan, a checkpoint, a document), tied to the teams named in the ad."
+  - "WHY: one or two sentences on why this company, using the company fact and the candidate's motivation. Do not thank, ask for an interview, or mention visas or relocation: code adds those."
+rules:
+  - "First person, British English, plain and specific. Vary sentence length and how sentences start. No clichés, no adjectives about yourself (passionate, dynamic, detail-oriented). Keep abbreviations as given (AI, not artificial intelligence)."
+  - "Never say or imply the candidate has worked at the company being applied to."
+  - "Write like a person, not a checklist: do not start paragraphs by restating the ad ('Your team needs...', 'To plan...'); use titles and dates exactly as given."
+  - "Every figure, name, tool and result must come from the sections below. If it is not there, leave it out."
+  - "Details from the ad (team names, products, methods) describe the employer's world: refer to them as the employer's ('your platform team'), never claim the candidate has used or worked with them unless the facts say so."
+skeleton: |
+  [Paragraph 1: one sentence on what the role really is, from the employer's side: who depends on this person, for what. One sentence: this is my job now, title, employer, since when.]
+  [Paragraph 2: how I meet their top need, day to day: three or four sentences of specifics, the point landed in the last one.]
+  [Paragraph 3: a moment something broke, or no one asked: what was at stake, what I did, what changed. A second, shorter one if it adds something different.]
+  [Paragraph 4: what my other experience adds, figures exact. One plain sentence on the gap, then what I have already done about it.]
+  [Paragraph 5: what I would do early on, concretely, with the teams named in the ad; then one or two sentences on why this company.]

@@ -1,0 +1,40 @@
+<title>Typing</title><h1>Apply: Project Manager</h1>
+<script id="expect" type="application/json">{
+ "Full name": "Alex Rivera", "Email address": "alex@example.com",
+ "Mobile number": "+44 7700 900123",
+ "Preferred name": "Alex"
+}</script>
+<form onsubmit="document.title='SENT'; return false">
+ <label for="n">Full name</label><input id="n" required>
+ <label for="m">Email address</label><input id="m" type="email" required>
+ <label for="ph">Mobile number</label><input id="ph" type="tel" inputmode="tel">
+ <label for="pn">Preferred name</label><input id="pn">
+ <button>Submit application</button>
+</form>
+<script>
+ benchControlled(document.getElementById('n'), 'Full name');
+ benchControlled(document.getElementById('m'), 'Email address');
+ // a phone mask that builds its value from each insertion the browser reports (the text an
+ // InputEvent carries, as keystroke masks do): a bare "input" event without it changes nothing
+ (function () {
+   var el = document.getElementById('ph'), digits = '', state = '';
+   el.addEventListener('input', function (e) {
+     if (/^insert/.test(e.inputType || '')) {
+       var added = String(e.data || '').replace(/\D/g, '');
+       digits = (el.value.replace(/\D/g, '') === added ? added : digits + added).slice(0, 12);
+     } else if (/^delete/.test(e.inputType || '')) { digits = el.value.replace(/\D/g, ''); }
+     else { el.value = state; return; }  // not typed: put back what the mask holds
+     el.value = digits ? '+' + digits.slice(0, 2) + (digits.length > 2 ? ' ' + digits.slice(2, 6) : '') +
+       (digits.length > 6 ? ' ' + digits.slice(6, 12) : '') : '';
+     state = el.value;
+   });
+   benchField('Mobile number', function () { return state; });
+ })();
+ // a controlled box that puts back its own state when it loses focus (React's way)
+ (function () {
+   var el = document.getElementById('pn'), state = '';
+   el.addEventListener('input', function () { state = el.value; });
+   el.addEventListener('blur', function () { setTimeout(function () { el.value = state; }, 0); });
+   benchField('Preferred name', function () { return el.value === state ? state : 'DIFFERS ' + el.value; });
+ })();
+</script>

@@ -1,0 +1,217 @@
+# The field-type database: every kind of box Visaly meets on application forms, whatever the
+# platform. Platforms (form-types.yaml) list which of these their forms use.
+#
+# For each type:
+#   recognise  how the page shows it (what the field reader, forms.INSPECT, and fill.js look for)
+#   fill       how Visaly fills it, and `uses`: the functions in src/ja/web/fill.js that do it
+#              (tests/test_field_types.py checks each one exists)
+#   check      how Visaly confirms the page really took it. A field that fails its check is
+#              never counted as filled: it is outlined and listed for the candidate, with why.
+#   leave      when it is the candidate's to answer, on purpose
+#   ai         what the AI does when the rules fail (handoff.guide, handoff.choose, the answer
+#              questions); the AI never presses a button that sends, never signs in, never ticks
+#              consent and never types a password
+#   seen       live forms it was checked on (stress run, fake data, nothing sent)
+version: 1
+types:
+  - id: text
+    name: Text box
+    recognise: input type text (or no type) with a label, aria-label, placeholder or nearby words
+    fill: typed through the browser's own editing, so pages that build the value from keys take it
+    uses: [put, insert, fit]
+    check: the box reads back the same letters and digits (a mask may add spaces or dashes)
+    leave: the answer is not in the profile, documents or answer bank, and the AI has no basis
+    seen: [greenhouse, lever, ashby, recruitee, workable]
+
+  - id: email
+    name: Email box
+    recognise: input type email, or a label or autocomplete token that says email
+    fill: the candidate's own email
+    uses: [put]
+    check: reads back the same address
+    leave: never on a form; an email box alone before the form is a gate (see pageKind)
+    seen: [greenhouse, lever, ashby, recruitee, workable]
+
+  - id: phone
+    name: Phone box
+    recognise: input type tel, or a label that says phone, mobile or telephone
+    fill: the number with its +country code
+    uses: [put, holds]
+    check: at least the number's digits read back (a mask may reformat it)
+    leave: never
+    seen: [lever, ashby, recruitee]
+
+  - id: phone_with_country
+    name: Phone with a country picker
+    recognise: a list or flag button labelled country or calling code beside a tel box
+    fill: the number is written with its +code, which sets the picker; the picker is not chosen
+      separately (choosing it there wipes the number already typed)
+    uses: [put, holds]
+    check: the tel box holds the digits and the picker shows the country
+    leave: never
+    seen: [greenhouse]
+
+  - id: textarea
+    name: Long answer
+    recognise: textarea
+    fill: whole sentences or paragraphs that fit its length limit, never a cut word
+    uses: [put, fit]
+    check: reads back the text
+    leave: as for text
+    seen: [lever, greenhouse]
+
+  - id: rich_text
+    name: Rich text editor
+    recognise: an element the page made editable (Quill, Draft, ProseMirror)
+    fill: written as typing would put it there
+    uses: [write]
+    check: its text reads back
+    leave: as for text
+    seen: []
+
+  - id: number
+    name: Number box
+    recognise: input type number, inputmode numeric or decimal, or a digits-only pattern
+    fill: one number (a salary range becomes its first figure, never the digits run together)
+    uses: [put, oneNumber]
+    check: reads back the number
+    leave: as for text
+    seen: [lever]
+
+  - id: select_native
+    name: Drop-down list (the browser's own)
+    recognise: select
+    fill: the option whose words match the answer
+    uses: [put, empty]
+    check: the chosen option's text matches; a list on its prompt is empty, whatever its value
+      ("-- No answer --" with value resumator_no_selection on JazzHR, "Bitte wählen", "Select...")
+    ai: the answer is asked again with the list's real options (answer_question, `tried`)
+    leave: none of its options fits what Visaly knows
+    seen: [lever, recruitee, jazzhr]
+
+  - id: select_custom
+    name: Drop-down drawn by the page
+    recognise: a typing box with role combobox (react-select), a button that opens a listbox,
+      or a button that opens a menu of menuitemradio choices and names its label by
+      aria-labelledby (Teamtailor; its own "Select an option" is not part of the label)
+    fill: opened with a whole press on its box, narrowed by typing, the fitting option pressed;
+      each search the label suggests is tried, then "Other" where the list offers it
+    uses: [openTyping, choose, shownValue, seenIn]
+    check: the box shows the chosen option beside it
+    ai: no option fits the answer as written; the AI picks, from the options the list showed,
+      the one that says the same (choose_option), or none
+    leave: none of its options fits
+    seen: [greenhouse, teamtailor]
+
+  - id: typeahead
+    name: Type-and-pick box
+    recognise: a text box with a list of results beside it ([class*=dropdown-results],
+      [class*=suggestions], role listbox) or aria-autocomplete; often a hidden twin that keeps the
+      pick (Lever's selectedLocation)
+    fill: typed, its suggestions waited for, the one that starts with or contains the answer picked
+    uses: [suggestBox, pickSuggestion, seenIn]
+    check: the hidden twin holds the pick, or the list closed with the box filled
+    ai: no suggestion starts with the answer ("Munich" against "München, Bayern"); the AI picks
+      the suggestion that means the same place or thing (choose_option), or none
+    leave: no suggestion fits; required boxes are then left for the candidate, never typed-only
+    seen: [lever]
+
+  - id: radio_native
+    name: Round buttons
+    recognise: input type radio, grouped by name; the question from the fieldset legend or the
+      words of the group's own box
+    fill: the button whose label matches the answer is pressed
+    uses: [tick, isOn]
+    check: that button is on
+    leave: none fits
+    seen: [lever, greenhouse]
+
+  - id: radio_drawn
+    name: Choices drawn without inputs
+    recognise: role radio or checkbox inside a radiogroup or group, or yes/no buttons that stay
+      pressed (aria-pressed)
+    fill: pressed as a person would
+    uses: [tick, isOn]
+    check: aria-checked or aria-pressed is true
+    leave: none fits
+    seen: [ashby, workable]
+
+  - id: checkbox
+    name: Tick box (a question)
+    recognise: input type checkbox, or several that share a name and a question (pick the ones
+      that apply)
+    fill: ticked when the answer says yes, or for each choice that applies
+    uses: [tick, isOn]
+    check: the box is ticked; a box drawn over a hidden one is pressed where it is seen
+    leave: none fits
+    seen: [lever, workable]
+
+  - id: checkbox_consent
+    name: Consent tick box
+    recognise: a tick box about privacy, terms, data processing or agreements
+    fill: not ticked by Visaly
+    uses: []
+    check: n/a
+    leave: always; consent is the candidate's to give
+    seen: [recruitee]
+
+  - id: date_native
+    name: Date box
+    recognise: input type date, or a text box whose placeholder or hint shows a date shape
+    fill: in the shape the box asks for (DD/MM/YYYY, MM-DD-YYYY, ISO for type date)
+    uses: [dateOf, shaped, put]
+    check: reads back the date
+    leave: the date is not known
+    seen: []
+
+  - id: date_parts
+    name: Date as day, month and year lists
+    recognise: two or three selects labelled day, month, year in one fieldset or group
+    fill: each list set to its part
+    uses: [dateOf, partOption]
+    check: each list shows its part
+    leave: the date is not known
+    seen: [workday]
+
+  - id: file_upload
+    name: File upload
+    recognise: input type file (often hidden behind a "choose a file or drop it here" area); the
+      CV or the letter from its label or the words around it; a pictures-only upload is a photo
+    fill: the file attached; when the page redraws and drops it (Workday), attached again and
+      dropped on the page's drop zone until it holds
+    uses: [attach]
+    check: the input holds the file, or the page shows its name
+    leave: a photo is never uploaded; a larger file than the page takes is attached by hand
+    seen: [greenhouse, lever, ashby, recruitee, workable]
+
+  - id: shadow_dom
+    name: Boxes inside web components
+    recognise: inputs inside open shadow roots (SmartRecruiters' one-click form); named by the
+      component's label attribute or the label inside it
+    fill: as the type the box is, found again through the shadow roots
+    uses: [deepOne]
+    check: as the type the box is
+    leave: closed shadow roots cannot be read, so the form is then left for the candidate and Visaly says so
+    seen: [smartrecruiters]
+
+  - id: password
+    name: Password or sign-in
+    recognise: input type password
+    fill: never
+    uses: []
+    check: n/a
+    leave: always; the candidate signs in; Visaly waits on the page and fills the form after
+    seen: [workday]
+
+  - id: unread
+    name: A required box Visaly cannot read
+    recognise: a visible, empty, required input, select or textarea that the field reader did not
+      make out
+    fill: not filled
+    uses: [unread, unkept, deepAll]
+    check: n/a
+    leave: always, outlined and listed with "Visaly could not read this box", so "the form is
+      filled in" is never said over it. A box that was read but is still empty and required
+      when Visaly is done (its answer not kept, a date picker that took nothing) is listed too
+      (unkept)
+    seen: [teamtailor, lever]

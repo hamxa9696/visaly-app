@@ -1,0 +1,44 @@
+# Questions application forms ask again and again, gathered from real forms and written neutrally
+# (no employer, no candidate). After set-up, each candidate's writer answers the ones their own
+# documents and goals settle; the answers go in their answer bank as "from your documents".
+version: 1
+questions:
+  - Do you have proven experience working in a sales, business development or account management role for a minimum of two years?
+  - Do you have experience generating new business opportunities and building a sales pipeline?
+  - Do you have experience managing and developing customer accounts, including upselling, cross-selling or renewals?
+  - Do you have experience managing customer opportunities through the sales cycle towards a commercial agreement?
+  - Do you have experience working towards and achieving sales revenue or customer retention targets?
+  - Do you have management or leadership experience?
+  - Do you have a bachelor's or master's degree?
+  - Have you worked in an early-stage startup or a small team before?
+  - Have you owned several client-facing onboarding or implementation projects at the same time?
+  - Do you have experience with B2B SaaS or software sales?
+  - Do you have experience with CRM tools such as Salesforce or HubSpot?
+  - Do you have project management experience?
+  - Do you hold a project management certification such as PMP or PRINCE2?
+  - How many years of relevant work experience do you have?
+  - Do you have at least C1 level English, spoken and written?
+  - Do you have experience presenting to and influencing senior decision makers?
+  - Have you worked with international clients or teams?
+  - Do you have experience in a quota-carrying role?
+  # learned from real application forms (questions only; every answer comes from the candidate)
+  - Are you legally authorised to work in the country in which you are applying?
+  - Do you have the unrestricted right to work in this country without visa sponsorship, now or in the future?
+  - Will you now or in the future require sponsorship for a work visa?
+  - Do you hold a full driving licence for this country?
+  - Are you willing and able to travel regularly within an assigned region for customer meetings and events?
+  - Have you ever been convicted of a crime for which you have not been pardoned?
+  - Are you a citizen, national or permanent resident of a country under trade sanctions?
+  - Do you currently work for, or have you previously worked for, this company?
+  - Do you have any post-government employment restrictions that apply to you?
+  - Do you have a bachelor's or master's degree in a related discipline?
+  - Do you have hands-on experience with compliance, risk or KYC work in payments, fintech or banking?
+  - Have you driven adoption of complex technical products such as APIs, AI or cloud platforms?
+  - Do you have experience in the media industry and its terminology?
+  - Give an example of a sales or business target you were personally responsible for. What actions did you take and what was the result?
+  - Tell us about a customer or account you developed from a first opportunity into a lasting commercial relationship.
+  - Are you confident presenting, influencing and having commercial conversations with senior customers?
+  - What is your current salary?
+  - What is your notice period?
+  - How did you hear about us?
+  - Do you have a preferred name?

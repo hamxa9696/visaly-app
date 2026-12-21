@@ -1,0 +1,22 @@
+{
+  "name": "Visaly",
+  "short_name": "Visaly",
+  "description": "Visa-compatible job applications, written and sent from your computer.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "background_color": "#f4f8f7",
+  "theme_color": "#0b3b4a",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Jobs", "url": "/jobs" },
+    { "name": "Applications", "url": "/applications" },
+    { "name": "Assistant", "url": "/?assistant=1" }
+  ]
+}

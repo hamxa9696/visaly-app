@@ -1,0 +1,24 @@
+<title>Labels</title><h1>Apply: Project Manager</h1>
+<script id="expect" type="application/json">{
+ "Full name": "Alex Rivera", "Email address": "alex@example.com",
+ "Current employer": "Northwind Ltd", "Current job title": "Project Manager",
+ "Notice period": "1 month", "City": "Glasgow", "Postcode": "G1 1AA",
+ "Anything else you would like us to know?": "Happy to relocate."
+}</script>
+<form onsubmit="document.title='SENT'; return false">
+ <label for="n">Full name</label><input id="n" required>
+ <label for="m">Email address</label><input id="m" type="email" required>
+ <p><span id="a1">Current</span> <span id="a2">employer</span></p>
+ <input id="emp" aria-labelledby="a1 a2">
+ <input id="tit" title="Current job title">
+ <table><tr><td>Notice period</td><td><input id="np" name="q_17"></td></tr></table>
+ <div class="row">City <input id="ci" name="f9"></div>
+ <input id="pc" placeholder="Postcode">
+ <textarea id="more" aria-label="Anything else you would like us to know?"></textarea>
+ <button>Submit application</button>
+</form>
+<script>
+ ['n:Full name','m:Email address','emp:Current employer','tit:Current job title','np:Notice period',
+  'ci:City','pc:Postcode','more:Anything else you would like us to know?'].forEach(function (s) {
+   var p = s.split(':'); benchControlled(document.getElementById(p[0]), p[1]); });
+</script>

@@ -1,0 +1,35 @@
+<title>Native controls</title><h1>Apply: Project Manager</h1>
+<script id="expect" type="application/json">{
+ "First name": "Alex", "Last name": "Rivera", "Email": "alex@example.com", "Phone": "+44 7700 900123",
+ "LinkedIn profile": "https://www.linkedin.com/in/example",
+ "Why do you want to join us?": "Because the work matters.",
+ "Country of residence": "United Kingdom",
+ "Do you require visa sponsorship?": "Yes",
+ "Earliest start date": "2027-02-01",
+ "Years of experience": "8"
+}</script>
+<form onsubmit="document.title='SENT'; return false">
+ <label for="f">First name</label><input id="f" name="first_name" required>
+ <label for="l">Last name</label><input id="l" name="last_name" required>
+ <label for="e">Email</label><input id="e" type="email" required>
+ <label for="p">Phone</label><input id="p" type="tel">
+ <label for="li">LinkedIn profile</label><input id="li" type="url">
+ <label for="w">Why do you want to join us?</label><textarea id="w"></textarea>
+ <label for="c">Country of residence</label>
+ <select id="c"><option value="">Select…</option><option>Ireland</option><option>United Kingdom</option><option>United States</option></select>
+ <fieldset><legend>Do you require visa sponsorship?</legend>
+  <label><input type="radio" name="visa" value="y"> Yes</label>
+  <label><input type="radio" name="visa" value="n"> No</label></fieldset>
+ <label for="d">Earliest start date</label><input id="d" type="date">
+ <label for="y">Years of experience</label><input id="y" type="number">
+ <button>Submit application</button>
+</form>
+<script>
+ ['f:First name','l:Last name','e:Email','p:Phone','li:LinkedIn profile','w:Why do you want to join us?',
+  'd:Earliest start date','y:Years of experience'].forEach(function (s) {
+   var p = s.split(':'); benchControlled(document.getElementById(p[0]), p[1]); });
+ var c = document.getElementById('c');
+ benchField('Country of residence', function () { return c.value ? c.selectedOptions[0].text : ''; });
+ benchField('Do you require visa sponsorship?', function () {
+   var r = document.querySelector('[name=visa]:checked'); return r ? r.parentNode.textContent.trim() : ''; });
+</script>

@@ -1,0 +1,131 @@
+{
+  "name": "Alex Morán",
+  "contact": [
+    "Bristol, UK",
+    "+44 7700 900123",
+    "alex@example.com"
+  ],
+  "evidence": [
+    {
+      "id": "EV-ROLE-001",
+      "type": "role",
+      "title": "Operations Analyst",
+      "company": "Northline Civic Services",
+      "city": "Bristol",
+      "start": "2021-06",
+      "end": null,
+      "description": "Operations Analyst at Northline Civic Services in Bristol.",
+      "source": "work-record.txt",
+      "source_span": "Role header"
+    },
+    {
+      "id": "EV-ACH-001",
+      "type": "achievement",
+      "parent_id": "EV-ROLE-001",
+      "description": "Mapped the intake process and built an exception dashboard. The onboarding pilot cut median intake time by 24%.",
+      "bullet": "24% reduction in median intake time through process mapping and an onboarding exception dashboard.",
+      "skills": [
+        "Process mapping",
+        "Dashboard design",
+        "Onboarding",
+        "Exception reporting"
+      ],
+      "source": "work-record.txt",
+      "source_span": "Onboarding pilot",
+      "variants": {
+        "understated": "Mapped the intake process and built an onboarding dashboard. Median intake time fell by 24%."
+      }
+    },
+    {
+      "id": "EV-ACH-002",
+      "type": "achievement",
+      "parent_id": "EV-ROLE-001",
+      "description": "Used SQL and dashboard design to consolidate reports, making weekly evidence available to 8 delivery teams.",
+      "bullet": "8 delivery teams gained access to weekly operational reporting through a consolidated SQL dashboard.",
+      "skills": [
+        "SQL",
+        "Operational reporting",
+        "Dashboard design",
+        "Data analysis"
+      ],
+      "source": "work-record.txt",
+      "source_span": "Reporting review",
+      "variants": {
+        "understated": "Combined reporting in SQL so 8 delivery teams could use the same weekly data."
+      }
+    },
+    {
+      "id": "EV-ACH-003",
+      "type": "achievement",
+      "parent_id": "EV-ROLE-001",
+      "description": "Analysed service data and documented reconciliation rules with stakeholders, resolving 37 recurring discrepancies.",
+      "bullet": "37 recurring discrepancies resolved through data analysis and documented reconciliation rules.",
+      "skills": [
+        "Data analysis",
+        "Reconciliation",
+        "Stakeholder engagement",
+        "Data quality"
+      ],
+      "source": "work-record.txt",
+      "source_span": "Reconciliation review",
+      "variants": {
+        "understated": "Documented reconciliation rules with stakeholders and resolved 37 recurring discrepancies."
+      }
+    },
+    {
+      "id": "EV-ACH-004",
+      "type": "achievement",
+      "parent_id": "EV-ROLE-001",
+      "description": "Designed checks for failed imports and gave delivery teams a daily exception report.",
+      "bullet": "Designed data quality checks for failed imports and gave delivery teams a daily exception report.",
+      "skills": [
+        "Data quality",
+        "Exception reporting",
+        "Operational reporting"
+      ],
+      "source": "work-record.txt",
+      "source_span": "Service handover",
+      "variants": {
+        "understated": "Added checks for failed imports and shared a daily exception report with delivery teams."
+      }
+    },
+    {
+      "id": "EV-LANG-001",
+      "type": "language",
+      "language": "en",
+      "level": "C1",
+      "description": "English (C1), recorded in the synthetic candidate's language self-assessment.",
+      "source": "work-record.txt",
+      "source_span": "Language self-assessment"
+    }
+  ],
+  "positionings": [
+    {
+      "id": "POS-OPS",
+      "titles": [
+        "Operations Analyst",
+        "Service Operations Analyst"
+      ],
+      "summaries": [
+        {
+          "id": "SUM-01",
+          "text": "Operations analyst using SQL, process mapping and data analysis to improve onboarding and operational reporting. Reduced median intake time by 24% and resolved 37 recurring reconciliation discrepancies.",
+          "evidence_ids": [
+            "EV-ACH-001",
+            "EV-ACH-002",
+            "EV-ACH-003"
+          ]
+        }
+      ]
+    }
+  ],
+  "synonyms": {
+    "dashboard design": [
+      "dashboard development"
+    ]
+  },
+  "city": "Bristol",
+  "languages": {
+    "en": "C1"
+  }
+}

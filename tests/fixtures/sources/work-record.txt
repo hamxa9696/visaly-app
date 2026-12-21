@@ -1,0 +1,8 @@
+Synthetic candidate — Alex Morán
+
+Northline Civic Services, Bristol. Operations Analyst, June 2021 to present.
+Onboarding pilot — Mapped the intake process and built an exception dashboard. The onboarding pilot cut median intake time by 24%.
+Reporting review — Used SQL and dashboard design to consolidate reports, making weekly evidence available to 8 delivery teams.
+Reconciliation review — Analysed service data and documented reconciliation rules with stakeholders, resolving 37 recurring discrepancies.
+Service handover — Designed checks for failed imports and gave delivery teams a daily exception report.
+Language self-assessment — English C1.

@@ -1,0 +1,23 @@
+{
+  "source": "synthetic",
+  "external_id": "finland-sv-benchmark",
+  "title": "Operations Analyst",
+  "company": "Fallow Transit",
+  "country": "FI",
+  "region": "",
+  "city": "Vaasa",
+  "language": "sv-FI",
+  "requirements": [
+    "SQL",
+    "process mapping",
+    "operational reporting",
+    "data analysis",
+    "reconciliation",
+    "onboarding"
+  ],
+  "hiring_problem": "Identify where passenger onboarding stalls and report the same service measures across delivery teams.",
+  "reference": "OPS-FI-SV",
+  "letter_date": "2026-12-09",
+  "accepts_english": true,
+  "apply_url": "https://jobs.example.com/fallow-transit/operations-analyst"
+}

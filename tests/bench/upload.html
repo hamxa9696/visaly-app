@@ -1,0 +1,48 @@
+<title>Uploads and text editors</title><h1>Apply: Project Manager</h1>
+<script id="expect" type="application/json">{
+ "Full name": "Alex Rivera", "Email address": "alex@example.com",
+ "Resume": [null, "CV"],
+ "Cover letter": [null, "Cover letter"],
+ "Additional information": "Happy to relocate.",
+ "I agree to the processing of my data": ["Yes", "yes"],
+ "Type your full name as your signature": "Alex Rivera"
+}</script>
+<form onsubmit="document.title='SENT'; return false">
+ <label for="fn">Full name</label><input id="fn" required>
+ <label for="em">Email address</label><input id="em" type="email" required>
+ <!-- a hidden file box behind a button (Greenhouse, Lever) -->
+ <div class="field"><div id="r-l">Resume</div><button type="button" id="r-b">Attach</button>
+  <input type="file" id="r" aria-labelledby="r-l" style="display:none" accept=".pdf,.doc,.docx"><span id="r-n"></span></div>
+ <!-- a drop area with its file box inside (Workable, Ashby) -->
+ <div class="field"><div id="c-l">Cover letter</div>
+  <div id="drop" style="border:2px dashed #999;padding:20px">Drop your file here or <label for="c" style="text-decoration:underline">browse</label>
+  <input type="file" id="c" aria-labelledby="c-l" style="position:absolute;opacity:0;width:1px;height:1px"></div><span id="c-n"></span></div>
+ <!-- a rich text editor (contenteditable) -->
+ <div id="ai-l">Additional information</div>
+ <div contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="ai-l" id="ai" style="border:1px solid #999;min-height:60px"></div>
+ <!-- consent tick and a typed signature -->
+ <label><input type="checkbox" id="ok" required> I agree to the processing of my data</label>
+ <label for="sig">Type your full name as your signature</label><input id="sig">
+ <button>Submit application</button>
+</form>
+<script>
+ var files = {};
+ var r_b = document.getElementById('r-b'); r_b.addEventListener('click', function () { document.getElementById('r').click(); });
+ [['r', 'Resume'], ['c', 'Cover letter']].forEach(function (p) {
+   var el = document.getElementById(p[0]);
+   el.addEventListener('change', function () { files[p[1]] = el.files.length ? el.files[0].name : '';
+     document.getElementById(p[0] + '-n').textContent = files[p[1]]; });
+   benchField(p[1], function () { return files[p[1]] || ''; }); });
+ var drop = document.getElementById('drop');
+ drop.addEventListener('dragover', function (e) { e.preventDefault(); });
+ drop.addEventListener('drop', function (e) { e.preventDefault(); var f = e.dataTransfer.files[0];
+   if (f) { files['Cover letter'] = f.name; document.getElementById('c-n').textContent = f.name; } });
+ var text = ''; var ai = document.getElementById('ai');
+ ai.addEventListener('input', function () { text = ai.innerText.trim(); });
+ benchField('Additional information', function () { return text; });
+ var ok = document.getElementById('ok');
+ benchField('I agree to the processing of my data', function () { return ok.checked ? 'yes' : ''; });
+ benchControlled(document.getElementById('sig'), 'Type your full name as your signature');
+ benchControlled(document.getElementById('fn'), 'Full name');
+ benchControlled(document.getElementById('em'), 'Email address');
+</script>

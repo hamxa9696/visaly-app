@@ -1,0 +1,57 @@
+<title>Choices drawn as buttons</title><h1>Apply: Project Manager</h1>
+<script id="expect" type="application/json">{
+ "Full name": "Alex Rivera", "Email address": "alex@example.com",
+ "Are you legally authorised to work in the UK?": "Yes",
+ "Are you willing to relocate?": "No",
+ "Notice period": "1 month",
+ "Which languages do you speak?": "English"
+}</script>
+<form onsubmit="document.title='SENT'; return false" id="form">
+ <label for="fn">Full name</label><input id="fn" required>
+ <label for="em">Email address</label><input id="em" type="email" required>
+ <!-- yes/no as two buttons (Ashby, many own sites) -->
+ <div role="group" aria-labelledby="q1"><div id="q1">Are you legally authorised to work in the UK?</div>
+  <button type="button" aria-pressed="false" class="yn">Yes</button><button type="button" aria-pressed="false" class="yn">No</button></div>
+ <!-- radio buttons drawn as divs (role=radio), no input behind them -->
+ <div role="radiogroup" aria-labelledby="q2"><div id="q2">Are you willing to relocate?</div>
+  <div role="radio" aria-checked="false" tabindex="0">Yes</div><div role="radio" aria-checked="false" tabindex="0">No</div></div>
+ <!-- a list behind a button (Headless UI Listbox) -->
+ <div id="q3">Notice period</div>
+ <button type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="q3" id="np">Select…</button>
+ <!-- tick boxes drawn as divs (role=checkbox) -->
+ <div role="group" aria-labelledby="q4"><div id="q4">Which languages do you speak?</div>
+  <div role="checkbox" aria-checked="false" tabindex="0">English</div><div role="checkbox" aria-checked="false" tabindex="0">French</div>
+  <div role="checkbox" aria-checked="false" tabindex="0">German</div></div>
+ <button>Submit application</button>
+</form>
+<script>
+ var g1 = document.querySelectorAll('.yn'), v1 = '';
+ g1.forEach(function (b) { b.addEventListener('click', function () { v1 = b.textContent;
+   g1.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); }); });
+ benchField('Are you legally authorised to work in the UK?', function () { return v1; });
+ var r2 = document.querySelectorAll('[role=radio]'), v2 = '';
+ r2.forEach(function (b) { b.addEventListener('click', function () { v2 = b.textContent;
+   r2.forEach(function (o) { o.setAttribute('aria-checked', String(o === b)); }); }); });
+ benchField('Are you willing to relocate?', function () { return v2; });
+ var np = document.getElementById('np'), v3 = '', pop = null;
+ np.addEventListener('click', function () {
+   if (pop) { pop.remove(); pop = null; np.setAttribute('aria-expanded', 'false'); return; }
+   pop = document.createElement('ul'); pop.setAttribute('role', 'listbox'); pop.id = 'np-list';
+   np.setAttribute('aria-controls', 'np-list');
+   ['Immediately', '2 weeks', '1 month', '3 months'].forEach(function (c) {
+     var li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = c;
+     li.addEventListener('click', function () { v3 = c; np.textContent = c; pop.remove(); pop = null;
+       np.setAttribute('aria-expanded', 'false'); });
+     pop.appendChild(li); });
+   document.body.appendChild(pop); np.setAttribute('aria-expanded', 'true');
+ });
+ benchField('Notice period', function () { return v3; });
+ var c4 = document.querySelectorAll('[role=checkbox]');
+ c4.forEach(function (b) { b.addEventListener('click', function () {
+   b.setAttribute('aria-checked', String(b.getAttribute('aria-checked') !== 'true')); }); });
+ benchField('Which languages do you speak?', function () {
+   return [].filter.call(c4, function (b) { return b.getAttribute('aria-checked') === 'true'; })
+     .map(function (b) { return b.textContent; }).join(', '); });
+ benchControlled(document.getElementById('fn'), 'Full name');
+ benchControlled(document.getElementById('em'), 'Email address');
+</script>

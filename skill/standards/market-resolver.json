@@ -1,0 +1,28 @@
+{
+  "countries": {"CA": "canada_en", "GB": "uk", "IE": "ireland", "FI": "finland", "NL": "netherlands", "IT": "italy", "FR": "france", "DE": "germany", "SE": "sweden", "NO": "norway", "DK": "denmark", "LU": "luxembourg", "PT": "portugal", "AE": "gulf", "SA": "gulf", "QA": "gulf", "KW": "gulf", "OM": "gulf", "BH": "gulf"},
+  "scotland_regions": ["Scotland", "GB-SCT", "SCT"],
+  "scotland_cities": ["Edinburgh", "Glasgow", "Aberdeen", "Dundee", "Inverness", "Stirling", "Perth", "Paisley", "Livingston", "East Kilbride", "St Andrews", "St. Andrews", "Falkirk", "Kirkcaldy", "Dunfermline", "Motherwell", "Hamilton", "Ayr", "Kilmarnock", "Cumbernauld", "Irvine", "Dumfries", "Elgin", "Greenock", "Coatbridge", "Glenrothes", "Musselburgh", "Dalkeith", "Bathgate", "Arbroath", "Peterhead", "Inverurie", "Westhill", "Dyce", "Stonehaven", "Ellon", "Alloa", "Grangemouth", "Renfrew", "Clydebank", "Dumbarton", "Airdrie", "Wishaw", "Bellshill", "Kirkintilloch", "Galashiels", "Oban", "Fort William", "Lerwick", "Kirkwall", "Stornoway", "Thurso", "Wick", "Prestwick", "Largs", "Rutherglen", "Erskine", "Bishopbriggs", "Newbridge", "Rosyth"],
+  "quebec_regions": ["QC", "CA-QC", "Québec"],
+  "quebec_cities": ["Montréal", "Québec", "Quebec City", "Laval", "Gatineau", "Longueuil", "Sherbrooke", "Saguenay", "Lévis", "Trois-Rivières"],
+  "swiss_cantons": {
+    "switzerland_de": ["ZH", "BE", "LU", "UR", "SZ", "OW", "NW", "GL", "ZG", "SO", "BS", "BL", "SH", "AR", "AI", "SG", "AG", "TG"],
+    "switzerland_fr": ["GE", "VD", "NE", "JU"],
+    "switzerland_it": ["TI"]
+  },
+  "swiss_multilingual_cantons": {
+    "FR": ["de", "fr"],
+    "VS": ["de", "fr"],
+    "GR": ["de", "it"]
+  },
+  "swiss_locations": {
+    "Aargau":"AG", "Appenzell Ausserrhoden":"AR", "Appenzell Innerrhoden":"AI", "Basel":"BS",
+    "Basel-Stadt":"BS", "Basel-Landschaft":"BL", "Bellinzona":"TI", "Bern":"BE", "Berne":"BE",
+    "Biel":"BE", "Bienne":"BE", "Chur":"GR", "Delémont":"JU", "Fribourg":"FR", "Freiburg":"FR",
+    "Geneva":"GE", "Genève":"GE", "Glarus":"GL", "Graubünden":"GR", "Grisons":"GR",
+    "Jura":"JU", "Lausanne":"VD", "Locarno":"TI", "Lugano":"TI", "Lucerne":"LU", "Luzern":"LU",
+    "Neuchâtel":"NE", "Nidwalden":"NW", "Obwalden":"OW", "Schaffhausen":"SH", "Schwyz":"SZ",
+    "Sion":"VS", "Sitten":"VS", "Solothurn":"SO", "St Gallen":"SG", "St. Gallen":"SG",
+    "Thurgau":"TG", "Ticino":"TI", "Uri":"UR", "Valais":"VS", "Wallis":"VS", "Vaud":"VD",
+    "Winterthur":"ZH", "Zug":"ZG", "Zürich":"ZH"
+  }
+}

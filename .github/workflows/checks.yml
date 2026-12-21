@@ -1,0 +1,37 @@
+name: Checks on Windows and Mac
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONIOENCODING: utf-8
+      JA_NO_NOTIFY: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Visaly
+        run: |
+          python -m pip install -e ".[render,web]"
+          python -m playwright install chromium
+      - name: Unit tests
+        run: python -m unittest discover -s tests -q
+      - name: Form-filling bench (the helper fills every kind of control, in a real browser)
+        env:
+          JA_TEST_RENDER: "1"
+        run: python -m unittest discover -s tests -p "test_bench.py" -v
+      - name: Writer check runs (no writer on this machine is expected)
+        shell: bash
+        run: python -m ja.writer_check || [ $? -eq 3 ]
+      - name: A brand-new user can start Visaly
+        run: python tests/smoke_start.py

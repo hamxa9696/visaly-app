@@ -1,0 +1,22 @@
+{
+  "source": "synthetic",
+  "external_id": "scotland-benchmark",
+  "title": "Operations Analyst",
+  "company": "Fallow Transit",
+  "country": "GB",
+  "region": "Scotland",
+  "city": "Edinburgh",
+  "language": "en",
+  "requirements": [
+    "SQL",
+    "process mapping",
+    "operational reporting",
+    "data analysis",
+    "reconciliation",
+    "onboarding"
+  ],
+  "hiring_problem": "Identify where passenger onboarding stalls and report the same service measures across delivery teams.",
+  "reference": "OPS-SCT",
+  "letter_date": "2026-12-09",
+  "apply_url": "https://jobs.example.com/fallow-transit/operations-analyst"
+}

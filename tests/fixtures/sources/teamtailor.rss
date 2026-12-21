@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:tt="https://teamtailor.com/locations">
+  <channel>
+    <title>Teamtailor</title>
+    <description>Current job openings</description>
+    <link>https://career.teamtailor.com/jobs</link>
+    <item>
+      <title>Web Content Lead, SEO and AEO</title>
+      <description>&lt;figure&gt;&lt;lite-youtube videoid="sc-TJB8qo00" title="Play: Video" posterquality="sddefault"&gt;&lt;/lite-youtube&gt;&lt;/figure&gt;&lt;h4&gt;&lt;strong&gt;Join us to shape the future!&lt;/strong&gt;&lt;/h4&gt;&lt;p&gt;Teamtailor is a global Employer Branding and ATS SaaS platform used by over 13,000 companies, 250,000 users, and available in 90 countries worldwide. 🌍&lt;/p&gt;&lt;p</description>
+      <pubDate>Mon, 07 Dec 2026 11:31:06 +0100</pubDate>
+      <link>https://career.teamtailor.com/jobs/8848061-web-content-lead-seo-and-aeo</link>
+      <remoteStatus>hybrid</remoteStatus>
+      <guid>e72e8d71-0cba-46ac-867d-c0d674bcb31f</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Stockholm</tt:name>
+          <tt:address>Östgötagatan 16</tt:address>
+          <tt:zip>116 21</tt:zip>
+          <tt:city>Stockholm</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Marketing</tt:department>
+      <tt:role>SEO/AEO Manager</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Global Social Media &amp; Community Manager</title>
+      <description>&lt;figure&gt;&lt;lite-youtube videoid="sc-TJB8qo00" title="Play: Video" posterquality="sddefault"&gt;&lt;/lite-youtube&gt;&lt;/figure&gt;&lt;h4&gt;&lt;strong&gt;Join us to shape the future!&lt;/strong&gt;&lt;/h4&gt;&lt;p&gt;Teamtailor is a global Employer Branding and ATS SaaS platform used by over 13,000 companies, 250,000 users, and available in 90 countries worldwide. 🌍&lt;/p&gt;&lt;p</description>
+      <pubDate>Mon, 07 Dec 2026 11:14:29 +0100</pubDate>
+      <link>https://career.teamtailor.com/jobs/8847905-global-social-media-community-manager</link>
+      <remoteStatus>hybrid</remoteStatus>
+      <guid>5cbd137f-350a-4dd7-b403-73dd1376f91d</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Stockholm</tt:name>
+          <tt:address>Östgötagatan 16</tt:address>
+          <tt:zip>116 21</tt:zip>
+          <tt:city>Stockholm</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Marketing</tt:department>
+      <tt:role>Global Social Media Manager</tt:role>
+      <tt:division/>
+    </item>
+    <item>
+      <title>Sales Development Representative - North America</title>
+      <description>&lt;figure&gt;&lt;lite-youtube videoid="sc-TJB8qo00" title="Play: Video" posterquality="sddefault"&gt;&lt;/lite-youtube&gt;&lt;/figure&gt;&lt;h4&gt;&lt;strong&gt;Join us to shape the future!&lt;/strong&gt;&lt;/h4&gt;&lt;p&gt;Teamtailor is a global Employer Branding and ATS SaaS platform used by over 13,000 companies, 250,000 users, and available in 90 countries worldwide. 🌍&lt;/p&gt;&lt;p</description>
+      <pubDate>Fri, 04 Dec 2026 22:43:09 +0100</pubDate>
+      <link>https://career.teamtailor.com/jobs/8845258-sales-development-representative-north-america</link>
+      <remoteStatus>hybrid</remoteStatus>
+      <guid>6c05907f-9f6e-41ee-a0a3-4083ed2cc38d</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Chicago</tt:name>
+          <tt:address>125 S Clark St</tt:address>
+          <tt:zip>60603</tt:zip>
+          <tt:city>Chicago</tt:city>
+          <tt:country>United States</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Sales</tt:department>
+      <tt:role>Sales Development Representative</tt:role>
+      <tt:division/>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,61 @@
+# What `ja formcheck` tests Visaly's form helper on: live job forms, found afresh each run.
+#
+# `boards` are employers' public job boards, read through each system's own public list of open
+# jobs, so the check always meets jobs that are open today. `pages` are single postings on
+# systems with no public list: they close in time, and the check says so ("gone") rather than
+# counting them as failures. Board names are the employers' public board ids, nothing personal.
+#
+# Every run uses a made-up candidate (Alex Testcase), never presses Submit, and blocks every
+# request that could send an application or upload a file.
+version: 1
+boards:
+  greenhouse: [typeform, ewor, gitlab, cloudflare, n26, deliveryhero, hellofresh, mobsquad]
+  lever: [dnb, palantir, finn, vivenu, mistral, spotify]
+  ashby: [cohere, multiverse, nous, mistral.ai, linear, ramp]
+  recruitee: [helloprint, attendi, lister, 12build, bunq, otovo]
+  smartrecruiters: [Wise, BoschGroup, Ubisoft2, Visa, IKEA]
+  workable: [davy, remofirst, cogify-ag-1, huggingface, taxfix]
+  breezy: [reiss, willful]
+  personio: [penta, clark, personio, tonies, celonis]
+  bamboohr: [ratehub, airthings]
+pages:
+  - https://n26.com/en-eu/careers/positions/8473123?gh_jid=8473123
+  - https://databricks.com/company/careers/open-positions/job?gh_jid=8805655002
+  - https://proxima.teamtailor.com/jobs/8802482-cloud-data-engineer
+  - https://swile.teamtailor.com/jobs/8333140-senior-software-engineer-paris
+  - https://join.com/companies/join/17037028-engineering-manager-m-f-d
+  - https://bdoireland.pinpointhq.com/en/postings/8d4d6527-a06d-4446-aad6-8e46ed3e93a4
+  - https://codec.pinpointhq.com/en/postings/7e08d619-effa-4a12-9d26-b0a8a2fcab04
+  - https://jobs.jobvite.com/resolver/job/oBw1Afws
+  - https://centerforglobaldevelopment.applytojob.com/apply/9TeUbbETOS/Research-Assistant-To-The-Vice-President
+  - https://royalontariomuseum.applytojob.com/apply/8jwI7leBCk/Lead-Indigenous-Museum-Educator-13month-Contract
+  - https://ats.rippling.com/rippling/jobs/a035566a-9418-4040-b6b7-a7debfbe7fdb
+  - https://ats.rippling.com/careers-at-harver/jobs/44ad0409-1b2d-4f0f-b656-bfb16502bcbb
+  - https://jobs.gem.com/productboard/am9icG9zdDquHoizuEPFiRfBU_TfgWvB
+  - https://jobs.dover.com/draftwise/2c8784e9-ceb4-490c-9671-0543724c8647
+  - https://www.comeet.com/jobs/Orca-AI/86.003/principal-autonomy-engineer/A7.37D
+  - https://emp.jobylon.com/jobs/403784-varner-senior-ux-designer-tech/
+  - https://emp.jobylon.com/jobs/403518-etteplan-hse-process-safety-specialist/
+  - https://butlers.softgarden.io/job/52227804?l=en
+  - https://bfw-stellenangebote.dvinci-hr.com/de/jobs/74247/lehrkraft-mwd
+  - https://careers.factorialhr.com/job_posting/senior-product-engineer-operations-domain-288169
+  - https://pace.careers.hibob.com/jobs/9ba3dcb0-0aed-4162-b9c4-62128d729984
+  - https://remotestar-team.freshteam.com/jobs/0MsG42warHO6/senior-system-engineer-munich-germany
+  - https://oximio.zohorecruit.eu/jobs/Careers/66422000001323002/Marketing-Assistant
+  - https://www.careers-page.com/warehousingsolutions/job/W3XXY546
+  - https://jobs.polymer.co/return/38681
+  - https://jobs.workable.com/view/p9Kf49xtDXmbr47qptSd5L/hybrid-account-manager-benelux-in-hattem-at-goliath
+  - https://careers.hyplus-group.com/o/senior-data-scientist-mwd
+  - https://joinitq.eu/o/platform-engineer-4
+  - https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/Ireland---Dublin/Solutions-Builder-8_
+  - https://jobs.esa.int/job/Noordwijk-PCB-Materials-and-Manufacturing-Engineer/1466003433/
+  - https://daimler.taleo.net/careersection/ex/jobdetail.ftl?job=CAR000006B&lang=en
+  - https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210807148
+  - https://careers-here.icims.com/jobs/85272/brand-and-growth-marketing-manager%2c-car-culture/job
+  - https://jobs.dayforcehcm.com/en-US/stonefleming/CANDIDATEPORTAL/jobs/911
+  - https://skanska.avature.net/careers/JobDetail/Sub-Agent-Highways/6985
+  - https://hsbc.eightfold.ai/careers/job/563774612806133
+  - https://astergroup.csod.com/ux/ats/careersite/1/home/requisition/129?c=astergroup
+  - https://recruitingapp-3017.umantis.com/Vacancies/557/Description/1
+  - https://nobix-portal.rexx-systems.com/Mitarbeiter-mwd-Helpdesk-bei-der-KUHN-IT-GmbH-de-j274.html
+  - https://jobs.elastic.co/jobs/services/italy-spain-germany-the-netherlands-united-kingdom-france/principal-infrastructure-architect-curriculum-platform-engineering-/8469190?gh_jid=8469190

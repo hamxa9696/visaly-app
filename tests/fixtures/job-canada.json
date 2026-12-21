@@ -1,0 +1,22 @@
+{
+  "source": "synthetic",
+  "external_id": "ca-benchmark",
+  "title": "Operations Analyst",
+  "company": "Fallow Transit",
+  "country": "CA",
+  "region": "Quebec",
+  "city": "Montréal",
+  "language": "en-CA",
+  "requirements": [
+    "SQL",
+    "process mapping",
+    "operational reporting",
+    "data analysis",
+    "reconciliation",
+    "onboarding"
+  ],
+  "hiring_problem": "Identify where passenger onboarding stalls and report the same service measures across delivery teams.",
+  "recipient": "Maya Chen",
+  "letter_date": "2026-12-09",
+  "apply_url": "https://jobs.example.com/fallow-transit/operations-analyst"
+}
