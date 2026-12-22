@@ -23,9 +23,9 @@ type Program = {
   fees?: Fees | null;
 };
 type Shown = { currency: string; amount: number | null; exact: boolean };
-type Fee = { label: string; amount: number | null; currency: string; who: "you" | "employer"; per: string; main: boolean; note?: string; shown: Shown[] };
+type Fee = { label: string; amount: number | null; currency: string; who: "you" | "employer"; per: string; main: boolean; note?: string; optional?: boolean; shown: Shown[] };
 type Fees = {
-  items: Fee[]; source?: string; checked?: string; verified?: string; note?: string;
+  items: Fee[]; rates: Record<string, number>; source?: string; checked?: string; verified?: string; note?: string;
   home?: string | null; home_currency?: string | null; rates_as_of?: string; rates_source?: string;
 };
 type Draw = { date: string; number?: number; type: string; invitations?: number; cutoff: number; kind: string; open: boolean | null; above: boolean };
@@ -386,20 +386,10 @@ function About({ ctx }: { ctx: Ctx }) {
 
 function Points({ p, ctx }: { p: Program; ctx: Ctx }) {
   const pts = p.points!;
-  const pct = (n: number) => `${Math.min(100, (n / Math.max(pts.max, pts.pass)) * 100)}%`;
   return (
     <div className="mt-4 rounded-2xl bg-canvas p-4 ring-1 ring-inset ring-line">
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="text-[26px] font-semibold leading-none tabular-nums">{pts.total}</span>
-        <span className="text-sm text-muted">points of {pts.pass} needed</span>
-        {pts.could > pts.total && <span className="text-xs text-faint">up to {pts.could} once the unknowns are known</span>}
-      </div>
-      <div className="relative mt-3 h-2 overflow-hidden rounded-full bg-line">
-        <div className="absolute inset-y-0 left-0 bg-amber-200" style={{ width: pct(pts.could) }} />
-        <div className="absolute inset-y-0 left-0 bg-teal-600" style={{ width: pct(pts.total) }} />
-        <div className="absolute inset-y-0 w-0.5 -translate-x-full bg-ink/60" style={{ left: pct(pts.pass) }} title={`Pass mark: ${pts.pass}`} />
-      </div>
-      <table className="mt-4 w-full text-[13px]">
+      <h4 className="text-[13px] font-semibold">How your points add up</h4>
+      <table className="mt-2 w-full text-[13px]">
         <tbody>
           {pts.factors.map((f) => (
             <tr key={f.id} className="border-t border-line/70 align-top first:border-0">
@@ -504,50 +494,103 @@ const PER: Record<string, string> = { applicant: "", partner: "for your partner"
 const fmt = (s: Shown) => s.amount == null ? "—"
   : new Intl.NumberFormat(undefined, { style: "currency", currency: s.currency, maximumFractionDigits: s.amount >= 100 || !s.exact ? 0 : 2 }).format(s.amount);
 
-/** The fees: the application fee you pay, then any other charges, each in the country's
- *  currency (exact), your home currency and US dollars (converted). */
+const PARTNER_PER = new Set(["partner", "family member", "person"]);
+
+/** How many times a fee is paid, for who is applying and for how many years. */
+function times(x: Fee, people: number, years: number) {
+  if (x.optional || x.amount == null) return 0;
+  if (x.per === "year") return years * (x.who === "you" ? people : 1);
+  if (x.per === "month") return years * 12;
+  if (PARTNER_PER.has(x.per)) return people > 1 && x.who === "you" ? people - 1 : 0;
+  return 1;
+}
+
+/** The fees as a total you pay up front, for you alone or with your partner and for the
+ *  length of the visa, in the country's currency, your home currency and US dollars; then
+ *  every charge, who pays it, and the notes. */
 function FeeBox({ f, ctx }: { f: Fees; ctx: Ctx }) {
+  const hasYears = f.items.some((x) => x.per === "year" || x.per === "month");
+  const hasPartner = f.items.some((x) => PARTNER_PER.has(x.per) && x.who === "you");
+  const [people, setPeople] = useState(ctx.view.answers.partner === "partner" && hasPartner ? 2 : 1);
+  const [years, setYears] = useState(3);
   const main = f.items.find((x) => x.main);
-  const rest = f.items.filter((x) => !x.main);
-  const amounts = (x: Fee, big?: boolean) => x.amount == null
-    ? <span className="text-faint">Not confirmed</span>
-    : (
-      <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 tabular-nums">
-        {x.shown.map((s, i) => (
-          <span key={s.currency} className={i === 0 ? (big ? "text-[22px] font-semibold leading-none" : "font-semibold") : "text-muted"}>
-            {i > 0 && "≈ "}{fmt(s)}
-          </span>
-        ))}
-      </span>
-    );
+  const local = main?.currency ?? f.items[0]?.currency;
+  const currencies = [...new Set([local, f.home_currency, "USD"].filter(Boolean))] as string[];
+  const rate = (c: string) => f.rates[c];
+  const sum = (who: Fee["who"], to: string) => f.items.reduce((total, x) => {
+    if (x.who !== who) return total;
+    const n = times(x, people, years);
+    if (!n || !rate(x.currency) || !rate(to)) return total;
+    return total + (x.amount! / rate(x.currency)) * rate(to) * n;
+  }, 0);
+  const money = (amount: number, c: string, approx: boolean) => (approx ? "≈ " : "") + fmt({ currency: c, amount, exact: !approx });
+  const yours = currencies.map((c) => ({ c, v: sum("you", c) }));
+  const theirs = local ? sum("employer", local) : 0;
+  const missing = f.items.filter((x) => x.amount == null);
+  const optional = f.items.filter((x) => x.optional);
+  const counted = f.items.filter((x) => x.who === "you" && times(x, people, years) > 0);
+  const Seg = <T,>({ value, set, options }: { value: T; set: (v: T) => void; options: [T, string][] }) => (
+    <span className="inline-flex overflow-hidden rounded-lg ring-1 ring-inset ring-line">
+      {options.map(([v, label]) => (
+        <button key={String(v)} onClick={() => set(v)}
+          className={`px-2.5 py-1 text-xs font-medium transition ${v === value ? "bg-ink text-white" : "bg-white text-muted hover:text-ink"}`}>{label}</button>
+      ))}
+    </span>
+  );
   return (
     <div className="mt-4 rounded-2xl bg-canvas p-4 ring-1 ring-inset ring-line">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[13px] font-semibold">Application fee</span>
+        <span className="text-[13px] font-semibold">What you pay up front</span>
         {f.verified && f.verified !== "official" && <span className="chip bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200">{f.verified === "search" ? "Via search of the official site" : f.verified === "secondary" ? "From a secondary source" : "Not confirmed"}</span>}
       </div>
-      {main ? (
-        <div className="mt-2">
-          {amounts(main, true)}
-          <div className="mt-1 text-xs text-muted">{main.label}{main.who === "employer" ? " · paid by the employer" : ""}{main.note ? ` · ${main.note}` : ""}</div>
+      {(hasPartner || hasYears) && (
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
+          {hasPartner && <><span>Applying</span><Seg value={people} set={setPeople} options={[[1, "On my own"], [2, "With my partner"]]} /></>}
+          {hasYears && <><span>for</span><Seg value={years} set={setYears} options={[[1, "1 year"], [2, "2 years"], [3, "3 years"], [5, "5 years"]]} /></>}
         </div>
-      ) : <p className="mt-1 text-xs text-muted">{f.note ?? "No fee on record."}</p>}
-      {rest.length > 0 && (
-        <table className="mt-3 w-full text-[13px]">
+      )}
+      <div className="mt-3 grid gap-2 xl:grid-cols-3">
+        {yours.map(({ c, v }, i) => (
+          <div key={c} className="flex items-baseline justify-between gap-3 rounded-xl bg-white px-3 py-2.5 ring-1 ring-inset ring-line xl:block">
+            <div className="text-[11px] text-muted">{i === 0 ? `You pay, ${c}` : c === "USD" ? "In US dollars" : `In your currency, ${c}`}</div>
+            <div className={`font-semibold tabular-nums leading-tight ${i === 0 ? "text-[20px]" : "text-[16px]"}`}>{money(v, c, i > 0)}</div>
+          </div>
+        ))}
+      </div>
+      <p className="mt-2 text-xs text-muted">
+        {counted.map((x) => `${x.label} ${fmt(x.shown[0])}${times(x, people, years) > 1 ? ` × ${times(x, people, years)}` : ""}`).join(" + ")}
+        {theirs > 0 && local && <> · Your employer also pays about {money(theirs, local, false)}.</>}
+      </p>
+      {(missing.length > 0 || optional.length > 0) && (
+        <p className="mt-1 text-xs text-amber-800">
+          Not in the total: {[...missing.map((x) => `${x.label} (amount not confirmed)`), ...optional.map((x) => `${x.label} (only in some cases)`)].join("; ")}.
+        </p>
+      )}
+      <details className="mt-3" open={f.items.length <= 2}>
+        <summary className="cursor-pointer select-none text-xs font-medium text-teal-700 hover:underline">Every charge ({f.items.length}), who pays it, and notes</summary>
+        <table className="mt-2 w-full text-[13px]">
           <tbody>
-            {rest.map((x) => (
+            {f.items.map((x) => (
               <tr key={x.label} className="border-t border-line/70 align-top">
                 <td className="py-2 pr-3">
-                  <div>{x.label} {PER[x.per] ? <span className="text-xs text-muted">{PER[x.per]}</span> : null}</div>
-                  {(x.who === "employer" || x.note) && <div className="text-xs text-muted">{x.who === "employer" ? "Paid by the employer. " : ""}{x.note}</div>}
+                  <div className={x.main ? "font-semibold" : ""}>{x.label} {PER[x.per] ? <span className="text-xs font-normal text-muted">{PER[x.per]}</span> : null}</div>
+                  <div className="text-xs text-muted">
+                    {x.main ? "The application fee. " : ""}{x.who === "employer" ? "Paid by the employer. " : ""}{x.optional ? "Only in some cases. " : ""}{x.note}
+                  </div>
                 </td>
-                <td className="py-2 text-right">{amounts(x)}</td>
+                <td className="py-2 text-right">
+                  {x.amount == null ? <span className="text-faint">Not confirmed</span> : (
+                    <span className="flex flex-col items-end tabular-nums">
+                      {x.shown.map((s, i) => <span key={s.currency} className={`whitespace-nowrap ${i === 0 ? "font-semibold" : "text-xs text-muted"}`}>{i > 0 && "≈ "}{fmt(s)}</span>)}
+                    </span>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
-      )}
-      {main && f.note && <p className="mt-2 text-xs text-muted">{f.note}</p>}
+      </details>
+      {f.note && <p className="mt-2 flex gap-2 text-xs text-muted"><Info className="mt-px size-3.5 shrink-0 text-sky-600" />{f.note}</p>}
       <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-faint">
         {f.source && <a className="text-teal-700 hover:underline" href={f.source} target="_blank" rel="noreferrer">Official fee page</a>}
         {f.checked && <span>checked {day(f.checked)}</span>}
@@ -584,6 +627,132 @@ function Thresholds({ rows }: { rows: Threshold[] }) {
   );
 }
 
+const ORDER: Record<Status, number> = { not_met: 0, unknown: 1, met: 2 };
+const GROUP: Record<Status, { label: string; tone: string }> = {
+  not_met: { label: "Not met", tone: "text-rose-700" },
+  unknown: { label: "To answer", tone: "text-amber-700" },
+  met: { label: "You meet", tone: "text-emerald-700" },
+};
+const Key = ({ c, l }: { c: string; l: string }) => <span className="inline-flex items-center gap-1.5"><span className={`size-2 rounded-full ${c}`} />{l}</span>;
+
+function tally(rows: Requirement[]) {
+  const n = (s: Status) => rows.filter((r) => r.status === s).length;
+  return { met: n("met"), open: n("unknown"), no: n("not_met"), all: rows.length };
+}
+
+function TallyLine({ rows, lead }: { rows: Requirement[]; lead?: string }) {
+  const c = tally(rows);
+  return (
+    <p className="text-xs text-muted">
+      {lead}<b className="font-semibold text-ink">{c.met} of {c.all}</b> met
+      {c.open > 0 && <> · {c.open} to answer</>}
+      {c.no > 0 && <> · <span className="text-rose-700">{c.no} not met</span></>}
+    </p>
+  );
+}
+
+/** Where you stand, at the top of the card: your points against the pass mark, or the
+ *  requirements you meet out of all of them (every one is needed). */
+function Standing({ p, rows }: { p: Program; rows: Requirement[] }) {
+  const pts = p.points;
+  if (pts) {
+    const top = Math.max(pts.max, pts.pass, pts.could);
+    const pct = (n: number) => `${Math.min(100, (n / top) * 100)}%`;
+    const passed = pts.total >= pts.pass;
+    return (
+      <div className="mt-4 rounded-2xl bg-canvas p-4 ring-1 ring-inset ring-line">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="text-[28px] font-semibold leading-none tabular-nums">{pts.total}</span>
+          <span className="text-sm text-muted">points · pass mark {pts.pass}</span>
+          <span className={`ml-auto text-xs font-medium ${passed ? "text-emerald-700" : "text-rose-700"}`}>
+            {passed ? `${pts.total - pts.pass} above the mark` : `${pts.pass - pts.total} short of the mark`}
+          </span>
+        </div>
+        <div className="relative mt-5">
+          <div className="relative h-2.5 overflow-hidden rounded-full bg-line">
+            <div className="absolute inset-y-0 left-0 bg-amber-300" style={{ width: pct(pts.could) }} />
+            <div className={`absolute inset-y-0 left-0 ${passed ? "bg-emerald-500" : "bg-rose-500"}`} style={{ width: pct(pts.total) }} />
+          </div>
+          <div className="absolute -top-1.5 h-[22px] w-0.5 -translate-x-1/2 rounded bg-ink" style={{ left: pct(pts.pass) }} />
+          <span className="absolute -top-5 -translate-x-1/2 whitespace-nowrap text-[11px] font-medium text-ink" style={{ left: pct(pts.pass) }}>{pts.pass}</span>
+        </div>
+        <div className="mt-2 flex flex-wrap justify-between gap-2 text-[11px] text-faint">
+          <span className="flex flex-wrap gap-x-3"><Key c="bg-emerald-500" l={passed ? "Your points" : "Your points, short"} />{pts.could > pts.total && <Key c="bg-amber-300" l={`Up to ${pts.could} once the unknowns are known`} />}</span>
+          <span>{pts.max} at most</span>
+        </div>
+        {rows.length > 0 && <div className="mt-2 border-t border-line pt-2"><TallyLine rows={rows} lead="Also needed: " /></div>}
+      </div>
+    );
+  }
+  if (!rows.length) return null;
+  const c = tally(rows);
+  return (
+    <div className="mt-4 rounded-2xl bg-canvas p-4 ring-1 ring-inset ring-line">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="text-[28px] font-semibold leading-none tabular-nums">{c.met}<span className="text-faint"> / {c.all}</span></span>
+        <span className="text-sm text-muted">requirements met · all {c.all} needed</span>
+        <span className={`ml-auto text-xs font-medium ${c.no ? "text-rose-700" : c.open ? "text-amber-700" : "text-emerald-700"}`}>
+          {c.no ? `${c.no} not met` : c.open ? `${c.open} to answer` : "All met"}
+        </span>
+      </div>
+      <div className="mt-3 flex gap-1">
+        {[...rows].sort((a, b) => ORDER[b.status] - ORDER[a.status]).map((r) => (
+          <div key={r.id} title={r.text} className={`h-2.5 flex-1 rounded-full ${r.status === "met" ? "bg-emerald-500" : r.status === "not_met" ? "bg-rose-500" : "bg-amber-400"}`} />
+        ))}
+      </div>
+      <div className="mt-2 flex flex-wrap gap-x-3 text-[11px] text-faint"><Key c="bg-emerald-500" l={`Met ${c.met}`} /><Key c="bg-amber-400" l={`To answer ${c.open}`} /><Key c="bg-rose-500" l={`Not met ${c.no}`} /></div>
+    </div>
+  );
+}
+
+/** Every requirement, gaps first: what is not met, then what needs an answer (the question
+ *  opens on a click), then what you meet, with the proof under each. */
+function Checklist({ p, rows, ctx }: { p: Program; rows: Requirement[]; ctx: Ctx }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const sorted = [...rows].sort((a, b) => ORDER[a.status] - ORDER[b.status]);
+  return (
+    <section className="mt-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h4 className="text-[13px] font-semibold">{p.points ? "Also needed" : "Requirements"}</h4>
+        <TallyLine rows={rows} />
+      </div>
+      <ul className="mt-1 divide-y divide-line/70">
+        {sorted.map((r, i) => {
+          const { icon: Icon, tone, label } = ICON[r.status];
+          const first = i === 0 || sorted[i - 1].status !== r.status;
+          const group = first ? <li key={`h-${r.status}`} className={`pb-1 pt-3 text-[11.5px] font-semibold uppercase tracking-wide ${GROUP[r.status].tone}`}>{GROUP[r.status].label} ({rows.filter((x) => x.status === r.status).length})</li> : null;
+          const mark = `mark:${p.id}/${r.id}`;
+          const marked = mark.slice(5) in ctx.view.answers.marks;
+          const need = r.needs[0] ?? (marked || r.markable ? mark : null);
+          const asking = open === r.id;
+          const canAnswer = !!need && (r.status === "unknown" || marked);
+          return [group,
+            <li key={r.id} className={`flex gap-3 py-2.5 ${first ? "!border-t-0" : ""}`}>
+              <Icon className={`mt-0.5 size-4 shrink-0 ${tone}`} aria-label={label} />
+              <div className="min-w-0 flex-1 text-[13px]">
+                <div className={r.status === "met" ? "text-muted" : ""}>{r.text}</div>
+                <div className="mt-0.5 text-xs text-muted">
+                  {r.why} <span className="text-faint">· {BY[r.by]}</span>
+                  {canAnswer && !asking && (
+                    <button className="ml-2 font-medium text-teal-700 hover:underline" onClick={() => setOpen(r.id)}>
+                      {r.status === "unknown" ? "Answer" : "Change"}
+                    </button>
+                  )}
+                </div>
+                {canAnswer && asking && (
+                  <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                    <Answer need={need!} ctx={ctx} />{r.needs[1] && <Answer need={r.needs[1]} ctx={ctx} />}
+                    <button className="text-xs text-faint hover:text-ink" onClick={() => setOpen(null)}>Close</button>
+                  </div>
+                )}
+              </div>
+            </li>];
+        })}
+      </ul>
+    </section>
+  );
+}
+
 function ProgramCard({ p, ctx }: { p: Program; ctx: Ctx }) {
   const scored = new Set(p.points?.factors.map((f) => f.id));
   const shown = p.requirements.filter((r) => !scored.has(r.id));
@@ -602,29 +771,12 @@ function ProgramCard({ p, ctx }: { p: Program; ctx: Ctx }) {
           {p.verified && p.verified !== "official" && <span className="chip bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200" title={CHECKED[p.verified]}><AlertTriangle className="size-3" />{p.verified === "search" ? "Figures via search of the official site" : "Partly unconfirmed"}</span>}
         </div>
       )}
-      {p.fees && <FeeBox f={p.fees} ctx={ctx} />}
+      {!p.overview && <Standing p={p} rows={shown} />}
       {p.points && <Points p={p} ctx={ctx} />}
       {p.ranking && <CRS r={p.ranking} ctx={ctx} />}
+      {p.fees && <FeeBox f={p.fees} ctx={ctx} />}
       {p.thresholds?.length ? <Thresholds rows={p.thresholds} /> : null}
-      {shown.length > 0 && <h4 className="label mt-5">{p.points ? "Also needed" : "Requirements"}</h4>}
-      <ul className="mt-2 divide-y divide-line/70">
-        {shown.map((r) => {
-          const { icon: Icon, tone, label } = ICON[r.status];
-          const mark = `mark:${p.id}/${r.id}`;
-          const marked = mark.slice(5) in ctx.view.answers.marks;
-          const need = r.needs[0] ?? (marked || r.markable ? mark : null);
-          return (
-            <li key={r.id} className="flex gap-3 py-2.5">
-              <Icon className={`mt-0.5 size-4 shrink-0 ${tone}`} aria-label={label} />
-              <div className="min-w-0 flex-1 text-[13px]">
-                <div>{r.text}</div>
-                <div className="mt-0.5 text-xs text-muted">{r.why} <span className="text-faint">· {BY[r.by]}</span></div>
-                {need && (r.status === "unknown" || marked) && <div className="mt-1.5 flex flex-wrap gap-2"><Answer need={need} ctx={ctx} />{r.needs[1] && <Answer need={r.needs[1]} ctx={ctx} />}</div>}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+      {shown.length > 0 && <Checklist p={p} rows={shown} ctx={ctx} />}
       {p.ai_stale && <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800">Your facts changed after the AI's last check, so its answers are not used: check again.</p>}
       {p.note && <p className="mt-3 flex gap-2 rounded-xl bg-sky-50/70 px-3 py-2 text-xs text-ink/75"><Info className="mt-px size-3.5 shrink-0 text-sky-600" />{p.note}</p>}
       <footer className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-3 text-xs text-muted">

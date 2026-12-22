@@ -1835,7 +1835,8 @@
               "who": "you",
               "per": "applicant",
               "main": false,
-              "note": "Only when the card is requested late without a valid visa."
+              "note": "Only when the card is requested late without a valid visa.",
+              "optional": true
             }
           ],
           "fees_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922",

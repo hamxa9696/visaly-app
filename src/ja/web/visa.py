@@ -528,7 +528,7 @@ def requirement(req, country, program_id, who, checked):
         value = answer_of({"languages": {}, "offers": who["offers"], "values": who["values"],
                            "birth_date": None, "partner": who["partner"]}, qid)
         if value is None:
-            return _status("unknown", "Answer the question below to check this.", "you", [qid])
+            return _status("unknown", "Not answered yet.", "you", [qid])
         label = next((o["label"] for o in (questions().get(qid) or {}).get("options", [])
                       if o["value"] == value), str(value))
         status = "met" if value in req.get("met", []) else "not_met" if value in req.get("not_met", []) else "unknown"
@@ -1447,7 +1447,9 @@ def fees_of(program, country, home, fx):
             shown.append({"currency": code, "amount": None if value is None else round(value, 2),
                           "exact": code == fee.get("currency")})
         out.append({**fee, "shown": shown})
-    return {"items": out, "source": program.get("fees_source"), "checked": program.get("fees_checked"),
+    codes = {f.get("currency") for f in items} | {home_currency, "USD"}
+    return {"items": out, "rates": {c: fx["rates"][c] for c in codes if c in fx["rates"]},
+            "source": program.get("fees_source"), "checked": program.get("fees_checked"),
             "verified": program.get("fees_verified"), "note": program.get("fees_note"),
             "home": home, "home_currency": home_currency, "rates_as_of": fx.get("as_of"), "rates_source": fx.get("source")}
 
