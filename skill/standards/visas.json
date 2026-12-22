@@ -65,7 +65,56 @@
             }
           ],
           "note": "English rose from B1 to B2 for new applications from 8 January 2026. Medium-skilled jobs qualify only from the Immigration Salary or Temporary Shortage lists.",
-          "verified": "official"
+          "verified": "official",
+          "fees": [
+            {
+              "label": "Visa application fee",
+              "amount": 819,
+              "currency": "GBP",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "outside the UK, up to 3 years; £1,618 for more than 3 years; inside the UK £943 / £1,865; immigration salary list jobs £628 / £1,235"
+            },
+            {
+              "label": "Immigration Health Surcharge",
+              "amount": 1035,
+              "currency": "GBP",
+              "who": "you",
+              "per": "year",
+              "main": false
+            },
+            {
+              "label": "Partner's application fee",
+              "amount": 819,
+              "currency": "GBP",
+              "who": "you",
+              "per": "partner",
+              "main": false,
+              "note": "same fee as the main applicant for the same length"
+            },
+            {
+              "label": "Certificate of Sponsorship",
+              "amount": 525,
+              "currency": "GBP",
+              "who": "employer",
+              "per": "applicant",
+              "main": false
+            },
+            {
+              "label": "Immigration Skills Charge",
+              "amount": 1320,
+              "currency": "GBP",
+              "who": "employer",
+              "per": "year",
+              "main": false,
+              "note": "medium or large sponsors; £480 a year for small or charitable sponsors; £660 / £240 for each extra 6 months"
+            }
+          ],
+          "fees_source": "https://www.gov.uk/skilled-worker-visa/how-much-it-costs",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "Fee varies with length (up to 3 years or more), inside/outside the UK, and immigration salary list jobs. Home Office fee table of 8 October 2026 shows no change to these fees; no 2027 change announced."
         },
         {
           "id": "gb-hpi",
@@ -100,7 +149,36 @@
             }
           ],
           "note": "From 4 November 2025 the list covers universities in the top 100 of at least two of the THE, QS and ARWU rankings; places are capped at 8,000 a year.",
-          "verified": "official"
+          "verified": "official",
+          "fees": [
+            {
+              "label": "Visa application fee",
+              "amount": 880,
+              "currency": "GBP",
+              "who": "you",
+              "per": "applicant",
+              "main": true
+            },
+            {
+              "label": "Immigration Health Surcharge",
+              "amount": 1035,
+              "currency": "GBP",
+              "who": "you",
+              "per": "year",
+              "main": false
+            },
+            {
+              "label": "Partner's application fee",
+              "amount": 880,
+              "currency": "GBP",
+              "who": "you",
+              "per": "partner",
+              "main": false
+            }
+          ],
+          "fees_source": "https://www.gov.uk/high-potential-individual-visa/how-much-it-costs",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official"
         },
         {
           "id": "gb-global-talent",
@@ -128,7 +206,38 @@
               "check": "you"
             }
           ],
-          "verified": "official"
+          "verified": "official",
+          "fees": [
+            {
+              "label": "Visa application fee",
+              "amount": 766,
+              "currency": "GBP",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "total for the route: £561 for the endorsement plus £205 for the visa; £766 at once on the prestigious-prize route"
+            },
+            {
+              "label": "Immigration Health Surcharge",
+              "amount": 1035,
+              "currency": "GBP",
+              "who": "you",
+              "per": "year",
+              "main": false
+            },
+            {
+              "label": "Partner's application fee",
+              "amount": 766,
+              "currency": "GBP",
+              "who": "you",
+              "per": "partner",
+              "main": false
+            }
+          ],
+          "fees_source": "https://www.gov.uk/global-talent",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "Endorsement route splits the £766 into £561 (endorsement) and £205 (visa)."
         }
       ]
     },
@@ -199,7 +308,49 @@
               "list": "ca-categories",
               "ask": "Does the candidate have at least 12 months of work in the last 3 years in one occupation on the given list of Express Entry category occupations (NOC 2021)? Return the code of that occupation; not_met if none matches."
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "Permanent residence processing fee",
+              "amount": 990,
+              "currency": "CAD",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "CAN$1,590 with the right of permanent residence fee"
+            },
+            {
+              "label": "Right of permanent residence fee",
+              "amount": 600,
+              "currency": "CAD",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "paid on approval or with the application; refunded if withdrawn or refused"
+            },
+            {
+              "label": "Biometrics",
+              "amount": 85,
+              "currency": "CAD",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "CAN$170 maximum for a family applying together"
+            },
+            {
+              "label": "Partner's application fee",
+              "amount": 1590,
+              "currency": "CAD",
+              "who": "you",
+              "per": "partner",
+              "main": false,
+              "note": "includes the right of permanent residence fee (CAN$990 without it)"
+            }
+          ],
+          "fees_source": "https://ircc.canada.ca/english/information/fees/fees.asp",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "Express Entry profile is free. No 2027 change shown on the fee page (modified 2026-12-16)."
         },
         {
           "id": "ca-pnp",
@@ -234,7 +385,48 @@
               "ask": "Is the candidate's occupation commonly targeted by Canadian provincial nominee or Atlantic Immigration Program employer streams (for example in-demand occupations in health, trades, transport, technology, hospitality or customer service)?"
             }
           ],
-          "verified": "official"
+          "verified": "official",
+          "fees": [
+            {
+              "label": "Permanent residence processing fee",
+              "amount": 990,
+              "currency": "CAD",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "CAN$1,590 with the right of permanent residence fee; same fee for the Atlantic Immigration Program"
+            },
+            {
+              "label": "Right of permanent residence fee",
+              "amount": 600,
+              "currency": "CAD",
+              "who": "you",
+              "per": "applicant",
+              "main": false
+            },
+            {
+              "label": "Biometrics",
+              "amount": 85,
+              "currency": "CAD",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "CAN$170 maximum for a family applying together"
+            },
+            {
+              "label": "Partner's application fee",
+              "amount": 1590,
+              "currency": "CAD",
+              "who": "you",
+              "per": "partner",
+              "main": false,
+              "note": "includes the right of permanent residence fee"
+            }
+          ],
+          "fees_source": "https://ircc.canada.ca/english/information/fees/fees.asp",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "Federal fee only. Many provinces charge their own nomination fee, which differs by province and stream."
         }
       ]
     },
@@ -287,7 +479,40 @@
             }
           ],
           "note": "Education and partner points come from the published points table; the official page could not be read automatically on the last check. 65 is the pass mark; invitations usually go to much higher scores.",
-          "verified": "search"
+          "verified": "search",
+          "fees": [
+            {
+              "label": "Visa application charge",
+              "amount": 6135,
+              "currency": "AUD",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "main applicant, from 1 July 2026 (was AUD4,910)"
+            },
+            {
+              "label": "Additional applicant 18 or over",
+              "amount": 3070,
+              "currency": "AUD",
+              "who": "you",
+              "per": "partner",
+              "main": false,
+              "note": "reported by migration lawyers; not read on the Home Affairs page"
+            },
+            {
+              "label": "Second instalment (family member without functional English)",
+              "amount": 4885,
+              "currency": "AUD",
+              "who": "you",
+              "per": "partner",
+              "main": false,
+              "note": "only if an adult family member does not have functional English"
+            }
+          ],
+          "fees_source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189/points-tested",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "search",
+          "fees_note": "Home Affairs blocks automated reading; figures from search snippets of the official page. Health checks, police certificates and biometrics extra. Lower charge for Pacific Island and Timor-Leste citizens from 1 July 2026."
         },
         {
           "id": "au-482",
@@ -332,7 +557,57 @@
             }
           ],
           "note": "The threshold is indexed every 1 July.",
-          "verified": "search"
+          "verified": "search",
+          "fees": [
+            {
+              "label": "Visa application charge",
+              "amount": 4015,
+              "currency": "AUD",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "from 1 July 2026 (was AUD3,210)"
+            },
+            {
+              "label": "Partner's application charge",
+              "amount": 4015,
+              "currency": "AUD",
+              "who": "you",
+              "per": "partner",
+              "main": false,
+              "note": "each dependant 18 or over; AUD1,005 for each child under 18"
+            },
+            {
+              "label": "Nomination charge",
+              "amount": 330,
+              "currency": "AUD",
+              "who": "employer",
+              "per": "applicant",
+              "main": false
+            },
+            {
+              "label": "Standard business sponsorship",
+              "amount": 420,
+              "currency": "AUD",
+              "who": "employer",
+              "per": "applicant",
+              "main": false,
+              "note": "once per sponsor, not per worker"
+            },
+            {
+              "label": "Skilling Australians Fund levy",
+              "amount": 1800,
+              "currency": "AUD",
+              "who": "employer",
+              "per": "year",
+              "main": false,
+              "note": "AUD1,200 a year if turnover under AUD10 million; paid upfront for the whole nomination; cannot be passed to you"
+            }
+          ],
+          "fees_source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "search",
+          "fees_note": "Home Affairs blocks automated reading; figures from search snippets of the official pages. Same charge for all streams. English tests, health checks, police certificates and biometrics extra."
         }
       ]
     },
@@ -371,7 +646,22 @@
             }
           ],
           "note": "From 24 August 2026 an overseas bachelor's degree earns 4 points (was 3), and New Zealand qualifications earn 1 more. The median wage is NZD 35.00 an hour (from 9 March 2026).",
-          "verified": "official"
+          "verified": "official",
+          "fees": [
+            {
+              "label": "Visa application fee and immigration levy",
+              "amount": 6450,
+              "currency": "NZD",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "NZD2,880 application fee plus NZD3,570 immigration levy; one payment covers the partner and children in the same application"
+            }
+          ],
+          "fees_source": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/skilled-migrant-category-resident-visa",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "Expression of Interest is free. Breakdown from INZ fee and levy table (rates from 1 October 2024), which matches the 'From NZD 6450' on the current visa page. Pacific (Band B) application fee is lower."
         },
         {
           "id": "nz-aewv",
@@ -399,7 +689,39 @@
               "level": "A2"
             }
           ],
-          "verified": "official"
+          "verified": "official",
+          "fees": [
+            {
+              "label": "Visa application fee and immigration levy",
+              "amount": 1540,
+              "currency": "NZD",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "NZD480 application fee plus NZD1,060 immigration levy"
+            },
+            {
+              "label": "Job Check",
+              "amount": 735,
+              "currency": "NZD",
+              "who": "employer",
+              "per": "applicant",
+              "main": false
+            },
+            {
+              "label": "Employer accreditation",
+              "amount": 775,
+              "currency": "NZD",
+              "who": "employer",
+              "per": "applicant",
+              "main": false,
+              "note": "standard accreditation, once per employer; NZD1,280 high-volume"
+            }
+          ],
+          "fees_source": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/accredited-employer-work-visa",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "Breakdown from INZ fee and levy table (rates from 1 October 2024), matching 'From NZD 1540' on the current page. Employers may not pass their costs on to you. Partners apply for their own visa."
         }
       ]
     },
@@ -456,7 +778,39 @@
               "list": "de-blue-card-shortage",
               "ask": "Does the candidate's target occupation fall in one of the ISCO-08 groups on the given list of German Blue Card shortage occupations?"
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "National visa fee",
+              "amount": 75,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "paid at the German mission abroad, often in local currency"
+            },
+            {
+              "label": "Residence permit (EU Blue Card) in Germany",
+              "amount": 100,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "up to €100, set by the local foreigners office"
+            },
+            {
+              "label": "Partner's national visa fee",
+              "amount": 75,
+              "currency": "EUR",
+              "who": "you",
+              "per": "partner",
+              "main": false
+            }
+          ],
+          "fees_source": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "search",
+          "fees_note": "Make it in Germany shows a bot check; figures from search snippets of make-it-in-germany.com and German mission pages (diplo.de). Optional accelerated skilled-worker procedure is a separate fee, usually paid by the employer."
         },
         {
           "id": "de-opportunity-card",
@@ -506,7 +860,31 @@
               "list": "de-engpass",
               "ask": "Is the occupation the candidate is qualified and experienced in one of Germany's bottleneck occupations on the given list (Bundesagentur für Arbeit, Engpassanalyse)?"
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "National visa fee",
+              "amount": 75,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "paid at the German mission abroad, often in local currency"
+            },
+            {
+              "label": "Residence permit in Germany",
+              "amount": 100,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "up to €100 if a residence permit is issued in Germany; varies by local office"
+            }
+          ],
+          "fees_source": "https://www.make-it-in-germany.com/en/visa-residence/types/job-search-opportunity-card",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "search",
+          "fees_note": "Make it in Germany shows a bot check; €75 from search snippets of make-it-in-germany.com and German mission pages. Degree recognition fees are extra."
         }
       ]
     },
@@ -537,7 +915,30 @@
             }
           ],
           "note": "€3,122 a month for recent graduates (reduced amount). Amounts change every 1 January.",
-          "verified": "official"
+          "verified": "official",
+          "fees": [
+            {
+              "label": "Residence permit application fee",
+              "amount": 423,
+              "currency": "EUR",
+              "who": "employer",
+              "per": "applicant",
+              "main": true,
+              "note": "first application; the recognised sponsor files and is charged"
+            },
+            {
+              "label": "Partner's residence permit",
+              "amount": 254,
+              "currency": "EUR",
+              "who": "you",
+              "per": "partner",
+              "main": false
+            }
+          ],
+          "fees_source": "https://ind.nl/en/fees-costs-of-an-application",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "2026 fees. IND fees rise 3.6% on 1 January 2027; new amounts published on the same page from that date. €254 for holders of EU long-term resident status elsewhere."
         },
         {
           "id": "nl-blue-card",
@@ -568,7 +969,30 @@
             }
           ],
           "note": "€4,754 a month for recent graduates. Amounts change every 1 January.",
-          "verified": "official"
+          "verified": "official",
+          "fees": [
+            {
+              "label": "Residence permit application fee",
+              "amount": 423,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "first application; employer often files and pays"
+            },
+            {
+              "label": "Partner's residence permit",
+              "amount": 254,
+              "currency": "EUR",
+              "who": "you",
+              "per": "partner",
+              "main": false
+            }
+          ],
+          "fees_source": "https://ind.nl/en/fees-costs-of-an-application",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "2026 fees. IND fees rise 3.6% on 1 January 2027; new amounts on the same page from that date."
         }
       ]
     },
@@ -612,7 +1036,31 @@
             }
           ],
           "note": "€36,848 for graduates who qualified in the last 12 months.",
-          "verified": "official"
+          "verified": "official",
+          "fees": [
+            {
+              "label": "Employment permit fee",
+              "amount": 1000,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "may be paid by the employer; 90% refunded to the applicant if refused"
+            },
+            {
+              "label": "Irish Residence Permit registration",
+              "amount": 300,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "on first registration and each renewal"
+            }
+          ],
+          "fees_source": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "Visa-required nationals also pay an entry visa fee. IRP fee from search snippets of irishimmigration.ie."
         },
         {
           "id": "ie-gep",
@@ -644,7 +1092,31 @@
               "per": "year"
             }
           ],
-          "verified": "official"
+          "verified": "official",
+          "fees": [
+            {
+              "label": "Employment permit fee",
+              "amount": 1000,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "permit over 6 months up to 24 months; €500 for 6 months or less; employer may pay and may not recover it from your pay if it is the applicant"
+            },
+            {
+              "label": "Irish Residence Permit registration",
+              "amount": 300,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "on first registration and each renewal"
+            }
+          ],
+          "fees_source": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/general-employment-permit/",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "Renewal €750 / €1,500. 90% refunded if refused. Visa-required nationals also pay an entry visa fee."
         }
       ]
     },
@@ -679,7 +1151,31 @@
               "check": "you"
             }
           ],
-          "verified": "official"
+          "verified": "official",
+          "fees": [
+            {
+              "label": "Work permit application fee",
+              "amount": 2200,
+              "currency": "SEK",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "not refunded if refused; Japanese citizens pay no fee"
+            },
+            {
+              "label": "Partner's application fee",
+              "amount": 1500,
+              "currency": "SEK",
+              "who": "you",
+              "per": "partner",
+              "main": false,
+              "note": "SEK 750 for each child"
+            }
+          ],
+          "fees_source": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "No fee change announced."
         }
       ]
     },
@@ -706,7 +1202,46 @@
               "check": "you"
             }
           ],
-          "verified": "official"
+          "verified": "official",
+          "fees": [
+            {
+              "label": "Work permit (MOHRE), 2 years",
+              "amount": 250,
+              "currency": "AED",
+              "who": "employer",
+              "per": "applicant",
+              "main": true,
+              "note": "AED 250 / 1,200 / 3,450 depending on the employer's category; excludes tax and service-centre charges"
+            },
+            {
+              "label": "Residence permit (ICP): application fee",
+              "amount": 100,
+              "currency": "AED",
+              "who": "employer",
+              "per": "applicant",
+              "main": false
+            },
+            {
+              "label": "Residence permit (ICP): issuance",
+              "amount": 100,
+              "currency": "AED",
+              "who": "employer",
+              "per": "year",
+              "main": false
+            },
+            {
+              "label": "Residence permit (ICP): smart services fee",
+              "amount": 100,
+              "currency": "AED",
+              "who": "employer",
+              "per": "applicant",
+              "main": false
+            }
+          ],
+          "fees_source": "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/work-permits",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "Work permit range from u.ae (category figures from MOHRE service-page snippets); residence permit fees from icp.gov.ae 'Issuing Residency Permit'. Emirates ID, medical test and entry permit charges extra and vary by emirate. Employer bears recruitment and permit costs under UAE labour law."
         },
         {
           "id": "ae-golden",
@@ -742,7 +1277,22 @@
               "per": "month"
             }
           ],
-          "verified": "search"
+          "verified": "search",
+          "fees": [
+            {
+              "label": "Golden residence: application, issuance and smart-services fees",
+              "amount": 300,
+              "currency": "AED",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "AED 100 application + AED 100 issuance + AED 100 smart services (ICP specialists service)"
+            }
+          ],
+          "fees_source": "https://icp.gov.ae/en/services-details/?serviceid=68f5bbb38c587a0011cb16b9",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "ICP's general residency fee table charges issuance at AED 100 per year for a 10-year golden residence, so the issuance part may total AED 1,000. Emirates ID, medical test and health insurance extra; Dubai GDRFA lists higher in-country charges."
         }
       ]
     },
@@ -787,7 +1337,47 @@
               "text": "Medical fitness examination",
               "check": "you"
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "Work visa fee",
+              "amount": 2000,
+              "currency": "SAR",
+              "who": "employer",
+              "per": "applicant",
+              "main": true,
+              "note": "commonly reported figure; Qiwa shows the actual fee before submission"
+            },
+            {
+              "label": "Expatriate levy",
+              "amount": 9600,
+              "currency": "SAR",
+              "who": "employer",
+              "per": "year",
+              "main": false,
+              "note": "SAR 800 a month where expatriates outnumber Saudis, SAR 700 otherwise"
+            },
+            {
+              "label": "Work permit fee",
+              "amount": 100,
+              "currency": "SAR",
+              "who": "employer",
+              "per": "year",
+              "main": false
+            },
+            {
+              "label": "Iqama (residence permit)",
+              "amount": 650,
+              "currency": "SAR",
+              "who": "employer",
+              "per": "year",
+              "main": false
+            }
+          ],
+          "fees_source": "https://sabbar.com/en/blog/work-visa-saudi-arabia-qiwa",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "secondary",
+          "fees_note": "HRSD/Qiwa pages describe the service but not the fee. Labour Law (Art. 40) puts recruitment, work permit and iqama fees on the employer; they may not be deducted from your pay. Dependants' fees (SAR 400 a month each) are not covered here."
         },
         {
           "id": "sa-premium-talent",
@@ -841,7 +1431,22 @@
               "text": "Medically fit, with valid medical insurance",
               "check": "you"
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "Premium Residency (Special Talent) fee",
+              "amount": 4000,
+              "currency": "SAR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "one-time, 5-year permit"
+            }
+          ],
+          "fees_source": "https://www.fragomen.com/insights/Saudi-Arabia-five-new-premium-residency-permit-categories-introduced.html",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "secondary",
+          "fees_note": "Official Premium Residency Center site could not be read. Fragomen also reports an assessment fee of about USD 170 (unconfirmed). Sources say family members are covered with no dependant fee."
         }
       ]
     },
@@ -886,7 +1491,39 @@
               "text": "Pass the medical test (taken outside Qatar)",
               "check": "you"
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "Work visa fee",
+              "amount": 300,
+              "currency": "QAR",
+              "who": "employer",
+              "per": "applicant",
+              "main": true
+            },
+            {
+              "label": "Residence permit (company sponsored)",
+              "amount": 1000,
+              "currency": "QAR",
+              "who": "employer",
+              "per": "year",
+              "main": false,
+              "note": "Hukoomi lists QR 1,000 for company-sponsored residence renewal; 20% off for 3 years"
+            },
+            {
+              "label": "Work permit fee",
+              "amount": 100,
+              "currency": "QAR",
+              "who": "employer",
+              "per": "year",
+              "main": false,
+              "note": "Ministerial Decision No. 32 of 2025, from secondary reports"
+            }
+          ],
+          "fees_source": "https://hukoomi.gov.qa/en/categories/citizenship-and-residency/query-and-pay-sponsors-visas-fee",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "search",
+          "fees_note": "Hukoomi and MOI pages block automated reading; QR 300 work-visa fee from search snippets of hukoomi.gov.qa. Sources disagree on first-issue residence fees; employer normally pays."
         }
       ]
     },
@@ -937,7 +1574,40 @@
               "check": "ai",
               "ask": "Is the role a regulated profession in Kuwait (engineering, medicine, nursing, teaching) that needs recognised, attested qualifications?"
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "Work entry visa (private sector) fee",
+              "amount": 10,
+              "currency": "KWD",
+              "who": "employer",
+              "per": "applicant",
+              "main": true,
+              "note": "e.gov.kw 'Work Visa for Private Contract' lists a fixed fee of KD 10. In Kuwait the employer (sponsor) applies and pays by law; a worker must not be charged recruitment or permit costs."
+            },
+            {
+              "label": "Residence (Article 18) fee",
+              "amount": 20,
+              "currency": "KWD",
+              "who": "employer",
+              "per": "applicant",
+              "main": false,
+              "note": "KD 20 per year of residence (Ministerial Decision 2249/2025, in force 23 Dec 2025). From e.gov.kw search snippet and press reports."
+            },
+            {
+              "label": "PAM work permit fee",
+              "amount": null,
+              "currency": "KWD",
+              "who": "employer",
+              "per": "applicant",
+              "main": false,
+              "note": "Not confirmed officially. Reports conflict: KD 150 per new permit (Resolution 4/2025, Gulf News) vs KD 325 total (Fragomen: KD 175 + KD 150). Paid by the employer."
+            }
+          ],
+          "fees_source": "https://e.gov.kw/sites/kgoEnglish/Pages/Services/MOI/PrivateSectorWorkEntryVisa.aspx",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "search",
+          "fees_note": "e.gov.kw could not be opened (DNS failure earlier); figures from search snippets of the official site. Medical test, Civil ID and health insurance charges also apply after arrival; amounts not confirmed."
         }
       ]
     },
@@ -982,7 +1652,40 @@
               "text": "Release letter from the previous Omani employer if the candidate left Oman less than 2 years ago",
               "check": "you"
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "Work visa issuance fee (Royal Oman Police)",
+              "amount": 20,
+              "currency": "OMR",
+              "who": "employer",
+              "per": "applicant",
+              "main": true,
+              "note": "gov.om service page (updated 5 Aug 2025): fixed OMR 20. The employer applies under its Ministry of Labour licence; Omani law puts recruitment costs on the employer."
+            },
+            {
+              "label": "Ministry of Labour work permit (recruitment licence) fee",
+              "amount": null,
+              "currency": "OMR",
+              "who": "employer",
+              "per": "applicant",
+              "main": false,
+              "note": "Set by Ministerial Decision 602/2025 (Official Gazette 1619, 26 Oct 2025), tiered by occupation level; 30% discount for firms meeting Omanisation targets, doubled for firms that miss them. Fee table not readable (decree text behind a paywall), so the amount is unconfirmed."
+            },
+            {
+              "label": "Resident card",
+              "amount": 5,
+              "currency": "OMR",
+              "who": "employer",
+              "per": "applicant",
+              "main": false,
+              "note": "OMR 5 per year of validity (OMR 10 for 2 years, 15 for 3), ROP Decision 78/2025, from press reports (Muscat Daily, Times of Oman)."
+            }
+          ],
+          "fees_source": "https://gov.om/en/w/get-a-work-visa",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "A medical examination in Oman is required; its fee is not published on the service page."
         }
       ]
     },
@@ -1021,7 +1724,48 @@
               "check": "ai",
               "ask": "Is the role a teacher, doctor, engineer or banking job that needs approval from a Bahraini regulator?"
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "LMRA work permit, 1 year (visa issuance BHD 105 + health care fee BHD 90)",
+              "amount": 195,
+              "currency": "BHD",
+              "who": "employer",
+              "per": "applicant",
+              "main": true,
+              "note": "2026 rates under Edict 79 of 2025 (in force 1 Jan 2026): BHD 195 for 1 year, BHD 390 for 2 years. Already announced for 2027: BHD 111 + 108 = BHD 219 for 1 year (BHD 438 for 2 years). The employer applies and pays."
+            },
+            {
+              "label": "LMRA administration fee",
+              "amount": 5,
+              "currency": "BHD",
+              "who": "employer",
+              "per": "applicant",
+              "main": false
+            },
+            {
+              "label": "Job advertisement fee (hire from abroad)",
+              "amount": 30,
+              "currency": "BHD",
+              "who": "employer",
+              "per": "applicant",
+              "main": false,
+              "note": "From an earlier reading of the LMRA page (updated 30 Oct 2026)."
+            },
+            {
+              "label": "Monthly work permit contribution",
+              "amount": 12.5,
+              "currency": "BHD",
+              "who": "employer",
+              "per": "month",
+              "main": false,
+              "note": "BHD 12.5 a month per worker for firms with 6+ foreign workers, BHD 7.5 for 1-5 (2026); BHD 15 / 10 in 2027."
+            }
+          ],
+          "fees_source": "https://taxnews.ey.com/news/2026-0212-bahrain-hikes-visa-issuance-fees-health-care-fees-and-monthly-contributions-for-work-permits-effective-1-january-2026",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "secondary",
+          "fees_note": "lmra.gov.bh blocks automated reading (HTTP 403); its search snippets still show the pre-2026 BHD 172. The 2026 figure (BHD 195) matches an earlier read of the LMRA page and the EY summary of Edict 79/2025."
         }
       ]
     },
@@ -1064,7 +1808,40 @@
               "check": "ai",
               "ask": "Does the candidate's target job fall in one of France's six listed IT/telecom Blue Card occupations (e.g. ICT services manager, ICT professional) and do they have at least 3 years of relevant experience in the last 7 years?"
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "Residence card fee (first issuance, timbre fiscal)",
+              "amount": 350,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "EUR 50 stamp duty + EUR 300 tax, since 1 May 2026 (was EUR 225). Renewal EUR 250. If you hold a long-stay visa that serves as a residence permit (VLS-TS) instead, its online validation costs EUR 300."
+            },
+            {
+              "label": "Long-stay visa (type D) application",
+              "amount": 99,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "France-Visas fee table (from search results); visa centres may add a service charge."
+            },
+            {
+              "label": "Late-filing regularisation fee (only if you apply late)",
+              "amount": 180,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "Only when the card is requested late without a valid visa."
+            }
+          ],
+          "fees_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "Service-public page verified 21 Dec 2026; the same fees apply to all talent passport categories. Family members (talent-famille) pay their own card fee."
         },
         {
           "id": "fr-talent-qualified-employee",
@@ -1101,7 +1878,30 @@
               "check": "ai",
               "ask": "Did the candidate obtain a master's-level degree (or a Conférence des grandes écoles labelled diploma) from an institution in France?"
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "Residence card fee (first issuance, timbre fiscal)",
+              "amount": 350,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "EUR 50 stamp duty + EUR 300 tax, since 1 May 2026 (was EUR 225). Renewal EUR 250. A VLS-TS validation costs EUR 300 instead, where that applies."
+            },
+            {
+              "label": "Long-stay visa (type D) application",
+              "amount": 99,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "France-Visas fee table (from search results)."
+            }
+          ],
+          "fees_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official"
         },
         {
           "id": "fr-talent-innovative-company",
@@ -1132,7 +1932,30 @@
               "check": "ai",
               "ask": "Is the offered role directly linked to the employer's research and development (R&D) project?"
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "Residence card fee (first issuance, timbre fiscal)",
+              "amount": 350,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "EUR 50 stamp duty + EUR 300 tax, since 1 May 2026 (was EUR 225). Renewal EUR 250. A VLS-TS validation costs EUR 300 instead, where that applies."
+            },
+            {
+              "label": "Long-stay visa (type D) application",
+              "amount": 99,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "France-Visas fee table (from search results)."
+            }
+          ],
+          "fees_source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official"
         },
         {
           "id": "fr-salarie",
@@ -1173,7 +1996,39 @@
                 "no"
               ]
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "VLS-TS validation tax (long-stay visa as residence permit)",
+              "amount": 300,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Paid online when you validate the visa after arrival; EUR 300 since 1 May 2026 (was EUR 200). A later 'salarié' card costs EUR 350 at first issuance, EUR 250 on renewal."
+            },
+            {
+              "label": "Long-stay visa (type D) application",
+              "amount": 99,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "France-Visas fee table (from search results)."
+            },
+            {
+              "label": "Employer tax on first hire of a foreign worker (OFII)",
+              "amount": 2608.86,
+              "currency": "EUR",
+              "who": "employer",
+              "per": "applicant",
+              "main": false,
+              "note": "For contracts of 12 months or more: 55% of monthly gross salary, capped at EUR 2,608.86 (salary from EUR 4,743.37). Contracts of 3-12 months: EUR 74 / 210 / 300 by salary band. Paid once, by the employer (service-public F2728, verified 1 Dec 2026)."
+            }
+          ],
+          "fees_source": "https://www.service-public.gouv.fr/particuliers/actualites/A18881",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official"
         }
       ]
     },
@@ -1231,7 +2086,47 @@
                 "partial"
               ]
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "National long-stay visa (type D) for work",
+              "amount": 116,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Italian embassy and consulate fee tables (esteri.it) list EUR 116 for type D visas."
+            },
+            {
+              "label": "Residence permit postal payment (permit over 1 up to 2 years)",
+              "amount": 80.46,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "EUR 50 contribution + EUR 30.46 electronic card; EUR 70.46 for a permit of 1 year or less. Paid at the post office with the permit kit within 8 days of arrival."
+            },
+            {
+              "label": "Revenue stamp (marca da bollo)",
+              "amount": 16,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false
+            },
+            {
+              "label": "Post office kit handling fee",
+              "amount": 30,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false
+            }
+          ],
+          "fees_source": "https://questure.poliziadistato.it/statics/29/documenti-da-inserire-nel-kit-postale-per-le-principali-tipologie-di-permesso-di-soggiorno.pdf",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "search",
+          "fees_note": "Visa fee from esteri.it consulate documents (2026) seen in search results; permit costs from the Questura kit-postale guide via search. The employer's nulla osta request is free apart from a EUR 16 stamp."
         },
         {
           "id": "it-decreto-flussi",
@@ -1272,7 +2167,47 @@
               "text": "Suitable accommodation in Italy (declared in the residence contract)",
               "check": "you"
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "National long-stay visa (type D) for subordinate work",
+              "amount": 116,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Italian embassy and consulate fee tables (esteri.it) list EUR 116 for type D work visas."
+            },
+            {
+              "label": "Residence permit postal payment (permit of 1 year or less)",
+              "amount": 70.46,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "EUR 40 contribution + EUR 30.46 electronic card; EUR 80.46 if the permit runs over 1 up to 2 years (e.g. a permanent contract)."
+            },
+            {
+              "label": "Revenue stamp (marca da bollo)",
+              "amount": 16,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false
+            },
+            {
+              "label": "Post office kit handling fee",
+              "amount": 30,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false
+            }
+          ],
+          "fees_source": "https://questure.poliziadistato.it/statics/29/documenti-da-inserire-nel-kit-postale-per-le-principali-tipologie-di-permesso-di-soggiorno.pdf",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "search",
+          "fees_note": "The employer files the nulla osta in the click day; free apart from a EUR 16 stamp."
         }
       ]
     },
@@ -1326,7 +2261,40 @@
               "text": "Address in Portugal, tax and social security registration",
               "check": "you"
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "Residence visa (national visa) consular fee",
+              "amount": 110,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Portaria 91/2025/1 (in force 11 Mar 2025) set national visas at EUR 110 (was EUR 90)."
+            },
+            {
+              "label": "AIMA residence permit: reception and analysis",
+              "amount": 133,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "In-person rate; 25% less when filed online (EUR 99.80)."
+            },
+            {
+              "label": "AIMA residence permit: grant of temporary permit",
+              "amount": 114.3,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "In-person rate; EUR 85.80 when filed online."
+            }
+          ],
+          "fees_source": "https://files.diariodarepublica.pt/1s/2025/03/04800/0000900017.pdf",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "AIMA fee table (Portaria 307/2023, updated 26 Feb 2026). Applying in Portugal without a residence visa (art. 90 n.2 waiver) costs an extra EUR 307.20."
         },
         {
           "id": "pt-blue-card",
@@ -1374,7 +2342,40 @@
               "text": "Health insurance or coverage by the national health service",
               "check": "you"
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "Residence visa (national visa) consular fee",
+              "amount": 110,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Portaria 91/2025/1 (in force 11 Mar 2025): national visas EUR 110."
+            },
+            {
+              "label": "AIMA EU Blue Card: reception and analysis",
+              "amount": 169.2,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "In-person rate; EUR 126.90 when filed online."
+            },
+            {
+              "label": "AIMA EU Blue Card: issue of the card",
+              "amount": 160.5,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "In-person rate; EUR 120.40 online. EUR 354.30 instead if issued without a consular visa."
+            }
+          ],
+          "fees_source": "https://aima.gov.pt/documents/tabela-de-taxas-e-demais-encargos-a-cobrar-pelos-procedimentos-administrativos.pdf",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "AIMA fee table updated 26 Feb 2026; visa fee from Portaria 91/2025/1."
         },
         {
           "id": "pt-tech-visa",
@@ -1424,7 +2425,40 @@
                 "no"
               ]
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "Residence visa (national visa) consular fee",
+              "amount": 110,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Portaria 91/2025/1: national visas EUR 110."
+            },
+            {
+              "label": "AIMA residence permit: reception and analysis",
+              "amount": 133,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "In-person rate; EUR 99.80 online."
+            },
+            {
+              "label": "AIMA residence permit: grant of temporary permit",
+              "amount": 114.3,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "In-person rate; EUR 85.80 online."
+            }
+          ],
+          "fees_source": "https://files.diariodarepublica.pt/1s/2025/03/04800/0000900017.pdf",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "Same art. 90 fees as the highly qualified route (AIMA table updated 26 Feb 2026)."
         },
         {
           "id": "pt-qualified-job-seeker",
@@ -1459,7 +2493,22 @@
                 "no"
               ]
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "Job-seeker visa (national visa) consular fee",
+              "amount": 110,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Portaria 91/2025/1 sets all national visas at EUR 110; no separate rate for the qualified job-seeker visa was found."
+            }
+          ],
+          "fees_source": "https://files.diariodarepublica.pt/1s/2025/03/04800/0000900017.pdf",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "Once you have a job, the residence permit is a separate AIMA application with its own fees (EUR 133 + 114.30 in person)."
         }
       ]
     },
@@ -1513,7 +2562,22 @@
               "text": "Travel health insurance valid in Schengen for the visa period",
               "check": "you"
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "Residence permit issuance fee",
+              "amount": 80,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Paid by bank transfer to the Ministry's postal account before the permit is issued."
+            }
+          ],
+          "fees_source": "https://guichet.public.lu/en/citoyens/immigration/plus-3-mois/ressortissant-tiers/hautement-qualifie/salarie-hautement-qualifie.html",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "search",
+          "fees_note": "Current guichet page (updated 1 Oct 2026) gives no amounts; EUR 80 is from guichet.lu search snippets and the EU Immigration Portal. The type D visa fee at the consulate is not published there."
         },
         {
           "id": "lu-salaried-worker",
@@ -1564,7 +2628,21 @@
               "text": "Travel health insurance valid in Schengen for the visa period",
               "check": "you"
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "Residence permit issuance fee",
+              "amount": 80,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true
+            }
+          ],
+          "fees_source": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-luxembourg_en",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "search",
+          "fees_note": "guichet.lu salaried-worker page (updated 7 Dec 2026, 'being updated') gives no amounts; EUR 80 is from the EU Immigration Portal and other guichet.lu pages. Visa D consular fee not confirmed."
         }
       ]
     },
@@ -1829,7 +2907,12 @@
               "note": "1.25x average gross salary, applies since 15 July 2026; via search snippet of migrationsverket.se."
             }
           ],
-          "overview": true
+          "overview": true,
+          "fees": [],
+          "fees_source": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card_en",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "unconfirmed",
+          "fees_note": "Each state sets its own fee: see the country's own Blue Card."
         }
       ]
     },
@@ -1866,7 +2949,31 @@
               "per": "month"
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "First residence permit for a specialist (online)",
+              "amount": 530,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "2026 fee (was EUR 380). EUR 630 on paper. Paid by you, or by an employer who chooses to."
+            },
+            {
+              "label": "Partner's first residence permit (family ties, online)",
+              "amount": 750,
+              "currency": "EUR",
+              "who": "you",
+              "per": "partner",
+              "main": false,
+              "note": "EUR 800 on paper."
+            }
+          ],
+          "fees_source": "https://migri.fi/en/-/changes-to-finnish-immigration-service-processing-fees-as-of-1-january-2026",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "secondary",
+          "fees_note": "migri.fi blocks automated reading; figures from EY and Vialto alerts on the 1 Jan 2026 fee changes."
         },
         {
           "id": "fi-eu-blue-card",
@@ -1897,7 +3004,31 @@
               "per": "month"
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "First EU Blue Card (online)",
+              "amount": 530,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "2026 fee for permits without labour-market testing; EUR 630 on paper."
+            },
+            {
+              "label": "Partner's first residence permit (family ties, online)",
+              "amount": 750,
+              "currency": "EUR",
+              "who": "you",
+              "per": "partner",
+              "main": false,
+              "note": "EUR 800 on paper."
+            }
+          ],
+          "fees_source": "https://migri.fi/en/-/changes-to-finnish-immigration-service-processing-fees-as-of-1-january-2026",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "secondary",
+          "fees_note": "migri.fi blocks automated reading; figures from the EY alert (January 2026)."
         },
         {
           "id": "fi-employed-person",
@@ -1927,7 +3058,31 @@
               "check": "you"
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "First residence permit for an employed person (online)",
+              "amount": 750,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "2026 fee (was EUR 590); EUR 950 on paper. Includes the TE Office labour-market part decision."
+            },
+            {
+              "label": "Partner's first residence permit (family ties, online)",
+              "amount": 750,
+              "currency": "EUR",
+              "who": "you",
+              "per": "partner",
+              "main": false,
+              "note": "EUR 800 on paper (EY alert)."
+            }
+          ],
+          "fees_source": "https://migri.fi/en/-/changes-to-finnish-immigration-service-processing-fees-as-of-1-january-2026",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "search",
+          "fees_note": "EUR 750 from a search snippet of Migri's 1 Jan 2026 press release; paper fee from EY."
         }
       ]
     },
@@ -1976,7 +3131,57 @@
               "check": "you"
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "Cantonal fee for issuing a B or L permit",
+              "amount": 95,
+              "currency": "CHF",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Federal maximum under GebV-AIG art. 8; cantons may charge less. Canton labour-market decisions for the employer are charged separately by the canton."
+            },
+            {
+              "label": "Assurance of a permit / authorisation to issue the visa",
+              "amount": 95,
+              "currency": "CHF",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "Federal maximum (GebV-AIG art. 8 para 1a)."
+            },
+            {
+              "label": "Biometric foreigner ID card",
+              "amount": 22,
+              "currency": "CHF",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "Maximum; plus up to CHF 20 for taking the biometric data."
+            },
+            {
+              "label": "Biometric data capture",
+              "amount": 20,
+              "currency": "CHF",
+              "who": "you",
+              "per": "applicant",
+              "main": false
+            },
+            {
+              "label": "Cantonal labour-market decision (work authorisation)",
+              "amount": null,
+              "currency": "CHF",
+              "who": "employer",
+              "per": "applicant",
+              "main": false,
+              "note": "Set by each canton; borne by the employer (GebV-AIG art. 9 and 11)."
+            }
+          ],
+          "fees_source": "https://www.fedlex.admin.ch/eli/cc/2007/759/de",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "Read from the ordinance text (status 11 June 2024). The visa fee is the CHF equivalent of EUR 90 (GebV-AIG art. 12)."
         }
       ]
     },
@@ -2037,7 +3242,30 @@
               ]
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "Residence permit for work (applicant over 18)",
+              "amount": 6300,
+              "currency": "NOK",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Also for renewals; under 18 NOK 3,150. Visa centres add their own service charge."
+            },
+            {
+              "label": "Partner's first family immigration permit",
+              "amount": 11900,
+              "currency": "NOK",
+              "who": "you",
+              "per": "partner",
+              "main": false
+            }
+          ],
+          "fees_source": "https://www.udi.no/en/fees",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "No 2027 change announced on the UDI fee page."
         }
       ]
     },
@@ -2073,7 +3301,31 @@
               "check": "you"
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "Application fee",
+              "amount": 6810,
+              "currency": "DKK",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "SIRI processing fee for 2026, paid before you submit; your employer may pay it for you. Kept at 6,810 for applications submitted before 1 January 2027."
+            },
+            {
+              "label": "Accompanying family member fee",
+              "amount": 3080,
+              "currency": "DKK",
+              "who": "you",
+              "per": "family member",
+              "main": false,
+              "note": "Only if family comes with you."
+            }
+          ],
+          "fees_source": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "No separate charge for biometrics or the residence card. Announced for 2027: fee falls to DKK 6,395 (family DKK 2,805) for applications from 1 January 2027 (KPMG; not yet confirmed on nyidanmark.dk)."
         },
         {
           "id": "dk-supplementary-pay-limit",
@@ -2113,7 +3365,31 @@
               "check": "you"
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "Application fee",
+              "amount": 6810,
+              "currency": "DKK",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "SIRI processing fee for 2026, paid before you submit; your employer may pay it for you. Kept at 6,810 for applications submitted before 1 January 2027."
+            },
+            {
+              "label": "Accompanying family member fee",
+              "amount": 3080,
+              "currency": "DKK",
+              "who": "you",
+              "per": "family member",
+              "main": false,
+              "note": "Only if family comes with you."
+            }
+          ],
+          "fees_source": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/The-Pay-Limit-Schemes/Supplementary-Pay-Limit-scheme",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "No separate charge for biometrics or the residence card. Announced for 2027: fee falls to DKK 6,395 (family DKK 2,805) for applications from 1 January 2027 (KPMG; not yet confirmed on nyidanmark.dk)."
         },
         {
           "id": "dk-positive-list-higher-ed",
@@ -2162,7 +3438,31 @@
               ]
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "Application fee",
+              "amount": 6810,
+              "currency": "DKK",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "SIRI processing fee for 2026, paid before you submit; your employer may pay it for you. Kept at 6,810 for applications submitted before 1 January 2027."
+            },
+            {
+              "label": "Accompanying family member fee",
+              "amount": 3080,
+              "currency": "DKK",
+              "who": "you",
+              "per": "family member",
+              "main": false,
+              "note": "Only if family comes with you."
+            }
+          ],
+          "fees_source": "https://nyidanmark.dk/en-GB/Words-and-concepts/F%C3%A6lles/Fees/Fee---overview-of-fee-rates",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "No separate charge for biometrics or the residence card. Announced for 2027: fee falls to DKK 6,395 (family DKK 2,805) for applications from 1 January 2027 (KPMG; not yet confirmed on nyidanmark.dk)."
         },
         {
           "id": "dk-positive-list-skilled",
@@ -2210,7 +3510,31 @@
                 "partial"
               ]
             }
-          ]
+          ],
+          "fees": [
+            {
+              "label": "Application fee",
+              "amount": 6810,
+              "currency": "DKK",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "SIRI processing fee for 2026, paid before you submit; your employer may pay it for you. Kept at 6,810 for applications submitted before 1 January 2027."
+            },
+            {
+              "label": "Accompanying family member fee",
+              "amount": 3080,
+              "currency": "DKK",
+              "who": "you",
+              "per": "family member",
+              "main": false,
+              "note": "Only if family comes with you."
+            }
+          ],
+          "fees_source": "https://nyidanmark.dk/en-GB/You-want-to-apply/Work/The-Positive-Lists/Positive-List-for-skilled-work",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "No separate charge for biometrics or the residence card. Announced for 2027: fee falls to DKK 6,395 (family DKK 2,805) for applications from 1 January 2027 (KPMG; not yet confirmed on nyidanmark.dk)."
         },
         {
           "id": "dk-fast-track",
@@ -2245,7 +3569,40 @@
               "check": "you"
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "Application fee",
+              "amount": 6810,
+              "currency": "DKK",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "SIRI processing fee for 2026, paid before you submit; your employer may pay it for you. Kept at 6,810 for applications submitted before 1 January 2027."
+            },
+            {
+              "label": "Accompanying family member fee",
+              "amount": 3080,
+              "currency": "DKK",
+              "who": "you",
+              "per": "family member",
+              "main": false,
+              "note": "Only if family comes with you."
+            },
+            {
+              "label": "Company certification (once, for the employer)",
+              "amount": 6810,
+              "currency": "DKK",
+              "who": "employer",
+              "per": "employer",
+              "main": false,
+              "note": "The employer must be SIRI-certified to use the Fast-Track scheme; not charged per applicant."
+            }
+          ],
+          "fees_source": "https://nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "No separate charge for biometrics or the residence card. Announced for 2027: fee falls to DKK 6,395 (family DKK 2,805) for applications from 1 January 2027 (KPMG; not yet confirmed on nyidanmark.dk)."
         }
       ]
     },
@@ -2274,7 +3631,31 @@
               "level": "diploma"
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "Residence permit fee (modelo 790, code 038)",
+              "amount": 73.26,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Fee under Ley 14/2013 (Orden ESS/1571/2014: EUR 70.40 in 2014, raised by budget laws); 73.26 is the figure quoted by a law firm, not seen on an official page. Legally payable by the applicant, often paid by the company that files with the Unidad de Grandes Empresas. Applying through a consulate adds the national visa fee, which depends on your nationality."
+            },
+            {
+              "label": "Foreigner identity card (TIE, modelo 790 code 012)",
+              "amount": 16.08,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "First issue, Orden PJC/617/2025 (epígrafe 4.2)."
+            }
+          ],
+          "fees_source": "https://balcellsgroup.com/es/permiso-de-trabajo-como-trabajador-altamente-cualificado/",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "secondary",
+          "fees_note": "The official fee table (sede.inclusion.gob.es, tasa 038, epígrafe 7.1) could not be read; check before paying."
         },
         {
           "id": "es-eu-blue-card",
@@ -2316,7 +3697,31 @@
               ]
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "Residence permit fee (modelo 790, code 038)",
+              "amount": 73.26,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Fee under Ley 14/2013 (Orden ESS/1571/2014: EUR 70.40 in 2014, raised by budget laws); 73.26 is the figure quoted by a law firm, not seen on an official page. Legally payable by the applicant, often paid by the company that files with the Unidad de Grandes Empresas. Applying through a consulate adds the national visa fee, which depends on your nationality."
+            },
+            {
+              "label": "Foreigner identity card (TIE, modelo 790 code 012)",
+              "amount": 16.08,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "First issue, Orden PJC/617/2025 (epígrafe 4.2)."
+            }
+          ],
+          "fees_source": "https://balcellsgroup.com/es/permiso-de-trabajo-como-trabajador-altamente-cualificado/",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "secondary",
+          "fees_note": "The official fee table (sede.inclusion.gob.es, tasa 038, epígrafe 7.1) could not be read; check before paying."
         },
         {
           "id": "es-job-search-visa",
@@ -2333,7 +3738,22 @@
               "check": "you"
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "Job-search visa fee",
+              "amount": null,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Charged by the Spanish consulate as a national visa fee; the amount depends on your nationality and the consulate's fee list (exteriores.gob.es). No single figure found."
+            }
+          ],
+          "fees_source": "https://www.exteriores.gob.es/Consulados/paris/es/ServiciosConsulares/Documents/2026%2001%2001%20Tasas%20consulares.pdf",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "unconfirmed",
+          "fees_note": "If you then get a job and residence permit in Spain, the TIE card costs EUR 16.08 (Orden PJC/617/2025)."
         },
         {
           "id": "es-general-work-permit",
@@ -2369,7 +3789,39 @@
               ]
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "Initial work authorisation fee (modelo 790, code 062)",
+              "amount": 203.84,
+              "currency": "EUR",
+              "who": "employer",
+              "per": "application",
+              "main": true,
+              "note": "EUR 203.84 when the salary is under 2x the minimum wage (SMI), EUR 407.71 at 2x SMI or more. Owed by the employer; it may not be passed on to you."
+            },
+            {
+              "label": "Initial residence authorisation fee (modelo 790, code 052)",
+              "amount": 10.94,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false
+            },
+            {
+              "label": "Foreigner identity card (TIE, modelo 790 code 012)",
+              "amount": 16.08,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "First issue, paid when fingerprints are taken in Spain."
+            }
+          ],
+          "fees_source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-12056",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "search",
+          "fees_note": "Amounts from Orden PJC/617/2025 (BOE, in force since June 2025), read from search snippets of boe.es because the BOE site did not respond. The national work visa you then collect at the consulate has its own fee, which depends on your nationality."
         }
       ]
     },
@@ -2406,7 +3858,31 @@
               "per": "year"
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "Federal administrative fee (redevance)",
+              "amount": 152,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "For a first single permit, from 1 January 2026 (was EUR 148); usually indexed each 1 January. Not charged on a plain extension. Your employer may pay it for you."
+            },
+            {
+              "label": "Flemish single-permit fee",
+              "amount": 180,
+              "currency": "EUR",
+              "who": "employer",
+              "per": "application",
+              "main": false,
+              "note": "From 1 September 2026, first applications and renewals in Flanders; indexed each 1 January."
+            }
+          ],
+          "fees_source": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/tax-alerts/documents/belgium-increases-processing-fee-for-certain-immigration-applications.pdf",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "secondary",
+          "fees_note": "The Immigration Office's fee page (dofi.ibz.be) is behind a robot check; the Flemish fee is confirmed on vlaanderen.be/werken/een-buitenlander-in-vlaanderen-tewerkstellen. The residence card from the town hall costs a small local fee that varies by commune; a visa D from abroad has its own consular fee."
         },
         {
           "id": "be-hq-wallonia",
@@ -2437,7 +3913,22 @@
               "per": "year"
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "Federal administrative fee (redevance)",
+              "amount": 152,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "For a first single permit, from 1 January 2026 (was EUR 148); usually indexed each 1 January. Not charged on a plain extension. Your employer may pay it for you."
+            }
+          ],
+          "fees_source": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/tax-alerts/documents/belgium-increases-processing-fee-for-certain-immigration-applications.pdf",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "secondary",
+          "fees_note": "No regional fee in Wallonia. The Immigration Office's fee page (dofi.ibz.be) is behind a robot check. The residence card from the town hall costs a small local fee that varies by commune."
         },
         {
           "id": "be-hq-brussels",
@@ -2468,7 +3959,22 @@
               "per": "month"
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "Federal administrative fee (redevance)",
+              "amount": 152,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "For a first single permit, from 1 January 2026 (was EUR 148); usually indexed each 1 January. Not charged on a plain extension. Your employer may pay it for you."
+            }
+          ],
+          "fees_source": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/tax-alerts/documents/belgium-increases-processing-fee-for-certain-immigration-applications.pdf",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "secondary",
+          "fees_note": "No regional fee in Brussels. The Immigration Office's fee page (dofi.ibz.be) is behind a robot check. The residence card from the town hall costs a small local fee that varies by commune."
         },
         {
           "id": "be-eu-blue-card",
@@ -2496,7 +4002,31 @@
               "check": "you"
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "Federal administrative fee (redevance)",
+              "amount": 152,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "For a first single permit, from 1 January 2026 (was EUR 148); usually indexed each 1 January. Not charged on a plain extension. Your employer may pay it for you."
+            },
+            {
+              "label": "Flemish single-permit fee",
+              "amount": 180,
+              "currency": "EUR",
+              "who": "employer",
+              "per": "application",
+              "main": false,
+              "note": "From 1 September 2026, first applications and renewals in Flanders; indexed each 1 January."
+            }
+          ],
+          "fees_source": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/tax-alerts/documents/belgium-increases-processing-fee-for-certain-immigration-applications.pdf",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "secondary",
+          "fees_note": "The Blue Card goes through the single-permit procedure: the federal fee applies everywhere, and the Flemish fee (paid by the employer) only when the job is in Flanders. The Immigration Office's fee page (dofi.ibz.be) is behind a robot check."
         }
       ]
     },
@@ -2523,7 +4053,22 @@
           "points": {
             "scorer": "at_very_high",
             "pass": 70
-          }
+          },
+          "fees": [
+            {
+              "label": "Application fee",
+              "amount": 218,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Since 1 January 2026 a single fee, paid when you apply and not refunded if refused or withdrawn (replaces the earlier split application and card fees)."
+            }
+          ],
+          "fees_source": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/very-highly-qualified-workers/",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "The optional job-seeker visa (category D) for very highly qualified workers costs EUR 195."
         },
         {
           "id": "at-rwr-shortage",
@@ -2562,7 +4107,21 @@
           "points": {
             "scorer": "at_shortage",
             "pass": 55
-          }
+          },
+          "fees": [
+            {
+              "label": "Application fee",
+              "amount": 218,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Since 1 January 2026 a single fee, paid when you apply and not refunded if refused or withdrawn (replaces the earlier split application and card fees)."
+            }
+          ],
+          "fees_source": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/skilled-workers-in-shortage-occupations/",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official"
         },
         {
           "id": "at-rwr-other-key-workers",
@@ -2596,7 +4155,21 @@
           "points": {
             "scorer": "at_key_worker",
             "pass": 55
-          }
+          },
+          "fees": [
+            {
+              "label": "Application fee",
+              "amount": 218,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Since 1 January 2026 a single fee, paid when you apply and not refunded if refused or withdrawn (replaces the earlier split application and card fees)."
+            }
+          ],
+          "fees_source": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/other-key-workers/",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official"
         },
         {
           "id": "at-eu-blue-card",
@@ -2632,7 +4205,21 @@
               "check": "you"
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "Application fee",
+              "amount": 218,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Since 1 January 2026 a single fee, paid when you apply and not refunded if refused or withdrawn (replaces the earlier split application and card fees)."
+            }
+          ],
+          "fees_source": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official"
         }
       ]
     },
@@ -2668,7 +4255,31 @@
               "check": "you"
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "National visa (D) application fee",
+              "amount": 200,
+              "currency": "EUR",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Consular fee from 1 January 2026 (was EUR 135 from June 2024); some posts list it in local currency."
+            },
+            {
+              "label": "Work permit fee",
+              "amount": 400,
+              "currency": "PLN",
+              "who": "employer",
+              "per": "application",
+              "main": false,
+              "note": "PLN 200 for work of up to 3 months (regulation of 20 November 2025)."
+            }
+          ],
+          "fees_source": "https://www.gov.pl/web/armenia-en/consular-fees",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "Employer fee from https://www.mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/. If you apply in Poland for a single permit (temporary residence and work) instead: stamp duty PLN 440 plus PLN 100 for the residence card."
         },
         {
           "id": "pl-eu-blue-card",
@@ -2704,7 +4315,31 @@
               "check": "you"
             }
           ],
-          "last_checked": "2026-12-22"
+          "last_checked": "2026-12-22",
+          "fees": [
+            {
+              "label": "Stamp duty for the temporary residence permit (Blue Card)",
+              "amount": 440,
+              "currency": "PLN",
+              "who": "you",
+              "per": "applicant",
+              "main": true,
+              "note": "Paid when you submit the application to the voivode's office."
+            },
+            {
+              "label": "Residence card",
+              "amount": 100,
+              "currency": "PLN",
+              "who": "you",
+              "per": "applicant",
+              "main": false,
+              "note": "Paid before the card is issued."
+            }
+          ],
+          "fees_source": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/blue-card/",
+          "fees_checked": "2026-12-22",
+          "fees_verified": "official",
+          "fees_note": "If you need a national visa (D) to enter first, the consulate charges EUR 200 (from 1 January 2026)."
         }
       ]
     }

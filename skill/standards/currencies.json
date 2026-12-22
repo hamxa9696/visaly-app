@@ -1,0 +1,851 @@
+{
+ "note": "Each country's currency (ISO 4217) and the words that name it, for showing fees in the candidate's home currency.",
+ "countries": {
+  "AF": {
+   "name": "Afghanistan",
+   "currency": "AFN",
+   "aliases": []
+  },
+  "AL": {
+   "name": "Albania",
+   "currency": "ALL",
+   "aliases": []
+  },
+  "DZ": {
+   "name": "Algeria",
+   "currency": "DZD",
+   "aliases": []
+  },
+  "AO": {
+   "name": "Angola",
+   "currency": "AOA",
+   "aliases": []
+  },
+  "AR": {
+   "name": "Argentina",
+   "currency": "ARS",
+   "aliases": []
+  },
+  "AM": {
+   "name": "Armenia",
+   "currency": "AMD",
+   "aliases": []
+  },
+  "AU": {
+   "name": "Australia",
+   "currency": "AUD",
+   "aliases": []
+  },
+  "AT": {
+   "name": "Austria",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "AZ": {
+   "name": "Azerbaijan",
+   "currency": "AZN",
+   "aliases": []
+  },
+  "BH": {
+   "name": "Bahrain",
+   "currency": "BHD",
+   "aliases": []
+  },
+  "BD": {
+   "name": "Bangladesh",
+   "currency": "BDT",
+   "aliases": [
+    "bangladeshi"
+   ]
+  },
+  "BY": {
+   "name": "Belarus",
+   "currency": "BYN",
+   "aliases": []
+  },
+  "BE": {
+   "name": "Belgium",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "BJ": {
+   "name": "Benin",
+   "currency": "XOF",
+   "aliases": []
+  },
+  "BT": {
+   "name": "Bhutan",
+   "currency": "BTN",
+   "aliases": []
+  },
+  "BO": {
+   "name": "Bolivia",
+   "currency": "BOB",
+   "aliases": []
+  },
+  "BA": {
+   "name": "Bosnia and Herzegovina",
+   "currency": "BAM",
+   "aliases": []
+  },
+  "BW": {
+   "name": "Botswana",
+   "currency": "BWP",
+   "aliases": []
+  },
+  "BR": {
+   "name": "Brazil",
+   "currency": "BRL",
+   "aliases": []
+  },
+  "BN": {
+   "name": "Brunei",
+   "currency": "BND",
+   "aliases": []
+  },
+  "BG": {
+   "name": "Bulgaria",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "BF": {
+   "name": "Burkina Faso",
+   "currency": "XOF",
+   "aliases": []
+  },
+  "BI": {
+   "name": "Burundi",
+   "currency": "BIF",
+   "aliases": []
+  },
+  "KH": {
+   "name": "Cambodia",
+   "currency": "KHR",
+   "aliases": []
+  },
+  "CM": {
+   "name": "Cameroon",
+   "currency": "XAF",
+   "aliases": []
+  },
+  "CA": {
+   "name": "Canada",
+   "currency": "CAD",
+   "aliases": []
+  },
+  "CL": {
+   "name": "Chile",
+   "currency": "CLP",
+   "aliases": []
+  },
+  "CN": {
+   "name": "China",
+   "currency": "CNY",
+   "aliases": [
+    "chinese"
+   ]
+  },
+  "CO": {
+   "name": "Colombia",
+   "currency": "COP",
+   "aliases": []
+  },
+  "CD": {
+   "name": "Congo (DRC)",
+   "currency": "CDF",
+   "aliases": [
+    "democratic republic of the congo",
+    "drc"
+   ]
+  },
+  "CR": {
+   "name": "Costa Rica",
+   "currency": "CRC",
+   "aliases": []
+  },
+  "CI": {
+   "name": "Côte d'Ivoire",
+   "currency": "XOF",
+   "aliases": [
+    "ivory coast"
+   ]
+  },
+  "HR": {
+   "name": "Croatia",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "CU": {
+   "name": "Cuba",
+   "currency": "CUP",
+   "aliases": []
+  },
+  "CY": {
+   "name": "Cyprus",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "CZ": {
+   "name": "Czechia",
+   "currency": "CZK",
+   "aliases": [
+    "czech republic",
+    "czech"
+   ]
+  },
+  "DK": {
+   "name": "Denmark",
+   "currency": "DKK",
+   "aliases": []
+  },
+  "DO": {
+   "name": "Dominican Republic",
+   "currency": "DOP",
+   "aliases": []
+  },
+  "EC": {
+   "name": "Ecuador",
+   "currency": "USD",
+   "aliases": []
+  },
+  "EG": {
+   "name": "Egypt",
+   "currency": "EGP",
+   "aliases": [
+    "egyptian"
+   ]
+  },
+  "SV": {
+   "name": "El Salvador",
+   "currency": "USD",
+   "aliases": []
+  },
+  "EE": {
+   "name": "Estonia",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "ET": {
+   "name": "Ethiopia",
+   "currency": "ETB",
+   "aliases": []
+  },
+  "FJ": {
+   "name": "Fiji",
+   "currency": "FJD",
+   "aliases": []
+  },
+  "FI": {
+   "name": "Finland",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "FR": {
+   "name": "France",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "GA": {
+   "name": "Gabon",
+   "currency": "XAF",
+   "aliases": []
+  },
+  "GM": {
+   "name": "Gambia",
+   "currency": "GMD",
+   "aliases": []
+  },
+  "GE": {
+   "name": "Georgia",
+   "currency": "GEL",
+   "aliases": []
+  },
+  "DE": {
+   "name": "Germany",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "GH": {
+   "name": "Ghana",
+   "currency": "GHS",
+   "aliases": [
+    "ghanaian"
+   ]
+  },
+  "GR": {
+   "name": "Greece",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "GT": {
+   "name": "Guatemala",
+   "currency": "GTQ",
+   "aliases": []
+  },
+  "GN": {
+   "name": "Guinea",
+   "currency": "GNF",
+   "aliases": []
+  },
+  "HT": {
+   "name": "Haiti",
+   "currency": "HTG",
+   "aliases": []
+  },
+  "HN": {
+   "name": "Honduras",
+   "currency": "HNL",
+   "aliases": []
+  },
+  "HK": {
+   "name": "Hong Kong",
+   "currency": "HKD",
+   "aliases": []
+  },
+  "HU": {
+   "name": "Hungary",
+   "currency": "HUF",
+   "aliases": []
+  },
+  "IS": {
+   "name": "Iceland",
+   "currency": "ISK",
+   "aliases": []
+  },
+  "IN": {
+   "name": "India",
+   "currency": "INR",
+   "aliases": [
+    "indian"
+   ]
+  },
+  "ID": {
+   "name": "Indonesia",
+   "currency": "IDR",
+   "aliases": []
+  },
+  "IR": {
+   "name": "Iran",
+   "currency": "IRR",
+   "aliases": [
+    "iranian"
+   ]
+  },
+  "IQ": {
+   "name": "Iraq",
+   "currency": "IQD",
+   "aliases": []
+  },
+  "IE": {
+   "name": "Ireland",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "IL": {
+   "name": "Israel",
+   "currency": "ILS",
+   "aliases": []
+  },
+  "IT": {
+   "name": "Italy",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "JM": {
+   "name": "Jamaica",
+   "currency": "JMD",
+   "aliases": []
+  },
+  "JP": {
+   "name": "Japan",
+   "currency": "JPY",
+   "aliases": []
+  },
+  "JO": {
+   "name": "Jordan",
+   "currency": "JOD",
+   "aliases": [
+    "jordanian"
+   ]
+  },
+  "KZ": {
+   "name": "Kazakhstan",
+   "currency": "KZT",
+   "aliases": []
+  },
+  "KE": {
+   "name": "Kenya",
+   "currency": "KES",
+   "aliases": [
+    "kenyan"
+   ]
+  },
+  "KW": {
+   "name": "Kuwait",
+   "currency": "KWD",
+   "aliases": []
+  },
+  "KG": {
+   "name": "Kyrgyzstan",
+   "currency": "KGS",
+   "aliases": []
+  },
+  "LA": {
+   "name": "Laos",
+   "currency": "LAK",
+   "aliases": []
+  },
+  "LV": {
+   "name": "Latvia",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "LB": {
+   "name": "Lebanon",
+   "currency": "LBP",
+   "aliases": [
+    "lebanese"
+   ]
+  },
+  "LY": {
+   "name": "Libya",
+   "currency": "LYD",
+   "aliases": []
+  },
+  "LT": {
+   "name": "Lithuania",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "LU": {
+   "name": "Luxembourg",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "MG": {
+   "name": "Madagascar",
+   "currency": "MGA",
+   "aliases": []
+  },
+  "MW": {
+   "name": "Malawi",
+   "currency": "MWK",
+   "aliases": []
+  },
+  "MY": {
+   "name": "Malaysia",
+   "currency": "MYR",
+   "aliases": []
+  },
+  "MV": {
+   "name": "Maldives",
+   "currency": "MVR",
+   "aliases": []
+  },
+  "ML": {
+   "name": "Mali",
+   "currency": "XOF",
+   "aliases": []
+  },
+  "MT": {
+   "name": "Malta",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "MU": {
+   "name": "Mauritius",
+   "currency": "MUR",
+   "aliases": []
+  },
+  "MX": {
+   "name": "Mexico",
+   "currency": "MXN",
+   "aliases": []
+  },
+  "MD": {
+   "name": "Moldova",
+   "currency": "MDL",
+   "aliases": []
+  },
+  "MN": {
+   "name": "Mongolia",
+   "currency": "MNT",
+   "aliases": []
+  },
+  "ME": {
+   "name": "Montenegro",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "MA": {
+   "name": "Morocco",
+   "currency": "MAD",
+   "aliases": [
+    "moroccan"
+   ]
+  },
+  "MZ": {
+   "name": "Mozambique",
+   "currency": "MZN",
+   "aliases": []
+  },
+  "MM": {
+   "name": "Myanmar",
+   "currency": "MMK",
+   "aliases": []
+  },
+  "NA": {
+   "name": "Namibia",
+   "currency": "NAD",
+   "aliases": []
+  },
+  "NP": {
+   "name": "Nepal",
+   "currency": "NPR",
+   "aliases": [
+    "nepali",
+    "nepalese"
+   ]
+  },
+  "NL": {
+   "name": "Netherlands",
+   "currency": "EUR",
+   "aliases": [
+    "holland",
+    "dutch"
+   ]
+  },
+  "NZ": {
+   "name": "New Zealand",
+   "currency": "NZD",
+   "aliases": []
+  },
+  "NI": {
+   "name": "Nicaragua",
+   "currency": "NIO",
+   "aliases": []
+  },
+  "NE": {
+   "name": "Niger",
+   "currency": "XOF",
+   "aliases": []
+  },
+  "NG": {
+   "name": "Nigeria",
+   "currency": "NGN",
+   "aliases": [
+    "nigerian"
+   ]
+  },
+  "MK": {
+   "name": "North Macedonia",
+   "currency": "MKD",
+   "aliases": []
+  },
+  "NO": {
+   "name": "Norway",
+   "currency": "NOK",
+   "aliases": []
+  },
+  "OM": {
+   "name": "Oman",
+   "currency": "OMR",
+   "aliases": []
+  },
+  "PK": {
+   "name": "Pakistan",
+   "currency": "PKR",
+   "aliases": [
+    "pakistani"
+   ]
+  },
+  "PS": {
+   "name": "Palestine",
+   "currency": "ILS",
+   "aliases": []
+  },
+  "PA": {
+   "name": "Panama",
+   "currency": "PAB",
+   "aliases": []
+  },
+  "PG": {
+   "name": "Papua New Guinea",
+   "currency": "PGK",
+   "aliases": []
+  },
+  "PY": {
+   "name": "Paraguay",
+   "currency": "PYG",
+   "aliases": []
+  },
+  "PE": {
+   "name": "Peru",
+   "currency": "PEN",
+   "aliases": []
+  },
+  "PH": {
+   "name": "Philippines",
+   "currency": "PHP",
+   "aliases": [
+    "filipino",
+    "filipina"
+   ]
+  },
+  "PL": {
+   "name": "Poland",
+   "currency": "PLN",
+   "aliases": []
+  },
+  "PT": {
+   "name": "Portugal",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "QA": {
+   "name": "Qatar",
+   "currency": "QAR",
+   "aliases": []
+  },
+  "RO": {
+   "name": "Romania",
+   "currency": "RON",
+   "aliases": []
+  },
+  "RU": {
+   "name": "Russia",
+   "currency": "RUB",
+   "aliases": []
+  },
+  "RW": {
+   "name": "Rwanda",
+   "currency": "RWF",
+   "aliases": []
+  },
+  "SA": {
+   "name": "Saudi Arabia",
+   "currency": "SAR",
+   "aliases": []
+  },
+  "SN": {
+   "name": "Senegal",
+   "currency": "XOF",
+   "aliases": []
+  },
+  "RS": {
+   "name": "Serbia",
+   "currency": "RSD",
+   "aliases": []
+  },
+  "SL": {
+   "name": "Sierra Leone",
+   "currency": "SLE",
+   "aliases": []
+  },
+  "SG": {
+   "name": "Singapore",
+   "currency": "SGD",
+   "aliases": []
+  },
+  "SK": {
+   "name": "Slovakia",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "SI": {
+   "name": "Slovenia",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "SO": {
+   "name": "Somalia",
+   "currency": "SOS",
+   "aliases": []
+  },
+  "ZA": {
+   "name": "South Africa",
+   "currency": "ZAR",
+   "aliases": [
+    "south african"
+   ]
+  },
+  "KR": {
+   "name": "South Korea",
+   "currency": "KRW",
+   "aliases": [
+    "korea",
+    "republic of korea",
+    "korean"
+   ]
+  },
+  "SS": {
+   "name": "South Sudan",
+   "currency": "SSP",
+   "aliases": []
+  },
+  "ES": {
+   "name": "Spain",
+   "currency": "EUR",
+   "aliases": []
+  },
+  "LK": {
+   "name": "Sri Lanka",
+   "currency": "LKR",
+   "aliases": [
+    "sri lankan"
+   ]
+  },
+  "SD": {
+   "name": "Sudan",
+   "currency": "SDG",
+   "aliases": []
+  },
+  "SE": {
+   "name": "Sweden",
+   "currency": "SEK",
+   "aliases": []
+  },
+  "CH": {
+   "name": "Switzerland",
+   "currency": "CHF",
+   "aliases": []
+  },
+  "SY": {
+   "name": "Syria",
+   "currency": "SYP",
+   "aliases": [
+    "syrian"
+   ]
+  },
+  "TW": {
+   "name": "Taiwan",
+   "currency": "TWD",
+   "aliases": []
+  },
+  "TJ": {
+   "name": "Tajikistan",
+   "currency": "TJS",
+   "aliases": []
+  },
+  "TZ": {
+   "name": "Tanzania",
+   "currency": "TZS",
+   "aliases": []
+  },
+  "TH": {
+   "name": "Thailand",
+   "currency": "THB",
+   "aliases": []
+  },
+  "TG": {
+   "name": "Togo",
+   "currency": "XOF",
+   "aliases": []
+  },
+  "TT": {
+   "name": "Trinidad and Tobago",
+   "currency": "TTD",
+   "aliases": []
+  },
+  "TN": {
+   "name": "Tunisia",
+   "currency": "TND",
+   "aliases": []
+  },
+  "TR": {
+   "name": "Turkey",
+   "currency": "TRY",
+   "aliases": [
+    "turkiye",
+    "türkiye",
+    "turkish"
+   ]
+  },
+  "TM": {
+   "name": "Turkmenistan",
+   "currency": "TMT",
+   "aliases": []
+  },
+  "UG": {
+   "name": "Uganda",
+   "currency": "UGX",
+   "aliases": []
+  },
+  "UA": {
+   "name": "Ukraine",
+   "currency": "UAH",
+   "aliases": []
+  },
+  "AE": {
+   "name": "United Arab Emirates",
+   "currency": "AED",
+   "aliases": [
+    "uae",
+    "emirates",
+    "dubai",
+    "abu dhabi",
+    "emirati"
+   ]
+  },
+  "GB": {
+   "name": "United Kingdom",
+   "currency": "GBP",
+   "aliases": [
+    "uk",
+    "great britain",
+    "britain",
+    "england",
+    "scotland",
+    "wales",
+    "british"
+   ]
+  },
+  "US": {
+   "name": "United States",
+   "currency": "USD",
+   "aliases": [
+    "usa",
+    "united states of america",
+    "america",
+    "american"
+   ]
+  },
+  "UY": {
+   "name": "Uruguay",
+   "currency": "UYU",
+   "aliases": []
+  },
+  "UZ": {
+   "name": "Uzbekistan",
+   "currency": "UZS",
+   "aliases": []
+  },
+  "VE": {
+   "name": "Venezuela",
+   "currency": "VES",
+   "aliases": []
+  },
+  "VN": {
+   "name": "Vietnam",
+   "currency": "VND",
+   "aliases": [
+    "vietnamese"
+   ]
+  },
+  "YE": {
+   "name": "Yemen",
+   "currency": "YER",
+   "aliases": []
+  },
+  "ZM": {
+   "name": "Zambia",
+   "currency": "ZMW",
+   "aliases": []
+  },
+  "ZW": {
+   "name": "Zimbabwe",
+   "currency": "ZWG",
+   "aliases": []
+  }
+ }
+}

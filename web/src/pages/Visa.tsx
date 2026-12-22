@@ -20,6 +20,13 @@ type Program = {
   verdict: Verdict; verdict_label: string; fit: number;
   points?: { total: number; pass: number; max: number; could: number; factors: Factor[] };
   ranking?: Ranking;
+  fees?: Fees | null;
+};
+type Shown = { currency: string; amount: number | null; exact: boolean };
+type Fee = { label: string; amount: number | null; currency: string; who: "you" | "employer"; per: string; main: boolean; note?: string; shown: Shown[] };
+type Fees = {
+  items: Fee[]; source?: string; checked?: string; verified?: string; note?: string;
+  home?: string | null; home_currency?: string | null; rates_as_of?: string; rates_source?: string;
 };
 type Draw = { date: string; number?: number; type: string; invitations?: number; cutoff: number; kind: string; open: boolean | null; above: boolean };
 type Ranking = {
@@ -30,7 +37,7 @@ type Ranking = {
 type Country = { code: string; name: string; target: boolean; programs: Program[] };
 type Option = { value: string; label: string };
 type Question = {
-  type: "date" | "choice" | "status" | "yes_no" | "number" | "ai" | "offers" | "count" | "scores"; label: string;
+  type: "date" | "choice" | "status" | "yes_no" | "number" | "ai" | "offers" | "count" | "scores" | "country"; label: string;
   unit?: string; max?: number; tests?: Option[]; link?: string; countries?: { code: string; name: string }[]; help?: string; options?: Option[];
   currency?: string; per?: "year" | "month"; document?: string; country?: string; program_id?: string; program?: string;
 };
@@ -190,6 +197,14 @@ function Answer({ need, ctx, compact }: { need: string; ctx: Ctx; compact?: bool
           onClick={async () => { await save({ values: { [need]: Number(text) } }); setText(""); }}>Save</button>
         {saved != null && <span className="text-xs text-muted">Saved: {saved}</span>}
       </span>
+    );
+  } else if (q.type === "country") {
+    control = (
+      <select className="input h-8 w-56" value={(a.values[need] as string) ?? ""} disabled={busy}
+        onChange={(e) => save({ values: { [need]: e.target.value || null } })}>
+        <option value="">Choose a country</option>
+        {(q.options ?? []).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+      </select>
     );
   } else if (q.type === "scores") {
     control = <Scores need={need} q={q} ctx={ctx} />;
@@ -485,6 +500,66 @@ function CRS({ r, ctx }: { r: Ranking; ctx: Ctx }) {
   );
 }
 
+const PER: Record<string, string> = { applicant: "", partner: "for your partner", child: "for each child", year: "a year", person: "a person", application: "" };
+const fmt = (s: Shown) => s.amount == null ? "—"
+  : new Intl.NumberFormat(undefined, { style: "currency", currency: s.currency, maximumFractionDigits: s.amount >= 100 || !s.exact ? 0 : 2 }).format(s.amount);
+
+/** The fees: the application fee you pay, then any other charges, each in the country's
+ *  currency (exact), your home currency and US dollars (converted). */
+function FeeBox({ f, ctx }: { f: Fees; ctx: Ctx }) {
+  const main = f.items.find((x) => x.main);
+  const rest = f.items.filter((x) => !x.main);
+  const amounts = (x: Fee, big?: boolean) => x.amount == null
+    ? <span className="text-faint">Not confirmed</span>
+    : (
+      <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 tabular-nums">
+        {x.shown.map((s, i) => (
+          <span key={s.currency} className={i === 0 ? (big ? "text-[22px] font-semibold leading-none" : "font-semibold") : "text-muted"}>
+            {i > 0 && "≈ "}{fmt(s)}
+          </span>
+        ))}
+      </span>
+    );
+  return (
+    <div className="mt-4 rounded-2xl bg-canvas p-4 ring-1 ring-inset ring-line">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-[13px] font-semibold">Application fee</span>
+        {f.verified && f.verified !== "official" && <span className="chip bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200">{f.verified === "search" ? "Via search of the official site" : f.verified === "secondary" ? "From a secondary source" : "Not confirmed"}</span>}
+      </div>
+      {main ? (
+        <div className="mt-2">
+          {amounts(main, true)}
+          <div className="mt-1 text-xs text-muted">{main.label}{main.who === "employer" ? " · paid by the employer" : ""}{main.note ? ` · ${main.note}` : ""}</div>
+        </div>
+      ) : <p className="mt-1 text-xs text-muted">{f.note ?? "No fee on record."}</p>}
+      {rest.length > 0 && (
+        <table className="mt-3 w-full text-[13px]">
+          <tbody>
+            {rest.map((x) => (
+              <tr key={x.label} className="border-t border-line/70 align-top">
+                <td className="py-2 pr-3">
+                  <div>{x.label} {PER[x.per] ? <span className="text-xs text-muted">{PER[x.per]}</span> : null}</div>
+                  {(x.who === "employer" || x.note) && <div className="text-xs text-muted">{x.who === "employer" ? "Paid by the employer. " : ""}{x.note}</div>}
+                </td>
+                <td className="py-2 text-right">{amounts(x)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {main && f.note && <p className="mt-2 text-xs text-muted">{f.note}</p>}
+      <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-faint">
+        {f.source && <a className="text-teal-700 hover:underline" href={f.source} target="_blank" rel="noreferrer">Official fee page</a>}
+        {f.checked && <span>checked {day(f.checked)}</span>}
+        <span>· Other currencies converted at {f.rates_as_of ? `rates of ${day(f.rates_as_of)}` : "recent rates"}: what you pay depends on the day and your bank.</span>
+      </p>
+      {!f.home && (
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">To see fees in your own currency: <Answer need="home_country" ctx={ctx} compact /></div>
+      )}
+    </div>
+  );
+}
+
 function Thresholds({ rows }: { rows: Threshold[] }) {
   return (
     <div className="mt-4 overflow-x-auto rounded-2xl ring-1 ring-inset ring-line">
@@ -527,6 +602,7 @@ function ProgramCard({ p, ctx }: { p: Program; ctx: Ctx }) {
           {p.verified && p.verified !== "official" && <span className="chip bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200" title={CHECKED[p.verified]}><AlertTriangle className="size-3" />{p.verified === "search" ? "Figures via search of the official site" : "Partly unconfirmed"}</span>}
         </div>
       )}
+      {p.fees && <FeeBox f={p.fees} ctx={ctx} />}
       {p.points && <Points p={p} ctx={ctx} />}
       {p.ranking && <CRS r={p.ranking} ctx={ctx} />}
       {p.thresholds?.length ? <Thresholds rows={p.thresholds} /> : null}
@@ -665,6 +741,8 @@ export default function Visa() {
                     {!p.overview && <span className={`chip ${TONE[p.verdict]}`}>{p.verdict_label}</span>}
                     {p.points ? <span className="tabular-nums">{p.points.total} of {p.points.pass} points</span>
                       : !p.overview && <span className="tabular-nums">{met} of {p.requirements.length} met</span>}
+                    {(() => { const m = p.fees?.items.find((x) => x.main); return m && m.amount != null
+                      ? <span className="tabular-nums">· Fee {fmt(m.shown[0])}</span> : null; })()}
                   </div>
                 </button>
               );

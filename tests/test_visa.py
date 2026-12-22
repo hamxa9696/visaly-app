@@ -2,6 +2,7 @@
 requirements met, not met or unknown, the candidate's answers, and the AI's judgement."""
 
 import json
+import time
 import re
 import tempfile
 import unittest
@@ -302,6 +303,62 @@ class RequirementTests(unittest.TestCase):
         self.assertEqual((found["status"], found["by"]), ("met", "ai"))
 
 
+class FeeTests(unittest.TestCase):
+    FX = {"rates": {"USD": 1, "GBP": 0.8, "PKR": 280, "EUR": 0.9}, "as_of": "Tue, 22 Dec 2026"}
+
+    def test_every_programme_has_one_application_fee_with_its_source(self):
+        rates = json.loads((visa.skill_root() / "standards" / "fx.json").read_text("utf-8"))["rates"]
+        for country in visa.programmes()["countries"]:
+            if country["code"] != "EU":
+                self.assertIn(country["code"], set(visa._countries()))  # noqa: SLF001 - its currency is known
+            for item in country["programs"]:
+                if item.get("overview"):
+                    continue
+                self.assertEqual(sum(1 for f in item["fees"] if f["main"]), 1, item["id"])
+                self.assertTrue(item["fees_source"].startswith("https://"), item["id"])
+                self.assertIn(item["fees_verified"], ("official", "search", "secondary", "unconfirmed"))
+                for fee in item["fees"]:
+                    self.assertIn(fee["currency"], rates)
+                    self.assertIn(fee["who"], ("you", "employer"))
+
+    def test_a_country_is_found_in_free_text(self):
+        self.assertEqual(visa.country_code("Lahore, Pakistan"), "PK")
+        self.assertEqual(visa.country_code("Pakistani"), "PK")
+        self.assertEqual(visa.country_code("UK"), "GB")
+        self.assertEqual(visa.country_code("Manchester, United Kingdom"), "GB")
+        self.assertEqual(visa.country_code("Abu Dhabi"), "AE")
+        self.assertIsNone(visa.country_code("Northwind Ltd"))
+        self.assertIsNone(visa.country_code(""))
+
+    def test_each_fee_in_the_country_home_and_us_currencies(self):
+        item = {"fees": [{"label": "Visa application fee", "amount": 800, "currency": "GBP", "who": "you",
+                          "per": "applicant", "main": True},
+                         {"label": "Health surcharge", "amount": None, "currency": "GBP", "who": "you", "per": "year", "main": False}],
+                "fees_source": "https://www.gov.uk/x", "fees_checked": "2026-12-22", "fees_verified": "official"}
+        out = visa.fees_of(item, "GB", "PK", self.FX)
+        main = out["items"][0]["shown"]
+        self.assertEqual([(s["currency"], s["amount"], s["exact"]) for s in main],
+                         [("GBP", 800, True), ("PKR", 280000.0, False), ("USD", 1000.0, False)])
+        self.assertIsNone(out["items"][1]["shown"][1]["amount"])  # an unknown figure stays unknown
+        self.assertEqual(out["home_currency"], "PKR")
+        same = visa.fees_of({**item, "fees": [{**item["fees"][0], "currency": "USD", "amount": 50}]}, "US", "US", self.FX)
+        self.assertEqual([s["currency"] for s in same["items"][0]["shown"]], ["USD"])  # no repeats
+        self.assertIsNone(visa.fees_of({"fees": []}, "GB", "PK", self.FX))
+
+    def test_rates_are_fetched_once_a_day_and_offline_uses_the_shipped_copy(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("ja.web.state.folder", return_value=Path(tmp)):
+            with mock.patch.object(visa, "_fetch_rates", side_effect=OSError("offline")) as fetch:
+                shipped = visa.fx_rates()
+                self.assertIn("PKR", shipped["rates"])
+                visa.fx_rates()
+                self.assertEqual(fetch.call_count, 1)  # not retried within the hour
+            with mock.patch.object(visa, "_fetch_rates", return_value={"rates": {"USD": 1, "PKR": 300}, "as_of": "today"}) as fetch, \
+                    mock.patch.object(visa.time, "time", return_value=time.time() + 7200):
+                self.assertEqual(visa.fx_rates()["rates"]["PKR"], 300)
+                self.assertEqual(visa.fx_rates()["rates"]["PKR"], 300)
+                self.assertEqual(fetch.call_count, 1)  # kept for the day
+
+
 class EndpointTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -314,7 +371,8 @@ class EndpointTests(unittest.TestCase):
         for patch in (mock.patch("ja.web.state.folder", return_value=self.folder),
                       mock.patch("ja.web.state.search_countries", return_value=["IE", "DE"]),
                       mock.patch("ja.web.extract.cloud_host", return_value="claude"),
-                      mock.patch.object(hosts, "limited", return_value=False)):
+                      mock.patch.object(hosts, "limited", return_value=False),
+                      mock.patch.object(visa, "_fetch_rates", side_effect=OSError("offline in tests"))):
             patch.start()
             self.addCleanup(patch.stop)
 

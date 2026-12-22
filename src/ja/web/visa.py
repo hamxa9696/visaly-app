@@ -201,6 +201,10 @@ def questions(data=None):
                                       {"value": "booked", "label": "Booked"},
                                       {"value": "have", "label": "I have a result"}],
                           "document": "Your test result"},
+        "home_country": {"type": "country", "label": "Your home country",
+                         "help": "Fees are shown in its currency, beside the country's own and US dollars.",
+                         "options": sorted(({"value": code, "label": item["name"]} for code, item in _countries().items()),
+                                           key=lambda o: o["label"])},
         "police_record": {"type": "yes_no", "label": "Can you get a clean police (criminal record) certificate?"},
         "degree_years": {"type": "choice", "label": "How long was the programme of your highest degree or diploma?",
                          "help": "Canada and Austria score a degree of 3 or 4 years higher than a shorter one.",
@@ -1336,6 +1340,118 @@ def asks(countries, all_questions, mine, ranked_ids):
     return out
 
 
+# --------------------------------------------------------------------------- fees in three currencies
+
+FX_URL = "https://open.er-api.com/v6/latest/USD"  # free daily rates, no key
+FX_MAX_AGE = 24 * 3600
+
+
+def _countries():
+    path = skill_root() / "standards" / "currencies.json"
+    if "currencies" not in _loaded:
+        _loaded["currencies"] = json.loads(path.read_text("utf-8"))["countries"]
+    return _loaded["currencies"]
+
+
+def country_code(text):
+    """The ISO code of a country named in free text ("Lahore, Pakistan", "Pakistani", "UK"), or None."""
+    words = " ".join(re.sub(r"[^\w' ]+", " ", str(text or "").casefold()).split())
+    if not words:
+        return None
+    found = None
+    for code, item in _countries().items():
+        for name in (item["name"].casefold(), *item["aliases"], code.casefold()):
+            if len(name) == 2 and name != words:
+                continue  # a bare code only when it is the whole answer
+            if re.search(rf"(^|\s){re.escape(name)}($|\s)", words) and (not found or len(name) > found[1]):
+                found = (code, len(name))
+    return found[0] if found else None
+
+
+def home_country(profile=None, mine=None):
+    """Where the candidate lives (their answer, else their address or city), else their
+    nationality: (code, how it was found), or (None, None)."""
+    mine = mine if mine is not None else answers()
+    said = (mine.get("values") or {}).get("home_country")
+    if said in _countries():
+        return said, "your answer"
+    try:
+        standing, onboarding = _standing()
+    except Refused:
+        standing, onboarding = {}, {}
+    for source in (standing, onboarding):
+        for key in ("country", "country_of_residence", "address", "city", "location"):
+            code = country_code(source.get(key))
+            if code:
+                return code, "your address"
+    profile = profile or {}
+    for key in ("country", "location", "city"):
+        code = country_code(profile.get(key))
+        if code:
+            return code, "your profile"
+    for source in (standing, onboarding, profile):
+        code = country_code(source.get("nationality") or (source.get("personal") or {}).get("nationality"))
+        if code:
+            return code, "your nationality"
+    return None, None
+
+
+def _fetch_rates():
+    from urllib.request import urlopen  # noqa: PLC0415
+
+    with urlopen(FX_URL, timeout=4) as response:  # noqa: S310 - a fixed https address
+        found = json.loads(response.read().decode("utf-8"))
+    if found.get("result") != "success" or not isinstance(found.get("rates"), dict):
+        raise ValueError("no rates")
+    return {"base": "USD", "as_of": found.get("time_last_update_utc"), "rates": found["rates"],
+            "source": "https://www.exchangerate-api.com (open.er-api.com, free daily rates)"}
+
+
+def fx_rates():
+    """Exchange rates against USD: today's, fetched at most once a day and kept with the
+    candidate's visa answers, else the dated copy shipped with Visaly."""
+    cached = _read("fx.json", {}) if state.folder().exists() else {}
+    if cached.get("rates") and time.time() - cached.get("fetched", 0) < FX_MAX_AGE:
+        return cached
+    if time.time() - cached.get("tried", 0) > 3600:
+        try:
+            fresh = {**_fetch_rates(), "fetched": time.time()}
+            _write("fx.json", fresh)
+            return fresh
+        except Exception:  # noqa: BLE001 - offline: fall back to the copy below
+            _write("fx.json", {**cached, "tried": time.time()})
+    if cached.get("rates"):
+        return cached
+    return json.loads((skill_root() / "standards" / "fx.json").read_text("utf-8"))
+
+
+def convert(amount, src, dst, fx):
+    """`amount` in `src` as `dst`, or None when a rate is missing."""
+    rates = fx["rates"]
+    if amount is None or src not in rates or dst not in rates:
+        return None
+    return amount / rates[src] * rates[dst]
+
+
+def fees_of(program, country, home, fx):
+    """The programme's fees, each in the country's currency, the candidate's home currency and USD."""
+    items = program.get("fees") or []
+    if not items:
+        return None
+    home_currency = _countries().get(home, {}).get("currency")
+    out = []
+    for fee in items:
+        shown = []
+        for code in dict.fromkeys(c for c in (fee.get("currency"), home_currency, "USD") if c):
+            value = fee["amount"] if code == fee.get("currency") else convert(fee.get("amount"), fee.get("currency"), code, fx)
+            shown.append({"currency": code, "amount": None if value is None else round(value, 2),
+                          "exact": code == fee.get("currency")})
+        out.append({**fee, "shown": shown})
+    return {"items": out, "source": program.get("fees_source"), "checked": program.get("fees_checked"),
+            "verified": program.get("fees_verified"), "note": program.get("fees_note"),
+            "home": home, "home_currency": home_currency, "rates_as_of": fx.get("as_of"), "rates_source": fx.get("source")}
+
+
 def overview(today=None):
     profile = _profile()
     mine = answers()
@@ -1343,6 +1459,8 @@ def overview(today=None):
     data = programmes()
     checks = _checked()
     digest = _facts_digest(profile)
+    home, home_from = home_country(profile, mine)
+    fx = fx_rates()
     try:
         targets = state.search_countries()
     except Exception:  # noqa: BLE001 - the order is a nicety
@@ -1354,6 +1472,7 @@ def overview(today=None):
             found = checks.get(program["id"]) or {}
             fresh = found.get("facts") == digest
             item = assess(program, country["code"], who, found.get("answers") if fresh else None)
+            item.update(fees=fees_of(program, country["code"], home, fx))
             item.update(country=country["code"], country_name=country["name"],
                         ai_at=found.get("at"), ai_stale=bool(found) and not fresh)
             programs.append(item)
@@ -1368,7 +1487,9 @@ def overview(today=None):
         "you": {"age": who["age"], "age_from": who["age_from"],
                 "education": LEVEL_LABEL.get(who["education"]), "education_line": who["education_line"],
                 "years": _years(who["months"]), "roles": who["roles"], "languages": who["languages"],
-                "partner": who["partner"]},
+                "partner": who["partner"], "home": home, "home_from": home_from,
+                "home_name": _countries().get(home, {}).get("name"),
+                "home_currency": _countries().get(home, {}).get("currency")},
         "answers": mine, "top": top, "asks": asks(countries, all_questions, mine, ranked)[:12],
         "questions": all_questions, "countries": countries,
     }
@@ -1414,6 +1535,9 @@ def _value(spec, value):
         per = value.get("per", spec["per"]) if isinstance(value, dict) else spec["per"]
         if 0 < amount < 1e9 and per in ("year", "month"):
             return {"amount": round(amount, 2), "currency": spec["currency"], "per": per}
+    elif kind == "country":
+        if value in _countries():
+            return value
     elif kind == "count":
         try:
             number = int(value)
