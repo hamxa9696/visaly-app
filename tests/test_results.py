@@ -51,6 +51,8 @@ def seed(folder, sent=SENT):
 ANSWER = {
     "verdict": "Senior titles get rejected for years of experience; coordinator roles get answers.",
     "confidence": "low",
+    "score": 4,
+    "score_why": "Senior roles are beyond the facts.",
     "findings": [
         {"title": "Senior roles are rejected", "detail": "2 of 2 senior PM roles rejected for experience.",
          "kind": "not_working", "evidence": ["a1", "a2"]},
@@ -148,6 +150,83 @@ class ResultsTests(unittest.TestCase):
         self.assertEqual(("top", "Claude Opus"), (jobs["results_review"]["tier"], jobs["results_review"]["model"]))
         self.assertEqual("top", jobs["career_strategy"]["tier"])
         self.assertEqual(("standard", "Claude Sonnet"), (jobs["write_letter"]["tier"], jobs["write_letter"]["model"]))
+
+
+
+HANDS_ON = [(f"b{n}", "Warehouse Operative", "CA", 20 + n, "rejected" if n < 4 else None, "Not selected.")
+            for n in range(10)]
+
+
+class CollarTests(unittest.TestCase):
+    """White-collar and blue-collar applications are analysed apart, every analysis is kept,
+    and each change is applied for the writer the candidate picks."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name)
+        seed(self.folder, SENT + HANDS_ON)
+        goals = mock.patch("ja.writer.strategy.goals", return_value={"target_countries": ["GB", "IE", "NL", "CA"]})
+        kb = mock.patch("ja.writer.strategy.payload", side_effect=ValueError("no kb"))
+        for patch in (goals, kb):
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def analyse(self, collar, answer):
+        seen = []
+
+        def invoker(host, tier, prompt, config):
+            seen.append(prompt)
+            return json.dumps(answer)
+        return results.analyse(self.folder, "claude", invoker=invoker, collar=collar), seen[0]
+
+    def test_each_kind_of_work_is_analysed_on_its_own_applications(self):
+        self.assertEqual({"b0"}, {r["id"] for r in results.gather(self.folder, "blue")} & {"b0", "a1"})
+        self.assertNotIn("b0", {r["id"] for r in results.gather(self.folder, "white")})
+        blue = {**ANSWER, "findings": [{**f, "evidence": ["b1", "b2"]} for f in ANSWER["findings"][:2]]}
+        entry, prompt = self.analyse("blue", blue)
+        self.assertEqual("blue", entry["collar"])
+        self.assertIn("hands-on jobs", prompt)
+        self.assertNotIn("Senior Project Manager", prompt.split("applications", 1)[-1].split("goals")[0])
+        self.assertEqual(4, entry["score"])
+        self.assertEqual([], results.reviews(self.folder, "white"))  # the white list has none yet
+
+    def test_analyses_are_kept_newest_first_and_an_old_one_counts_as_white_collar(self):
+        saved = {"reviews": [{"at": "2026-12-01T10:00:00", "verdict": "old"}], "applied": {}}
+        results._save(self.folder, saved)
+        self.analyse("white", ANSWER)
+        self.assertEqual([ANSWER["verdict"], "old"], [r["verdict"] for r in results.reviews(self.folder, "white")])
+
+    def test_another_analysis_waits_for_enough_new_answers(self):
+        entry, _ = self.analyse("white", ANSWER)
+        rows = results.gather(self.folder, "white")
+        why = results.ready(rows, entry)
+        self.assertIn("5 more employers", why)
+        self.assertIn("Send more applications", why)  # only 3 are waiting: no date to give
+        # two more silences: a8 (sent 10 days ago) and then a6 (3 days ago), in 11 days
+        day = time.localtime(time.time() + 11 * 86400)
+        self.assertEqual(f"about {day.tm_mday} {time.strftime('%B', day)}", results.ready_on(rows, 2))
+        self.assertIsNone(results.ready(rows, {**entry, "counts": {"answered": 0}}))
+
+    def test_a_score_out_of_ten_is_required(self):
+        with self.assertRaisesRegex(ValueError, "score"):
+            results.check({k: v for k, v in ANSWER.items() if k != "score"}, results.gather(self.folder), {"GB"})
+
+    def test_a_change_reaches_only_the_writer_it_was_applied_for(self):
+        entry, _ = self.analyse("white", ANSWER)
+        lead = next(s["id"] for s in entry["suggestions"] if s["change"]["type"] == "lead_with")
+        stop = next(s["id"] for s in entry["suggestions"] if s["change"]["type"] == "stop_role")
+        results.apply(self.folder, [lead], "white", "blue")
+        results.apply(self.folder, [stop], "white", "both")
+        self.assertIn("Projects delivered", feedback.guidance(self.folder, "blue"))
+        self.assertNotIn("Projects delivered", feedback.guidance(self.folder, "white"))
+        self.assertEqual(["Senior Project Manager"], results.active(self.folder, "white")["stop_role"])
+        self.assertEqual(["Senior Project Manager"], results.active(self.folder, "blue")["stop_role"])
+        saved = results.load(self.folder)  # a change applied before the split: both writers
+        saved["applied"]["old"] = {"title": "t", "why": "w", "type": "writing_rule", "value": "Keep it short"}
+        results._save(self.folder, saved)
+        self.assertIn("Keep it short", results.active(self.folder, "blue")["writing_rule"])
+        self.assertIn("Keep it short", results.active(self.folder, "white")["writing_rule"])
 
 
 if __name__ == "__main__":

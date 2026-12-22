@@ -62,7 +62,7 @@ export default function Strategy() {
   return (
     <div className="max-w-5xl">
       <PageHeader title="Your strategy" sub="What your applications are telling you and what to change, the roles and industries that suit you best, and how your CVs and letters are doing." />
-      <ResultsReview onApplied={reload} />
+      <ResultsReview onApplied={reload} strategySummary={data?.strategy?.summary} />
       {!data ? <Spinner /> : !data.can_build && !plan ? (
         <div className="card p-6 text-sm">
           <p className="font-medium">Visaly needs to know you first.</p>

@@ -848,24 +848,33 @@ def review_rule(body: dict = Body(...)):
     return review_view()
 
 
+def _collar(value):
+    return value if value in ("white", "blue") else "white"
+
+
 @app.get("/api/strategy/results")
-def results_view():
-    """What sent applications got back: the latest review's findings and suggestions, the
-    changes in force, and which model does which job."""
+def results_view(collar: str = "white"):
+    """What sent applications of one kind of work (white or blue collar) got back: every
+    analysis of it, newest first, the changes in force for its writer, whether another analysis
+    can run yet, and which model does which job."""
     from ..writer import results  # noqa: PLC0415
 
+    collar = _collar(collar)
     folder = state.folder()
-    saved = results.load(folder)
-    rows = results.gather(folder)
+    rows = results.gather(folder, collar)
     with state.db() as connection:
-        last = connection.execute("SELECT status, error, progress FROM web_tasks WHERE kind='results' "
-                                  "ORDER BY created_at DESC LIMIT 1").fetchone()
-    latest = (saved.get("reviews") or [None])[-1]
-    cited = {i for f in (latest or {}).get("findings") or [] for i in f.get("evidence") or []}
-    return {"latest": latest, "applied": results.active_list(folder),
-            "counts": results.counts(rows), "not_ready": results.ready(rows),
+        last = connection.execute("SELECT status, error, progress, ref FROM web_tasks WHERE kind='results' "
+                                  "AND (ref IS ? OR (? = 'white' AND ref IS NULL)) "
+                                  "ORDER BY created_at DESC LIMIT 1", (collar, collar)).fetchone()
+    analyses = results.reviews(folder, collar)
+    cited = {i for a in analyses for f in a.get("findings") or [] for i in f.get("evidence") or []}
+    every = results.gather(folder)
+    return {"collar": collar, "analyses": analyses, "applied": results.active_list(folder, collar),
+            "counts": results.counts(rows), "not_ready": results.ready(rows, (analyses or [None])[0]),
+            "sent_by_collar": {c: sum(r["collar"] == c for r in every) for c in results.COLLARS},
+            "writing_score": results.writing_score(folder),
             "applications": {r["id"]: {k: r[k] for k in ("title", "company", "country", "status")}
-                             for r in rows if r["id"] in cited},
+                             for r in every if r["id"] in cited},
             "models": results.models(folder), "task": dict(last) if last else None}
 
 
@@ -873,27 +882,32 @@ def results_view():
 def results_now(body: dict = Body(default={})):
     from ..writer import results  # noqa: PLC0415
 
-    why = results.ready(results.gather(state.folder()))
+    collar = _collar(body.get("collar"))
+    folder = state.folder()
+    why = results.ready(results.gather(folder, collar), (results.reviews(folder, collar) or [None])[0])
     if why:
         fail(why)
     host = body.get("host") if body.get("host") in hosts.HOSTS else None
-    return {"task": tasks.add("results", None, {"host": host} if host else {})}
+    return {"task": tasks.add("results", collar, {"collar": collar, **({"host": host} if host else {})})}
 
 
 @app.post("/api/strategy/results/apply")
 def results_apply(body: dict = Body(...)):
-    """Apply the chosen suggestions; the strategy is then built again with the results in mind."""
+    """Apply the chosen suggestions of one kind of work's latest analysis, for the writer the
+    candidate picked (white, blue or both); the strategy is then built again."""
     from ..writer import results, strategy  # noqa: PLC0415
 
     folder = state.folder()
+    collar = _collar(body.get("collar"))
+    writer = body.get("writer") if body.get("writer") in results.WRITERS else collar
     try:
-        results.apply(folder, [str(i) for i in body.get("ids") or []][:20])
+        results.apply(folder, [str(i) for i in body.get("ids") or []][:20], collar, writer)
     except ValueError as error:
         fail(str(error))
     rebuilt = None
     if strategy.load(folder)["can_build"]:
         rebuilt = tasks.add("strategy")
-    return {**results_view(), "rebuilding": rebuilt}
+    return {**results_view(collar), "rebuilding": rebuilt}
 
 
 @app.post("/api/strategy/results/undo")
@@ -904,7 +918,7 @@ def results_undo(body: dict = Body(...)):
         results.undo(state.folder(), str(body.get("id") or ""))
     except ValueError as error:
         fail(str(error), 404)
-    return results_view()
+    return results_view(_collar(body.get("collar")))
 
 
 @app.post("/api/strategy/build")

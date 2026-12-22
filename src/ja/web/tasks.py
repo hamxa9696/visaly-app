@@ -350,7 +350,8 @@ def _run(task):
         return _child(task["id"], ["ja.web.ahead", ref], progress, model=False)
     if kind == "results":  # the best model reads what sent applications got back
         progress("Reading what your applications got back...")
-        args = ["ja.writer.results"] + (["--host", payload["host"]] if payload.get("host") in hosts.HOSTS else [])
+        args = ["ja.writer.results"] + (["--host", payload["host"]] if payload.get("host") in hosts.HOSTS else []) \
+            + (["--collar", payload["collar"]] if payload.get("collar") in ("white", "blue") else [])
         return _child(task["id"], args, progress, model=False)
     if kind == "strategy":  # one strong-model call: which roles and industries suit them
         progress("Working out which roles and industries suit you best...")

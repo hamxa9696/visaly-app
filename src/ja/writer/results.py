@@ -14,6 +14,11 @@ candidate applies the ones they agree with, and from then on:
 - countries to try first move to the front of the order;
 - the strategy is built again with the results in mind (writer.strategy.payload).
 
+White-collar and blue-collar applications (writer.roles.of: the job's title) are analysed apart:
+each analysis is for one kind of work, and a change the candidate applies is for the
+white-collar writer, the blue-collar one, or both. Every analysis is kept (the newest first on
+the Strategy page); a new one can run once enough employers have answered since the last.
+
 Saved in writer/results.json. Nothing here invents facts: suggestions change what is chosen and
 how it is said, and the fact checks still stop any claim outside the candidate's facts.
 """
@@ -35,6 +40,10 @@ FILE = "results.json"
 QUIET_DAYS = 14  # no answer this long after sending counts as silence
 NEED_SENT = 10  # applications sent before a review means anything
 NEED_ANSWERED = 3  # and employers who answered (or stayed silent past QUIET_DAYS)
+NEW_ANSWERED = 5  # answers (or silences) since the last analysis before another is worth running
+COLLARS = ("white", "blue")
+WRITERS = ("white", "blue", "both")
+KEEP = 12  # analyses kept, of both kinds of work
 KINDS = ("writing_rule", "lead_with", "stop_role", "focus_role", "country_first")
 RANK = {"offer": 6, "interview": 5, "assessment": 4, "rejected": 3, "acknowledged": 2, "submitted": 1}
 SAY = {"offer": "offer", "interview": "interview", "assessment": "test or assessment",
@@ -61,8 +70,16 @@ def _headline(folder, app_id):
     return ""
 
 
-def gather(folder):
-    """Every sent application with its result so far, newest first."""
+def collar_of(title):
+    """'blue' for hands-on work, else 'white': the same split as the two writers."""
+    from . import roles  # noqa: PLC0415
+
+    return roles.of({"title": title})
+
+
+def gather(folder, collar=None):
+    """Every sent application with its result so far, newest first; `collar` keeps one kind of
+    work ('white' or 'blue')."""
     db = Path(folder) / "profile.db"
     if not db.is_file():
         return []
@@ -96,6 +113,9 @@ def gather(folder):
         item["days"] = _days(item["sent"])
         if item["status"] == "submitted":
             item["status"] = "silent" if item["days"] >= QUIET_DAYS else "waiting"
+        item["collar"] = collar_of(item["title"])
+        if collar and item["collar"] != collar:
+            continue
         item["headline"] = _headline(folder, item["id"])
         out.append(item)
     return sorted(out, key=lambda r: r["sent"], reverse=True)
@@ -121,15 +141,35 @@ def counts(rows):
             "by_country": tally("country"), "by_title": tally("title"), "by_source": tally("source")}
 
 
-def ready(rows):
-    """None when there is enough to learn from, else why not, in plain words."""
+def ready_on(rows, needed):
+    """The day `needed` more applications will have an answer or 14 days of silence, if no
+    employer answers before: 'about 4 January'. None when too few are waiting."""
+    waiting = sorted(r["sent"] for r in rows if r["status"] == "waiting")
+    if needed <= 0 or len(waiting) < needed:
+        return None
+    day = time.mktime(time.strptime(str(waiting[needed - 1])[:10], "%Y-%m-%d")) + QUIET_DAYS * 86400
+    when = time.localtime(max(day, time.time()))
+    return f"about {when.tm_mday} {time.strftime('%B', when)}"
+
+
+def ready(rows, last=None):
+    """None when there is enough to learn from, else why not, in plain words. With `last`, the
+    previous analysis of this kind of work: a new one needs NEW_ANSWERED more answers since."""
     told = counts(rows)
     if told["total"]["sent"] < NEED_SENT:
         return (f"Send at least {NEED_SENT} applications first ({told['total']['sent']} so far): "
                 "a review of fewer says nothing reliable.")
     if told["answered"] < NEED_ANSWERED:
+        on = ready_on(rows, NEED_ANSWERED - told["answered"])
         return (f"Wait until at least {NEED_ANSWERED} employers have answered, or {QUIET_DAYS} days "
-                f"have passed with no answer ({told['answered']} so far).")
+                f"have passed with no answer ({told['answered']} so far)" + (f": {on}." if on else "."))
+    if last:
+        since = told["answered"] - int(((last.get("counts") or {}).get("answered")) or 0)
+        if since < NEW_ANSWERED:
+            on = ready_on(rows, NEW_ANSWERED - since)
+            return (f"Run it again once {NEW_ANSWERED} more employers have answered or stayed silent "
+                    f"{QUIET_DAYS} days ({max(since, 0)} since the last analysis)"
+                    + (f", {on}." if on else ". Send more applications meanwhile."))
     return None
 
 
@@ -144,6 +184,9 @@ def check(result, rows, countries):
         raise ValueError("verdict is missing")
     if result.get("confidence") not in ("low", "medium", "high"):
         raise ValueError("confidence must be low, medium or high")
+    score = result.get("score")
+    if not isinstance(score, (int, float)) or isinstance(score, bool) or not 1 <= score <= 10:
+        raise ValueError("score must be a number from 1 to 10")
     findings = []
     for item in result.get("findings") or []:
         evidence = [i for i in item.get("evidence") or [] if i in known]
@@ -183,10 +226,11 @@ def check(result, rows, countries):
     if not 2 <= len(suggestions) <= 10:
         raise ValueError("give 2 to 8 suggestions")
     return {"verdict": str(result["verdict"])[:700], "confidence": result["confidence"],
+            "score": round(float(score), 1), "score_why": str(result.get("score_why") or "")[:300],
             "findings": findings[:8], "suggestions": suggestions[:8]}
 
 
-def payload(folder, rows):
+def payload(folder, rows, collar="white"):
     from . import review, strategy  # noqa: PLC0415
 
     plan = strategy.load(folder).get("strategy") or {}
@@ -196,6 +240,7 @@ def payload(folder, rows):
         facts = []
     goals = strategy.goals(folder)
     return {
+        "kind_of_work": {"white": "office and professional jobs", "blue": "hands-on jobs"}[collar],
         "counts": counts(rows),
         "applications": [{k: r[k] for k in ("id", "title", "company", "country", "source", "status",
                                              "days", "headline", "said") if r.get(k) not in (None, "")}
@@ -204,7 +249,7 @@ def payload(folder, rows):
         "strategy": {k: plan.get(k) for k in ("summary", "emphasise", "avoid") if plan.get(k)}
         | {"roles": [r.get("title") for r in plan.get("roles") or []]},
         "writing_rules": review.rules(folder),
-        "applied_before": [s["title"] for s in active_list(folder)],
+        "applied_before": [s["title"] for s in active_list(folder, collar)],
         "facts": facts,
     }
 
@@ -223,13 +268,31 @@ def _save(folder, saved):
     out.chmod(0o600)
 
 
-def analyse(folder, host=None, *, invoker=hosts.invoke):
-    """One call to the best model of the writer; the review is saved, nothing is applied."""
+def reviews(folder, collar="white"):
+    """The analyses of one kind of work, newest first (ones from before the split: white)."""
+    return [r for r in reversed(load(folder).get("reviews") or [])
+            if (r.get("collar") or "white") == collar]
+
+
+def writing_score(folder):
+    """The latest review of the CVs and letters (writer.review): scores out of 10, and when."""
+    from . import review  # noqa: PLC0415
+
+    last = (review.load(folder).get("reviews") or [None])[-1]
+    if not last or not isinstance(last.get("score"), dict):
+        return None
+    return {"cv": last["score"].get("cv"), "letter": last["score"].get("letter"), "at": last.get("at")}
+
+
+def analyse(folder, host=None, *, invoker=hosts.invoke, collar="white"):
+    """One call to the best model of the writer, for one kind of work; the analysis is saved,
+    nothing is applied."""
     from . import strategy  # noqa: PLC0415
     from .build import choose_host  # noqa: PLC0415
 
-    rows = gather(folder)
-    why = ready(rows)
+    collar = collar if collar in COLLARS else "white"
+    rows = gather(folder, collar)
+    why = ready(rows, (reviews(folder, collar) or [None])[0])
     if why:
         raise ValueError(why)
     if host not in hosts.HOSTS:
@@ -237,27 +300,32 @@ def analyse(folder, host=None, *, invoker=hosts.invoke):
     if host is None:
         raise ValueError("The review uses the best model of Claude or Codex: sign in to one of them first.")
     countries = set(strategy.goals(folder).get("target_countries") or []) or {r["country"] for r in rows}
-    result, tier = hosts.ask("results_review", payload(folder, rows), lambda r: check(r, rows, countries),
-                             host=host, ref="results-review", invoker=invoker)
-    entry = {"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "writer": host, "tier": tier,
-             "counts": counts(rows), **result}
+    result, tier = hosts.ask("results_review", payload(folder, rows, collar),
+                             lambda r: check(r, rows, countries),
+                             host=host, ref=f"results-review-{collar}", invoker=invoker)
+    entry = {"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "writer": host, "tier": tier, "collar": collar,
+             "counts": counts(rows), "writing_score": writing_score(folder), **result}
     saved = load(folder)
-    saved["reviews"] = (saved.get("reviews") or [])[-5:] + [entry]
+    saved["reviews"] = (saved.get("reviews") or [])[-(KEEP - 1):] + [entry]
     _save(folder, saved)
     return entry
 
 
-def apply(folder, ids):
-    """Apply the latest review's suggestions with these IDs; returns the changes now in force."""
+def apply(folder, ids, collar="white", writer=None):
+    """Apply suggestions with these IDs from the latest analysis of `collar`, for `writer`
+    ('white', 'blue' or 'both'; that kind of work's own writer when not given); returns the
+    changes now in force."""
+    collar = collar if collar in COLLARS else "white"
+    writer = writer if writer in WRITERS else collar
     saved = load(folder)
-    latest = (saved.get("reviews") or [{}])[-1]
+    latest = (reviews(folder, collar) or [{}])[0]
     chosen = [s for s in latest.get("suggestions") or [] if s["id"] in set(ids)]
     if not chosen:
-        raise ValueError("Choose at least one suggestion of the latest review.")
+        raise ValueError("Choose at least one suggestion of the latest analysis.")
     applied = saved.setdefault("applied", {})
     for item in chosen:
         applied[item["id"]] = {"title": item["title"], "why": item["why"], **item["change"],
-                               "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+                               "collar": writer, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     _save(folder, saved)
     return active_list(folder)
 
@@ -270,23 +338,28 @@ def undo(folder, change_id):
     return active_list(folder)
 
 
-def active_list(folder):
-    return [{"id": k, **v} for k, v in (load(folder).get("applied") or {}).items()]
+def active_list(folder, collar=None):
+    """The changes in force; with `collar`, those for that kind of work's writer (a change
+    applied before the split counts for both)."""
+    return [{"id": k, **v} for k, v in (load(folder).get("applied") or {}).items()
+            if collar is None or v.get("collar", "both") in (collar, "both")]
 
 
-def active(folder):
-    """The changes in force, by kind: {'writing_rule': [...], 'stop_role': [...], ...}."""
+def active(folder, collar=None):
+    """The changes in force, by kind: {'writing_rule': [...], 'stop_role': [...], ...}; with
+    `collar`, only those for that kind of work's writer."""
     out = {kind: [] for kind in KINDS}
-    for item in active_list(folder):
+    for item in active_list(folder, collar):
         if item.get("type") in out and item.get("value") not in out[item["type"]]:
             out[item["type"]].append(item["value"])
     return out
 
 
-JOBS = (("results_review", "Reviewing your results and suggesting changes"),
-        ("career_strategy", "Building your strategy"),
-        ("write_letter", "Writing CVs and cover letters (many a day)"),
-        ("answer_question", "Answering form questions"))
+JOBS = (("results_review", "Analysing your results and suggesting changes", "A few times a week"),
+        ("career_strategy", "Building your strategy", "After each analysis"),
+        ("write_letter", "White-collar CVs and cover letters", "Many a day"),
+        ("write_letter", "Blue-collar CVs and cover letters", "Many a day"),
+        ("answer_question", "Answering form questions", "Every form"))
 
 
 def _model_name(host, setting):
@@ -309,8 +382,8 @@ def models(folder, host=None):
         return {"host": None, "hosts": have, "jobs": []}
     tiers = config.get("hosts", {}).get(host, {})
     return {"host": host, "hosts": have, "jobs": [
-        {"kind": kind, "job": label, "tier": config["tasks"][kind],
-         "model": _model_name(host, tiers.get(config["tasks"][kind]))} for kind, label in JOBS]}
+        {"kind": kind, "job": label, "often": often, "tier": config["tasks"][kind],
+         "model": _model_name(host, tiers.get(config["tasks"][kind]))} for kind, label, often in JOBS]}
 
 
 def _words(text):
@@ -327,10 +400,11 @@ def main():
     args = argparse.ArgumentParser()
     args.add_argument("--candidate")
     args.add_argument("--host", choices=hosts.HOSTS)
+    args.add_argument("--collar", choices=COLLARS, default="white")
     parsed = args.parse_args()
     candidate = parsed.candidate or (data_root() / ".current").read_text("utf-8").strip()
     try:
-        entry = analyse(candidate_root(candidate), parsed.host)
+        entry = analyse(candidate_root(candidate), parsed.host, collar=parsed.collar)
     except (ValueError, hosts.HostError, hosts.TaskFailed) as error:
         print(str(error), file=sys.stderr)
         sys.exit(2)

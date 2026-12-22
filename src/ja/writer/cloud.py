@@ -433,7 +433,9 @@ def brief(items, reports=None, drafts=None, previous=None):
     parts = [fixed_part(items[0]["bank"], items[0]["profile"])]
     from . import feedback  # noqa: PLC0415
 
-    told = feedback.guidance(items[0]["folder"]) if items[0].get("folder") else ""
+    kinds = {roles.of(i.get("job")) for i in items}  # one writer's changes when all jobs share it
+    told = feedback.guidance(items[0]["folder"], kinds.pop() if len(kinds) == 1 else None) \
+        if items[0].get("folder") else ""
     if told:
         parts += ["", told]
     if examples_text:

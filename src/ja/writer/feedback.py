@@ -77,8 +77,10 @@ def _edit_line(row):
     return f"- On a {where} the candidate rewrote “{before}” as “{after}”"
 
 
-def guidance(folder):
-    """A few plain lines from the candidate's feedback, newest first; empty when there is none."""
+def guidance(folder, collar=None):
+    """A few plain lines from the candidate's feedback, newest first; empty when there is none.
+    `collar` ('white' or 'blue'): the job's kind of work, so only the changes the candidate
+    applied for that writer are given (None: every change)."""
     lines, seen = [], set()
     for row in reversed(edits(folder)[-12:]):  # the candidate's own changes, newest first
         line = _edit_line(row)
@@ -106,7 +108,7 @@ def guidance(folder):
     from . import results  # noqa: PLC0415
 
     reviewed = review.rules(folder)
-    changes = results.active(folder)
+    changes = results.active(folder, collar)
     learned = [*[f"- {rule}" for rule in changes["writing_rule"]],
                *[f"- Lead with: {line}" for line in changes["lead_with"]]]
     if not lines and not reviewed and not learned:

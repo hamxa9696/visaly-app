@@ -147,7 +147,10 @@ def batches(size=None, per_company=None, any_role=None, place=None, collar=None,
     any_role = any_role or collar == "blue"  # hands-on work asked for by name
     from ..writer import results  # noqa: PLC0415
 
-    changes = results.active(folder)  # what the candidate applied after reviewing their results
+    # what the candidate applied after reviewing their results, for each writer
+    by_collar = {c: results.active(folder, c) for c in results.COLLARS}
+    changes = {"country_first": list(dict.fromkeys(by_collar["white"]["country_first"]
+                                                   + by_collar["blue"]["country_first"]))}
     order = fresh.settings(folder)["countries"]
     first = [c for c in changes["country_first"] if c in order]
     order = first + [c for c in order if c not in first]
@@ -179,7 +182,8 @@ def batches(size=None, per_company=None, any_role=None, place=None, collar=None,
         if same in seen:
             continue
         seen.add(same)
-        if results.matches(card["title"], changes["stop_role"]):
+        mine = by_collar["blue" if card.get("collar") == "blue" else "white"]
+        if results.matches(card["title"], mine["stop_role"]):
             why = "you chose to stop applying for these roles (Strategy page)"
             left_out[why] = left_out.get(why, 0) + 1
             continue
@@ -189,7 +193,7 @@ def batches(size=None, per_company=None, any_role=None, place=None, collar=None,
             left_out[match["why"]] = left_out.get(match["why"], 0) + 1
             continue
         pool.append({**card, "country": code, "rank": rank, "close": match["close"],
-                     "focus": results.matches(card["title"], changes["focus_role"]),
+                     "focus": results.matches(card["title"], mine["focus_role"]),
                      "matched": match["matched"],
                      "region": places.region_of(code, card.get("location"))})
     # the places a batch can be made for, with how many jobs each has
