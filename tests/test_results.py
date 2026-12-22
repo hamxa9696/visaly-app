@@ -148,7 +148,6 @@ class ResultsTests(unittest.TestCase):
             told = results.models(self.folder, "claude")
         jobs = {j["kind"]: j for j in told["jobs"]}
         self.assertEqual(("top", "Claude Opus"), (jobs["results_review"]["tier"], jobs["results_review"]["model"]))
-        self.assertEqual("top", jobs["career_strategy"]["tier"])
         self.assertEqual(("standard", "Claude Sonnet"), (jobs["write_letter"]["tier"], jobs["write_letter"]["model"]))
 
 
@@ -227,6 +226,24 @@ class CollarTests(unittest.TestCase):
         results._save(self.folder, saved)
         self.assertIn("Keep it short", results.active(self.folder, "blue")["writing_rule"])
         self.assertIn("Keep it short", results.active(self.folder, "white")["writing_rule"])
+
+
+    def test_a_new_analysis_awaits_a_decision_until_implemented_or_kept(self):
+        results._save(self.folder, {"reviews": [{"at": "2026-12-01T10:00:00", "verdict": "old"}], "applied": {}})
+        self.assertIsNone(results.pending(self.folder, "white"))  # one from before: already decided
+        entry, _ = self.analyse("white", ANSWER)
+        self.assertEqual(entry["at"], results.pending(self.folder, "white")["at"])
+        results.apply(self.folder, [entry["suggestions"][0]["id"]], "white", "white")
+        self.assertIsNone(results.pending(self.folder, "white"))
+        self.assertTrue(results.reviews(self.folder, "white")[0]["decided"])
+        with mock.patch("time.strftime", return_value="2026-12-30T10:00:00"), mock.patch.object(results, "ready", return_value=None):
+            self.analyse("white", ANSWER)
+        self.assertIsNotNone(results.pending(self.folder, "white"))
+        results.keep(self.folder, "white")  # keep the current strategy: decided, nothing applied
+        self.assertIsNone(results.pending(self.folder, "white"))
+        self.assertEqual(1, len(results.active_list(self.folder)))
+        with self.assertRaises(ValueError):
+            results.keep(self.folder, "white")
 
 
 if __name__ == "__main__":

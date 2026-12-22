@@ -304,6 +304,7 @@ def analyse(folder, host=None, *, invoker=hosts.invoke, collar="white"):
                              lambda r: check(r, rows, countries),
                              host=host, ref=f"results-review-{collar}", invoker=invoker)
     entry = {"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "writer": host, "tier": tier, "collar": collar,
+             "decided": False,  # awaits the candidate: implement its changes, or keep the strategy
              "counts": counts(rows), "writing_score": writing_score(folder), **result}
     saved = load(folder)
     saved["reviews"] = (saved.get("reviews") or [])[-(KEEP - 1):] + [entry]
@@ -326,8 +327,32 @@ def apply(folder, ids, collar="white", writer=None):
     for item in chosen:
         applied[item["id"]] = {"title": item["title"], "why": item["why"], **item["change"],
                                "collar": writer, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    _mark_decided(saved, latest)
     _save(folder, saved)
     return active_list(folder)
+
+
+def _mark_decided(saved, entry):
+    for review in saved.get("reviews") or []:
+        if review.get("at") == entry.get("at") and (review.get("collar") or "white") == (entry.get("collar") or "white"):
+            review["decided"] = True
+
+
+def pending(folder, collar="white"):
+    """The latest analysis of `collar` while it awaits the candidate's decision, else None (an
+    analysis from before decisions were asked for counts as decided)."""
+    latest = (reviews(folder, collar) or [None])[0]
+    return latest if latest and latest.get("decided") is False else None
+
+
+def keep(folder, collar="white"):
+    """The candidate keeps the current strategy: the latest analysis is decided, nothing applied."""
+    latest = pending(folder, collar)
+    if not latest:
+        raise ValueError("There is no new analysis waiting for a decision.")
+    saved = load(folder)
+    _mark_decided(saved, latest)
+    _save(folder, saved)
 
 
 def undo(folder, change_id):
@@ -356,7 +381,6 @@ def active(folder, collar=None):
 
 
 JOBS = (("results_review", "Analysing your results and suggesting changes", "A few times a week"),
-        ("career_strategy", "Building your strategy", "After each analysis"),
         ("write_letter", "White-collar CVs and cover letters", "Many a day"),
         ("write_letter", "Blue-collar CVs and cover letters", "Many a day"),
         ("answer_question", "Answering form questions", "Every form"))

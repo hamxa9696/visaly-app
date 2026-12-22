@@ -869,7 +869,9 @@ def results_view(collar: str = "white"):
     analyses = results.reviews(folder, collar)
     cited = {i for a in analyses for f in a.get("findings") or [] for i in f.get("evidence") or []}
     every = results.gather(folder)
-    return {"collar": collar, "analyses": analyses, "applied": results.active_list(folder, collar),
+    return {"collar": collar, "analyses": analyses, "pending": results.pending(folder, collar),
+            "timeline": [[r["sent"], r["status"]] for r in rows],
+            "applied": results.active_list(folder, collar),
             "counts": results.counts(rows), "not_ready": results.ready(rows, (analyses or [None])[0]),
             "sent_by_collar": {c: sum(r["collar"] == c for r in every) for c in results.COLLARS},
             "writing_score": results.writing_score(folder),
@@ -888,14 +890,35 @@ def results_now(body: dict = Body(default={})):
     if why:
         fail(why)
     host = body.get("host") if body.get("host") in hosts.HOSTS else None
-    return {"task": tasks.add("results", collar, {"collar": collar, **({"host": host} if host else {})})}
+    queued = {"task": tasks.add("results", collar, {"collar": collar, **({"host": host} if host else {})})}
+    # the same button reviews the CVs and letters when enough new ones were sent, for the scores
+    from ..writer import review  # noqa: PLC0415
+
+    total = tasks.sent_total()
+    last = (review.load(folder).get("reviews") or [{}])[-1]
+    if total >= 2 and total - int(last.get("sent_total") or 0) >= review.NEW_SENT:
+        queued["review"] = tasks.add("review", None, {"sent_total": total})
+    return queued
+
+
+@app.post("/api/strategy/results/keep")
+def results_keep(body: dict = Body(default={})):
+    """The candidate keeps the current strategy: the new analysis is filed, nothing changes."""
+    from ..writer import results  # noqa: PLC0415
+
+    collar = _collar(body.get("collar"))
+    try:
+        results.keep(state.folder(), collar)
+    except ValueError as error:
+        fail(str(error), 404)
+    return results_view(collar)
 
 
 @app.post("/api/strategy/results/apply")
 def results_apply(body: dict = Body(...)):
-    """Apply the chosen suggestions of one kind of work's latest analysis, for the writer the
-    candidate picked (white, blue or both); the strategy is then built again."""
-    from ..writer import results, strategy  # noqa: PLC0415
+    """Implement the chosen suggestions of one kind of work's latest analysis, for the writer the
+    candidate picked (white, blue or both): they are the current strategy from now on."""
+    from ..writer import results  # noqa: PLC0415
 
     folder = state.folder()
     collar = _collar(body.get("collar"))
@@ -904,10 +927,7 @@ def results_apply(body: dict = Body(...)):
         results.apply(folder, [str(i) for i in body.get("ids") or []][:20], collar, writer)
     except ValueError as error:
         fail(str(error))
-    rebuilt = None
-    if strategy.load(folder)["can_build"]:
-        rebuilt = tasks.add("strategy")
-    return {**results_view(collar), "rebuilding": rebuilt}
+    return results_view(collar)
 
 
 @app.post("/api/strategy/results/undo")
