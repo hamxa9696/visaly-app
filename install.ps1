@@ -75,6 +75,47 @@ function Install-WithWinget([string]$id, [string[]]$extra = @()) {
     return $true
 }
 
+# --- a copy downloaded as a ZIP is not a git copy, so Visaly's update button would never find a
+# newer version: make it one (the public repository's main branch, tracked), getting Git with
+# winget when it is missing. Offline or without Git it installs as it is and tries again next time.
+$repoUrl = if ($env:VISALY_REPO) { $env:VISALY_REPO } else { 'https://github.com/hamxa9696/visaly-app.git' }
+if (-not (Test-Path -LiteralPath (Join-Path $root '.git'))) {
+    if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+        if (Install-WithWinget 'Git.Git') {
+            $gitCmd = Join-Path $env:ProgramFiles 'Git\cmd'
+            if (-not (Get-Command git -ErrorAction SilentlyContinue) -and (Test-Path $gitCmd)) { $env:Path += ";$gitCmd" }
+        }
+    }
+    if (Get-Command git -ErrorAction SilentlyContinue) {
+        Write-Host "This copy was downloaded without git: connecting it to $repoUrl so it can update itself..."
+        $installer = Join-Path $root 'install.ps1'
+        $before = (Get-FileHash -LiteralPath $installer).Hash
+        $env:GIT_TERMINAL_PROMPT = '0'
+        $ok = $true
+        foreach ($step in @(@('init', '-q'), @('remote', 'add', 'origin', $repoUrl), @('fetch', '-q', '--depth', '1', 'origin', 'main'),
+                            @('checkout', '-q', '-f', '-B', 'main', '--track', 'origin/main'))) {
+            if ($ok) { & git -C $root @step 2>&1 | Out-Null; if ($LASTEXITCODE -ne 0) { $ok = $false } }
+        }
+        if ($ok) {
+            Write-Host 'Connected: Visaly can now update itself (an "Update now" button appears when a newer version is out).'
+            if ((Get-FileHash -LiteralPath $installer).Hash -ne $before) {  # the download was older: run the newer installer
+                $again = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $installer)
+                if ($Writer) { $again += @('-Writer', $Writer) }
+                if ($NoStart) { $again += '-NoStart' }
+                & (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe') @again
+                exit $LASTEXITCODE
+            }
+        } else {
+            Remove-Item -LiteralPath (Join-Path $root '.git') -Recurse -Force -ErrorAction SilentlyContinue
+            Write-Host "Could not reach $repoUrl (offline?): installing this copy as it is. Run the installer again later to connect it." -ForegroundColor Yellow
+        }
+    }
+}
+if ($root -match '\\(Downloads|Desktop)\\') {
+    Write-Host ("Note: Visaly is installed in $root. Keep this folder where it is (moving or deleting it stops Visaly), " +
+        "or move it to $HOME\Visaly first and run the installer there.") -ForegroundColor Yellow
+}
+
 # --- room on the disk first: Python, the packages and the form browser take about 2 GB while
 # installing; a full disk stopped the install halfway with an error nobody could read
 $drive = (Get-Item -LiteralPath $root).PSDrive

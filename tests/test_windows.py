@@ -661,6 +661,16 @@ class InstallerTests(unittest.TestCase):
         self.assertIn("Git.Git", boot)
         self.assertIn("pull --ff-only", boot)  # an existing copy is updated, not cloned twice
 
+    def test_a_copy_downloaded_as_a_zip_is_connected_to_the_repository(self):
+        text = self.SCRIPT.read_text(encoding="utf-8")
+        connect = text.index("downloaded without git")
+        self.assertLess(connect, text.index("room on the disk first"))  # before anything is installed
+        self.assertIn("Install-WithWinget 'Git.Git'", text)  # Git with winget when it is missing
+        self.assertIn("@('checkout', '-q', '-f', '-B', 'main', '--track', 'origin/main')", text)  # what updates use
+        self.assertIn("Remove-Item -LiteralPath (Join-Path $root '.git')", text)  # offline: tried again next time
+        self.assertIn("the download was older: run the newer installer", text)
+        self.assertIn("'\\\\(Downloads|Desktop)\\\\'", text)  # a folder that gets tidied away is pointed out
+
     def test_a_full_disk_and_a_busy_port_are_said_plainly(self):
         text = self.SCRIPT.read_text(encoding="utf-8")
         # the free space is checked before Python or anything else is downloaded

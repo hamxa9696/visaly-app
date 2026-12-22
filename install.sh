@@ -17,6 +17,30 @@ for arg in "$@"; do
 done
 if [[ -n "${JA_NO_START:-}" || -n "${CI:-}" ]]; then start=0; fi
 
+# A copy downloaded as a ZIP is not a git copy, so Visaly's update button would never find a
+# newer version: make it one (the public repository's main branch, tracked). Offline or without
+# git it installs as it is and tries again next time.
+repo_url="${VISALY_REPO:-https://github.com/hamxa9696/visaly-app.git}"
+if [[ ! -e "$root/.git" ]] && command -v git >/dev/null 2>&1; then
+  printf 'This copy was downloaded without git: connecting it to %s so it can update itself...\n' "$repo_url"
+  before="$(cksum < "$root/install.sh")"
+  if git -C "$root" init -q && git -C "$root" remote add origin "$repo_url" \
+      && GIT_TERMINAL_PROMPT=0 git -C "$root" fetch -q --depth 1 origin main \
+      && git -C "$root" checkout -q -f -B main --track origin/main; then
+    printf 'Connected: Visaly can now update itself (an "Update now" button appears when a newer version is out).\n'
+    if [[ "$(cksum < "$root/install.sh")" != "$before" ]]; then
+      exec bash "$root/install.sh" "$@"  # the download was older: run the newer installer
+    fi
+  else
+    rm -rf "$root/.git"
+    printf 'Could not reach %s (offline?): installing this copy as it is. Run ./install.sh again later to connect it.\n' "$repo_url"
+  fi
+fi
+case "$root" in
+  */Downloads/*|*/Desktop/*)
+    printf 'Note: Visaly is installed in %s. Keep this folder where it is (moving or deleting it stops Visaly),\n  or move it to %s/Visaly first and run ./install.sh there.\n' "$root" "$HOME" ;;
+esac
+
 # room on the disk first: Python packages and the form browser take about 2 GB while installing;
 # a full disk stopped the install halfway with an error nobody could read
 need_mb="${JA_MIN_FREE_MB:-2048}"

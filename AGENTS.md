@@ -9,7 +9,8 @@ on its own, never copy `skill/` somewhere by hand, and never run the app from a 
 "Run this project on my computer", "install this", "start Visaly": **follow [RUN.md](RUN.md)
 now, without asking first.** In short:
 
-1. Already in this folder? Go on. If not: `git clone https://github.com/hamxa9696/visaly-app.git
+1. Already in this folder (cloned, or unzipped as `visaly-app-main`: the installer connects a
+   ZIP copy to git so it can update; move it out of Downloads first, see RUN.md)? Go on. If not: `git clone https://github.com/hamxa9696/visaly-app.git
    ~/Visaly` (never into `~/job-apply-data`). If `~/.local/bin/visaly` (Windows:
    `%USERPROFILE%\.local\bin\visaly.cmd`) points into another folder, Visaly is installed
    there: `git pull` and install in that folder instead.

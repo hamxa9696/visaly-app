@@ -30,6 +30,13 @@ Node.js is **not** needed: the web pages are already built and committed.
 
 If you are already inside a folder that has `install.sh` and `AGENTS.md`, skip to step 2.
 
+**Downloaded as a ZIP** (the folder is called `visaly-app-main` and has no `.git`)? That works:
+the installer connects it to this repository (getting Git with winget on Windows when it is
+missing), so Visaly can update itself like a cloned copy. If the folder is in Downloads or on
+the Desktop, move it first, because Visaly runs from wherever it is installed: Mac/Linux
+`mv ~/Downloads/visaly-app-main ~/Visaly && cd ~/Visaly`; Windows `Move-Item
+$HOME\Downloads\visaly-app-main $HOME\Visaly; cd $HOME\Visaly`. Then step 2.
+
 Otherwise clone it (never into `~/job-apply-data`, which is the user's data):
 
 ```bash
@@ -126,6 +133,9 @@ If the browser did not open, open <http://127.0.0.1:8765> yourself (Mac `open UR
 ## Next time
 
 - Start: `visaly` (or `~/.local/bin/visaly`; Windows: the desktop icon). It opens the browser.
-- Update: `cd ~/Visaly && git pull && ./install.sh` (Windows: `git pull`, then `install.ps1`).
+- Update: Visaly shows an **Update now** button at the top when a newer version is out. By hand: `cd ~/Visaly && git
+  pull && ./install.sh` (Windows: `git pull`, then `install.ps1`). A ZIP copy is connected to
+  git by its first install; if that could not happen (offline, or no git), run the installer
+  again to connect it, then update.
 - Remove: `./uninstall.sh` (Windows: `uninstall.ps1`). The user's data in `~/job-apply-data`
   is kept.

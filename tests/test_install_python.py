@@ -23,6 +23,7 @@ class InstallPythonTests(unittest.TestCase):
         self.assertIn(FIXED_PLACES, script)
         # the Python step alone, looking only in this test's folder (not this computer's Pythons)
         part = script[:script.index("printf 'Using %s")].replace(FIXED_PLACES, "")
+        (self.dir / ".git").mkdir()  # a cloned copy: the ZIP step (test_install_sh) is not this test's
         (self.dir / "part.sh").write_text(part + 'printf "Using Python: %s\\n" "$python_bin"\n', encoding="utf-8")
         self.tool("uname", 'echo "${FAKE_OS:-Darwin}"')
         self.tool("python3", "exit 1")  # too old

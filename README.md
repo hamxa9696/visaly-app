@@ -46,6 +46,10 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 then double-click **Visaly** on the desktop.
 
+**Downloaded the ZIP instead?** Unzip it, move the folder somewhere it can stay (for example
+`~/Visaly`, not Downloads), and run the installer in it as above. The installer connects the
+folder to this repository, so updates reach it like a cloned copy.
+
 Visaly opens at <http://127.0.0.1:8765> and walks you through set-up the first time: who you
 are, your CVs and documents, your goals (countries, roles, sponsorship, notice period, salary),
 your writer (Claude or Codex), your profile (built from your documents, checked by you), and
@@ -89,12 +93,15 @@ pasted on the Replies page.
 
 ## Updating
 
+Visaly shows an **Update now** button at the top of the app when a newer version is out, and restarts itself. By hand:
+
 ```bash
 cd ~/Visaly && git pull && ./install.sh
 ```
 
 (Windows: `git pull`, then run `install.ps1` again.) Restart Visaly afterwards. Your data is
-not touched.
+not touched. A copy downloaded as a ZIP is connected to git the first time its installer runs;
+if it was offline then, run the installer again first.
 
 ## Your documents folder
 
