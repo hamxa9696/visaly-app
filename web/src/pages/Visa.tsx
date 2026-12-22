@@ -653,54 +653,56 @@ function TallyLine({ rows, lead }: { rows: Requirement[]; lead?: string }) {
 
 /** Where you stand, at the top of the card: your points against the pass mark, or the
  *  requirements you meet out of all of them (every one is needed). */
+/** A score against the mark to cross: green once past it, red while short, amber for what
+ *  unknown answers could still add; a dark marker, with its number, at the mark. */
+function MarkBar({ value, could, mark, max, small }: { value: number; could: number; mark: number; max: number; small?: boolean }) {
+  const top = Math.max(max, mark, could) * (mark >= Math.max(max, could) ? 1.05 : 1);
+  const pct = (n: number) => `${Math.min(100, (n / (top || 1)) * 100)}%`;
+  const passed = value >= mark;
+  return (
+    <div className={`relative ${small ? "mt-2" : "mt-5"}`}>
+      <div className={`relative overflow-hidden rounded-full bg-line ${small ? "h-1.5" : "h-2.5"}`}>
+        <div className="absolute inset-y-0 left-0 bg-amber-300" style={{ width: pct(could) }} />
+        <div className={`absolute inset-y-0 left-0 ${passed ? "bg-emerald-500" : "bg-rose-500"}`} style={{ width: pct(value) }} />
+      </div>
+      <div className={`absolute w-0.5 -translate-x-1/2 rounded bg-ink ${small ? "-top-1 h-3.5" : "-top-1.5 h-[22px]"}`} style={{ left: pct(mark) }} title={`Mark to cross: ${mark}`} />
+      {!small && <span className="absolute -top-5 -translate-x-1/2 whitespace-nowrap text-[11px] font-medium text-ink" style={{ left: pct(mark) }}>{mark}</span>}
+    </div>
+  );
+}
+
+/** Where you stand, at the top of the card: your points against the pass mark, or the
+ *  requirements you meet against all of them (every one is needed). */
 function Standing({ p, rows }: { p: Program; rows: Requirement[] }) {
   const pts = p.points;
-  if (pts) {
-    const top = Math.max(pts.max, pts.pass, pts.could);
-    const pct = (n: number) => `${Math.min(100, (n / top) * 100)}%`;
-    const passed = pts.total >= pts.pass;
-    return (
-      <div className="mt-4 rounded-2xl bg-canvas p-4 ring-1 ring-inset ring-line">
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="text-[28px] font-semibold leading-none tabular-nums">{pts.total}</span>
-          <span className="text-sm text-muted">points · pass mark {pts.pass}</span>
-          <span className={`ml-auto text-xs font-medium ${passed ? "text-emerald-700" : "text-rose-700"}`}>
-            {passed ? `${pts.total - pts.pass} above the mark` : `${pts.pass - pts.total} short of the mark`}
-          </span>
-        </div>
-        <div className="relative mt-5">
-          <div className="relative h-2.5 overflow-hidden rounded-full bg-line">
-            <div className="absolute inset-y-0 left-0 bg-amber-300" style={{ width: pct(pts.could) }} />
-            <div className={`absolute inset-y-0 left-0 ${passed ? "bg-emerald-500" : "bg-rose-500"}`} style={{ width: pct(pts.total) }} />
-          </div>
-          <div className="absolute -top-1.5 h-[22px] w-0.5 -translate-x-1/2 rounded bg-ink" style={{ left: pct(pts.pass) }} />
-          <span className="absolute -top-5 -translate-x-1/2 whitespace-nowrap text-[11px] font-medium text-ink" style={{ left: pct(pts.pass) }}>{pts.pass}</span>
-        </div>
-        <div className="mt-2 flex flex-wrap justify-between gap-2 text-[11px] text-faint">
-          <span className="flex flex-wrap gap-x-3"><Key c="bg-emerald-500" l={passed ? "Your points" : "Your points, short"} />{pts.could > pts.total && <Key c="bg-amber-300" l={`Up to ${pts.could} once the unknowns are known`} />}</span>
-          <span>{pts.max} at most</span>
-        </div>
-        {rows.length > 0 && <div className="mt-2 border-t border-line pt-2"><TallyLine rows={rows} lead="Also needed: " /></div>}
-      </div>
-    );
-  }
-  if (!rows.length) return null;
   const c = tally(rows);
+  if (!pts && !rows.length) return null;
+  const value = pts ? pts.total : c.met;
+  const mark = pts ? pts.pass : c.all;
+  const could = pts ? pts.could : c.met + c.open;
+  const max = pts ? pts.max : c.all;
+  const passed = value >= mark;
+  const unit = pts ? "points" : "requirements met";
   return (
     <div className="mt-4 rounded-2xl bg-canvas p-4 ring-1 ring-inset ring-line">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="text-[28px] font-semibold leading-none tabular-nums">{c.met}<span className="text-faint"> / {c.all}</span></span>
-        <span className="text-sm text-muted">requirements met · all {c.all} needed</span>
-        <span className={`ml-auto text-xs font-medium ${c.no ? "text-rose-700" : c.open ? "text-amber-700" : "text-emerald-700"}`}>
-          {c.no ? `${c.no} not met` : c.open ? `${c.open} to answer` : "All met"}
+        <span className="text-[28px] font-semibold leading-none tabular-nums">{value}</span>
+        <span className="text-sm text-muted">{pts ? `points · pass mark ${mark}` : `of ${mark} requirements met · all ${mark} needed`}</span>
+        <span className={`ml-auto text-xs font-medium ${passed ? "text-emerald-700" : "text-rose-700"}`}>
+          {passed ? (pts ? `${value - mark} above the mark` : "All met") : `${mark - value} short of the mark`}
         </span>
       </div>
-      <div className="mt-3 flex gap-1">
-        {[...rows].sort((a, b) => ORDER[b.status] - ORDER[a.status]).map((r) => (
-          <div key={r.id} title={r.text} className={`h-2.5 flex-1 rounded-full ${r.status === "met" ? "bg-emerald-500" : r.status === "not_met" ? "bg-rose-500" : "bg-amber-400"}`} />
-        ))}
+      <MarkBar value={value} could={could} mark={mark} max={max} />
+      <div className="mt-2 flex flex-wrap justify-between gap-2 text-[11px] text-faint">
+        <span className="flex flex-wrap gap-x-3">
+          <Key c={passed ? "bg-emerald-500" : "bg-rose-500"} l={passed ? `Your ${unit}` : `Your ${unit}, short`} />
+          <Key c="bg-ink" l={pts ? `Pass mark ${mark}` : `Mark: all ${mark}`} />
+          {could > value && <Key c="bg-amber-300" l={pts ? `Up to ${could} once the unknowns are known` : `${c.open} still to answer`} />}
+          {!pts && c.no > 0 && <span className="text-rose-700">{c.no} not met</span>}
+        </span>
+        {pts && <span>{pts.max} at most</span>}
       </div>
-      <div className="mt-2 flex flex-wrap gap-x-3 text-[11px] text-faint"><Key c="bg-emerald-500" l={`Met ${c.met}`} /><Key c="bg-amber-400" l={`To answer ${c.open}`} /><Key c="bg-rose-500" l={`Not met ${c.no}`} /></div>
+      {pts && rows.length > 0 && <div className="mt-2 border-t border-line pt-2"><TallyLine rows={rows} lead="Also needed: " /></div>}
     </div>
   );
 }
@@ -896,6 +898,12 @@ export default function Visa() {
                     {(() => { const m = p.fees?.items.find((x) => x.main); return m && m.amount != null
                       ? <span className="tabular-nums">· Fee {fmt(m.shown[0])}</span> : null; })()}
                   </div>
+                  {!p.overview && (() => {
+                    const open = p.requirements.filter((r) => r.status === "unknown").length;
+                    return p.points
+                      ? <MarkBar small value={p.points.total} could={p.points.could} mark={p.points.pass} max={p.points.max} />
+                      : p.requirements.length ? <MarkBar small value={met} could={met + open} mark={p.requirements.length} max={p.requirements.length} /> : null;
+                  })()}
                 </button>
               );
             })}
