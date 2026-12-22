@@ -88,5 +88,63 @@ class PlainReasonTests(unittest.TestCase):
         self.assertNotIn("CV_FIRST_LOOK", said)
 
 
+
+class FailedJobTests(unittest.TestCase):
+    """A step of Visaly's own that fails (an error, not a judgement on the job) shows as Failed,
+    with its reason and Try again: a batch never ends with its jobs quietly set aside."""
+
+    ERROR = "cannot use 'list' as a dict key (unhashable type: 'list')"
+
+    def run_data(self, items):
+        return {"status": "running", "batch": 18, "items": items, "countries": [{"country": "GB"}],
+                "current": 0, "log": [], "per_country": 10}
+
+    def test_a_failed_read_is_marked_failed_with_its_step_and_logged_as_an_error(self):
+        from ja.web import campaign
+        data = self.run_data([{**item(1, "reading"), "task_id": "T-1"}])
+        with mock.patch.object(campaign, "_task", return_value={"status": "failed", "error": self.ERROR}):
+            self.assertTrue(campaign._step_item(data, data["items"][0]))
+        got = data["items"][0]
+        self.assertEqual(("skipped", True, "read"), (got["stage"], got["failed"], got["failed_step"]))
+        self.assertEqual("error", data["log"][-1]["level"])
+        self.assertTrue(data["log"][-1]["text"].startswith("Failed Northwind 1"))
+        self.assertIn("1 failed", campaign.finished_line(data))
+
+    def test_the_desk_shows_failed_jobs_apart_from_skipped_ones(self):
+        failed = {**item(1, "skipped"), "detail": self.ERROR, "failed": True, "failed_step": "read"}
+        before = {**item(2, "skipped"), "detail": self.ERROR}  # saved before failures were marked
+        judged = {**item(3, "skipped"), "detail": "Not a match: rejected"}
+        run = {"status": "done", "batch": 18, "items": [failed, before, judged], "countries": []}
+        with mock.patch.object(desk.campaign, "status", return_value={"run": run}), \
+                mock.patch.object(desk.autopilot, "status", return_value={"retry_next_run": [], "needs_you": []}), \
+                mock.patch.object(desk.state, "db", tasks_db([])), \
+                mock.patch.object(desk, "_sent", return_value=[]):
+            view = desk.view()
+        self.assertEqual(["Northwind 2", "Northwind 1"], [r["company"] for r in view["failed"]])
+        self.assertEqual({"failed"}, {r["code"] for r in view["failed"]})
+        self.assertEqual(self.ERROR, view["failed"][1]["reason"])
+        self.assertEqual(["Northwind 3"], [r["company"] for r in view["skipped"]])
+        self.assertEqual((2, 1), (view["counts"]["failed"], view["counts"]["skipped"]))
+        self.assertEqual("red", view["codes"]["failed"]["tone"])
+
+    def test_try_again_starts_each_failed_job_from_its_next_step(self):
+        from ja.web import campaign
+        failed = {**item(1, "skipped"), "detail": self.ERROR, "failed": True, "task_id": None}
+        judged = {**item(2, "skipped"), "detail": "Not a match: rejected", "task_id": None}
+        data = {**self.run_data([failed, judged]), "status": "done"}
+        saved = []
+        with mock.patch.object(campaign, "load", return_value=data), \
+                mock.patch.object(campaign, "_save", side_effect=saved.append), \
+                mock.patch.object(campaign.tasks, "add", return_value="T-new") as add, \
+                mock.patch.object(campaign.tasks, "wake"):
+            self.assertEqual(1, campaign.retry_failed())
+        add.assert_called_once_with("prepare", "V-1")  # no application yet: the ad is read again
+        self.assertEqual(("reading", "T-new", False), (failed["stage"], failed["task_id"], failed["failed"]))
+        self.assertEqual("skipped", judged["stage"])  # a judgement on the job stays as it was
+        self.assertEqual("running", saved[-1]["status"])
+        with mock.patch.object(campaign, "load", return_value=data), self.assertRaises(ValueError):
+            campaign.retry_failed()
+
+
 if __name__ == "__main__":
     unittest.main()

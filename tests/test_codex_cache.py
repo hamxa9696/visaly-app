@@ -56,6 +56,19 @@ class CodexCacheTests(unittest.TestCase):
             {"applications": [{"job_id": "a", "letter": [], "first": "yes"}]}, SCHEMA))
 
 
+    def test_a_field_of_several_types_such_as_text_or_empty_is_checked(self):
+        # the ad reader's schema: "recipient" is text or null; a list of types crashed every read
+        from ja.web import extract
+        props = extract.SCHEMA["properties"]
+        self.assertEqual(["string", "null"], props["recipient"]["type"])
+        base = {k: ([] if v.get("type") == "array" else None if isinstance(v.get("type"), list)
+                    else "" if v.get("type") == "string" else 0 if v.get("type") in ("integer", "number")
+                    else False if v.get("type") == "boolean" else {}) for k, v in props.items()}
+        self.assertEqual("", hosts.conforms({**base, "recipient": None}, extract.SCHEMA))
+        self.assertEqual("", hosts.conforms({**base, "recipient": "Hiring team"}, extract.SCHEMA))
+        self.assertIn("string or null", hosts.conforms({**base, "recipient": 3}, extract.SCHEMA))
+
+
 if __name__ == "__main__":
     unittest.main()
 

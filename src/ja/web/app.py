@@ -723,7 +723,8 @@ def editor_apply(app_id: str, body: dict = Body(...)):
     return _editing(lambda e: e.apply(app_id, body.get("kind"), body.get("index"), body.get("text"),
                                       instruction=body.get("instruction") or "",
                                       selected=body.get("selected") or "",
-                                      replacement=body.get("replacement") or ""))
+                                      replacement=body.get("replacement") or "",
+                                      fact=body.get("fact")))
 
 
 @app.post("/api/applications/{app_id}/editor/undo")
@@ -1265,6 +1266,16 @@ def reveal_files(app_id: str):
 @app.get("/api/desk")
 def desk_view():
     return desk.view()
+
+
+@app.post("/api/desk/retry-failed")
+def desk_retry_failed(body: dict = Body(default={})):
+    """Try again the batch's jobs that failed on Visaly's side (all, or the vacancy IDs given)."""
+    try:
+        count = campaign.retry_failed([str(i) for i in body.get("ids") or []] or None)
+    except ValueError as error:
+        fail(str(error), 404)
+    return {"retried": count, **desk.view()}
 
 
 @app.get("/api/decline-reasons")

@@ -1,3 +1,4 @@
+import { DocLink } from "../docLink";
 import {
   ArrowLeft, Check, ChevronDown, ExternalLink, FileText, Globe2, Pencil, PenLine, Scissors, ThumbsDown, Wand2,
 } from "lucide-react";
@@ -91,7 +92,7 @@ export default function ApplicationDetail() {
             {data.files.length === 0 && !data.letters.some((l) => l.has_pdf) ? <p className="text-sm text-muted">Not written yet.</p> : (
               <ul className="space-y-1">
                 {data.files.filter((f) => f.endsWith(".pdf") || f.endsWith(".docx")).map((f) => (
-                  <li key={f}><a href={`/api/files/${id}/${f}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-canvas"><FileText className="size-4 text-teal" />{f}</a></li>
+                  <li key={f}><DocLink appId={id} file={f} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-canvas"><FileText className="size-4 text-teal" />{f}</DocLink></li>
                 ))}
                 {letter && data.letters.find((l) => l.folder === letter)?.has_pdf && <>
                   <li><a href={`/api/letterfile/${letter}/letter.pdf`} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-canvas"><FileText className="size-4 text-sky" />Draft letter (PDF)</a></li>

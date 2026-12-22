@@ -1,7 +1,7 @@
 import { diffWords } from "diff";
 import { ArrowLeft, Check, FileText, Lock, PenLine, RotateCcw, Sparkles, Undo2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, useApi } from "../api";
 import { Spinner, useToast } from "../components/ui";
 
@@ -10,8 +10,14 @@ type Learned = { part: string; note: string; before: string; after: string; comp
 type Doc = { editable: boolean; why: string | null; can_undo: boolean; cv: Block[]; letter: Block[]; learned: Learned[] };
 type Kind = "cv" | "letter";
 type Picked = { index: number; start: number; end: number };
-type Proposal = { selected: string; replacement: string; text: string; instruction: string };
+type Fact = { type: string; text: string };
+type Proposal = { selected: string; replacement: string; text: string; instruction: string; fact?: Fact | null };
 
+const FACT_KIND: Record<string, string> = {
+  achievement: "a result or figure", project: "a project", duty: "something you did", role: "a role",
+  certification: "a qualification", education: "education", tool: "a tool", language: "a language",
+  award: "an award", promotion: "a promotion", volunteer: "volunteering", initiative: "an initiative",
+};
 const ASKS = ["Shorter", "More specific", "Use a figure from my experience", "Plainer words", "More hands-on wording", "More senior tone"];
 
 /** Where a selection starts and ends inside one part, in characters of its text. */
@@ -28,7 +34,8 @@ export default function DocumentEditor() {
   const { id = "" } = useParams();
   const { data: doc, setData, error } = useApi<Doc>(`/applications/${id}/editor`);
   const { data: app } = useApi<{ job: { title: string; company: string } }>(`/applications/${id}`);
-  const [kind, setKind] = useState<Kind>("cv");
+  const [params] = useSearchParams();
+  const [kind, setKind] = useState<Kind>(params.get("doc") === "letter" ? "letter" : "cv");
   const [picked, setPicked] = useState<Picked | null>(null);
   const [version, setVersion] = useState(Date.now());
   const toast = useToast();
@@ -108,7 +115,7 @@ export default function DocumentEditor() {
               <li>Say what to change, or type the new words yourself.</li>
               <li>Compare old and new, and keep it or try again.</li>
             </ol>
-            <p className="mt-3 text-xs text-faint">The AI uses only your confirmed experience. A new figure or name that isn't in your facts is never shown. Your name, contact details and job titles come from your profile.</p>
+            <p className="mt-3 text-xs text-faint">The AI uses only your confirmed experience. Tell it something it doesn't know yet, such as a figure or a story, and Visaly sorts it into your facts when you keep the change, so every later CV and letter can use it. Your name, contact details and job titles come from your profile.</p>
           </div>
           <div className="card p-4">
             <div className="label mb-2">What Visaly learned from your changes</div>
@@ -167,6 +174,7 @@ function ChangeBox({ block, kind, appId, picked, onClose, onSaved }: {
   const [typing, setTyping] = useState(false);
   const [own, setOwn] = useState(selected);
   const [busy, setBusy] = useState<"ai" | "save" | null>(null);
+  const [addFact, setAddFact] = useState(true);
   const [proposal, setProposal] = useState<Proposal | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -178,13 +186,13 @@ function ChangeBox({ block, kind, appId, picked, onClose, onSaved }: {
     setBusy("ai"); setProblem(null);
     try {
       const got = await api<Proposal>(`/applications/${appId}/editor/rewrite`, { kind, index: block.i, start: picked.start, end: picked.end, instruction });
-      setProposal({ ...got, instruction });
+      setProposal({ ...got, instruction }); setAddFact(true);
     } catch (e) { setProblem((e as Error).message); }
     finally { setBusy(null); }
   }
-  async function keep(text: string, instruction: string, replacement: string) {
+  async function keep(text: string, instruction: string, replacement: string, fact?: Fact | null) {
     setBusy("save"); setProblem(null);
-    try { onSaved(await api<Doc>(`/applications/${appId}/editor/apply`, { kind, index: block.i, text, instruction, selected, replacement })); }
+    try { onSaved(await api<Doc>(`/applications/${appId}/editor/apply`, { kind, index: block.i, text, instruction, selected, replacement, fact: fact ?? null })); }
     catch (e) { setProblem((e as Error).message); setBusy(null); }
   }
 
@@ -199,8 +207,18 @@ function ChangeBox({ block, kind, appId, picked, onClose, onSaved }: {
               <span key={n} className={part.added ? "rounded bg-emerald-100 text-emerald-900" : part.removed ? "rounded bg-rose-100 text-rose-800 line-through" : ""}>{part.value}</span>
             ))}
           </p>
+          {proposal.fact && (
+            <label className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-lg bg-teal-50/70 px-3 py-2.5 ring-1 ring-inset ring-teal-200">
+              <input type="checkbox" checked={addFact} onChange={(e) => setAddFact(e.target.checked)} className="mt-0.5 size-4 accent-teal-700" />
+              <span>
+                <span className="font-medium text-teal-900">Also add to your facts, as {FACT_KIND[proposal.fact.type] ?? "a fact"}</span>
+                <span className="mt-0.5 block text-ink/80">“{proposal.fact.text}”</span>
+                <span className="mt-0.5 block text-xs text-faint">Every later CV and letter can use it. You can change it on the Documents page.</span>
+              </span>
+            </label>
+          )}
           <div className="mt-3 flex flex-wrap gap-2">
-            <button onClick={() => keep(proposal.text, proposal.instruction, proposal.replacement)} disabled={!!busy} className="btn btn-primary">{busy === "save" ? <Spinner /> : <Check className="size-4" />}Keep the new words</button>
+            <button onClick={() => keep(proposal.text, proposal.instruction, proposal.replacement, addFact ? proposal.fact : null)} disabled={!!busy} className="btn btn-primary">{busy === "save" ? <Spinner /> : <Check className="size-4" />}Keep the new words</button>
             <button onClick={() => rewrite(proposal.instruction)} disabled={!!busy} className="btn btn-ghost">{busy === "ai" ? <Spinner /> : <RotateCcw className="size-4" />}Try again</button>
             <button onClick={() => { setOwn(proposal.replacement); setProposal(null); setTyping(true); }} disabled={!!busy} className="btn btn-quiet"><PenLine className="size-4" />Edit it myself</button>
           </div>
@@ -222,7 +240,7 @@ function ChangeBox({ block, kind, appId, picked, onClose, onSaved }: {
           </div>
           <textarea id={`ask-${block.i}`} value={ask} onChange={(e) => setAsk(e.target.value)} rows={2} autoFocus
             onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) rewrite(ask); }}
-            placeholder="For example: lead with the 30% figure, or say it the way a warehouse manager would" className="input w-full py-2" />
+            placeholder="Anything: change this to that, lead with the 30% figure, or a new fact such as: say I cut costs by 20% in 2023" className="input w-full py-2" />
           <div className="mt-3 flex flex-wrap gap-2">
             <button onClick={() => rewrite(ask)} disabled={!!busy || !ask.trim()} className="btn btn-primary">{busy === "ai" ? <Spinner /> : <Sparkles className="size-4" />}{busy === "ai" ? "Rewriting…" : "Rewrite with AI"}</button>
             <button onClick={() => setTyping(true)} className="btn btn-quiet"><PenLine className="size-4" />Type it myself</button>

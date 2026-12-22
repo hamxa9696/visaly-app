@@ -1,3 +1,4 @@
+import { DocLink } from "../docLink";
 import { Check, CircleSlash, ExternalLink, FileText, ImageIcon, ListChecks, Loader2, Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -178,9 +179,9 @@ function ItemRow({ item, need, reload, mine = false, tab }: { item: RunItem; nee
               {hasStop && <button onClick={() => setOpen(open === "stop" ? null : "stop")} className="flex items-center gap-1 font-medium text-amber-700 hover:underline"><ImageIcon className="size-3.5" />Where it stopped</button>}
               {hasAfter && <button onClick={() => setOpen(open === "after" ? null : "after")} className="flex items-center gap-1 font-medium text-teal-700 hover:underline"><ImageIcon className="size-3.5" />After sending</button>}
               {docs.map((d) => (
-                <a key={d.file} href={`/api/files/${item.app_id}/${d.file}`} target="_blank" rel="noreferrer" className="flex items-center gap-1 font-medium text-teal-700 hover:underline">
+                <DocLink key={d.file} appId={item.app_id!} file={d.file} className="flex items-center gap-1 font-medium text-teal-700 hover:underline">
                   <FileText className="size-3.5" />{d.name}
-                </a>
+                </DocLink>
               ))}
               {item.url && <a href={item.url} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-muted hover:text-ink"><ExternalLink className="size-3.5" />Posting</a>}
             </span>

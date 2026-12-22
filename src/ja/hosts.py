@@ -719,9 +719,17 @@ def conforms(value, schema, where="answer"):
     (the parts of JSON Schema Visaly's writing calls use)."""
     kind = schema.get("type")
     types = {"object": dict, "array": list, "string": str, "boolean": bool, "integer": int,
-             "number": (int, float)}
-    if kind in types and (not isinstance(value, types[kind])
-                          or (kind in ("integer", "number") and isinstance(value, bool))):
+             "number": (int, float), "null": type(None)}
+
+    def fits(name):
+        return name not in types or (isinstance(value, types[name])
+                                     and not (name in ("integer", "number") and isinstance(value, bool)))
+
+    if isinstance(kind, list):  # one of several types, e.g. ["string", "null"]
+        if not any(fits(name) for name in kind):
+            return f"{where} should be {' or '.join(kind)}"
+        kind = next(name for name in kind if fits(name))  # check its parts as that type
+    elif kind and not fits(kind):
         return f"{where} should be {kind}"
     if kind == "object":
         for key in schema.get("required", []):

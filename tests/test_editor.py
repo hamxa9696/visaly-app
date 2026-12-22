@@ -71,6 +71,58 @@ class Base(unittest.TestCase):
         patch.start()
         self.addCleanup(patch.stop)
 
+class AddedFactTests(Base):
+    """The candidate says what to change in their own words. When that tells Visaly something
+    new about them, the same AI call returns it as a fact with its kind, and keeping the change
+    adds it to what Visaly knows, for every later CV and letter."""
+
+    def setUp(self):
+        super().setUp()
+        from ja.writer import kb as kbmod
+        kbmod.save(self.folder / "writer" / "kb.yaml", {
+            "version": 1, "facts": [{"id": "F1", "type": "achievement", "text": "Ran 4 warehouses.",
+                                     "description": "Ran 4 warehouses.", "confirmed": True}],
+            "stories": [], "values": [], "motivation": [], "inferences": [],
+            "confirmed": {"at": "2026-12-01"}})
+        self.text = MODEL["letter"]["blocks"][0]["text"]
+
+    def ask(self, instruction, answer):
+        def invoke(host, tier, prompt, config=None):
+            return json.dumps(answer)
+        return editor.rewrite(APP, "letter", 0, 0, len(self.text), instruction, invoker=invoke)
+
+    def facts(self):
+        from ja.web import vault
+        return {kind: [f["text"] for f in items] for kind, items in vault.knowledge()["facts"].items()}
+
+    def test_a_new_figure_in_the_request_is_sorted_into_the_facts_when_kept(self):
+        got = self.ask("say I cut picking time by 41% in 2024", {
+            "text": "I run warehouses and cut picking time by 41%.",
+            "new_fact": {"type": "achievement", "text": "Cut picking time by 41% in 2024."}})
+        self.assertEqual({"type": "achievement", "text": "Cut picking time by 41% in 2024."}, got["fact"])
+        self.assertNotIn("Cut picking time by 41% in 2024.", self.facts()["achievement"])  # not before Keep
+        editor.apply(APP, "letter", 0, got["text"], instruction="say I cut picking time by 41% in 2024",
+                     fact=got["fact"])
+        self.assertIn("Cut picking time by 41% in 2024.", self.facts()["achievement"])
+        # a later rewrite may use it with no mention of it in the request
+        later = self.ask("add a result", {"text": "I cut picking time by 41%.", "new_fact": None})
+        self.assertIn("41%", later["text"])
+
+    def test_the_kind_is_the_one_picked_and_a_wording_change_adds_nothing(self):
+        got = self.ask("add that I hold a PMP", {
+            "text": "I run warehouses and hold a PMP.",
+            "new_fact": {"type": "certification", "text": "Holds the PMP certification."}})
+        self.assertEqual("certification", got["fact"]["type"])
+        plain = self.ask("plainer words", {"text": "I manage warehouses."})
+        self.assertIsNone(plain["fact"])
+
+    def test_a_fact_saying_more_than_the_request_is_never_returned(self):
+        with self.assertRaises(editor.Refused):
+            self.ask("say I cut picking time", {
+                "text": "I run warehouses and cut picking time.",
+                "new_fact": {"type": "achievement", "text": "Cut picking time by 75%."}})
+
+
 class EditorTests(Base):
     def test_the_document_comes_as_parts_only_some_of_them_editable(self):
         doc = editor.document(APP)

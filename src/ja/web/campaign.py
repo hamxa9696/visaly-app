@@ -117,8 +117,9 @@ def _tried(folder):
     known = set(dash.get("batched") or [])
     items = (load() or {}).get("items", [])
     # a job skipped for a hiccup (busy database, writer signed out) was never really tried
-    again = {i["vacancy_id"] for i in items
-             if i["stage"] == "skipped" and (i.get("transient") or transient(i.get("detail")))}
+    again = {i["vacancy_id"] for i in items  # a job Visaly failed on was not tried either
+             if is_failed(i) or (i["stage"] == "skipped" and (i.get("transient")
+                                                              or transient(i.get("detail"))))}
     current = {i["vacancy_id"] for i in items} - again
     if (current - known) or (again & known):
         known = (known | current) - again
@@ -504,6 +505,48 @@ def skip_reason(error):
     return text.split(" Requirements read:")[0]
 
 
+def is_failed(item):
+    """True when a step of Visaly's own failed on this job (an error, not a judgement on the
+    job). A job saved before failures were marked: skipped before it had an application, for
+    a reason other than not matching."""
+    if item.get("stage") != "skipped":
+        return False
+    if "failed" in item:
+        return bool(item["failed"])
+    return not item.get("app_id") and not str(item.get("detail") or "").startswith("Not a match")
+
+
+def finished_line(data):
+    """The run's last log line: what was sent, and what failed on Visaly's side."""
+    total = sum(i["stage"] == "sent" for i in data["items"])
+    failed = sum(is_failed(i) for i in data["items"])
+    return (f"Run finished: {total} applications sent"
+            + (f", {failed} failed (on the Application desk under Failed, with the reason and Try again)."
+               if failed else "."))
+
+
+def retry_failed(vacancy_ids=None):
+    """Try again the jobs whose step failed on Visaly's side (all of them, or these), from where
+    they are: an ad not read yet is read, written documents are sent."""
+    with _lock:
+        data = load()
+        if not data:
+            raise ValueError("There is no batch to try again.")
+        chosen = [i for i in data["items"] if is_failed(i)
+                  and (not vacancy_ids or i["vacancy_id"] in set(vacancy_ids))]
+        if not chosen:
+            raise ValueError("No failed jobs to try again.")
+        for item in chosen:
+            item.update(stage="picked", task_id=None, detail=None, failed=False, transient=False, tries=0)
+            _step_item(data, item)  # starts its next step now
+        _log(data, f"Trying again: {len(chosen)} failed {'job' if len(chosen) == 1 else 'jobs'}.")
+        if data["status"] == "done":
+            data["status"] = "running"
+        _save(data)
+    tasks.wake()
+    return len(chosen)
+
+
 def _item(card, found, lane="visa"):
     return {"lane": lane, "vacancy_id": card["id"], "country": card["country"], "title": card["title"],
             "company": card["company"], "url": card["url"], "route": card["tier_label"],
@@ -522,9 +565,8 @@ def _advance_country(data, why):
     if nxt:
         _log(data, f"Looking for jobs in {places.COUNTRY_NAMES.get(nxt, nxt)}.")
     else:
-        total = sum(i["stage"] == "sent" for i in data["items"])
         data["status"] = "done"
-        _log(data, f"Run finished: {total} applications sent.", "done")
+        _log(data, finished_line(data), "done")
 
 
 def _step_item(data, item):
@@ -584,8 +626,11 @@ def _step_item(data, item):
             _log(data, f"Stopped: {skip_reason(error)} Nothing was lost; press Resume to carry on.",
                  "warn")
             return True
-        item.update(stage="skipped", detail=skip_reason(error)[:240], transient=transient(error))
-        _log(data, f"Skipped {name}: {skip_reason(error)[:200]}", "warn")
+        # Visaly's own step failed: not a judgement on the job. It shows as Failed on the
+        # desk, with the reason and Try again, and stays free for a later batch
+        item.update(stage="skipped", detail=skip_reason(error)[:240], transient=transient(error),
+                    failed=True, failed_step={"reading": "read", "writing": "write"}.get(stage, "send"))
+        _log(data, f"Failed {name}: {skip_reason(error)[:200]}", "error")
         return True
     result = state.loads(task["result_json"], {})
     if stage == "reading":

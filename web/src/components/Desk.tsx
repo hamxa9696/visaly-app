@@ -1,14 +1,15 @@
+import { DocLink } from "../docLink";
 import {
   Check, CheckCheck, CircleSlash, Clock, Copy, ExternalLink, FolderOpen, FileText, HelpCircle, KeyRound, ListChecks, Loader2, Mail,
-  MousePointerClick, Pause, Play, RotateCw, SearchCheck, ShieldAlert,
+  MousePointerClick, Pause, Play, RotateCw, SearchCheck, ShieldAlert, XCircle,
 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ago, api, useApi } from "../api";
 import { Empty, flag, folderApp, statusLabel, useToast } from "./ui";
 
-type Tone = "teal" | "amber" | "green" | "grey";
-type Code = "working" | "queued" | "answer" | "signin" | "robot" | "submit" | "email" | "confirm" | "sent" | "sent_you" | "skipped";
+type Tone = "teal" | "amber" | "green" | "grey" | "red";
+type Code = "working" | "queued" | "answer" | "signin" | "robot" | "submit" | "email" | "confirm" | "sent" | "sent_you" | "skipped" | "failed";
 type Doc = { file: string; name: string };
 type Base = { app_id: string | null; vacancy_id?: string | null; company: string; title: string; country?: string | null; url?: string | null; documents: Doc[]; code: Code };
 type NowRow = Base & { task_id: string | null; step: string; progress: string | null; since: string | null };
@@ -20,13 +21,14 @@ type NeedRow = Base & {
 };
 type SentRow = Base & { at: string; status: string; proof: string | null; can_take_back: boolean };
 type SkippedRow = Base & { reason: string };
+type FailedRow = Base & { reason: string; step?: string | null };
 export type DeskView = {
   codes: Record<Code, { label: string; tone: Tone }>;
   steps: { id: string; label: string }[];
   run: { batch: number | null; status: string; started_at: string | null; sent: number } | null;
-  now: NowRow[]; needs_you: NeedRow[]; later: { app_id: string; company: string }[]; sent: SentRow[]; skipped: SkippedRow[];
+  now: NowRow[]; needs_you: NeedRow[]; later: { app_id: string; company: string }[]; sent: SentRow[]; skipped: SkippedRow[]; failed?: FailedRow[];
   log: { at: string; text: string; level: string }[];
-  counts: { working: number; needs_you: number; sent: number; skipped: number };
+  counts: { working: number; needs_you: number; sent: number; skipped: number; failed?: number };
   declines?: { code: string; label: string }[];
 };
 
@@ -37,10 +39,12 @@ const TONE: Record<Tone, { chip: string; dot: string; edge: string }> = {
   amber: { chip: "bg-amber-400/20 text-amber-900 ring-amber-500/30", dot: "bg-amber-500", edge: "before:bg-amber-400" },
   green: { chip: "bg-emerald-500/10 text-emerald-800 ring-emerald-600/20", dot: "bg-emerald-500", edge: "before:bg-emerald-500" },
   grey: { chip: "bg-slate-500/10 text-slate-600 ring-slate-500/15", dot: "bg-slate-400", edge: "before:bg-slate-300" },
+  red: { chip: "bg-rose-500/10 text-rose-800 ring-rose-600/20", dot: "bg-rose-500", edge: "before:bg-rose-500" },
 };
+const STEP_NAME: Record<string, string> = { read: "reading the ad", write: "writing the CV and letter", send: "filling the form" };
 const ICON: Record<Code, typeof Check> = {
   working: Loader2, queued: Clock, answer: HelpCircle, signin: KeyRound, robot: ShieldAlert, submit: MousePointerClick,
-  email: Mail, confirm: SearchCheck, sent: Check, sent_you: CheckCheck, skipped: CircleSlash,
+  email: Mail, confirm: SearchCheck, sent: Check, sent_you: CheckCheck, skipped: CircleSlash, failed: XCircle,
 };
 
 /** The status code of a row: one colour and one short label, the same everywhere. */
@@ -96,7 +100,7 @@ function Docs({ row }: { row: Base }) {
   if (!row.app_id) return null;
   return (
     <span className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs">
-      {docs.map((d) => <a key={d.file} href={`/api/files/${row.app_id}/${d.file}`} target="_blank" rel="noreferrer" className="flex items-center gap-1 font-medium text-teal-700 hover:underline"><FileText className="size-3.5" />{d.name}</a>)}
+      {docs.map((d) => <DocLink key={d.file} appId={row.app_id!} file={d.file} className="flex items-center gap-1 font-medium text-teal-700 hover:underline"><FileText className="size-3.5" />{d.name}</DocLink>)}
       {answers && <Link to={`/applications/${row.app_id}`} className="flex items-center gap-1 font-medium text-teal-700 hover:underline"><ListChecks className="size-3.5" />Answers</Link>}
       {row.url && <a href={row.url} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-muted hover:text-ink"><ExternalLink className="size-3.5" />Posting</a>}
     </span>
@@ -219,7 +223,8 @@ export default function Desk() {
   const [allSent, setAllSent] = useState(false);
   if (!view) return <div className="grid h-64 place-items-center"><Loader2 className="size-5 animate-spin text-teal-600" /></div>;
   const { now, needs_you: needs, sent, skipped, run, counts } = view;
-  if (!run && !now.length && !needs.length && !sent.length) {
+  const failed = view.failed ?? [];
+  if (!run && !now.length && !needs.length && !sent.length && !failed.length) {
     return <Empty title="Nothing is being applied to yet">Pick a batch under Find jobs and press Apply. Each application then shows here, step by step.</Empty>;
   }
   const control = async (path: string) => { try { await api(path, {}); reload(); } catch (e) { toast((e as Error).message, "error"); } };
@@ -229,12 +234,20 @@ export default function Desk() {
   };
   const [current, ...queued] = now;
   const title = run?.batch ? `Batch ${run.batch}` : "Your applications";
-  const state = now.length ? `Visaly is working on ${now.length === 1 ? "one application" : `${now.length} applications`}.`
+  const retry = async (ids?: string[]) => {
+    try {
+      const out = await api<{ retried: number }>("/desk/retry-failed", ids ? { ids } : {});
+      toast(`Trying again: ${out.retried} ${out.retried === 1 ? "job" : "jobs"}.`); reload();
+    } catch (e) { toast((e as Error).message, "error"); }
+  };
+  const state = failed.length && !now.length ? `${failed.length === 1 ? "One job" : `${failed.length} jobs`} failed on Visaly's side. The reason is below; try again once it is fixed.`
+    : now.length ? `Visaly is working on ${now.length === 1 ? "one application" : `${now.length} applications`}.`
     : needs.length ? `Nothing is running. ${needs.length === 1 ? "One application waits" : `${needs.length} applications wait`} for you.`
     : "Nothing is running and nothing waits for you.";
   const legend: [Tone, string, number, string][] = [
     ["teal", "Working", counts.working, "#now"], ["amber", "Needs you", counts.needs_you, "#needs"],
     ["green", "Sent", counts.sent, "#sent"], ["grey", "Skipped", counts.skipped, "#skipped"],
+    ...(failed.length ? [["red", "Failed", failed.length, "#failed"] as [Tone, string, number, string]] : []),
   ];
   const shown = allSent ? sent : sent.slice(0, 6);
   return (
@@ -256,6 +269,28 @@ export default function Desk() {
             : run?.status === "waiting" || run?.status === "stopped" ? <button className="btn btn-ghost h-9" onClick={() => control("/run/resume")}><Play className="size-4" />Resume</button> : null}
         </div>
       </header>
+
+      {failed.length > 0 && (
+        <section id="failed" className="scroll-mt-6 rounded-2xl border border-rose-200 bg-rose-50/60 p-5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h3 className="flex items-center gap-2 font-semibold text-rose-900"><XCircle className="size-5" />Failed <span className="font-normal tabular-nums">{failed.length}</span></h3>
+              <p className="mt-0.5 text-sm text-rose-900/80">A step of Visaly's own went wrong on these jobs: not a judgement on the job, and nothing was sent. They stay available for later batches.</p>
+            </div>
+            <button className="btn btn-primary h-9" onClick={() => retry()}><RotateCw className="size-4" />Try {failed.length === 1 ? "it" : `all ${failed.length}`} again</button>
+          </div>
+          <ul className="card mt-4 divide-y divide-line overflow-hidden">
+            {failed.map((r, i) => (
+              <li key={(r.vacancy_id ?? r.app_id ?? "") + i} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-3">
+                <CodeChip code="failed" view={view} />
+                <span className="min-w-0 flex-1 truncate text-sm">{who(r)}</span>
+                {r.vacancy_id && <button className="btn btn-ghost h-8 px-2.5 text-xs" onClick={() => retry([r.vacancy_id!])}><RotateCw className="size-3.5" />Try again</button>}
+                <span className="w-full text-[13px] text-rose-900/80">Failed while {STEP_NAME[r.step ?? "read"] ?? "preparing it"}: {r.reason}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <Band id="now" tone="teal" title="Working on now" count={now.length} hint="What Visaly is doing at this moment. Nothing here needs you.">
         {!current ? (
@@ -344,7 +379,7 @@ export default function Desk() {
               {view.log.map((l, i) => (
                 <li key={i} className="flex gap-3 rounded-xl px-3 py-2 text-[13px]">
                   <span className="w-12 shrink-0 pt-px text-[11px] tabular-nums text-faint">{new Date(l.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
-                  <span className={`mt-1.5 size-1.5 shrink-0 rounded-full ${l.level === "done" ? "bg-emerald-500" : l.level === "warn" ? "bg-amber-500" : "bg-teal-900/20"}`} />
+                  <span className={`mt-1.5 size-1.5 shrink-0 rounded-full ${l.level === "done" ? "bg-emerald-500" : l.level === "warn" ? "bg-amber-500" : l.level === "error" ? "bg-rose-500" : "bg-teal-900/20"}`} />
                   <span className="text-ink/80">{l.text}</span>
                 </li>
               ))}

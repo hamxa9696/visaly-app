@@ -19,7 +19,7 @@ CODES = {
     "robot": ("Robot check", "amber"), "submit": ("Check and submit", "amber"),
     "email": ("Send email", "amber"), "confirm": ("Confirm it went", "amber"),
     "sent": ("Sent by Visaly", "green"), "sent_you": ("Sent by you", "green"),
-    "skipped": ("Skipped", "grey"),
+    "skipped": ("Skipped", "grey"), "failed": ("Failed", "red"),
 }
 CODE_OF = {"question": "answer", "signin": "signin", "robot": "robot", "email": "email",
            "check": "confirm"}  # every other stop: open the filled form and submit
@@ -315,10 +315,15 @@ def view():
              for n in queue["retry_next_run"]
              if n["application_id"] not in seen | busy | sent_ids]
 
+    over = [item for item in reversed(items)
+            if item["stage"] == "skipped" and item.get("app_id") not in seen | busy | sent_ids
+            and (item.get("app_id") or item["vacancy_id"]) not in busy]
+    # a step of Visaly's own failed (an error, not a judgement on the job): shown apart, with
+    # the reason and Try again, so a batch never ends with its jobs quietly set aside
+    failed = [{**base(item), "code": "failed", "reason": _plain(item.get("detail")),
+               "step": item.get("failed_step")} for item in over if campaign.is_failed(item)]
     skipped = [{**base(item), "code": "skipped", "reason": _plain(item.get("detail"))}
-               for item in reversed(items)
-               if item["stage"] == "skipped" and item.get("app_id") not in seen | busy | sent_ids
-               and (item.get("app_id") or item["vacancy_id"]) not in busy]
+               for item in over if not campaign.is_failed(item)]
     return {
         "build": build(),
         "codes": {code: {"label": label, "tone": tone} for code, (label, tone) in CODES.items()},
@@ -326,8 +331,8 @@ def view():
         "steps": [{"id": key, "label": label} for key, label in STEPS],
         "run": run and {"batch": run.get("batch"), "status": run["status"],
                         "started_at": run.get("started_at"), "sent": run.get("sent", 0)},
-        "now": now, "needs_you": yours, "later": later, "sent": sent, "skipped": skipped,
+        "now": now, "needs_you": yours, "later": later, "sent": sent, "skipped": skipped, "failed": failed,
         "log": ((run or {}).get("log") or [])[:40],
         "counts": {"working": len(now), "needs_you": len(yours), "sent": len(sent),
-                   "skipped": len(skipped)},
+                   "skipped": len(skipped), "failed": len(failed)},
     }

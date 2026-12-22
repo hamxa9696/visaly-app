@@ -24,6 +24,8 @@ KINDS = ("cv", "letter")
 EDITABLE = ("paragraph", "bullet", "skills", "title_line", "heading")
 HISTORY = "edits"  # applications/<id>/edits/<time>.json: the document before each change
 KIND = "rewrite_part"
+FACT_TYPES = ("achievement", "project", "duty", "role", "certification", "education", "tool",
+              "language", "award", "promotion", "volunteer", "initiative")
 LONGEST = 1500  # characters of instruction or replacement
 _locks: dict = {}
 _guard = threading.Lock()
@@ -171,8 +173,25 @@ def _validator(block_text, start, end, source, company, keep=()):
             found.append(f"keep these words from the job ad: {', '.join(lost)}")
         if found:
             raise ValueError("; ".join(found))
-        return new
+        return new, _new_fact(answer.get("new_fact"), source, company)
     return validate
+
+
+def _new_fact(fact, source, company):
+    """The new fact the candidate's instruction gave, with the kind the AI picked; only what
+    the instruction (or the facts) says, never more."""
+    if not fact:
+        return None
+    if not isinstance(fact, dict) or not isinstance(fact.get("text"), str):
+        raise ValueError('new_fact is null or {"type": "...", "text": "..."}')
+    text = " ".join(fact["text"].split())
+    if len(text) < 8:
+        raise ValueError("new_fact.text should be one full sentence")
+    found = problems(text, source, company)
+    if found:
+        raise ValueError(f"new_fact says more than the instruction: {'; '.join(found)}")
+    kind = fact.get("type") if fact.get("type") in FACT_TYPES else "achievement"
+    return {"type": kind, "text": text[:LONGEST]}
 
 
 def rewrite(app_id, kind, index, start, end, instruction, *, invoker=hosts.invoke):
@@ -220,17 +239,17 @@ def rewrite(app_id, kind, index, start, end, instruction, *, invoker=hosts.invok
             hosts.record(connection, kind_, ref, host_name, tier, est_in, est_out, outcome)
 
     try:
-        new, _tier = hosts.ask(KIND, payload, _validator(text, start, end, allowed,
+        (new, fact), _tier = hosts.ask(KIND, payload, _validator(text, start, end, allowed,
                                                          job.get("company"),
                                                          payload["keep_words"]),
                                host=host, ref=job.get("title"), log=log, invoker=invoker)
     except hosts.TaskFailed as error:
         detail = str(error).split(": ", 1)[-1]
         raise Refused("The AI's new words did not pass the facts check, so they are not shown"
-                      f" ({detail[:300]}). Try saying it another way, or type the words "
-                      "yourself.") from error
+                      f" ({detail[:300]}). If it is true, say it in your request (for example 'say I cut costs by "
+                      "20%'), and it joins your facts; or type the words yourself.") from error
     return {"selected": text[start:end], "replacement": new,
-            "text": text[:start] + new + text[end:], "start": start, "end": end}
+            "text": text[:start] + new + text[end:], "start": start, "end": end, "fact": fact}
 
 
 def _writer(job):
@@ -267,8 +286,9 @@ def _span(text, start, end):
 
 # --------------------------------------------------------------------------- saving a change
 
-def apply(app_id, kind, index, text, *, instruction="", selected="", replacement=""):
-    """Write the candidate's accepted change and make the PDF and Word files again."""
+def apply(app_id, kind, index, text, *, instruction="", selected="", replacement="", fact=None):
+    """Write the candidate's accepted change and make the PDF and Word files again. A new fact
+    the instruction gave (see `rewrite`) joins what Visaly knows, for every later document."""
     docs = _folder(app_id)
     with _lock(app_id):
         locked = why_locked(app_id)
@@ -306,6 +326,14 @@ def apply(app_id, kind, index, text, *, instruction="", selected="", replacement
             "note": " ".join(str(instruction or "").split())[:LONGEST],
             "before": selected[:600], "after": replacement[:600],
             "company": job.get("company"), "title": job.get("title")})
+    if isinstance(fact, dict) and fact.get("text"):
+        from . import vault  # noqa: PLC0415
+
+        kind_ = fact.get("type") if fact.get("type") in FACT_TYPES else "achievement"
+        try:
+            vault.add_fact(kind_, fact["text"])
+        except ValueError:  # no knowledge base yet: the change itself is kept
+            pass
     return document(app_id)
 
 
