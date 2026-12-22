@@ -154,8 +154,7 @@ function Answer({ need, ctx, compact }: { need: string; ctx: Ctx; compact?: bool
   const doc = q.document ? <Attach qid={need} label={q.document} name={a.documents[need]} ctx={ctx} /> : null;
   let control: ReactNode = null;
   if (need === "birth_date") {
-    control = <span className="inline-flex gap-2"><input type="date" className="input h-8" defaultValue={a.birth_date ?? ""} onChange={(e) => setText(e.target.value)} />
-      <button className="btn btn-primary h-8 px-3 text-xs" disabled={busy || !text} onClick={() => save({ birth_date: text })}>Save</button></span>;
+    control = <BirthDate value={a.birth_date} busy={busy} save={(iso) => save({ birth_date: iso })} />;
   } else if (need === "partner") {
     control = <Pills busy={busy} options={q.options!} value={a.partner} onChange={(v) => save({ partner: v })} />;
   } else if (need.startsWith("lang:")) {
@@ -201,6 +200,35 @@ function Answer({ need, ctx, compact }: { need: string; ctx: Ctx; compact?: bool
   }
   const link = q.link ? <a className="text-xs text-teal-700 hover:underline" href={q.link} target="_blank" rel="noreferrer">See the official list</a> : null;
   return <span className="inline-flex flex-wrap items-center gap-2">{control}{doc}{link}</span>;
+}
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** A date of birth typed as day, month (by name) and year: no calendar to scroll back decades. */
+function BirthDate({ value, busy, save }: { value?: string | null; busy: boolean; save: (iso: string) => void }) {
+  const [y0, m0, d0] = (value ?? "").split("-");
+  const [day, setDay] = useState(d0 ? String(Number(d0)) : "");
+  const [month, setMonth] = useState(m0 ? String(Number(m0)) : "");
+  const [year, setYear] = useState(y0 ?? "");
+  const d = Number(day), m = Number(month), y = Number(year);
+  const now = new Date().getFullYear();
+  const valid = /^\d{4}$/.test(year) && y >= now - 100 && y <= now - 14 && m >= 1 && m <= 12
+    && Number.isInteger(d) && d >= 1 && d <= new Date(y, m, 0).getDate();
+  const iso = valid ? `${year}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}` : "";
+  return (
+    <span className="inline-flex flex-wrap items-center gap-2">
+      <input aria-label="Day" inputMode="numeric" maxLength={2} placeholder="Day" className="input h-8 w-16"
+        value={day} onChange={(e) => setDay(e.target.value.replace(/\D/g, ""))} />
+      <select aria-label="Month" className="input h-8 w-36" value={month} onChange={(e) => setMonth(e.target.value)}>
+        <option value="">Month</option>
+        {MONTHS.map((name, i) => <option key={name} value={String(i + 1)}>{name}</option>)}
+      </select>
+      <input aria-label="Year" inputMode="numeric" maxLength={4} placeholder="Year" className="input h-8 w-20"
+        value={year} onChange={(e) => setYear(e.target.value.replace(/\D/g, ""))} />
+      <button className="btn btn-primary h-8 px-3 text-xs" disabled={busy || !valid || iso === value} onClick={() => save(iso)}>Save</button>
+      {day && month && year.length === 4 && !valid && <span className="text-xs text-rose-700">Check the date.</span>}
+    </span>
+  );
 }
 
 const PARTS = ["listening", "reading", "writing", "speaking"] as const;
@@ -539,6 +567,15 @@ function ProgramCard({ p, ctx }: { p: Program; ctx: Ctx }) {
   );
 }
 
+/** Scrolls the country row sideways, and only sideways, so the chosen country is in view. */
+function keepInRow(el: HTMLElement | null) {
+  const row = el?.parentElement;
+  if (!el || !row) return;
+  if (el.offsetLeft < row.scrollLeft || el.offsetLeft + el.offsetWidth > row.scrollLeft + row.clientWidth) {
+    row.scrollLeft = el.offsetLeft - row.clientWidth / 2 + el.offsetWidth / 2;
+  }
+}
+
 /** Visa search: countries, their work-visa programmes, where the candidate stands, the three
  *  routes that fit best, and what Visaly still needs to know. */
 export default function Visa() {
@@ -565,12 +602,14 @@ export default function Visa() {
   };
   const ctx: Ctx = { view: data, save, check, busy, checking };
   const open = (country: string, id: string) => {
-    setParams({ country }, { replace: true });
-    setTimeout(() => document.getElementById(`programme-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    setParams({ country, programme: id }, { replace: true });
+    setTimeout(() => document.getElementById("visa-browser")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
   };
 
   const chosen = data.countries.find((c) => c.code === params.get("country")) ?? data.countries[0];
   const offerable = chosen.programs.some((p) => p.needs_offer && !p.overview);
+  const picked = chosen.programs.find((p) => p.id === params.get("programme"))
+    ?? [...chosen.programs].sort((a, b) => b.fit - a.fit)[0];
 
   return (
     <div>
@@ -587,35 +626,55 @@ export default function Visa() {
         <About ctx={ctx} />
       </div>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-[230px_1fr]">
-        <nav aria-label="Countries" className="flex gap-1 overflow-x-auto md:flex-col md:overflow-visible">
+      <div id="visa-browser" className="mt-6 scroll-mt-6">
+        <nav aria-label="Countries" className="relative -mx-1 flex gap-2 overflow-x-auto px-1 pb-3">
           {data.countries.map((c) => {
             const v = best(c);
             const on = c.code === chosen.code;
             return (
-              <button key={c.code} onClick={() => setParams({ country: c.code }, { replace: true })}
-                className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13.5px] transition ${on ? "bg-white font-semibold shadow-sm ring-1 ring-line" : "text-ink/80 hover:bg-black/[.03]"}`}>
+              <button key={c.code} onClick={() => setParams({ country: c.code }, { replace: true })} aria-pressed={on}
+                ref={on ? keepInRow : undefined}
+                className={`flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] ring-1 ring-inset transition ${on ? "bg-ink font-semibold text-white ring-ink" : "bg-white text-ink/80 ring-line hover:text-ink"}`}>
                 {flag(c.code)}
-                <span className="flex-1 truncate">{c.name}</span>
-                {c.target && <span className="text-[10px] font-semibold uppercase tracking-wide text-teal-700" title="One of the countries you search">Yours</span>}
+                <span>{c.name}</span>
+                <span className={`text-[11px] ${on ? "text-white/70" : "text-faint"}`}>{c.programs.length}</span>
+                {c.target && <span className={`text-[10px] font-semibold uppercase tracking-wide ${on ? "text-teal-200" : "text-teal-700"}`} title="One of the countries you search">Yours</span>}
                 {c.code !== "EU" && <span className={`size-2 rounded-full ${DOT[v]}`} title={c.programs.find((p) => p.verdict === v)?.verdict_label} />}
               </button>
             );
           })}
         </nav>
 
-        <section className="min-w-0">
-          <div className="mb-4 flex flex-wrap items-center gap-3">
-            <h2 className="flex items-center gap-2 text-[20px] font-semibold">{flag(chosen.code)} {chosen.name}</h2>
-            {offerable && data.questions[`offer:${chosen.code}`] && (
-              <span className="ml-auto flex flex-wrap items-center gap-2 text-[13px] text-muted">Job offer here? <Answer need={`offer:${chosen.code}`} ctx={ctx} compact /></span>
-            )}
-          </div>
-          <div className="grid gap-4">
-            {chosen.programs.map((p) => <ProgramCard key={p.id} p={p} ctx={ctx} />)}
-          </div>
+        <div className="mb-4 mt-2 flex flex-wrap items-center gap-3">
+          <h2 className="flex items-center gap-2 text-[20px] font-semibold">{flag(chosen.code)} {chosen.name}</h2>
+          {offerable && data.questions[`offer:${chosen.code}`] && (
+            <span className="ml-auto flex flex-wrap items-center gap-2 text-[13px] text-muted">Job offer here? <Answer need={`offer:${chosen.code}`} ctx={ctx} compact /></span>
+          )}
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-[260px_minmax(0,1fr)]">
+          <nav aria-label={`Programmes in ${chosen.name}`} className="flex flex-col gap-1.5 md:sticky md:top-4 md:self-start">
+            {chosen.programs.map((p) => {
+              const on = p.id === picked?.id;
+              const met = p.requirements.filter((r) => r.status === "met").length;
+              return (
+                <button key={p.id} onClick={() => setParams({ country: chosen.code, programme: p.id }, { replace: true })} aria-pressed={on}
+                  className={`rounded-xl px-3.5 py-2.5 text-left transition ${on ? "bg-white shadow-sm ring-1 ring-teal-600/40" : "hover:bg-black/[.03]"}`}>
+                  <div className="text-[13.5px] font-semibold leading-snug">{p.name}</div>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted">
+                    {!p.overview && <span className={`chip ${TONE[p.verdict]}`}>{p.verdict_label}</span>}
+                    {p.points ? <span className="tabular-nums">{p.points.total} of {p.points.pass} points</span>
+                      : !p.overview && <span className="tabular-nums">{met} of {p.requirements.length} met</span>}
+                  </div>
+                </button>
+              );
+            })}
+          </nav>
+          <section className="min-w-0">
+            {picked && <ProgramCard key={picked.id} p={picked} ctx={ctx} />}
           <p className="mt-4 flex items-center gap-1.5 text-xs text-faint"><MinusCircle className="size-3.5" />Points marked “not counted” are ones Visaly cannot read from your documents; they can only add to your score.</p>
-        </section>
+          </section>
+        </div>
       </div>
     </div>
   );
