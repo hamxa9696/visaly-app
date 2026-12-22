@@ -1,0 +1,850 @@
+{
+ "name": "Germany: bottleneck occupations (Bundesagentur für Arbeit, Engpassanalyse 2025)",
+ "source": "https://statistik.arbeitsagentur.de/DE/Navigation/Statistiken/Interaktive-Statistiken/Fachkraeftebedarf/Engpassanalyse-Nav.html",
+ "as_of": "2026-12-22",
+ "verified": "official",
+ "codes": "KldB 2010",
+ "note": "Two parts. (a) Blue Card, 93 entries: the ISCO-08 groups named in §18g(1) sentence 2 no. 1 AufenthG (132, 133, 134, 21, 221, 222, 225, 226, 23, 25; read from gesetze-im-internet.de on 2026-12-22), expanded to every sub-major/minor/unit group below them with the ILO's official English ISCO-08 titles (ILO 'ISCO-08 EN Structure and definitions.xlsx'). The BA applies the list by ISCO group, so a candidate's occupation matches if its ISCO-08 code starts with one of the ten group codes. (b) Engpassanalyse 2025 (BA, published 2 Sep 2026, press release 2026-32: 157 bottleneck Berufsgattungen, 6 fewer than 2024; Softwareentwicklung, IT-Vertrieb and spanende Metallbearbeitung are no longer bottlenecks). The BA's interactive app (statistik.arbeitsagentur.de) refused automated access (HTTP 429), so the list was taken from the official federal government answer Bundestag Drucksache 21/7546 (10 Aug 2026, https://dserver.bundestag.de/btd/21/075/2107546.pdf), Anhang Tabelle 2, which lists 'ausgeübte Tätigkeiten (KldB 2010), die in der Engpassanalyse 2025 eine Engpassbewertung von größer gleich 2,0 aufwiesen'. It gives 152 individual 5-digit Berufsgattungen plus 3 combined positions (Pflegeberufe aggregate, Podologen, Kinderbetreuung/-erziehung), 155 entries in all. Titles are the BA's abbreviated KldB titles as printed. The source does not itemise which nursing Berufsgattungen inside the 'Pflegeberufe' aggregate are bottlenecks, so the reconciliation with the BA's 157 count is not exact (about 2 Berufsgattungen are inside the aggregates). The 5th digit of a KldB code is the Anforderungsniveau (2 Fachkraft, 3 Spezialist, 4 Experte). No ISCO-KldB crosswalk was applied, so no entry is marked 'both'. The Engpassanalyse is national; the BA's Land-level results were not read. Combined nursing, podiatry and childcare positions split into their KldB 2010 occupations from the BA's Fachkräfteengpassanalyse 2025 data download: Official BA data: the Fachkräfteengpassanalyse 2025 download (ZIP from the BA's publication search, files '2025_Deutschland_Engpass.xlsx' and '2025_BA-FK-Engpassanalyse.pdf', Berichte: Blickpunkt Arbeitsmarkt, May 2026). The BA does not score the nursing Berufsgattungen one by one: it scores the aggregate 'Pflegeberufe' (8130, 8131, 8132, 8138, 8139 and 821 incl. Führung, report footnote 4) once per Anforderungsniveau: Fachkräfte 2.7 (16 points / 6 indicators), Spezialisten 2.5, Experten 2.5. All three are >= 2.0, so every Berufsgattung inside the aggregate at those levels is a bottleneck occupation; the list above is every 5-digit KldB 2010 code inside those Berufsuntergruppen at levels 2-4, with titles from the official KldB 2010 classification (Destatis Klassifikationsserver export, https://www.klassifikationsserver.de/klassService/thyme/variant/download/kldb2010?file=complete&type=csv; the 2020 revision added no codes in 813/821, per the BIBB/BA change list https://metadaten.bibb.de/download/pdf/aenderungenkldb2010ueberarbeitung2020-66163b7deeb6d/Aenderungen-KldB-2010-Ueberarbeitung-2020). Not bottlenecks: the helper codes 81301 and 82101 (Pflegeassistenz, level 1, outside the analysis; the report gives them 1.8, 'unter Beobachtung'). Podiatry: the BA scores '8177 Podologen/innen' Fachkraft at 2.3; the 2020 revision moved 81122 to 81772, so the combined Drucksache entry '81122+81722' is a misprint for 81122+81772 (81722 is Ergotherapie - Fachkraft, which the BA data shows with only 1 rated indicator, not a bottleneck). Childcare: 83112 and 83113 are scored together as 'Berufe in der Kindererziehung' (Spezialisten table, 2.2) because the new code 83113 is still under-used (Drucksache 21/7546 footnote 3). The Länder results were not used. The BA's interactive app and KldB downloads on statistik.arbeitsagentur.de returned HTTP 429 and were not retried.",
+ "occupations": [
+  {
+   "code": "11102",
+   "title": "Landwirtschaft (o.S.) - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "11212",
+   "title": "Nutztierhaltung - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "12102",
+   "title": "Berufe im Gartenbau (o.S.) - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "12112",
+   "title": "Berufe im Obst-, Gemüsebau - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "12142",
+   "title": "GartenLandschaftsSportplatzb.-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "12193",
+   "title": "Aufsicht - Gartenbau",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "21222",
+   "title": "Baustoffherstellung - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "21232",
+   "title": "Steinmetztechnik - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "22102",
+   "title": "Kunststoff-,Kautschukherst(oS)-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "22112",
+   "title": "Reifen-, Vulkanisationstechnik-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "22202",
+   "title": "Farb-, Lacktechnik (o.S.) - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "22393",
+   "title": "Aufsicht - Holzbe-, -verarbeitung",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "24302",
+   "title": "Metalloberflächenbehandl.(oS)-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "24412",
+   "title": "Metallbau - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "24413",
+   "title": "Metallbau - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "24423",
+   "title": "Schweiß-,Verbindungstechnik - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "24493",
+   "title": "Aufsicht - Metallbau und Schweißtechnik",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "25133",
+   "title": "TechServicekr.Wartung,Instand-Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "25212",
+   "title": "Kraftfahrzeugtechnik - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "25222",
+   "title": "Land-, Baumaschinentechnik - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "25232",
+   "title": "Luft- und Raumfahrttechnik - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "25293",
+   "title": "Aufsicht-FahrzeugLuftRaumf.Schiffbautech",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "26112",
+   "title": "Mechatronik - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "26113",
+   "title": "Mechatronik - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "26122",
+   "title": "Automatisierungstechnik - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "26123",
+   "title": "Automatisierungstechnik - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "26212",
+   "title": "Bauelektrik - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "26222",
+   "title": "Elektromaschinentechnik - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "26252",
+   "title": "Elektrische Betriebstechnik - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "26262",
+   "title": "Leitungsinstallation,-wartung -Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "26303",
+   "title": "Elektrotechnik (o.S.) - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "26332",
+   "title": "Luftv.Schiff,Fahrzeugelektron.-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "26393",
+   "title": "Aufsicht - Elektrotechnik",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "27103",
+   "title": "Techn.Forschung,Entwickl.(oS)-Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "29202",
+   "title": "Lebensmittelherstellung (oS) - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "29222",
+   "title": "Back-, Konditoreiwarenherst.-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "29232",
+   "title": "Fleischverarbeitung - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "29252",
+   "title": "Milchproduktherstellung - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "29293",
+   "title": "Aufsicht-Lebens-,Genussmittelherstellung",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "29302",
+   "title": "Köche/Köchinnen (o.S.) - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "29393",
+   "title": "Aufsicht - Speisenzubereitung",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "31103",
+   "title": "Bauplanung,-überwachung (oS)-Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "31173",
+   "title": "Bauabrechnung,-kalkulation - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "31194",
+   "title": "Führung-Bauplan.,-überwach., Architektur",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "31212",
+   "title": "Vermessungstechnik - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "32103",
+   "title": "Hochbau (o.S.) - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "32142",
+   "title": "Dachdeckerei - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "32162",
+   "title": "Gerüstbau - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "32193",
+   "title": "Aufsicht - Hochbau",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "32202",
+   "title": "Tiefbau (o.S.) - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "32204",
+   "title": "Tiefbau (o.S.) - Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "32212",
+   "title": "Pflasterer, Steinsetzer - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "32222",
+   "title": "Straßen- und Asphaltbau - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "32232",
+   "title": "Gleisbau - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "32252",
+   "title": "Kanal- und Tunnelbau - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "32293",
+   "title": "Aufsicht - Tiefbau",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "33102",
+   "title": "Bodenverlegung (o.S.) - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "33312",
+   "title": "Isolierung - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "33342",
+   "title": "Glaserei - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "33352",
+   "title": "Rollladen- und Jalousiebau - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "33393",
+   "title": "Aufsicht-Aus-,Trockenbau.Iso.Zimm.Glas.",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "34103",
+   "title": "Gebäudetechnik (o.S.) - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "34104",
+   "title": "Gebäudetechnik (o.S.) - Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "34193",
+   "title": "Aufsicht - Gebäudetechnik",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "34202",
+   "title": "Klempnerei (o.S.) - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "34212",
+   "title": "Sanitär,Heizung,Klimatechnik - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "34213",
+   "title": "Sanitär,Heizung,Klimatechnik -Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "34214",
+   "title": "Sanitär,Heizung,Klimatechnik - Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "34232",
+   "title": "Kältetechnik - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "34293",
+   "title": "Aufsicht-Klemp.Sanitär,Heizung,Klimatech",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "34322",
+   "title": "Rohrleitungsbau - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "34342",
+   "title": "Anlagen-,Behälter-,Apparatebau-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "41432",
+   "title": "Baustoffprüfung - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "43103",
+   "title": "Informatik (o.S.) - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "43123",
+   "title": "Technische Informatik - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "51222",
+   "title": "Wart. Eisenbahninfrastruktur - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "51393",
+   "title": "Aufsicht-Lagerw.,Post,Zustell.,Güterum.",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "51522",
+   "title": "Überwach.Eisenbahnverkehrsbetr-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "52122",
+   "title": "Berufskraftfahrer(Güterv./LKW)-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "52132",
+   "title": "Bus-, Straßenbahnfahrer/innen-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "52422",
+   "title": "Schiffsführ.Binnen-,Hafenverk.-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "53123",
+   "title": "Arbeitssicherh.,Sich.-technik-Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "53142",
+   "title": "Badeaufsicht - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "53183",
+   "title": "Obj.Pers.Brandschutz (ssT)-Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "53342",
+   "title": "Desinfekt., Schädlingsbekämpf.-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "54122",
+   "title": "Glas-, Fensterreinigung - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "61323",
+   "title": "Facility-Management - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "62194",
+   "title": "Führung - Verkauf",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "62222",
+   "title": "Verkauf (Schmuck, Uhren) - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "62232",
+   "title": "Verkauf (Büro,Geschenk,Spiel)-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "62242",
+   "title": "Verkauf (Elektro-,Hauswaltsw.)-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "62252",
+   "title": "Verkauf (Möbel, Einrichtung)-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "62282",
+   "title": "Verkauf (ssT) - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "62302",
+   "title": "Verkauf Lebensmittel (o.S.) - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "62312",
+   "title": "Verkauf Back-,Konditoreiwaren-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "62322",
+   "title": "Verkauf von Fleischwaren - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "62382",
+   "title": "Verkauf Lebensmittel (s.s.T.)-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "62422",
+   "title": "Verkauf Sanitäts,Medizinbedarf-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "63222",
+   "title": "Hotelservice - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "63302",
+   "title": "Gastronomieservice (o.S.) - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "63303",
+   "title": "Gastronomieservice (o.S.) - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "63312",
+   "title": "Systemgastronomie - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "63382",
+   "title": "Gastronomie (s.s.T.) - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "63394",
+   "title": "Führung - Gastronomie",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "72132",
+   "title": "Versicherungskaufleute - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "72134",
+   "title": "Versicherungskaufleute - Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "72214",
+   "title": "Buchhaltung - Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "72223",
+   "title": "Kostenrechnung, Kalkulation - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "72244",
+   "title": "Wirtschaftsprüfung - Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "72302",
+   "title": "Steuerberatung - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "72303",
+   "title": "Steuerberatung - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "72304",
+   "title": "Steuerberatung - Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "73112",
+   "title": "Assistenz Rechtsanwalt.,Notar.-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "81102",
+   "title": "Medizin. Fachangestellte (oS)-Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "81112",
+   "title": "Zahnmedizin. Fachangestellte - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "81113",
+   "title": "Zahnmedizin.Fachangestellte - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "81122",
+   "title": "Podologen/Podologinnen - fachlich ausgerichtete Tätigkeiten (former code, now 81772)",
+   "detail": "Engpassanalyse 2025: bottleneck (podiatry; old KldB 2010 code 81122 became 81772 in the 2020 revision and the BA scores both together: Fachkraft level, score 2.3)"
+  },
+  {
+   "code": "81142",
+   "title": "Tiermedizin. Fachangestellte - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "81232",
+   "title": "Med.-tech.Berufe Radiologie - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "81234",
+   "title": "Med.-techn. Berufe Radiologie - Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "81302",
+   "title": "Berufe in der Gesundheits- und Krankenpflege (ohne Spezialisierung) - fachlich ausgerichtete Tätigkeiten",
+   "detail": "Engpassanalyse 2025: bottleneck (nursing; BA aggregate 'Pflegeberufe', Fachkraft level, score 2.7 of 3, threshold 2.0)"
+  },
+  {
+   "code": "81313",
+   "title": "Berufe in der Fachkrankenpflege - komplexe Spezialistentätigkeiten",
+   "detail": "Engpassanalyse 2025: bottleneck (nursing; BA aggregate 'Pflegeberufe', Spezialist level, score 2.5 of 3, threshold 2.0)"
+  },
+  {
+   "code": "81323",
+   "title": "Berufe in der Fachkinderkrankenpflege - komplexe Spezialistentätigkeiten",
+   "detail": "Engpassanalyse 2025: bottleneck (nursing; BA aggregate 'Pflegeberufe', Spezialist level, score 2.5 of 3, threshold 2.0)"
+  },
+  {
+   "code": "81332",
+   "title": "Operationstechn. Assistenz - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "81342",
+   "title": "Rettungsdienst - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "81382",
+   "title": "Berufe in der Gesundheits- und Krankenpflege (sonstige spezifische Tätigkeitsangabe) - fachlich ausgerichtete Tätigkeiten",
+   "detail": "Engpassanalyse 2025: bottleneck (nursing; BA aggregate 'Pflegeberufe', Fachkraft level, score 2.7 of 3, threshold 2.0)"
+  },
+  {
+   "code": "81383",
+   "title": "Berufe in der Gesundheits- und Krankenpflege (sonstige spezifische Tätigkeitsangabe) - komplexe Spezialistentätigkeiten",
+   "detail": "Engpassanalyse 2025: bottleneck (nursing; BA aggregate 'Pflegeberufe', Spezialist level, score 2.5 of 3, threshold 2.0)"
+  },
+  {
+   "code": "81393",
+   "title": "Aufsichtskräfte - Gesundheits- und Krankenpflege, Rettungsdienst und Geburtshilfe",
+   "detail": "Engpassanalyse 2025: bottleneck (nursing; BA aggregate 'Pflegeberufe', Spezialist level, score 2.5 of 3, threshold 2.0)"
+  },
+  {
+   "code": "81394",
+   "title": "Führungskräfte - Gesundheits- und Krankenpflege, Rettungsdienst und Geburtshilfe",
+   "detail": "Engpassanalyse 2025: bottleneck (nursing; BA aggregate 'Pflegeberufe', Experte level, score 2.5 of 3, threshold 2.0)"
+  },
+  {
+   "code": "81414",
+   "title": "Fachärzte Kinder-,Jugendmedizin -Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "81424",
+   "title": "Fachärzte Innere Medizin - Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "81434",
+   "title": "Fachärzte in der Chirurgie - Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "81454",
+   "title": "Fachärzte Anästhesiologie - Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "81464",
+   "title": "Fachärzte Psychiatr.,Psychother.-Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "81474",
+   "title": "Zahnärzte, Kieferorthopäden - Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "81484",
+   "title": "Ärzte/Ärztinnen (s.s.T.) - Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "81504",
+   "title": "Tierärzte/-ärztinnen (o.S.) - Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "81713",
+   "title": "Physiotherapie - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "81723",
+   "title": "Ergotherapie - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "81733",
+   "title": "Sprachtherapie - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "81762",
+   "title": "Diät-, Ernährungstherapie - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "81772",
+   "title": "Podologen/Podologinnen - fachlich ausgerichtete Tätigkeiten",
+   "detail": "Engpassanalyse 2025: bottleneck (podiatry; BA row '8177 Podologen/innen', Fachkraft level, score 2.3 of 3, threshold 2.0)"
+  },
+  {
+   "code": "81783",
+   "title": "Nichtärzt.Therapie,Heilk(ssT)-Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "82102",
+   "title": "Berufe in der Altenpflege (ohne Spezialisierung) - fachlich ausgerichtete Tätigkeiten",
+   "detail": "Engpassanalyse 2025: bottleneck (nursing; BA aggregate 'Pflegeberufe', Fachkraft level, score 2.7 of 3, threshold 2.0)"
+  },
+  {
+   "code": "82103",
+   "title": "Berufe in der Altenpflege (ohne Spezialisierung) - komplexe Spezialistentätigkeiten",
+   "detail": "Engpassanalyse 2025: bottleneck (nursing; BA aggregate 'Pflegeberufe', Spezialist level, score 2.5 of 3, threshold 2.0)"
+  },
+  {
+   "code": "82182",
+   "title": "Berufe in der Altenpflege (sonstige spezifische Tätigkeitsangabe) - fachlich ausgerichtete Tätigkeiten",
+   "detail": "Engpassanalyse 2025: bottleneck (nursing; BA aggregate 'Pflegeberufe', Fachkraft level, score 2.7 of 3, threshold 2.0)"
+  },
+  {
+   "code": "82183",
+   "title": "Berufe in der Altenpflege (sonstige spezifische Tätigkeitsangabe) - komplexe Spezialistentätigkeiten",
+   "detail": "Engpassanalyse 2025: bottleneck (nursing; BA aggregate 'Pflegeberufe', Spezialist level, score 2.5 of 3, threshold 2.0)"
+  },
+  {
+   "code": "82194",
+   "title": "Führungskräfte - Altenpflege",
+   "detail": "Engpassanalyse 2025: bottleneck (nursing; BA aggregate 'Pflegeberufe', Experte level, score 2.5 of 3, threshold 2.0)"
+  },
+  {
+   "code": "82393",
+   "title": "Aufsicht - Körperpflege",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "82503",
+   "title": "Medizintechnik (o.S.) - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "82512",
+   "title": "Orthopädie-, Rehatechnik - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "82513",
+   "title": "Orthopädie-, Rehatechnik - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "82522",
+   "title": "Augenoptik - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "82532",
+   "title": "Hörgeräteakustik - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "82542",
+   "title": "Zahntechnik - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "82593",
+   "title": "Aufsicht-Medizin-Orthopädie-,Rehatechnik",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "83112",
+   "title": "Berufe in der Kinderbetreuung und -erziehung - fachlich ausgerichtete Tätigkeiten",
+   "detail": "Engpassanalyse 2025: bottleneck (childcare; BA row 'Berufe in der Kindererziehung', 83112 and 83113 scored together, score 2.2 of 3, threshold 2.0)"
+  },
+  {
+   "code": "83113",
+   "title": "Berufe in der Kinderbetreuung und -erziehung - komplexe Spezialistentätigkeiten",
+   "detail": "Engpassanalyse 2025: bottleneck (childcare; BA row 'Berufe in der Kindererziehung', 83112 and 83113 scored together, score 2.2 of 3, threshold 2.0)"
+  },
+  {
+   "code": "83124",
+   "title": "Sozialarbeit, Sozialpädagogik - Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "83133",
+   "title": "Heilerziehungspfl.,Sonderpäd.-Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "83134",
+   "title": "Heilerziehungspflege,Sonderpäd.-Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "83143",
+   "title": "Haus- und Familienpflege - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "83194",
+   "title": "Führung-Erziehung,Sozialarbeit,Heilerz.",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "84213",
+   "title": "Lehrkräfte berufsbild. Fächer-Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "84224",
+   "title": "Betriebl. Ausbild., Berufspäd.-Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  },
+  {
+   "code": "84513",
+   "title": "Fahrlehrer/innen - Spezialist",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Spezialist (master craftsman/technician/bachelor level))"
+  },
+  {
+   "code": "93542",
+   "title": "Schilder-,Lichtreklameherst. - Fachkraft",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Fachkraft (skilled, vocational training))"
+  },
+  {
+   "code": "94124",
+   "title": "Sänger/innen - Experte",
+   "detail": "Engpassanalyse 2025 (Berufsgattung, Anforderungsniveau Experte (university degree, 4+ years))"
+  }
+ ]
+}

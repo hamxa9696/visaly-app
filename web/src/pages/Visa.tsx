@@ -1,0 +1,622 @@
+import {
+  AlertTriangle, CheckCircle2, CircleHelp, ExternalLink, FileUp, Info, MinusCircle, Sparkles, Trophy, XCircle,
+} from "lucide-react";
+import { useRef, useState, type ReactNode } from "react";
+import { useSearchParams } from "react-router-dom";
+import { api, useApi } from "../api";
+import { plainError } from "./Activity";
+import { Empty, PageHeader, Spinner, countryName, flag, useToast } from "../components/ui";
+
+type Status = "met" | "not_met" | "unknown";
+type Requirement = { id: string; text: string; status: Status; why: string; by: "documents" | "you" | "ai" | "rule"; needs: string[]; markable: boolean; obtainable: boolean };
+type Factor = { id: string; label: string; points: number; max: number; why: string; state: "counted" | "unknown" | "not_counted"; needs: string[] };
+type Verdict = "eligible" | "likely" | "needs_offer" | "possible" | "not_yet";
+type Threshold = { country: string; amount?: number | null; currency?: string; per?: string; reduced?: number | null; source?: string; verified?: string; note?: string };
+type Program = {
+  id: string; name: string; kind: "points" | "requirements"; summary: string; source: string; last_checked: string;
+  note?: string | null; verified?: "official" | "search" | "unconfirmed"; stale: boolean; overview?: boolean;
+  thresholds?: Threshold[] | null; requirements: Requirement[]; counts: Record<Status, number>;
+  has_ai: boolean; ai_at?: string | null; ai_stale?: boolean; needs_offer: boolean;
+  verdict: Verdict; verdict_label: string; fit: number;
+  points?: { total: number; pass: number; max: number; could: number; factors: Factor[] };
+  ranking?: Ranking;
+};
+type Draw = { date: string; number?: number; type: string; invitations?: number; cutoff: number; kind: string; open: boolean | null; above: boolean };
+type Ranking = {
+  factors: Factor[]; total: number; could: number; chance: "good" | "close" | "low"; say: string; draws: Draw[];
+  categories: { key: string; label: string; who?: string | null; value?: boolean | null; ai?: boolean | null }[];
+  source?: string; as_of?: string; lowest_open?: number | null;
+};
+type Country = { code: string; name: string; target: boolean; programs: Program[] };
+type Option = { value: string; label: string };
+type Question = {
+  type: "date" | "choice" | "status" | "yes_no" | "number" | "ai" | "offers" | "count" | "scores"; label: string;
+  unit?: string; max?: number; tests?: Option[]; link?: string; countries?: { code: string; name: string }[]; help?: string; options?: Option[];
+  currency?: string; per?: "year" | "month"; document?: string; country?: string; program_id?: string; program?: string;
+};
+type Ask = Question & { id: string; affects: string[]; document_name?: string | null };
+type Top = {
+  id: string; name: string; country: string; country_name: string; verdict: Verdict; verdict_label: string; fit: number;
+  points: { total: number; pass: number; could: number } | null; needs_offer: boolean; met: string[]; gaps: string[]; unknown: string[];
+};
+type Answers = {
+  birth_date: string | null; languages: Record<string, string>; partner: "single" | "partner" | null;
+  offers: Record<string, boolean>; marks: Record<string, boolean>; values: Record<string, any>; documents: Record<string, string>;
+};
+type View = {
+  disclaimer: string; checked: string; has_profile: boolean; answers: Answers; countries: Country[];
+  top: Top[]; asks: Ask[]; questions: Record<string, Question>;
+  you: { age: number | null; age_from: string | null; education: string | null; education_line: string | null; years: number; roles: number; languages: Record<string, string>; partner: string | null };
+};
+type Ctx = { view: View; save: (change: Record<string, unknown>) => Promise<void>; check: (id: string) => void; busy: boolean; checking: string | null };
+
+const RANK: Record<Verdict, number> = { eligible: 0, likely: 1, needs_offer: 2, possible: 3, not_yet: 4 };
+const TONE: Record<Verdict, string> = {
+  eligible: "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200",
+  likely: "bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-200",
+  needs_offer: "bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-200",
+  possible: "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200",
+  not_yet: "bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200",
+};
+const DOT: Record<Verdict, string> = { eligible: "bg-emerald-500", likely: "bg-teal-500", needs_offer: "bg-sky-500", possible: "bg-amber-400", not_yet: "bg-rose-400" };
+const ICON = {
+  met: { icon: CheckCircle2, tone: "text-emerald-600", label: "Met" },
+  not_met: { icon: XCircle, tone: "text-rose-600", label: "Not met" },
+  unknown: { icon: CircleHelp, tone: "text-amber-600", label: "Unknown" },
+};
+const BY: Record<Requirement["by"], string> = { documents: "From your documents", you: "Your answer", ai: "AI reading of your facts", rule: "Set by the job offer" };
+const CHECKED: Record<string, string> = {
+  search: "Figures from search results of the official site: the page itself could not be read",
+  unconfirmed: "Some figures are not confirmed on an official page",
+};
+const NAMES = typeof Intl !== "undefined" && "DisplayNames" in Intl ? new Intl.DisplayNames(["en"], { type: "language" }) : null;
+const language = (code: string) => { try { return NAMES?.of(code) ?? code.toUpperCase(); } catch { return code.toUpperCase(); } };
+const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+const money = (n: number, c: string) => `${n.toLocaleString()} ${c}`;
+
+function best(c: Country) { return c.programs.reduce((a, p) => (RANK[p.verdict] < RANK[a] ? p.verdict : a), "not_yet" as Verdict); }
+
+function readFile(file: File) {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+
+function Pills({ options, value, onChange, busy }: { options: Option[]; value: unknown; onChange: (v: string | null) => void; busy: boolean }) {
+  return (
+    <span className="inline-flex flex-wrap gap-1">
+      {options.map((o) => {
+        const on = value === o.value;
+        return (
+          <button key={o.value} disabled={busy} onClick={() => onChange(on ? null : o.value)}
+            className={`rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold ring-1 ring-inset transition ${on ? "bg-teal-600 text-white ring-teal-600" : "bg-white text-muted ring-line hover:text-ink"}`}>
+            {o.label}
+          </button>
+        );
+      })}
+    </span>
+  );
+}
+const YES_NO: Option[] = [{ value: "yes", label: "Yes" }, { value: "no", label: "No" }];
+
+/** Attach a document to an answer: it joins your documents (in a "Visa" folder) as well. */
+function Attach({ qid, label, name, ctx }: { qid: string; label: string; name?: string | null; ctx: Ctx }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [sending, setSending] = useState(false);
+  const toast = useToast();
+  const send = async (file: File) => {
+    setSending(true);
+    try {
+      const added = await api<{ name: string }>("/documents", { name: file.name, data: await readFile(file), folder: "Visa" });
+      await ctx.save({ documents: { [qid]: added.name || file.name } });
+      toast("Added to your documents.");
+    } catch (e) { toast((e as Error).message, "error"); }
+    finally { setSending(false); }
+  };
+  return (
+    <span className="inline-flex items-center gap-2 text-xs text-muted">
+      <input ref={input} type="file" hidden accept=".pdf,.docx,.txt,.md" onChange={(e) => e.target.files?.[0] && send(e.target.files[0])} />
+      <button className="btn btn-ghost h-7 px-2.5 text-xs" disabled={sending || ctx.busy} onClick={() => input.current?.click()}>
+        {sending ? <Spinner className="size-3" /> : <FileUp className="size-3.5" />}{name ? "Replace" : label}
+      </button>
+      {name && <span className="truncate" title={name}>{name}</span>}
+    </span>
+  );
+}
+
+/** One question, answered in its own form: a date, a choice, a status, yes/no, a figure, or a
+ *  check by the AI; a document can be attached where one proves the answer. */
+function Answer({ need, ctx, compact }: { need: string; ctx: Ctx; compact?: boolean }) {
+  const { view, save, busy } = ctx;
+  const a = view.answers;
+  const [text, setText] = useState("");
+  const [per, setPer] = useState<"year" | "month" | null>(null);
+  if (need.startsWith("ai:")) {
+    const id = need.slice(3);
+    return (
+      <button className="btn btn-ghost h-7 px-2.5 text-xs" disabled={busy || ctx.checking === id} onClick={() => ctx.check(id)}>
+        {ctx.checking === id ? <Spinner className="size-3" /> : <Sparkles className="size-3.5" />}Check with AI
+      </button>
+    );
+  }
+  if (need.startsWith("mark:")) {
+    const key = need.slice(5);
+    const v = a.marks[key];
+    return <span className="inline-flex items-center gap-2 text-xs text-muted">{!compact && "I meet this:"}
+      <Pills busy={busy} options={YES_NO} value={v === undefined ? undefined : v ? "yes" : "no"}
+        onChange={(x) => save({ marks: { [key]: x === null ? null : x === "yes" } })} /></span>;
+  }
+  const q = view.questions[need];
+  if (!q) return null;
+  const doc = q.document ? <Attach qid={need} label={q.document} name={a.documents[need]} ctx={ctx} /> : null;
+  let control: ReactNode = null;
+  if (need === "birth_date") {
+    control = <span className="inline-flex gap-2"><input type="date" className="input h-8" defaultValue={a.birth_date ?? ""} onChange={(e) => setText(e.target.value)} />
+      <button className="btn btn-primary h-8 px-3 text-xs" disabled={busy || !text} onClick={() => save({ birth_date: text })}>Save</button></span>;
+  } else if (need === "partner") {
+    control = <Pills busy={busy} options={q.options!} value={a.partner} onChange={(v) => save({ partner: v })} />;
+  } else if (need.startsWith("lang:")) {
+    control = <Pills busy={busy} options={q.options!} value={a.languages[need.slice(5)]} onChange={(v) => save({ languages: { [need.slice(5)]: v } })} />;
+  } else if (need.startsWith("offer:")) {
+    const v = a.offers[need.slice(6)];
+    control = <Pills busy={busy} options={YES_NO} value={v === undefined ? undefined : v ? "yes" : "no"}
+      onChange={(x) => save({ offers: { [need.slice(6)]: x === null ? null : x === "yes" } })} />;
+  } else if (q.type === "number") {
+    const saved = a.values[need] as { amount: number; per: string } | undefined;
+    const unit = per ?? (saved?.per as "year" | "month") ?? q.per ?? "year";
+    control = (
+      <span className="inline-flex flex-wrap items-center gap-2">
+        <input type="number" min={0} inputMode="decimal" className="input h-8 w-32" placeholder={saved ? String(saved.amount) : "Amount"}
+          value={text} onChange={(e) => setText(e.target.value)} />
+        <span className="text-xs text-muted">{q.currency} a</span>
+        <select className="input h-8" value={unit} onChange={(e) => setPer(e.target.value as "year" | "month")}>
+          <option value="year">year</option><option value="month">month</option>
+        </select>
+        <button className="btn btn-primary h-8 px-3 text-xs" disabled={busy || !text}
+          onClick={async () => { await save({ values: { [need]: { amount: Number(text), per: unit } } }); setText(""); }}>Save</button>
+        {saved && <span className="text-xs text-muted">Saved: {money(saved.amount, q.currency!)} a {saved.per}</span>}
+      </span>
+    );
+  } else if (q.type === "count") {
+    const saved = a.values[need] as number | undefined;
+    control = (
+      <span className="inline-flex flex-wrap items-center gap-2">
+        <input type="number" min={0} max={q.max} step={1} className="input h-8 w-20" placeholder={saved != null ? String(saved) : "0"}
+          value={text} onChange={(e) => setText(e.target.value)} />
+        <span className="text-xs text-muted">{q.unit}</span>
+        <button className="btn btn-primary h-8 px-3 text-xs" disabled={busy || text === ""}
+          onClick={async () => { await save({ values: { [need]: Number(text) } }); setText(""); }}>Save</button>
+        {saved != null && <span className="text-xs text-muted">Saved: {saved}</span>}
+      </span>
+    );
+  } else if (q.type === "scores") {
+    control = <Scores need={need} q={q} ctx={ctx} />;
+  } else if (q.type === "yes_no") {
+    control = <Pills busy={busy} options={YES_NO} value={a.values[need]} onChange={(v) => save({ values: { [need]: v } })} />;
+  } else {
+    control = <Pills busy={busy} options={q.options ?? []} value={a.values[need]} onChange={(v) => save({ values: { [need]: v } })} />;
+  }
+  const link = q.link ? <a className="text-xs text-teal-700 hover:underline" href={q.link} target="_blank" rel="noreferrer">See the official list</a> : null;
+  return <span className="inline-flex flex-wrap items-center gap-2">{control}{doc}{link}</span>;
+}
+
+const PARTS = ["listening", "reading", "writing", "speaking"] as const;
+
+/** Four test scores and which test they are from. */
+function Scores({ need, q, ctx }: { need: string; q: Question; ctx: Ctx }) {
+  const saved = ctx.view.answers.values[need] as (Record<string, number> & { test: string }) | undefined;
+  const [test, setTest] = useState(saved?.test ?? q.tests?.[0]?.value ?? "");
+  const [parts, setParts] = useState<Record<string, string>>(() =>
+    Object.fromEntries(PARTS.map((k) => [k, saved?.[k] != null ? String(saved[k]) : ""])));
+  const ready = PARTS.every((k) => parts[k] !== "" && !Number.isNaN(Number(parts[k])));
+  return (
+    <span className="inline-flex flex-wrap items-center gap-2">
+      <select className="input h-8" value={test} onChange={(e) => setTest(e.target.value)}>
+        {(q.tests ?? []).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+      </select>
+      {PARTS.map((k) => (
+        <label key={k} className="inline-flex items-center gap-1 text-xs text-muted">{k[0].toUpperCase() + k.slice(1)}
+          <input type="number" min={0} step="any" className="input h-8 w-16" value={parts[k]}
+            onChange={(e) => setParts({ ...parts, [k]: e.target.value })} /></label>
+      ))}
+      <button className="btn btn-primary h-8 px-3 text-xs" disabled={ctx.busy || !ready}
+        onClick={() => ctx.save({ values: { [need]: { test, ...Object.fromEntries(PARTS.map((k) => [k, Number(parts[k])])) } } })}>Save</button>
+    </span>
+  );
+}
+
+function Disclaimer({ view }: { view: View }) {
+  return (
+    <div role="note" className="mb-6 flex gap-3 rounded-2xl bg-amber-50 px-4 py-3 text-[13px] text-ink/80 ring-1 ring-inset ring-amber-200/70">
+      <Info className="mt-0.5 size-4 shrink-0 text-amber-600" />
+      <p><b className="font-semibold">Guidance, not legal advice.</b> {view.disclaimer.replace(/^Guidance only, not legal advice\. /, "")} Rules last checked {day(view.checked)}.</p>
+    </div>
+  );
+}
+
+function TopRoutes({ view, open }: { view: View; open: (country: string, id: string) => void }) {
+  if (!view.top.length) return null;
+  return (
+    <section className="card p-5">
+      <h2 className="flex items-center gap-2 text-[15px] font-semibold"><Trophy className="size-4 text-amber-500" />Your top 3 routes</h2>
+      <p className="mt-0.5 text-[13px] text-muted">Ranked from what Visaly knows now: what you already meet counts most, then how little is unknown, then whether a job offer is needed first.</p>
+      <ol className="mt-4 grid gap-3 lg:grid-cols-3">
+        {view.top.map((t, n) => (
+          <li key={t.id} className="flex flex-col rounded-2xl bg-canvas p-4 ring-1 ring-inset ring-line">
+            <div className="flex items-start gap-2">
+              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-deep text-[11px] font-bold text-white">{n + 1}</span>
+              <div className="min-w-0 flex-1">
+                <div className="text-[14px] font-semibold leading-snug">{t.name}</div>
+                <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">{flag(t.country)} {t.country_name}</div>
+              </div>
+            </div>
+            <div className="mt-3 flex items-center gap-2">
+              <span className={`chip ${TONE[t.verdict]}`}>{t.verdict_label}</span>
+              {t.points && <span className="text-xs tabular-nums text-muted">{t.points.total} of {t.points.pass} points</span>}
+            </div>
+            <div className="mt-3 flex items-center gap-2 text-xs text-muted" title="How well the route fits now, out of 100">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line"><div className="h-full bg-teal-600" style={{ width: `${t.fit}%` }} /></div>
+              <span className="tabular-nums">{t.fit}</span>
+            </div>
+            <ul className="mt-3 space-y-1 text-xs">
+              {t.met.slice(0, 2).map((m) => <li key={m} className="flex gap-1.5"><CheckCircle2 className="mt-px size-3.5 shrink-0 text-emerald-600" /><span className="line-clamp-2">{m}</span></li>)}
+              {t.gaps.slice(0, 2).map((m) => <li key={m} className="flex gap-1.5"><XCircle className="mt-px size-3.5 shrink-0 text-rose-600" /><span className="line-clamp-2">{m}</span></li>)}
+              {t.unknown.slice(0, 2).map((m) => <li key={m} className="flex gap-1.5"><CircleHelp className="mt-px size-3.5 shrink-0 text-amber-600" /><span className="line-clamp-2">{m}</span></li>)}
+            </ul>
+            <button className="btn btn-ghost mt-auto h-8 self-start text-xs" style={{ marginTop: 12 }} onClick={() => open(t.country, t.id)}>See the details</button>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/** Where the candidate has a job offer: tick the countries, or say there is none yet. */
+function Offers({ q, ctx }: { q: Ask; ctx: Ctx }) {
+  const offers = ctx.view.answers.offers;
+  const none = () => ctx.save({ offers: Object.fromEntries((q.countries ?? []).map((c) => [c.code, false])) });
+  return (
+    <span className="inline-flex flex-wrap items-center gap-1">
+      {(q.countries ?? []).map((c) => {
+        const on = offers[c.code] === true;
+        return (
+          <button key={c.code} disabled={ctx.busy} onClick={() => ctx.save({ offers: { [c.code]: on ? null : true } })}
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold ring-1 ring-inset transition ${on ? "bg-teal-600 text-white ring-teal-600" : "bg-white text-muted ring-line hover:text-ink"}`}>
+            {flag(c.code)}{c.name}
+          </button>
+        );
+      })}
+      <button className="btn btn-ghost h-7 px-2.5 text-xs" disabled={ctx.busy} onClick={none}>No offer yet</button>
+    </span>
+  );
+}
+
+function Needs({ ctx }: { ctx: Ctx }) {
+  const asks = ctx.view.asks;
+  if (!asks.length) return null;
+  return (
+    <section className="card p-5">
+      <h2 className="text-[15px] font-semibold">What Visaly needs from you</h2>
+      <p className="mt-0.5 text-[13px] text-muted">Each answer settles something still unknown; the ones that matter most for your best routes come first. Everything you give here is kept with the rest of your details.</p>
+      <ul className="mt-3 divide-y divide-line/70">
+        {asks.map((q) => (
+          <li key={q.id} className="flex flex-col gap-2 py-3">
+            <div className="min-w-0 text-[13px]">
+              <div className="font-medium">{q.label}</div>
+              <div className="text-xs text-muted">
+                {q.help ? `${q.help} ` : ""}{q.type === "yes_no" && q.program ? `${q.program}. ` : ""}Helps: {q.affects.join(", ")}
+              </div>
+            </div>
+            {q.type === "offers" ? <Offers q={q} ctx={ctx} /> : <Answer need={q.id} ctx={ctx} compact />}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function About({ ctx }: { ctx: Ctx }) {
+  const { you } = ctx.view;
+  return (
+    <section className="card p-5">
+      <h2 className="text-[15px] font-semibold">What the scores are worked out from</h2>
+      <p className="mt-0.5 text-[13px] text-muted">Read from your confirmed profile and documents, and from your answers on this page.</p>
+      <dl className="mt-4 grid gap-3 text-[13px] sm:grid-cols-2 lg:grid-cols-4">
+        <div><dt className="label">Age</dt><dd className="mt-0.5">{you.age != null ? `${you.age} (${you.age_from})` : <span className="text-faint">Not given yet</span>}</dd></div>
+        <div><dt className="label">Education</dt><dd className="mt-0.5" title={you.education_line ?? ""}>{you.education ? <>{you.education}<div className="truncate text-xs text-muted">{you.education_line}</div></> : <span className="text-faint">None found</span>}</dd></div>
+        <div><dt className="label">Work experience</dt><dd className="mt-0.5">{you.roles ? `About ${you.years} years, ${you.roles} role${you.roles === 1 ? "" : "s"}` : <span className="text-faint">No dated roles</span>}</dd></div>
+        <div><dt className="label">Languages</dt><dd className="mt-0.5">{Object.entries(you.languages).map(([k, v]) => `${language(k)} ${v}`).join(", ") || <span className="text-faint">None recorded</span>}</dd></div>
+      </dl>
+      <div className="mt-4 grid gap-3 border-t border-line pt-4 text-[13px] md:grid-cols-2">
+        <div className="flex flex-wrap items-center gap-2"><span className="label w-24">English</span><Answer need="lang:en" ctx={ctx} compact /></div>
+        <div className="flex flex-wrap items-center gap-2"><span className="label w-24">German</span><Answer need="lang:de" ctx={ctx} compact /></div>
+        <div className="flex flex-wrap items-center gap-2"><span className="label w-24">Moving</span><Answer need="partner" ctx={ctx} compact /></div>
+        <div className="flex flex-wrap items-center gap-2"><span className="label w-24">Date of birth</span><Answer need="birth_date" ctx={ctx} compact /></div>
+      </div>
+      <p className="mt-2 text-xs text-faint">Language levels are a guide: each programme accepts only its own tests (IELTS, CELPIP, Goethe and others).</p>
+    </section>
+  );
+}
+
+function Points({ p, ctx }: { p: Program; ctx: Ctx }) {
+  const pts = p.points!;
+  const pct = (n: number) => `${Math.min(100, (n / Math.max(pts.max, pts.pass)) * 100)}%`;
+  return (
+    <div className="mt-4 rounded-2xl bg-canvas p-4 ring-1 ring-inset ring-line">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="text-[26px] font-semibold leading-none tabular-nums">{pts.total}</span>
+        <span className="text-sm text-muted">points of {pts.pass} needed</span>
+        {pts.could > pts.total && <span className="text-xs text-faint">up to {pts.could} once the unknowns are known</span>}
+      </div>
+      <div className="relative mt-3 h-2 overflow-hidden rounded-full bg-line">
+        <div className="absolute inset-y-0 left-0 bg-amber-200" style={{ width: pct(pts.could) }} />
+        <div className="absolute inset-y-0 left-0 bg-teal-600" style={{ width: pct(pts.total) }} />
+        <div className="absolute inset-y-0 w-0.5 -translate-x-full bg-ink/60" style={{ left: pct(pts.pass) }} title={`Pass mark: ${pts.pass}`} />
+      </div>
+      <table className="mt-4 w-full text-[13px]">
+        <tbody>
+          {pts.factors.map((f) => (
+            <tr key={f.id} className="border-t border-line/70 align-top first:border-0">
+              <td className="py-2 pr-3">
+                <div className="font-medium">{f.label}</div>
+                <div className="text-xs text-muted">{f.why}</div>
+                {f.needs.length > 0 && (f.state === "unknown" || f.needs[0].startsWith("mark:")) && <div className="mt-1.5"><Answer need={f.needs[0]} ctx={ctx} compact /></div>}
+              </td>
+              <td className="whitespace-nowrap py-2 text-right tabular-nums">
+                {f.state === "not_counted" ? <span className="text-xs text-faint">not counted</span>
+                  : f.state === "unknown" ? <span className="text-amber-700">? <span className="text-faint">/ {f.max}</span></span>
+                    : <>{f.points} <span className="text-faint">/ {f.max}</span></>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+const CHANCE: Record<Ranking["chance"], string> = {
+  good: "bg-emerald-50 text-emerald-800 ring-emerald-200", close: "bg-amber-50 text-amber-800 ring-amber-200",
+  low: "bg-rose-50 text-rose-800 ring-rose-200",
+};
+const CHANCE_LABEL: Record<Ranking["chance"], string> = { good: "Within recent cut-offs", close: "Close to recent cut-offs", low: "Below recent cut-offs" };
+
+/** Canada's Comprehensive Ranking System: the score that decides invitations, against recent rounds. */
+function CRS({ r, ctx }: { r: Ranking; ctx: Ctx }) {
+  const asked = new Set<string>();
+  return (
+    <div className="mt-4 rounded-2xl bg-canvas p-4 ring-1 ring-inset ring-line">
+      <div className="text-[13px] font-semibold">Your ranking score (CRS)</div>
+      <p className="text-xs text-muted">The 67 points only let you into the pool. Invitations go to the highest CRS scores in each round.</p>
+      <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="text-[26px] font-semibold leading-none tabular-nums">{r.total}</span>
+        <span className="text-sm text-muted">of 1,200</span>
+        {r.could > r.total && <span className="text-xs text-faint">up to {r.could} once the unknowns are known</span>}
+        <span className={`chip ring-1 ring-inset ${CHANCE[r.chance]}`}>{CHANCE_LABEL[r.chance]}</span>
+      </div>
+      <p className="mt-2 text-[13px]">{r.say}</p>
+      <table className="mt-3 w-full text-[13px]">
+        <tbody>
+          {r.factors.map((f) => {
+            const need = f.needs.find((n) => !asked.has(n) && (n.startsWith("mark:") || ctx.view.questions[n]));
+            if (need) asked.add(need);
+            return (
+              <tr key={f.id} className="border-t border-line/70 align-top first:border-0">
+                <td className="py-2 pr-3">
+                  <div className="font-medium">{f.label}</div>
+                  <div className="text-xs text-muted">{f.why}</div>
+                  {need && <div className="mt-1.5"><Answer need={need} ctx={ctx} compact /></div>}
+                </td>
+                <td className="whitespace-nowrap py-2 text-right tabular-nums">
+                  {f.state === "unknown" ? <span className="text-amber-700">{f.points || "?"} <span className="text-faint">/ {f.max}</span></span>
+                    : <>{f.points} <span className="text-faint">/ {f.max}</span></>}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      {r.categories.length > 0 && (
+        <div className="mt-3 border-t border-line/70 pt-3">
+          <div className="text-xs font-semibold text-muted">Category rounds: do you qualify?</div>
+          <ul className="mt-1.5 space-y-2">
+            {r.categories.map((c) => (
+              <li key={c.key} className="text-[13px]">
+                <div className="font-medium">{c.label}</div>
+                {c.who && <div className="text-xs text-muted">{c.who}</div>}
+                {c.ai != null && c.value == null && <div className="text-xs text-teal-700">AI check: {c.ai ? "your work is in this category" : "your work is not in this category"}</div>}
+                <div className="mt-1"><Answer need={`mark:${c.key}`} ctx={ctx} compact /></div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {r.draws.length > 0 && (
+        <div className="mt-3 border-t border-line/70 pt-3">
+          <div className="text-xs font-semibold text-muted">Recent rounds (last 6 months)</div>
+          <table className="mt-1.5 w-full text-xs">
+            <thead><tr className="text-left text-faint"><th className="py-1 font-medium">Date</th><th className="font-medium">Round</th><th className="text-right font-medium">Cut-off</th><th className="text-right font-medium">Open to you</th></tr></thead>
+            <tbody>
+              {r.draws.map((d, i) => (
+                <tr key={`${d.date}-${i}`} className="border-t border-line/60">
+                  <td className="py-1 pr-2 whitespace-nowrap">{day(d.date)}</td>
+                  <td className="pr-2">{d.type}</td>
+                  <td className={`text-right tabular-nums ${d.above ? "text-emerald-700" : ""}`}>{d.cutoff}</td>
+                  <td className="text-right">{d.open === true ? "Yes" : d.open === false ? "No" : "?"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {r.source && <a className="mt-1.5 inline-block text-xs text-teal-700 hover:underline" href={r.source} target="_blank" rel="noreferrer">All rounds on canada.ca{r.as_of ? ` (as of ${day(r.as_of)})` : ""}</a>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Thresholds({ rows }: { rows: Threshold[] }) {
+  return (
+    <div className="mt-4 overflow-x-auto rounded-2xl ring-1 ring-inset ring-line">
+      <table className="w-full text-[13px]">
+        <thead className="bg-canvas text-left text-xs text-muted"><tr><th className="px-3 py-2">Country</th><th className="px-3 py-2">Blue Card minimum pay</th><th className="px-3 py-2">Reduced (shortage, graduates)</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.country} className="border-t border-line/70">
+              <td className="px-3 py-1.5">{flag(r.country)} <span className="ml-1">{countryName(r.country)}</span></td>
+              <td className="px-3 py-1.5 tabular-nums" title={r.note}>
+                {r.amount == null ? <span className="text-faint">Not confirmed</span>
+                  : r.source ? <a className="text-teal-700 hover:underline" href={r.source} target="_blank" rel="noreferrer">{money(r.amount, r.currency!)} a {r.per}</a>
+                    : `${money(r.amount, r.currency!)} a ${r.per}`}
+                {r.amount != null && r.verified && r.verified !== "official" && <span className="ml-1 text-[11px] text-amber-700">({r.verified === "search" ? "via search" : "unconfirmed"})</span>}
+              </td>
+              <td className="px-3 py-1.5 tabular-nums">{r.reduced && r.currency ? money(r.reduced, r.currency) : "—"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function ProgramCard({ p, ctx }: { p: Program; ctx: Ctx }) {
+  const scored = new Set(p.points?.factors.map((f) => f.id));
+  const shown = p.requirements.filter((r) => !scored.has(r.id));
+  return (
+    <article id={`programme-${p.id}`} className="card scroll-mt-6 p-5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <h3 className="text-[16px] font-semibold">{p.name}</h3>
+          <p className="mt-1 text-[13px] text-muted">{p.summary}</p>
+        </div>
+        {!p.overview && <span className={`chip ${TONE[p.verdict]}`}>{p.verdict_label}</span>}
+      </div>
+      {(p.stale || (p.verified && p.verified !== "official")) && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {p.stale && <span className="chip bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200"><AlertTriangle className="size-3" />Checked over 6 months ago: rules may have changed</span>}
+          {p.verified && p.verified !== "official" && <span className="chip bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200" title={CHECKED[p.verified]}><AlertTriangle className="size-3" />{p.verified === "search" ? "Figures via search of the official site" : "Partly unconfirmed"}</span>}
+        </div>
+      )}
+      {p.points && <Points p={p} ctx={ctx} />}
+      {p.ranking && <CRS r={p.ranking} ctx={ctx} />}
+      {p.thresholds?.length ? <Thresholds rows={p.thresholds} /> : null}
+      {shown.length > 0 && <h4 className="label mt-5">{p.points ? "Also needed" : "Requirements"}</h4>}
+      <ul className="mt-2 divide-y divide-line/70">
+        {shown.map((r) => {
+          const { icon: Icon, tone, label } = ICON[r.status];
+          const mark = `mark:${p.id}/${r.id}`;
+          const marked = mark.slice(5) in ctx.view.answers.marks;
+          const need = r.needs[0] ?? (marked || r.markable ? mark : null);
+          return (
+            <li key={r.id} className="flex gap-3 py-2.5">
+              <Icon className={`mt-0.5 size-4 shrink-0 ${tone}`} aria-label={label} />
+              <div className="min-w-0 flex-1 text-[13px]">
+                <div>{r.text}</div>
+                <div className="mt-0.5 text-xs text-muted">{r.why} <span className="text-faint">· {BY[r.by]}</span></div>
+                {need && (r.status === "unknown" || marked) && <div className="mt-1.5 flex flex-wrap gap-2"><Answer need={need} ctx={ctx} />{r.needs[1] && <Answer need={r.needs[1]} ctx={ctx} />}</div>}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      {p.ai_stale && <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800">Your facts changed after the AI's last check, so its answers are not used: check again.</p>}
+      {p.note && <p className="mt-3 flex gap-2 rounded-xl bg-sky-50/70 px-3 py-2 text-xs text-ink/75"><Info className="mt-px size-3.5 shrink-0 text-sky-600" />{p.note}</p>}
+      <footer className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-3 text-xs text-muted">
+        <a href={p.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium text-teal-700 hover:underline">
+          Official page <ExternalLink className="size-3" />
+        </a>
+        <span>Checked {day(p.last_checked)}</span>
+        {p.has_ai && (
+          <button className="btn btn-ghost ml-auto h-8 text-xs" disabled={ctx.busy || ctx.checking === p.id} onClick={() => ctx.check(p.id)}>
+            {ctx.checking === p.id ? <Spinner className="size-3.5" /> : <Sparkles className="size-3.5" />}
+            {p.ai_at && !p.ai_stale ? "Check again with AI" : "Check with AI"}
+          </button>
+        )}
+      </footer>
+    </article>
+  );
+}
+
+/** Visa search: countries, their work-visa programmes, where the candidate stands, the three
+ *  routes that fit best, and what Visaly still needs to know. */
+export default function Visa() {
+  const { data, error, loading, setData } = useApi<View>("/visa");
+  const [params, setParams] = useSearchParams();
+  const [busy, setBusy] = useState(false);
+  const [checking, setChecking] = useState<string | null>(null);
+  const toast = useToast();
+
+  if (loading && !data) return <div className="grid place-items-center py-24"><Spinner /></div>;
+  if (error || !data) return <Empty title="Visa search didn't load">{error ? plainError(error) : null}</Empty>;
+
+  const save = async (change: Record<string, unknown>) => {
+    setBusy(true);
+    try { setData(await api<View>("/visa/answers", change)); }
+    catch (e) { toast((e as Error).message, "error"); }
+    finally { setBusy(false); }
+  };
+  const check = async (id: string) => {
+    setChecking(id);
+    try { setData(await api<View>(`/visa/${id}/check`, {})); toast("The AI read your facts against this programme."); }
+    catch (e) { toast((e as Error).message, "error"); }
+    finally { setChecking(null); }
+  };
+  const ctx: Ctx = { view: data, save, check, busy, checking };
+  const open = (country: string, id: string) => {
+    setParams({ country }, { replace: true });
+    setTimeout(() => document.getElementById(`programme-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  };
+
+  const chosen = data.countries.find((c) => c.code === params.get("country")) ?? data.countries[0];
+  const offerable = chosen.programs.some((p) => p.needs_offer && !p.overview);
+
+  return (
+    <div>
+      <PageHeader title="Visa search" sub="Work visas by country, what each one asks for, and how you stand, worked out from your own documents and answers." />
+      <Disclaimer view={data} />
+      {!data.has_profile && (
+        <div className="mb-6 rounded-2xl bg-white px-4 py-3 text-[13px] text-muted ring-1 ring-inset ring-line">
+          Visaly has no confirmed profile yet, so most scores are unknown. Confirm what Visaly knows about you on the Documents page.
+        </div>
+      )}
+      <div className="grid gap-6">
+        <TopRoutes view={data} open={open} />
+        <Needs ctx={ctx} />
+        <About ctx={ctx} />
+      </div>
+
+      <div className="mt-6 grid gap-6 md:grid-cols-[230px_1fr]">
+        <nav aria-label="Countries" className="flex gap-1 overflow-x-auto md:flex-col md:overflow-visible">
+          {data.countries.map((c) => {
+            const v = best(c);
+            const on = c.code === chosen.code;
+            return (
+              <button key={c.code} onClick={() => setParams({ country: c.code }, { replace: true })}
+                className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13.5px] transition ${on ? "bg-white font-semibold shadow-sm ring-1 ring-line" : "text-ink/80 hover:bg-black/[.03]"}`}>
+                {flag(c.code)}
+                <span className="flex-1 truncate">{c.name}</span>
+                {c.target && <span className="text-[10px] font-semibold uppercase tracking-wide text-teal-700" title="One of the countries you search">Yours</span>}
+                {c.code !== "EU" && <span className={`size-2 rounded-full ${DOT[v]}`} title={c.programs.find((p) => p.verdict === v)?.verdict_label} />}
+              </button>
+            );
+          })}
+        </nav>
+
+        <section className="min-w-0">
+          <div className="mb-4 flex flex-wrap items-center gap-3">
+            <h2 className="flex items-center gap-2 text-[20px] font-semibold">{flag(chosen.code)} {chosen.name}</h2>
+            {offerable && data.questions[`offer:${chosen.code}`] && (
+              <span className="ml-auto flex flex-wrap items-center gap-2 text-[13px] text-muted">Job offer here? <Answer need={`offer:${chosen.code}`} ctx={ctx} compact /></span>
+            )}
+          </div>
+          <div className="grid gap-4">
+            {chosen.programs.map((p) => <ProgramCard key={p.id} p={p} ctx={ctx} />)}
+          </div>
+          <p className="mt-4 flex items-center gap-1.5 text-xs text-faint"><MinusCircle className="size-3.5" />Points marked “not counted” are ones Visaly cannot read from your documents; they can only add to your score.</p>
+        </section>
+      </div>
+    </div>
+  );
+}

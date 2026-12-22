@@ -1,0 +1,273 @@
+{
+ "name": "Ireland Critical Skills Occupations List (CSOL)",
+ "source": "https://enterprise.gov.ie/en/publications/publication-files/critical-skills-occupations-list.docx",
+ "as_of": "2026-11-10",
+ "verified": "official",
+ "codes": "SOC 2010",
+ "occupations": [
+  {
+   "code": "1122",
+   "title": "Site Manager"
+  },
+  {
+   "code": "1136",
+   "title": "Information technology and telecommunications directors"
+  },
+  {
+   "code": "1181",
+   "title": "Senior health services and public health managers and directors"
+  },
+  {
+   "code": "1213",
+   "title": "Professional Forester",
+   "detail": "Professional Forester / Resource modelling, earth observation and data analyst."
+  },
+  {
+   "code": "2111",
+   "title": "Chemical scientists",
+   "detail": "Chemical scientists in manufacturing (including food & beverages, medical devices), product development, analytical development, clinical co-vigilance, or biotechnology or related and relevant specialist skills, qualifications or experience"
+  },
+  {
+   "code": "2112",
+   "title": "Medical laboratory scientists",
+   "detail": "Medical laboratory scientists / Biological scientists and biochemists in manufacturing (including food & beverages, medical devices), product development, analytical development, clinical co-vigilance, or biotechnology or related and relevant specialist skills, qualifications or experience / Agronomist"
+  },
+  {
+   "code": "2113",
+   "title": "Physical scientists",
+   "detail": "Physical scientists in manufacturing (including food & beverages, medical devices), product development, analytical development, clinical co-vigilance, or biotechnology or related and relevant specialist skills, qualifications or experience / Meteorologist / Operational Forecaster"
+  },
+  {
+   "code": "2121",
+   "title": "Civil Engineers",
+   "detail": "Civil Engineers / Structural Engineers and Site Engineers"
+  },
+  {
+   "code": "2122",
+   "title": "Mechanical engineers"
+  },
+  {
+   "code": "2123",
+   "title": "Electrical engineers"
+  },
+  {
+   "code": "2124",
+   "title": "Electronics engineers",
+   "detail": "Electronics engineers specialising in: / Chip design, test engineering, or application engineering, or / Process automation engineering, or / Power generation, transmission and distribution, or / Related and relevant specialist skills, qualifications or experience"
+  },
+  {
+   "code": "2126",
+   "title": "Design and development engineers",
+   "detail": "Design and development engineers specialising in: / Quality control, or validation and regulation engineering (high tech industry; food and beverages), or / Chip design, test engineering, or application engineering, or / Process automation engineering, or / Power generation, transmission and distribution, or / Related and relevant specialist skills, qualifications or experience"
+  },
+  {
+   "code": "2127",
+   "title": "Production and process engineers",
+   "detail": "Production and process engineers specialising in: / Quality control, or validation and regulation engineering (high tech industry; food and beverages), or / Chemical process engineering, or / Process automation engineering, or / Power generation, transmission and distribution, or / Related and relevant specialist skills, qualifications or experience / Chemical Engineer"
+  },
+  {
+   "code": "2129",
+   "title": "Material scientists",
+   "detail": "Material scientists / Setting Out Engineer / Façade Designer / Project Engineer"
+  },
+  {
+   "code": "2133",
+   "title": "IT specialist managers",
+   "detail": "IT specialist managers / BIM Manager"
+  },
+  {
+   "code": "2134",
+   "title": "IT project and programme managers"
+  },
+  {
+   "code": "2135",
+   "title": "IT business analysts, architects and systems designers"
+  },
+  {
+   "code": "2136",
+   "title": "Programmers and software development professionals"
+  },
+  {
+   "code": "2137",
+   "title": "Web design and development professionals"
+  },
+  {
+   "code": "2139",
+   "title": "All other ICT professionals not elsewhere classified"
+  },
+  {
+   "code": "2211",
+   "title": "Medical practitioners"
+  },
+  {
+   "code": "2212",
+   "title": "Psychologist"
+  },
+  {
+   "code": "2213",
+   "title": "Pharmacist/Industrial Pharmacists"
+  },
+  {
+   "code": "2214",
+   "title": "Optometrist",
+   "detail": "Optometrist / Ophthalmic Optician"
+  },
+  {
+   "code": "2217",
+   "title": "Radiographers",
+   "detail": "Radiographers / Radiation therapists / Cardiac physiologist / Vascular technologists/physiologists / Gastro Intestinal technologists/physiologists / Respiratory physiologist"
+  },
+  {
+   "code": "2218",
+   "title": "Podiatrist/Chiropodist"
+  },
+  {
+   "code": "2219",
+   "title": "Audiologists",
+   "detail": "Audiologists / Perfusionists / Dietician / Medical Scientist"
+  },
+  {
+   "code": "2221",
+   "title": "Physiotherapist"
+  },
+  {
+   "code": "2222",
+   "title": "Occupational Therapist"
+  },
+  {
+   "code": "2223",
+   "title": "Speech & Language Therapist"
+  },
+  {
+   "code": "2229",
+   "title": "Orthoptists"
+  },
+  {
+   "code": "2231",
+   "title": "Registered Nurses"
+  },
+  {
+   "code": "2232",
+   "title": "Registered Midwives"
+  },
+  {
+   "code": "2311",
+   "title": "Academics (third-level institutions; Level 10 qualification)",
+   "detail": "Academics who hold a qualification equivalent to Level 10 of the National Framework of Qualification in a given discipline awarded no less than two calendar years prior to the date of application for an employment permit, with a minimum of one academic year of relevant teaching experience, and the employment concerned / is in a third level institution governed by the Irish Universities Act 1997 (No. 24 of 1997), the Institutes of Technology Act 2006 (No. 25 of 2006) and the Technological Universities Act 2018 (No. 3 of 2018); or / involves delivering a programme largely or wholly concerned with information and communications technology, which leads to a major award at QQI level 8 and/or level 9 as validated by Quality and Qualifications Ireland."
+  },
+  {
+   "code": "2419",
+   "title": "Intellectual Property Professionals"
+  },
+  {
+   "code": "2421",
+   "title": "Chartered and certified accountants, and taxation experts",
+   "detail": "Chartered and certified accountants, and taxation experts specialising in tax, compliance, regulation, solvency or financial management or related and relevant specialist skills, qualifications or experience. / Qualified accountants with at least three years’ auditing experience, who are full members of the American Institute of Certified Public Accountants (AICPA), Philippine Institute of Certified Public Accountants (PICPA) and the Institute of Chartered Accountants of Pakistan (ICAP) and whom have relevant work experience in the areas of US GAAP reporting and Global Audit and Advisory Services and the employment concerned is in MNC Global Audit Services. / Tax consultant specialising in non-EEA tax consultancy and compliance with a professional tax qualification or legal qualification with tax specialism, and has a minimum of three years’ experience of tax consultancy requirements and regulations in the relevant non-EEA market."
+  },
+  {
+   "code": "2423",
+   "title": "Management consultants and business analysts",
+   "detail": "Management consultants and business analysts specialising in big data analytics with skills in IT, data mining, modelling, and advanced maths or related and relevant specialist skills, qualifications or experience"
+  },
+  {
+   "code": "2424",
+   "title": "Business and financial project management professionals",
+   "detail": "Business and financial project management professionals specialising in finance & investment analytics, risk analytics, credit, fraud analytics or related and relevant specialist skills, qualifications or experience"
+  },
+  {
+   "code": "2425",
+   "title": "Actuaries, economists and statisticians",
+   "detail": "Actuaries, economists and statisticians specialising in big data analytics with skills in IT, data mining, modelling, and advanced maths or related and relevant specialist skills, qualifications or experience"
+  },
+  {
+   "code": "2431",
+   "title": "Architect"
+  },
+  {
+   "code": "2432",
+   "title": "Town Planning Officer"
+  },
+  {
+   "code": "2433",
+   "title": "Quantity surveyors"
+  },
+  {
+   "code": "2434",
+   "title": "Geospatial Surveyor / Land Surveyor / Geomatics Surveyor"
+  },
+  {
+   "code": "2435",
+   "title": "Architectural Technologist"
+  },
+  {
+   "code": "2436",
+   "title": "Construction project managers / Construction Planner / Construction Scheduler",
+   "detail": "Construction project managers / Construction Planner / Construction Scheduler / Commercial Manager"
+  },
+  {
+   "code": "2442",
+   "title": "Social Worker"
+  },
+  {
+   "code": "2461",
+   "title": "Quality control and planning engineers"
+  },
+  {
+   "code": "2462",
+   "title": "Quality assurance and regulatory professionals"
+  },
+  {
+   "code": "2463",
+   "title": "Environmental health professionals"
+  },
+  {
+   "code": "2473",
+   "title": "Art Director in 2D or 3D animation",
+   "detail": "Art Director in 2D or 3D animation, with at least one year’s experience in the role"
+  },
+  {
+   "code": "3122",
+   "title": "BIM Coordinator/ Technician"
+  },
+  {
+   "code": "3213",
+   "title": "PHECC registered Paramedics",
+   "detail": "PHECC registered Paramedics / PHECC registered Advanced Paramedic Practitioners"
+  },
+  {
+   "code": "3218",
+   "title": "Prosthetists",
+   "detail": "Prosthetists / Orthotists"
+  },
+  {
+   "code": "3411",
+   "title": "Animation Background and Design Artist in 2D or 3D animation",
+   "detail": "Animation Background and Design Artist in 2D or 3D animation, with at least one year’s experience in the role"
+  },
+  {
+   "code": "3421",
+   "title": "Location Designer in 2D or 3D animation",
+   "detail": "Location Designer in 2D or 3D animation, with at least one year’s experience in the role / Character Designer in 2D or 3D animation, with at least one year’s experience in the role / Prop Designer in 2D or 3D animation, with at least one year’s experience in the role / Animation Layout Artist in 2D or 3D animation, with at least one year’s experience in the role / Riggers (within the Games Industry)"
+  },
+  {
+   "code": "3442",
+   "title": "High performance coaches and directors",
+   "detail": "High performance coaches and directors employed by / National sports organisations, or / High profile sports organisations engaging in international competition"
+  },
+  {
+   "code": "3531",
+   "title": "Estimator"
+  },
+  {
+   "code": "3542",
+   "title": "Business sales executives",
+   "detail": "Business sales executives specialising in International Sales Roles or ITB2B sales roles and with fluency in the official language of a state which is not a Member State of the EEA and is not an official language of an EEA state"
+  },
+  {
+   "code": "3543",
+   "title": "International marketing experts with required domain knowledge",
+   "detail": "International marketing experts with required domain knowledge specialising in product strategy development and management with technical and product/service knowledge (pharmaceutical, medical devices, Software B2B, SaaS products)"
+  }
+ ],
+ "note": "Full list read from the official DETE docx (document dated 10 November 2026). Many entries are restricted to the specialisms in 'detail'; title alone is not enough to qualify."
+}

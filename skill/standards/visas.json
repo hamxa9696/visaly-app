@@ -1,0 +1,2712 @@
+{
+  "checked": "2026-12-22",
+  "note": "Work-visa programmes for job seekers moving abroad (Visa search page, src/ja/web/visa.py). Hand-checked against each official page on its last_checked date; re-check every January and whenever a government announces a change. Guidance only, not legal advice.",
+  "checks": {
+    "degree": "Highest education level at least `level` (secondary, vocational, diploma, bachelor, master, doctorate), read from the education in your documents.",
+    "english": "English at least CEFR `level`, from the languages in your profile (a test result decides).",
+    "german": "German at least CEFR `level`.",
+    "language_any": "Any one of `options` ([language, CEFR level]).",
+    "experience": "At least `years` of work experience, counted from the roles in your documents (within the last `within` years when given).",
+    "age_max": "Age `years` or under, from your date of birth.",
+    "offer": "A job offer in the programme's country, from your answer on the page.",
+    "salary": "Pay of at least `amount` `currency` per `per`: decided by the job offer.",
+    "ai": "Needs judgement: the AI reads your facts against `ask` when you press Check with AI. With `list` (skill/standards/visa-lists/<list>.json) the occupation must be matched in that official list; `list_mode` exclude means being on it fails the requirement.",
+    "you": "Only you can say (funds, recognition, records): mark it on the page.",
+    "answer": "The candidate's answer to `question` (a status, choice or yes/no): `met` and `not_met` list the answers that settle it.",
+    "language": "`code` language at least CEFR `level`.",
+    "age_min": "Age at least `years`, from your date of birth."
+  },
+  "countries": [
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "programs": [
+        {
+          "id": "gb-skilled-worker",
+          "name": "Skilled Worker visa",
+          "kind": "points",
+          "summary": "The main employer-sponsored route: a job offer from a licensed sponsor at graduate level (RQF 6), English, and pay at or above the threshold. 70 points needed.",
+          "source": "https://www.gov.uk/skilled-worker-visa",
+          "last_checked": "2026-12-22",
+          "points": {
+            "scorer": "from_requirements",
+            "pass": 70
+          },
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "A confirmed job offer from a UK employer on the Home Office register of licensed sponsors",
+              "check": "offer",
+              "points": 20
+            },
+            {
+              "id": "skill",
+              "text": "The job is at graduate level (RQF 6) and on the list of eligible occupations",
+              "check": "ai",
+              "ask": "Do the candidate's roles and education fit an RQF level 6 (graduate-level) occupation eligible for the UK Skilled Worker visa, such as project manager (SOC 2440) or business development manager (SOC 3556)? Coordinator, assistant and administrator roles are no longer eligible.",
+              "points": 20,
+              "list": "uk-skilled-worker"
+            },
+            {
+              "id": "english",
+              "text": "English at CEFR B2 or above (speaking, listening, reading and writing)",
+              "check": "english",
+              "level": "B2",
+              "points": 10
+            },
+            {
+              "id": "salary",
+              "text": "Pay of at least £41,700 a year, or the going rate for the occupation if higher (£33,400 for new entrants under 26, recent graduates and PhD-relevant jobs)",
+              "check": "salary",
+              "amount": 41700,
+              "currency": "GBP",
+              "per": "year",
+              "points": 20
+            }
+          ],
+          "note": "English rose from B1 to B2 for new applications from 8 January 2026. Medium-skilled jobs qualify only from the Immigration Salary or Temporary Shortage lists.",
+          "verified": "official"
+        },
+        {
+          "id": "gb-hpi",
+          "name": "High Potential Individual visa",
+          "kind": "requirements",
+          "summary": "Two years (three with a PhD) to work in the UK without a job offer, for graduates of a listed top global university in the last five years.",
+          "source": "https://www.gov.uk/high-potential-individual-visa",
+          "last_checked": "2026-12-22",
+          "requirements": [
+            {
+              "id": "degree",
+              "text": "A bachelor's degree or above",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "university",
+              "text": "The degree was awarded in the last 5 years by a university on the Global Universities List",
+              "check": "ai",
+              "ask": "Was the candidate's degree awarded within the last 5 years by a university that appears on the UK Global Universities List (top-ranked world universities)? Answer unknown unless the facts name the university and year."
+            },
+            {
+              "id": "english",
+              "text": "English at CEFR B2 or above",
+              "check": "english",
+              "level": "B2"
+            },
+            {
+              "id": "funds",
+              "text": "£1,270 in savings held for 28 days",
+              "check": "you"
+            }
+          ],
+          "note": "From 4 November 2025 the list covers universities in the top 100 of at least two of the THE, QS and ARWU rankings; places are capped at 8,000 a year.",
+          "verified": "official"
+        },
+        {
+          "id": "gb-global-talent",
+          "name": "Global Talent visa",
+          "kind": "requirements",
+          "summary": "For leaders or potential leaders in academia, research, arts, culture or digital technology, endorsed by a UK body. No job offer needed.",
+          "source": "https://www.gov.uk/global-talent",
+          "last_checked": "2026-12-22",
+          "requirements": [
+            {
+              "id": "field",
+              "text": "Work in academia or research, arts and culture, or digital technology",
+              "check": "ai",
+              "ask": "Does the candidate work in academia or research, arts and culture, or digital technology (for example a technical or business role in a digital technology company)?"
+            },
+            {
+              "id": "recognition",
+              "text": "Recognised as a leader or potential leader: awards, publications, press, or significant contributions outside your day job",
+              "check": "ai",
+              "ask": "Do the candidate's facts show recognition beyond their own job (awards, publications, press coverage, open-source or sector contributions) strong enough for a Global Talent endorsement? Be strict."
+            },
+            {
+              "id": "endorsement",
+              "text": "An endorsement from the endorsing body for your field (or a prize on the eligible list)",
+              "check": "you"
+            }
+          ],
+          "verified": "official"
+        }
+      ]
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "programs": [
+        {
+          "id": "ca-fsw",
+          "ranking": "crs",
+          "name": "Express Entry: Federal Skilled Worker Program",
+          "kind": "points",
+          "summary": "Permanent residence for skilled workers. You need 67 of 100 points on the six selection factors to enter the Express Entry pool, where a separate ranking (CRS) decides who is invited.",
+          "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/eligibility/federal-skilled-workers/six-selection-factors-federal-skilled-workers.html",
+          "last_checked": "2026-12-22",
+          "points": {
+            "scorer": "ca_fsw",
+            "pass": 67
+          },
+          "requirements": [
+            {
+              "id": "experience",
+              "text": "At least 1 year of continuous, paid, full-time skilled work (TEER 0, 1, 2 or 3) in the last 10 years",
+              "check": "experience",
+              "years": 1,
+              "within": 10
+            },
+            {
+              "id": "english",
+              "text": "Canadian Language Benchmark 7 in English or French in all four abilities (about CEFR B2)",
+              "check": "english",
+              "level": "B2"
+            },
+            {
+              "id": "education",
+              "text": "Secondary or post-secondary education, with an Educational Credential Assessment for foreign studies",
+              "check": "degree",
+              "level": "secondary"
+            },
+            {
+              "id": "eca",
+              "text": "An Educational Credential Assessment of your foreign degree",
+              "check": "answer",
+              "question": "eca:CA",
+              "met": [
+                "done"
+              ],
+              "not_met": []
+            },
+            {
+              "id": "funds",
+              "text": "Proof of settlement funds (unless you have a valid job offer and work authorisation)",
+              "check": "you"
+            }
+          ],
+          "note": "67 points only lets you into the Express Entry pool. Invitations go by a separate ranking (the Comprehensive Ranking System), whose cut-offs change with each draw.",
+          "verified": "official",
+          "ai_factors": [
+            {
+              "id": "high_wage",
+              "text": "Your occupation is on Canada's high-wage list (ranking points for Canadian work or a job offer)",
+              "list": "ca-high-wage",
+              "ask": "Which occupation on the given list of Canada's high-wage occupations (NOC 2021) matches the candidate's main skilled occupation? Return its code; not_met if none on the list matches."
+            },
+            {
+              "id": "category",
+              "text": "Your work is in an Express Entry category occupation (category rounds)",
+              "list": "ca-categories",
+              "ask": "Does the candidate have at least 12 months of work in the last 3 years in one occupation on the given list of Express Entry category occupations (NOC 2021)? Return the code of that occupation; not_met if none matches."
+            }
+          ]
+        },
+        {
+          "id": "ca-pnp",
+          "name": "Provincial Nominee Program and Atlantic Immigration Program",
+          "kind": "requirements",
+          "summary": "Provinces nominate workers for permanent residence, often with a job offer from an employer in the province. Each stream has its own rules.",
+          "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees.html",
+          "last_checked": "2026-12-22",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "A job offer from an employer in the province (most employer streams; required for the Atlantic Immigration Program)",
+              "check": "offer"
+            },
+            {
+              "id": "english",
+              "text": "English or French at the stream's level (often CLB 4 to 7)",
+              "check": "english",
+              "level": "B1"
+            },
+            {
+              "id": "experience",
+              "text": "Work experience related to the job (usually 1 year)",
+              "check": "experience",
+              "years": 1,
+              "within": 5
+            },
+            {
+              "id": "stream",
+              "text": "Your occupation is open in a stream of that province",
+              "check": "ai",
+              "ask": "Is the candidate's occupation commonly targeted by Canadian provincial nominee or Atlantic Immigration Program employer streams (for example in-demand occupations in health, trades, transport, technology, hospitality or customer service)?"
+            }
+          ],
+          "verified": "official"
+        }
+      ]
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "programs": [
+        {
+          "id": "au-189",
+          "name": "Skilled Independent visa (subclass 189)",
+          "kind": "points",
+          "summary": "Permanent residence without an employer sponsor, by invitation. 65 points is the pass mark; invitations usually go to higher scores.",
+          "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189/points-tested",
+          "last_checked": "2026-12-22",
+          "points": {
+            "scorer": "au_points",
+            "pass": 65
+          },
+          "requirements": [
+            {
+              "id": "age",
+              "text": "Under 45 when invited",
+              "check": "age_max",
+              "years": 44
+            },
+            {
+              "id": "english",
+              "text": "At least Competent English (IELTS 6 in each band, about CEFR B2)",
+              "check": "english",
+              "level": "B2"
+            },
+            {
+              "id": "occupation",
+              "text": "An occupation on the skilled occupation list for this visa",
+              "check": "ai",
+              "ask": "Is the candidate's occupation on Australia's Medium and Long-term Strategic Skills List (MLTSSL), which the subclass 189 visa uses?",
+              "list": "au-mltssl"
+            },
+            {
+              "id": "assessment",
+              "text": "A positive skills assessment for your occupation",
+              "check": "answer",
+              "question": "skills_assessment:AU",
+              "met": [
+                "positive"
+              ],
+              "not_met": [
+                "negative"
+              ]
+            }
+          ],
+          "note": "Education and partner points come from the published points table; the official page could not be read automatically on the last check. 65 is the pass mark; invitations usually go to much higher scores.",
+          "verified": "search"
+        },
+        {
+          "id": "au-482",
+          "name": "Skills in Demand visa (subclass 482)",
+          "kind": "requirements",
+          "summary": "Temporary visa with an approved Australian sponsor, for up to 4 years, with a pathway to permanent residence.",
+          "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-482",
+          "last_checked": "2026-12-22",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "A job offer from an approved Australian sponsor",
+              "check": "offer"
+            },
+            {
+              "id": "experience",
+              "text": "At least 1 year of relevant work experience in the last 5 years",
+              "check": "experience",
+              "years": 1,
+              "within": 5
+            },
+            {
+              "id": "english",
+              "text": "English at IELTS 5 overall (about CEFR B1)",
+              "check": "english",
+              "level": "B1"
+            },
+            {
+              "id": "salary",
+              "text": "Pay of at least the Core Skills Income Threshold (AUD 79,423 a year for nominations from 1 July 2026)",
+              "check": "salary",
+              "amount": 79423,
+              "currency": "AUD",
+              "per": "year"
+            },
+            {
+              "id": "occupation",
+              "text": "The occupation is on the Core Skills Occupation List",
+              "check": "ai",
+              "ask": "Is the candidate's occupation on Australia's Core Skills Occupation List used by the Skills in Demand (482) visa?",
+              "list": "au-csol"
+            }
+          ],
+          "note": "The threshold is indexed every 1 July.",
+          "verified": "search"
+        }
+      ]
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
+      "programs": [
+        {
+          "id": "nz-smc",
+          "name": "Skilled Migrant Category Resident visa",
+          "kind": "points",
+          "summary": "Residence for skilled workers with a job or offer from an accredited employer: 6 points from your qualification, pay or registration, plus skilled work in New Zealand.",
+          "source": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/skilled-migrant-category-resident-visa",
+          "last_checked": "2026-12-22",
+          "points": {
+            "scorer": "nz_smc",
+            "pass": 6
+          },
+          "requirements": [
+            {
+              "id": "age",
+              "text": "55 or under",
+              "check": "age_max",
+              "years": 55
+            },
+            {
+              "id": "english",
+              "text": "English at IELTS 6.5 (about CEFR B2+)",
+              "check": "english",
+              "level": "B2"
+            },
+            {
+              "id": "offer",
+              "text": "A skilled job or job offer from an accredited New Zealand employer, paid at least the median wage",
+              "check": "offer"
+            }
+          ],
+          "note": "From 24 August 2026 an overseas bachelor's degree earns 4 points (was 3), and New Zealand qualifications earn 1 more. The median wage is NZD 35.00 an hour (from 9 March 2026).",
+          "verified": "official"
+        },
+        {
+          "id": "nz-aewv",
+          "name": "Accredited Employer Work Visa",
+          "kind": "requirements",
+          "summary": "Temporary work visa for a job with an accredited employer, for up to 5 years.",
+          "source": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/accredited-employer-work-visa",
+          "last_checked": "2026-12-22",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "A job offer from an accredited employer with a job check",
+              "check": "offer"
+            },
+            {
+              "id": "experience",
+              "text": "At least 2 years of relevant work experience, or a relevant qualification at level 4 or above",
+              "check": "experience",
+              "years": 2
+            },
+            {
+              "id": "english",
+              "text": "English at IELTS 4 (about CEFR A2) for lower-skilled roles",
+              "check": "english",
+              "level": "A2"
+            }
+          ],
+          "verified": "official"
+        }
+      ]
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "programs": [
+        {
+          "id": "de-blue-card",
+          "name": "EU Blue Card",
+          "kind": "requirements",
+          "summary": "Work and residence for graduates with a qualified job offer paying at least the threshold. Permanent residence after 21 to 27 months.",
+          "source": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card",
+          "last_checked": "2026-12-22",
+          "requirements": [
+            {
+              "id": "degree",
+              "text": "A German degree, or a foreign degree recognised as comparable (checked in the anabin database)",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "recognised",
+              "text": "Your degree is recognised as comparable to a German degree (anabin, or a ZAB statement)",
+              "check": "answer",
+              "question": "recognition:DE",
+              "met": [
+                "full"
+              ],
+              "not_met": []
+            },
+            {
+              "id": "offer",
+              "text": "A job offer in Germany that matches your qualification",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "Pay of at least €50,700 a year (€45,934.20 for shortage occupations and recent graduates) in 2026",
+              "check": "salary",
+              "amount": 50700,
+              "currency": "EUR",
+              "per": "year",
+              "reduced": 45934.2,
+              "reduced_when": "shortage"
+            }
+          ],
+          "note": "From 1 January 2027 the thresholds are expected to rise to €53,100 and €48,108.60 (reported, not yet on an official page).",
+          "verified": "official",
+          "ai_factors": [
+            {
+              "id": "shortage",
+              "text": "The job is in a shortage occupation (lower pay threshold)",
+              "list": "de-blue-card-shortage",
+              "ask": "Does the candidate's target occupation fall in one of the ISCO-08 groups on the given list of German Blue Card shortage occupations?"
+            }
+          ]
+        },
+        {
+          "id": "de-opportunity-card",
+          "name": "Opportunity Card (Chancenkarte)",
+          "kind": "points",
+          "summary": "A one-year card to look for work in Germany. You need a qualification and basic German or good English, then 6 points.",
+          "source": "https://www.make-it-in-germany.com/en/visa-residence/types/job-search-opportunity-card",
+          "last_checked": "2026-12-22",
+          "points": {
+            "scorer": "de_opportunity",
+            "pass": 6
+          },
+          "requirements": [
+            {
+              "id": "qualification",
+              "text": "A university degree or vocational training of at least 2 years, recognised in the country where it was earned",
+              "check": "degree",
+              "level": "vocational"
+            },
+            {
+              "id": "language",
+              "text": "German at A1 or English at B2",
+              "check": "language_any",
+              "options": [
+                [
+                  "de",
+                  "A1"
+                ],
+                [
+                  "en",
+                  "B2"
+                ]
+              ]
+            },
+            {
+              "id": "funds",
+              "text": "Proof that you can support yourself (a blocked account of about €1,091 a month)",
+              "check": "you"
+            }
+          ],
+          "note": "German A2 earns 1 point, B1 2 and B2 or better 3. Funds: €1,091 a month in 2026.",
+          "verified": "search",
+          "ai_factors": [
+            {
+              "id": "shortage",
+              "text": "Your qualification is for a bottleneck occupation in Germany (1 point)",
+              "list": "de-engpass",
+              "ask": "Is the occupation the candidate is qualified and experienced in one of Germany's bottleneck occupations on the given list (Bundesagentur für Arbeit, Engpassanalyse)?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "programs": [
+        {
+          "id": "nl-hsm",
+          "name": "Highly skilled migrant (kennismigrant)",
+          "kind": "requirements",
+          "summary": "Residence for a job with an IND-recognised sponsor paying at least the threshold for your age. No degree needed.",
+          "source": "https://ind.nl/en/residence-permits/work/highly-skilled-migrant",
+          "last_checked": "2026-12-22",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "A job offer from an employer recognised by the IND as a sponsor",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "Gross pay of at least €5,942 a month from age 30, €4,357 under 30 (excluding holiday pay)",
+              "check": "salary",
+              "amount": 4357,
+              "currency": "EUR",
+              "per": "month"
+            }
+          ],
+          "note": "€3,122 a month for recent graduates (reduced amount). Amounts change every 1 January.",
+          "verified": "official"
+        },
+        {
+          "id": "nl-blue-card",
+          "name": "EU Blue Card (Netherlands)",
+          "kind": "requirements",
+          "summary": "Residence for graduates with a job offer of at least 6 months paying the Blue Card threshold.",
+          "source": "https://ind.nl/en/residence-permits/work/european-blue-card",
+          "last_checked": "2026-12-22",
+          "requirements": [
+            {
+              "id": "degree",
+              "text": "A higher education degree of at least 3 years",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "offer",
+              "text": "A job offer for at least 6 months at the level of your degree",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "Gross pay of at least €5,942 a month",
+              "check": "salary",
+              "amount": 5942,
+              "currency": "EUR",
+              "per": "month"
+            }
+          ],
+          "note": "€4,754 a month for recent graduates. Amounts change every 1 January.",
+          "verified": "official"
+        }
+      ]
+    },
+    {
+      "code": "IE",
+      "name": "Ireland",
+      "programs": [
+        {
+          "id": "ie-csep",
+          "name": "Critical Skills Employment Permit",
+          "kind": "requirements",
+          "summary": "For occupations on the Critical Skills list (or any occupation at a high salary). Leads to Stamp 4 after 2 years.",
+          "source": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/",
+          "last_checked": "2026-12-22",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "A job offer of at least 2 years from an Irish employer",
+              "check": "offer"
+            },
+            {
+              "id": "occupation",
+              "text": "The occupation is on the Critical Skills Occupations List (or pays the higher threshold)",
+              "check": "ai",
+              "ask": "Is the candidate's occupation on Ireland's Critical Skills Occupations List (mainly ICT, engineering, health, science, finance and some business roles)?",
+              "list": "ie-critical-skills"
+            },
+            {
+              "id": "degree",
+              "text": "A relevant degree for listed occupations below the higher threshold",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "salary",
+              "text": "Pay of at least €40,904 a year with a relevant degree, or €68,911 for any eligible occupation",
+              "check": "salary",
+              "amount": 40904,
+              "currency": "EUR",
+              "per": "year"
+            }
+          ],
+          "note": "€36,848 for graduates who qualified in the last 12 months.",
+          "verified": "official"
+        },
+        {
+          "id": "ie-gep",
+          "name": "General Employment Permit",
+          "kind": "requirements",
+          "summary": "For most occupations not on the ineligible list, after the employer advertises the job (labour market needs test).",
+          "source": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/general-employment-permit/",
+          "last_checked": "2026-12-22",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "A job offer from an Irish employer that passed the labour market needs test",
+              "check": "offer"
+            },
+            {
+              "id": "occupation",
+              "text": "The occupation is not on the Ineligible Occupations List",
+              "check": "ai",
+              "ask": "Is the candidate's occupation eligible for an Irish General Employment Permit, i.e. NOT on the Ineligible Occupations List (which excludes many clerical, retail and hospitality roles)?",
+              "list": "ie-ineligible",
+              "list_mode": "exclude"
+            },
+            {
+              "id": "salary",
+              "text": "Pay of at least €36,605 a year",
+              "check": "salary",
+              "amount": 36605,
+              "currency": "EUR",
+              "per": "year"
+            }
+          ],
+          "verified": "official"
+        }
+      ]
+    },
+    {
+      "code": "SE",
+      "name": "Sweden",
+      "programs": [
+        {
+          "id": "se-work-permit",
+          "name": "Work permit",
+          "kind": "requirements",
+          "summary": "A work permit for a job offer from a Swedish employer, on terms at least those of Swedish collective agreements.",
+          "source": "https://www.migrationsverket.se/English/Private-individuals/Working-in-Sweden/Employed.html",
+          "last_checked": "2026-12-22",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "A job offer from a Swedish employer, advertised in Sweden and the EU first",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "Pay of at least SEK 34,470 a month (90% of the median salary, from 16 June 2026)",
+              "check": "salary",
+              "amount": 34470,
+              "currency": "SEK",
+              "per": "month"
+            },
+            {
+              "id": "insurance",
+              "text": "Health, life, occupational injury and pension insurance from the employer",
+              "check": "you"
+            }
+          ],
+          "verified": "official"
+        }
+      ]
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "programs": [
+        {
+          "id": "ae-employment",
+          "name": "Employment visa",
+          "kind": "requirements",
+          "summary": "The employer applies for the work permit and residence visa of every foreign hire.",
+          "source": "https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/residence-visa-for-working-in-the-uae",
+          "last_checked": "2026-12-15",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "A job offer from a UAE employer, who applies for your work permit",
+              "check": "offer"
+            },
+            {
+              "id": "documents",
+              "text": "Attested degree certificate for skilled roles, and a medical test in the UAE",
+              "check": "you"
+            }
+          ],
+          "verified": "official"
+        },
+        {
+          "id": "ae-golden",
+          "name": "Golden Visa for skilled professionals",
+          "kind": "requirements",
+          "summary": "A 10-year residence visa for specialised professionals with a high salary.",
+          "source": "https://icp.gov.ae/en/services/uae-residency-system-guide/uae-golden-residency/",
+          "last_checked": "2026-12-22",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "A valid employment contract in the UAE",
+              "check": "offer"
+            },
+            {
+              "id": "degree",
+              "text": "A bachelor's degree or equivalent",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "level",
+              "text": "Occupation at the first or second skill level of the Ministry of Human Resources",
+              "check": "ai",
+              "ask": "Is the candidate's occupation at MOHRE skill level 1 or 2 (managerial, professional or specialist roles)?"
+            },
+            {
+              "id": "salary",
+              "text": "Basic monthly salary of at least AED 30,000",
+              "check": "salary",
+              "amount": 30000,
+              "currency": "AED",
+              "per": "month"
+            }
+          ],
+          "verified": "search"
+        }
+      ]
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "programs": [
+        {
+          "id": "sa-work",
+          "name": "Work visa and work permit (employer-sponsored, via Qiwa)",
+          "kind": "requirements",
+          "summary": "A Saudi employer issues the work visa through Qiwa (MHRSD), and the work permit and Iqama follow after arrival. Since 3 August 2025 every new permit is classified High-skilled, Skilled or Basic by occupation group, wage, qualifications, experience and age.",
+          "source": "https://www.hrsd.gov.sa/sites/default/files/2025-07/guidelines-for-classification-of-work-permits-by-skill-categories---updated-version---28-may-2025.pdf",
+          "last_checked": "2026-12-22",
+          "verified": "official",
+          "note": "Employer conditions from hrsd.gov.sa service 'Instant Work Visas' (Qiwa): valid commercial registration, active establishment, valid work permits, wage-protection compliance. Wage thresholds and points pass mark are not published in the guide. Professional Accreditation = Qualification Verification (groups 1-3) or Skills Verification test (groups 4-8, some of 9).",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer from a Saudi employer that issues the work visa via Qiwa",
+              "check": "offer"
+            },
+            {
+              "id": "accreditation",
+              "text": "Pass Professional Accreditation: qualification and experience verification for manager, specialist and technician roles (groups 1-3); a skills test for trades (groups 4-8)",
+              "check": "you"
+            },
+            {
+              "id": "high_skill",
+              "text": "High-skilled permit: occupation in groups 1-3, wage at or above the ministry threshold for the activity, and pass the points test (education, experience, wage)",
+              "check": "ai",
+              "ask": "Is the role a manager, specialist or technician/associate professional job, and is the offered salary high for that field in Saudi Arabia?"
+            },
+            {
+              "id": "age_basic",
+              "text": "Basic-level permits (elementary occupations, group 9) only up to age 60",
+              "check": "age_max",
+              "years": 60
+            },
+            {
+              "id": "medical",
+              "text": "Medical fitness examination",
+              "check": "you"
+            }
+          ]
+        },
+        {
+          "id": "sa-premium-talent",
+          "name": "Premium Residency – Special Talent",
+          "kind": "requirements",
+          "summary": "Five-year residency, renewable once, for executives, healthcare and science professionals and researchers employed by approved entities. It is not tied to a sponsor's kafala.",
+          "source": "https://www.fragomen.com/insights/Saudi-Arabia-five-new-premium-residency-permit-categories-introduced.html",
+          "last_checked": "2026-12-22",
+          "verified": "unconfirmed",
+          "note": "The official Premium Residency Center site could not be reached (DNS failure for sapremiumresidence.com and saprc.gov.sa; pr.gov.sa is a login portal). Figures are from law-firm and press reports (Fragomen, Zawya, Gulf News, 2024). Fee reported as SAR 4,000. The points-test pass mark is not published.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Employment contract with an approved Saudi entity",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "Pay of at least SAR 14,000 a month for researchers, SAR 35,000 for healthcare and science professionals, or SAR 80,000 for executives (unconfirmed)",
+              "check": "salary",
+              "amount": 14000,
+              "currency": "SAR",
+              "per": "month"
+            },
+            {
+              "id": "degree",
+              "text": "Bachelor's degree or higher (reported)",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "experience",
+              "text": "Relevant work experience (reported as more than 3 years)",
+              "check": "experience",
+              "years": 3
+            },
+            {
+              "id": "police",
+              "text": "No criminal record",
+              "check": "answer",
+              "question": "police_record",
+              "met": [
+                "yes"
+              ],
+              "not_met": [
+                "no"
+              ]
+            },
+            {
+              "id": "health",
+              "text": "Medically fit, with valid medical insurance",
+              "check": "you"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "QA",
+      "name": "Qatar",
+      "programs": [
+        {
+          "id": "qa-work",
+          "name": "Work visa on company sponsorship, then work residence permit",
+          "kind": "requirements",
+          "summary": "A Qatari employer gets recruitment approval from the Ministry of Labour and then applies to the Ministry of Interior for the work visa. The residence permit is issued after arrival, the medical and fingerprints.",
+          "source": "https://portal.moi.gov.qa/wps/portal/!ut/p/z1/pZLLbsIwEEV_pUhlaXmShuAsA1Ib3qgQINlUJpkgF-KAMY_06-uibmjLQ6pXHmnuPbozQ2M6o7Hke7HgWhSSr0wdxe5b3wPf8gbQgbrdAN9zul170rahV6fT8wY27DPwg-fJa6s3tMADGt-jb_nMCSywOiwAox-N2-PGoGkDWPfp4cLzb_InNGrQKFP-brf4GeZ3d3ydNaXxOe-PcZwaruW9BbmO6Fo0MinqF1OEDp3uBR5oKAuVmxWPvhzXiUhpxOtpymvMIfOEMeI4aBGWJS6poeuknuM-IbNpALcI7j8J7VtLM1cp3jeb2KdxUkiNR01nhyRfiTkRplQSNUFZhS0nKa650jlKnRR5LrRGrMICJSq-4mkupNhqdbr2IpPfVy90OS9UimrLZYrHNddKcI08y7hQW2OLai8SNL9DoZYPxluVVdioR6DrPAxDWZLla_DR6JOX5pyVB79S-QSyqRtm/",
+          "last_checked": "2026-12-22",
+          "verified": "official",
+          "note": "Conditions read from the MOI Qatar page 'Work Visa on Company Sponsorship'. The MOI portal uses a long session-style URL, which may expire. Recruitment approval: hukoomi.gov.qa/en/services/submit-recruitment-requests-approvals-for-temporary-work-visas. Hukoomi lists the work-visa fee as QR 300.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Employment contract with a Qatari employer (sponsor)",
+              "check": "offer"
+            },
+            {
+              "id": "degree",
+              "text": "Attested educational certificates proving credentials for the profession",
+              "check": "you"
+            },
+            {
+              "id": "police",
+              "text": "Good-conduct (police clearance) certificate from home country, attested by the Qatari embassy",
+              "check": "answer",
+              "question": "police_record",
+              "met": [
+                "yes"
+              ],
+              "not_met": [
+                "no"
+              ]
+            },
+            {
+              "id": "medical",
+              "text": "Pass the medical test (taken outside Qatar)",
+              "check": "you"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "KW",
+      "name": "Kuwait",
+      "programs": [
+        {
+          "id": "kw-work",
+          "name": "Work permit (PAM) and private-sector work entry visa, residence Article 18",
+          "kind": "requirements",
+          "summary": "The Kuwaiti employer gets a work permit from the Public Authority for Manpower, then a work entry visa from the Ministry of Interior. Article 18 residence follows after arrival.",
+          "source": "https://e.gov.kw/sites/kgoenglish/Pages/Services/MOI/WorkResidenceArticle18.aspx",
+          "last_checked": "2026-12-22",
+          "verified": "search",
+          "note": "e.gov.kw could not be opened (DNS failure). Taken from search snippets of the official e.gov.kw pages 'Work Visa for Private Contract' and 'Private Residence Article 18'. Article 18 fee is 20 KD a year. Press reports (not confirmed officially): engineers must have qualifications recognised via PAM before the permit, and some technical roles need an online proficiency test.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer from a Kuwaiti employer, who gets a PAM work permit",
+              "check": "offer"
+            },
+            {
+              "id": "passport",
+              "text": "Passport valid for at least two years",
+              "check": "you"
+            },
+            {
+              "id": "police",
+              "text": "Criminal record certificate from home country, authenticated by its foreign ministry and the Kuwaiti embassy, issued within 3 months",
+              "check": "answer",
+              "question": "police_record",
+              "met": [
+                "yes"
+              ],
+              "not_met": [
+                "no"
+              ]
+            },
+            {
+              "id": "medical",
+              "text": "Medical fitness certificate and health insurance",
+              "check": "you"
+            },
+            {
+              "id": "degree",
+              "text": "Attested degree and professional recognition for regulated jobs (engineers, medical)",
+              "check": "ai",
+              "ask": "Is the role a regulated profession in Kuwait (engineering, medicine, nursing, teaching) that needs recognised, attested qualifications?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "OM",
+      "name": "Oman",
+      "programs": [
+        {
+          "id": "om-work",
+          "name": "Work permit (Ministry of Labour) and work visa (Royal Oman Police)",
+          "kind": "requirements",
+          "summary": "An Omani employer gets a Ministry of Labour work permit, then applies to the Royal Oman Police for the work visa. The visa allows a 2-year stay.",
+          "source": "https://gov.om/en/w/get-a-work-visa",
+          "last_checked": "2026-12-22",
+          "verified": "official",
+          "note": "gov.om service page (updated 5 Aug 2025) and rop.gov.om/english/Visas.aspx. Fee: OMR 20. Teaching, religious, media and medical roles need approval of the relevant body. Engineers need a Ministry letter. Press reports (2025-26, not confirmed officially): professional licences or classification certificates are required for engineering, finance, accounting, legal and logistics roles before a permit is issued or renewed, and some roles are reserved for Omanis.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer from an Omani employer holding a Ministry of Labour work permit for the role",
+              "check": "offer"
+            },
+            {
+              "id": "age",
+              "text": "At least 21 years old",
+              "check": "age_min",
+              "years": 21
+            },
+            {
+              "id": "medical",
+              "text": "Medical examination (attested by the Ministry of Health for some nationalities)",
+              "check": "you"
+            },
+            {
+              "id": "approval",
+              "text": "Approval from the relevant body for teaching, religious, media and medical jobs, and a Ministry letter for engineers",
+              "check": "ai",
+              "ask": "Is the role in teaching, religion, media, medicine or engineering, needing extra approval or a professional licence in Oman?"
+            },
+            {
+              "id": "release",
+              "text": "Release letter from the previous Omani employer if the candidate left Oman less than 2 years ago",
+              "check": "you"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BH",
+      "name": "Bahrain",
+      "programs": [
+        {
+          "id": "bh-work",
+          "name": "LMRA work permit (expatriate employee)",
+          "kind": "requirements",
+          "summary": "A Bahraini employer applies to the LMRA through the Expat Management System. The permit lasts 1 or 2 years, and the residence permit is printed after arrival.",
+          "source": "https://lmra.gov.bh/en/page/show/106",
+          "last_checked": "2026-12-22",
+          "verified": "official",
+          "note": "LMRA page last updated 30-10-2026. Fees: BHD 195 for 1 year, BHD 390 for 2 years, plus BHD 5 admin and BHD 30 job-advert fee for hires from abroad. Processing takes 21 working days from abroad. Legal basis: Decision No. 76 (2008).",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer from a Bahraini employer, who applies for the work permit",
+              "check": "offer"
+            },
+            {
+              "id": "passport",
+              "text": "Passport valid at least 6 months (2 years recommended)",
+              "check": "you"
+            },
+            {
+              "id": "medical",
+              "text": "Fit medical report from a Wafid (Gulf Health Council) accredited centre, not older than 2 months",
+              "check": "you"
+            },
+            {
+              "id": "approval",
+              "text": "Approval or NOC from the relevant authority for specialised jobs (teachers, doctors, engineers, banking roles)",
+              "check": "ai",
+              "ask": "Is the role a teacher, doctor, engineer or banking job that needs approval from a Bahraini regulator?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "programs": [
+        {
+          "id": "fr-talent-blue-card",
+          "name": "Talent Passport – EU Blue Card (carte de séjour « talent – carte bleue européenne »)",
+          "kind": "requirements",
+          "summary": "A multi-year French residence permit for highly qualified employees with a job offer of at least 6 months paying at least €59,373 gross a year. No labour market test.",
+          "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922",
+          "last_checked": "2026-12-22",
+          "verified": "official",
+          "note": "Threshold €59,373 (1.5 x reference salary) read on service-public.gouv.fr (page checked 21 Dec 2026). Secondary sources mention a reduced 1.2x threshold (about €47,498) for some shortage occupations; not shown on the official page, so left out.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer or contract in France of at least 6 months",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "Gross salary at least €59,373 a year (2026)",
+              "check": "salary",
+              "amount": 59373,
+              "currency": "EUR",
+              "per": "year"
+            },
+            {
+              "id": "degree",
+              "text": "Higher education diploma of at least 3 years (bachelor level), or 5 years of comparable professional experience",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "experience",
+              "text": "Alternative for 6 listed IT/telecom occupations: 3 years' experience within the last 7 years",
+              "check": "ai",
+              "ask": "Does the candidate's target job fall in one of France's six listed IT/telecom Blue Card occupations (e.g. ICT services manager, ICT professional) and do they have at least 3 years of relevant experience in the last 7 years?"
+            }
+          ]
+        },
+        {
+          "id": "fr-talent-qualified-employee",
+          "name": "Talent Passport – qualified employee (salarié qualifié)",
+          "kind": "requirements",
+          "summary": "For graduates of a French master's-level programme hired in France for more than 3 months at €39,582 gross a year or more. Not open to degrees earned outside France.",
+          "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922",
+          "last_checked": "2026-12-22",
+          "verified": "official",
+          "note": "The master's (or Conférence des grandes écoles labelled level 1 diploma) must have been obtained in France.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Employment contract in France of more than 3 months",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "Gross salary at least €39,582 a year (2026)",
+              "check": "salary",
+              "amount": 39582,
+              "currency": "EUR",
+              "per": "year"
+            },
+            {
+              "id": "degree",
+              "text": "Master's-level diploma obtained in France",
+              "check": "degree",
+              "level": "master"
+            },
+            {
+              "id": "french_degree",
+              "text": "The master's must have been awarded by a French institution",
+              "check": "ai",
+              "ask": "Did the candidate obtain a master's-level degree (or a Conférence des grandes écoles labelled diploma) from an institution in France?"
+            }
+          ]
+        },
+        {
+          "id": "fr-talent-innovative-company",
+          "name": "Talent Passport – employee of an innovative company (salarié d'une entreprise innovante)",
+          "kind": "requirements",
+          "summary": "For people hired by a young innovative company (JEI) or a company recognised as innovative, to work on its R&D project, at €39,582 gross a year or more.",
+          "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922",
+          "last_checked": "2026-12-22",
+          "verified": "official",
+          "note": "The official page lists no diploma requirement and no minimum contract length for this category.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer from a young innovative company (JEI) or a company recognised as innovative by the Ministry of the Economy",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "Gross salary at least €39,582 a year (2026)",
+              "check": "salary",
+              "amount": 39582,
+              "currency": "EUR",
+              "per": "year"
+            },
+            {
+              "id": "occupation",
+              "text": "Duties directly linked to the company's research and development project",
+              "check": "ai",
+              "ask": "Is the offered role directly linked to the employer's research and development (R&D) project?"
+            }
+          ]
+        },
+        {
+          "id": "fr-salarie",
+          "name": "Salaried worker permit (Salarié / Travailleur temporaire) with the shortage-occupation list",
+          "kind": "requirements",
+          "summary": "The employer gets a work authorisation online before you apply for the long-stay visa. The job must be on the regional shortage list (métiers en tension) or have been advertised with France Travail for 3 weeks without a suitable candidate.",
+          "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2728",
+          "last_checked": "2026-12-22",
+          "verified": "official",
+          "note": "Shortage list: arrêté of 21 May 2025 (Légifrance JORFTEXT000051643488), set region by region and updated at least yearly. The SMIC amount is not stated on the page, so no figure is given. The Interior Ministry list page blocked automated reading.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer from a French employer, who files the work authorisation online",
+              "check": "offer"
+            },
+            {
+              "id": "occupation",
+              "text": "Job on the métiers en tension list for the region, or advertised for 3 consecutive weeks with France Travail without a valid applicant",
+              "check": "ai",
+              "ask": "Is the candidate's target occupation on France's list of shortage occupations (métiers en tension), and in which regions? Name the regions in why.",
+              "list": "fr-metiers-en-tension"
+            },
+            {
+              "id": "salary",
+              "text": "Pay at least the French minimum wage (SMIC) or the collective-agreement rate if higher",
+              "check": "you"
+            },
+            {
+              "id": "police_record",
+              "text": "Clean criminal record (employer conditions also apply)",
+              "check": "answer",
+              "question": "police_record",
+              "met": [
+                "yes"
+              ],
+              "not_met": [
+                "no"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "programs": [
+        {
+          "id": "it-blue-card",
+          "name": "EU Blue Card (Carta Blu UE, art. 27-quater)",
+          "kind": "requirements",
+          "summary": "Outside the annual quotas: an Italian employer applies to the immigration desk (Sportello Unico) for a highly qualified job of at least 6 months, paying at least the national collective agreement and the ISTAT average gross salary (about €36,300).",
+          "source": "https://integrazionemigranti.gov.it/it-it/Ricerca-news/Dettaglio-news/id/1978/Cose-e-come-si-richiede-la-carta-blue-Ue",
+          "last_checked": "2026-12-22",
+          "verified": "official",
+          "note": "The official page gives the salary floor as 'circa 36.300 euro' (ISTAT average) and dates from 2024; the ISTAT base may have moved since. Degree needs a CIMEA certificate or declaration of value.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Binding job offer or contract in Italy of at least 6 months",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "Salary at least the collective-agreement rate and about €36,300 gross a year (ISTAT average)",
+              "check": "salary",
+              "amount": 36300,
+              "currency": "EUR",
+              "per": "year"
+            },
+            {
+              "id": "degree",
+              "text": "Post-secondary degree of at least 3 years with CIMEA certificate or declaration of value, or 5 years' relevant experience",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "experience",
+              "text": "ICT managers and specialists: 3 years' relevant experience within the last 7 years can replace the degree",
+              "check": "experience",
+              "years": 3,
+              "within": 7
+            },
+            {
+              "id": "recognition",
+              "text": "Foreign degree verified (CIMEA certificate or declaration of value)",
+              "check": "answer",
+              "question": "recognition:IT",
+              "met": [
+                "full"
+              ],
+              "not_met": [
+                "not_started",
+                "applied",
+                "partial"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "it-decreto-flussi",
+          "name": "Decreto Flussi quota work permit (nulla osta, lavoro subordinato non stagionale)",
+          "kind": "requirements",
+          "summary": "An Italian employer applies online for a nulla osta inside the yearly quota (decree for 2026–2028), on fixed click days, first come first served. With the nulla osta you apply for the work visa.",
+          "source": "https://lavoro.gov.it/priorita/pagine/flussi-2026-2028-pubblicato-il-decreto-da-oltre-497mila-ingressi",
+          "last_checked": "2026-12-22",
+          "verified": "official",
+          "note": "Totals 164,850 (2026), 165,850 (2027), 166,850 (2028) read on lavoro.gov.it. The non-seasonal share of 76,200 a year (13,600 for family care in 2026) comes via search of the DPCM of 2 Oct 2025, not the official page. 2026 click days were 16 and 18 Feb 2026; dates for 2027 were not confirmed on an official page. Some non-seasonal quotas are reserved for nationals of countries with migration agreements with Italy.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer from an Italian employer who files the nulla osta request in the quota window",
+              "check": "offer"
+            },
+            {
+              "id": "occupation",
+              "text": "Job in a sector and nationality group covered by the 2026–2028 quota decree",
+              "check": "ai",
+              "ask": "Is the candidate's target job a non-seasonal employed role in a sector covered by Italy's 2026-2028 Decreto Flussi, and is the candidate a national of a country eligible for those quotas?",
+              "list_url": "https://lavoro.gov.it/priorita/pagine/flussi-2026-2028-pubblicato-il-decreto-da-oltre-497mila-ingressi"
+            },
+            {
+              "id": "police_record",
+              "text": "No criminal convictions barring entry",
+              "check": "answer",
+              "question": "police_record",
+              "met": [
+                "yes"
+              ],
+              "not_met": [
+                "no"
+              ]
+            },
+            {
+              "id": "housing",
+              "text": "Suitable accommodation in Italy (declared in the residence contract)",
+              "check": "you"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PT",
+      "name": "Portugal",
+      "programs": [
+        {
+          "id": "pt-highly-qualified",
+          "name": "Residence visa for highly qualified activity (art. 90)",
+          "kind": "requirements",
+          "summary": "For a highly qualified job (employed or self-employed) in Portugal. Employees need a contract paying at least 1.5x the national average salary (€2,157 a month) or 1.2x (€1,725.60) in listed shortage professions.",
+          "source": "https://aima.gov.pt/pt/trabalhar/autorizacao-de-residencia-para-atividade-altamente-qualificada-art-90-o",
+          "last_checked": "2026-12-22",
+          "verified": "official",
+          "note": "AIMA says the figures use 2023 average salary and 2024 IAS values; they may be updated. Alternative floor: 3x IAS (2x IAS for shortage professions).",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Contract or promise of contract for a highly qualified job in Portugal",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "Salary at least €2,157 a month (1.5x average; €1,725.60 for ISCO groups 1–2 shortage professions)",
+              "check": "salary",
+              "amount": 2157,
+              "currency": "EUR",
+              "per": "month"
+            },
+            {
+              "id": "degree",
+              "text": "Certified copy of a degree or proof of specialisation",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "police_record",
+              "text": "Authenticated criminal record from your country of nationality or residence",
+              "check": "answer",
+              "question": "police_record",
+              "met": [
+                "yes"
+              ],
+              "not_met": [
+                "no"
+              ]
+            },
+            {
+              "id": "housing",
+              "text": "Address in Portugal, tax and social security registration",
+              "check": "you"
+            }
+          ]
+        },
+        {
+          "id": "pt-blue-card",
+          "name": "EU Blue Card (Cartão Azul UE, art. 121-A)",
+          "kind": "requirements",
+          "summary": "A Blue Card for a highly qualified job of at least 6 months paying 1.5x the national average gross annual salary (1.2x in listed shortage professions).",
+          "source": "https://aima.gov.pt/pt/viver/concessao-de-cartao-azul-ue-e-autorizacao-de-residencia-para-titulares-de-cartao-azul-ue-noutro-estado-membro-art-121-o-a-e-segu",
+          "last_checked": "2026-12-22",
+          "verified": "official",
+          "note": "The AIMA Blue Card page states the multiples but no euro figure; AIMA's highly-qualified page gives €2,157 a month (1.5x) and €1,725.60 (1.2x), based on 2023 averages.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Contract or promise of contract for a highly qualified job of at least 6 months",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "Salary at least 1.5x the national average (about €2,157 a month on AIMA's 2023 basis)",
+              "check": "salary",
+              "amount": 2157,
+              "currency": "EUR",
+              "per": "month"
+            },
+            {
+              "id": "degree",
+              "text": "Proof of high professional qualifications for the job (degree, or for regulated professions the professional certificate)",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "police_record",
+              "text": "Authenticated criminal record",
+              "check": "answer",
+              "question": "police_record",
+              "met": [
+                "yes"
+              ],
+              "not_met": [
+                "no"
+              ]
+            },
+            {
+              "id": "insurance",
+              "text": "Health insurance or coverage by the national health service",
+              "check": "you"
+            }
+          ]
+        },
+        {
+          "id": "pt-tech-visa",
+          "name": "Tech Visa (job with an IAPMEI-certified company)",
+          "kind": "requirements",
+          "summary": "A faster visa for highly qualified staff hired by a company certified by IAPMEI. The company signs a statement of responsibility that covers funds and other proofs.",
+          "source": "https://aima.gov.pt/pt/trabalhar/autorizacao-de-residencia-para-atividade-altamente-qualificada-exercida-para-empresa-certificada-art-90-o-tech-visa",
+          "last_checked": "2026-12-22",
+          "verified": "official",
+          "note": "Salary is set as 2.5x IAS; the 2026 IAS euro value was not confirmed here, so no figure is given.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Contract of at least 12 months with an IAPMEI-certified company",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "Salary at least 2.5x the IAS (social support index)",
+              "check": "you"
+            },
+            {
+              "id": "degree",
+              "text": "ISCED level 6 (bachelor) degree, or ISCED 5 with 5 years of specialised technical experience",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "language",
+              "text": "Portuguese, English, French or Spanish adequate for the job",
+              "check": "you"
+            },
+            {
+              "id": "age",
+              "text": "At least 18 years old; not a permanent EU resident",
+              "check": "you"
+            },
+            {
+              "id": "police_record",
+              "text": "No criminal record",
+              "check": "answer",
+              "question": "police_record",
+              "met": [
+                "yes"
+              ],
+              "not_met": [
+                "no"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pt-qualified-job-seeker",
+          "name": "Visa to seek qualified work (visto para procura de trabalho qualificado)",
+          "kind": "requirements",
+          "summary": "Law 61/2025 replaced the old job-seeker visa with one limited to highly qualified people; it gives 120 days (plus 60) to find a qualified job. It cannot be applied for until a government ordinance lists the eligible skills.",
+          "source": "https://diariodarepublica.pt/dr/detalhe/lei/61-2025-941547426",
+          "last_checked": "2026-12-22",
+          "verified": "search",
+          "note": "As of late Nov 2026 (secondary sources) consulates were not accepting applications because the implementing portaria had not been published. Check vistos.mne.gov.pt before applying. Requirements below are from the law as reported; the skills list is not known yet.",
+          "requirements": [
+            {
+              "id": "occupation",
+              "text": "Specialised technical skills on a list to be set by ministerial ordinance (not yet published)",
+              "check": "ai",
+              "ask": "Has Portugal published the ordinance listing skills for the qualified job-seeker visa, and does the candidate's occupation appear on it?"
+            },
+            {
+              "id": "funds",
+              "text": "Means of subsistence and a return ticket",
+              "check": "you"
+            },
+            {
+              "id": "police_record",
+              "text": "Clean criminal record",
+              "check": "answer",
+              "question": "police_record",
+              "met": [
+                "yes"
+              ],
+              "not_met": [
+                "no"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LU",
+      "name": "Luxembourg",
+      "programs": [
+        {
+          "id": "lu-blue-card",
+          "name": "EU Blue Card (carte bleue européenne)",
+          "kind": "requirements",
+          "summary": "A visa D then a Blue Card for a highly qualified job of at least 6 months paying at least €65,652 gross a year. No labour market test, but the employer declares the vacancy to ADEM.",
+          "source": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html",
+          "last_checked": "2026-12-22",
+          "verified": "official",
+          "note": "€65,652 read on guichet.public.lu ('actuellement'); in force from 3 March 2026 per secondary sources (ministerial regulation of 23 Feb 2026). No reduced threshold. The degree/experience rule below follows the EU directive; guichet only asks for proof of the professional qualifications the job needs.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Signed contract with a Luxembourg employer for at least 6 months",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "Gross salary at least €65,652 a year (2026)",
+              "check": "salary",
+              "amount": 65652,
+              "currency": "EUR",
+              "per": "year"
+            },
+            {
+              "id": "degree",
+              "text": "Higher professional qualifications for the job (higher education degree, or equivalent experience)",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "police_record",
+              "text": "Criminal record extract under 3 months old",
+              "check": "answer",
+              "question": "police_record",
+              "met": [
+                "yes"
+              ],
+              "not_met": [
+                "no"
+              ]
+            },
+            {
+              "id": "insurance",
+              "text": "Travel health insurance valid in Schengen for the visa period",
+              "check": "you"
+            }
+          ]
+        },
+        {
+          "id": "lu-salaried-worker",
+          "name": "Salaried worker residence permit (salarié)",
+          "kind": "requirements",
+          "summary": "The employer declares the vacancy to ADEM; if no suitable candidate is offered within 3 weeks, ADEM can issue a certificate to hire you. Then a visa D and a first permit of up to 2 years.",
+          "source": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html",
+          "last_checked": "2026-12-22",
+          "verified": "official",
+          "note": "Salary must be at least the social minimum wage; the page gives no figure (secondary sources: €3,325.59 a month for qualified workers from 1 June 2026, not confirmed officially). For jobs on ADEM's 2026 list of occupations in severe shortage (20 occupations, published 27 March 2026 per gouvernement.lu), the certificate is issued within 5 working days. The page (updated 7 Dec 2026) says it is being revised for the single-permit bill no. 8586.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Signed employment contract with a Luxembourg employer",
+              "check": "offer"
+            },
+            {
+              "id": "occupation",
+              "text": "ADEM certificate after a 3-week vacancy test, or fast certificate if the job is on the 2026 severe-shortage list",
+              "check": "ai",
+              "ask": "Is the candidate's target occupation on ADEM's 2026 list of occupations in severe shortage (métiers très en pénurie) in Luxembourg?",
+              "list_url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/03-mars/27-adem-metiers-penurie.html"
+            },
+            {
+              "id": "salary",
+              "text": "Gross salary at least Luxembourg's monthly social minimum wage",
+              "check": "you"
+            },
+            {
+              "id": "degree",
+              "text": "Diplomas or proof of professional qualifications",
+              "check": "you"
+            },
+            {
+              "id": "police_record",
+              "text": "Criminal record extract under 3 months old",
+              "check": "answer",
+              "question": "police_record",
+              "met": [
+                "yes"
+              ],
+              "not_met": [
+                "no"
+              ]
+            },
+            {
+              "id": "insurance",
+              "text": "Travel health insurance valid in Schengen for the visa period",
+              "check": "you"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EU",
+      "name": "Europe (EU Blue Card)",
+      "programs": [
+        {
+          "id": "eu-blue-card",
+          "name": "EU Blue Card (Directive (EU) 2021/1883)",
+          "kind": "requirements",
+          "summary": "One work-and-residence permit for highly qualified jobs, run by 25 EU states (not Denmark or Ireland). Each state sets its own salary threshold between 1.0 and 1.6 times its average gross salary.",
+          "source": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card_en",
+          "last_checked": "2026-12-22",
+          "verified": "official",
+          "note": "Common rules from the European Commission's EU Immigration Portal. The 5-years-experience alternative to a degree applies only where national law allows it; the ICT rule (3 years within 7) is in the directive and confirmed for France and Italy, not on the portal page. After 12 months you can move to another EU state but must apply for a new Blue Card there; periods in different states can be added up towards EU long-term residence (5 years). Salary thresholds per state are in 'thresholds'.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Work contract or binding job offer of at least 6 months in the EU state",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "Salary at or above that state's Blue Card threshold (1.0–1.6x its average gross salary; see thresholds)",
+              "check": "you"
+            },
+            {
+              "id": "degree",
+              "text": "Higher education qualification of at least 3 years (EQF level 6)",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "experience",
+              "text": "Where national law allows: 5 years of relevant professional experience instead of a degree (ICT: 3 years within 7)",
+              "check": "experience",
+              "years": 5
+            },
+            {
+              "id": "recognition",
+              "text": "For regulated professions, recognition of the qualification in that state",
+              "check": "you"
+            }
+          ],
+          "thresholds": [
+            {
+              "country": "AT",
+              "amount": 55678,
+              "currency": "EUR",
+              "per": "year",
+              "source": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eu-blue-card/",
+              "verified": "search",
+              "note": "Average gross annual income of full-time employees, incl. special payments; read via search snippet of migration.gv.at."
+            },
+            {
+              "country": "BE",
+              "region": "all",
+              "currency": "EUR",
+              "per": "year",
+              "source": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card_en",
+              "verified": "unconfirmed",
+              "note": "Set per region; amounts not confirmed on an official page. Secondary sources (KPMG/EY) for 2026: Flanders €63,586/year, Wallonia €68,815/year (reduced €55,052), Brussels €4,748/month."
+            },
+            {
+              "country": "BG",
+              "currency": "EUR",
+              "per": "year",
+              "source": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card_en",
+              "verified": "unconfirmed",
+              "note": "1.5x average gross salary; Bulgaria uses the euro from 2026. Secondary sources only (about €2,000 a month); not confirmed."
+            },
+            {
+              "country": "HR",
+              "currency": "EUR",
+              "per": "year",
+              "source": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card_en",
+              "verified": "unconfirmed",
+              "note": "1.5x average gross salary; 2026 euro figure not confirmed (secondary sources disagree, €24,846–€27,600 a year)."
+            },
+            {
+              "country": "CY",
+              "currency": "EUR",
+              "per": "year",
+              "source": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card_en",
+              "verified": "unconfirmed",
+              "note": "Secondary sources give €43,632 gross a year (decision K.D.P. 457/2024), only for ICT, pharmaceutical research and shipping; not confirmed on an official page."
+            },
+            {
+              "country": "CZ",
+              "amount": 73823,
+              "currency": "CZK",
+              "per": "month",
+              "source": "https://mpsv.gov.cz/cms/documents/8169fe76-c0b4-321a-5c05-2f00ca9b2e23/sdělení č. 44_2026 Sb., o výši průměrné hrubé roční mzdy v České republice za rok 2025 pro účely vydávání modrých karet.pdf",
+              "verified": "search",
+              "note": "From 1 May 2026 to 30 April 2027 (1.5x the 2025 average wage). Via search; MPSV notice no. 44/2026 Sb. not opened."
+            },
+            {
+              "country": "EE",
+              "currency": "EUR",
+              "per": "year",
+              "source": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card_en",
+              "verified": "unconfirmed",
+              "note": "1.5x average gross monthly wage (Statistics Estonia); 2026 euro figure not confirmed."
+            },
+            {
+              "country": "FI",
+              "amount": 3937,
+              "currency": "EUR",
+              "per": "month",
+              "source": "https://migri.fi/en/eu-blue-card",
+              "verified": "search",
+              "note": "From 1 Jan 2026; migri.fi blocked automated reading, figure from search snippet of migri.fi."
+            },
+            {
+              "country": "FR",
+              "amount": 59373,
+              "currency": "EUR",
+              "per": "year",
+              "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922",
+              "verified": "official",
+              "note": "1.5x reference salary of €39,582. A reduced 1.2x figure is mentioned only by secondary sources."
+            },
+            {
+              "country": "DE",
+              "amount": 50700,
+              "currency": "EUR",
+              "per": "year",
+              "reduced": 45934.2,
+              "source": "https://www.arbeitsagentur.de/vor-ort/zav/working-and-living-in-germany/iss-en/issue-03-2026/blue-card",
+              "verified": "official",
+              "note": "Reduced amount for shortage occupations, recent graduates and IT specialists without a degree; make-it-in-germany.com blocked automated reading."
+            },
+            {
+              "country": "GR",
+              "currency": "EUR",
+              "per": "year",
+              "source": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card_en",
+              "verified": "unconfirmed",
+              "note": "Multiple of the ELSTAT average gross annual salary; 2026 figure not confirmed (secondary sources: about €33,000). Law 5275/2026 amended the rules."
+            },
+            {
+              "country": "HU",
+              "currency": "HUF",
+              "per": "month",
+              "source": "https://www.oif.gov.hu/factsheets/eu-blue-card",
+              "verified": "unconfirmed",
+              "note": "Secondary sources (Deloitte, EY) give HUF 1,001,048 gross a month in 2026 (HUF 800,838 reduced) and HUF 1,091,244 for 2027; not confirmed on an official page."
+            },
+            {
+              "country": "IT",
+              "amount": 36300,
+              "currency": "EUR",
+              "per": "year",
+              "source": "https://integrazionemigranti.gov.it/it-it/Ricerca-news/Dettaglio-news/id/1978/Cose-e-come-si-richiede-la-carta-blue-Ue",
+              "verified": "official",
+              "note": "Official page says 'circa 36.300 euro' (ISTAT average gross salary); page dates from 2024, so the base may have changed."
+            },
+            {
+              "country": "LV",
+              "currency": "EUR",
+              "per": "year",
+              "source": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card_en",
+              "verified": "unconfirmed",
+              "note": "1.5x average gross wage; 2026 figure not confirmed (a PMLP snippet showed 2,723 EUR without date; secondary sources about €2,500–2,528 a month)."
+            },
+            {
+              "country": "LT",
+              "currency": "EUR",
+              "per": "year",
+              "source": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card_en",
+              "verified": "unconfirmed",
+              "note": "1.5x average gross monthly wage, revised often; 2026 figure not confirmed (secondary sources disagree)."
+            },
+            {
+              "country": "LU",
+              "amount": 65652,
+              "currency": "EUR",
+              "per": "year",
+              "source": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html",
+              "verified": "official",
+              "note": "Applies from 3 March 2026 (per secondary sources). No reduced threshold."
+            },
+            {
+              "country": "MT",
+              "currency": "EUR",
+              "per": "year",
+              "source": "https://identita.gov.mt/expatriates-unit-highly-qualified-individuals-blue-card/",
+              "verified": "unconfirmed",
+              "note": "1.5x average gross annual salary; secondary sources say about €38,628 for 2026; not confirmed on identita.gov.mt."
+            },
+            {
+              "country": "NL",
+              "amount": 5942,
+              "currency": "EUR",
+              "per": "month",
+              "reduced": 4754,
+              "source": "https://ind.nl/en/news/fees-and-required-amounts-for-2026-known",
+              "verified": "official",
+              "note": "Gross per month excluding 8% holiday pay; reduced amount for recent graduates. From 1 Jan 2027: €6,168 (reduced €4,935)."
+            },
+            {
+              "country": "PL",
+              "amount": 160264.08,
+              "currency": "PLN",
+              "per": "year",
+              "source": "https://mos.cudzoziemcy.gov.pl/baza-pytan-i-odpowiedzi/zezwolenia-pobyt-i-praca/niebieska-karta-ue/",
+              "verified": "search",
+              "note": "150% of the 2025 average wage (PLN 8,903.56) = PLN 13,355.34 a month; annual figure from a search snippet of the official MOS Q&A."
+            },
+            {
+              "country": "PT",
+              "amount": 2157,
+              "currency": "EUR",
+              "per": "month",
+              "reduced": 1725.6,
+              "source": "https://aima.gov.pt/pt/trabalhar/autorizacao-de-residencia-para-atividade-altamente-qualificada-art-90-o",
+              "verified": "official",
+              "note": "1.5x (reduced 1.2x) the national average gross salary, using 2023 reference values as stated by AIMA."
+            },
+            {
+              "country": "RO",
+              "currency": "RON",
+              "per": "month",
+              "source": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card_en",
+              "verified": "unconfirmed",
+              "note": "Since 2024 equal to the average gross monthly salary; secondary sources give RON 8,620 (from Feb 2025) or other figures; not confirmed."
+            },
+            {
+              "country": "SK",
+              "currency": "EUR",
+              "per": "year",
+              "source": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card_en",
+              "verified": "unconfirmed",
+              "note": "1.2x average monthly wage since 15 July 2024; 2026 euro figure not confirmed."
+            },
+            {
+              "country": "SI",
+              "currency": "EUR",
+              "per": "year",
+              "source": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card_en",
+              "verified": "unconfirmed",
+              "note": "Secondary sources say the threshold fell to 1.0x the average gross annual salary from 21 July 2025; 2026 euro figure not confirmed."
+            },
+            {
+              "country": "ES",
+              "amount": 41356.36,
+              "currency": "EUR",
+              "per": "year",
+              "reduced": 33085.09,
+              "source": "https://www.inclusion.gob.es/documents/d/unidadgrandesempresas/umbral-salarial.pdf",
+              "verified": "search",
+              "note": "Orden PJC/44/2026 (BOE 30 Jan 2026), updated from 1 June 2026 with INE data; official PDF blocked, figures from search snippets."
+            },
+            {
+              "country": "SE",
+              "amount": 53625,
+              "currency": "SEK",
+              "per": "month",
+              "source": "https://migrationsverket.se/English/Private-individuals/Working-in-Sweden/Employed/Special-rules-for-certain-occupations-and-citizens-of-certain-countries/EU-Blue-Card.html",
+              "verified": "search",
+              "note": "1.25x average gross salary, applies since 15 July 2026; via search snippet of migrationsverket.se."
+            }
+          ],
+          "overview": true
+        }
+      ]
+    },
+    {
+      "code": "FI",
+      "name": "Finland",
+      "programs": [
+        {
+          "id": "fi-specialist",
+          "name": "Residence permit for a specialist",
+          "kind": "requirements",
+          "summary": "For expert jobs in Finland that usually need a university degree and pay at least EUR 3,937 a month (2026).",
+          "source": "https://migri.fi/en/specialist",
+          "verified": "search",
+          "note": "migri.fi blocks automated reading; figures taken from search snippets of migri.fi pages (specialist, income requirement). The salary limit is reviewed every year; check the 2027 figure in January.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Confirmed job in Finland before applying",
+              "check": "offer"
+            },
+            {
+              "id": "degree",
+              "text": "Job needs special expertise; as a rule a higher education degree",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "salary",
+              "text": "Gross pay at least EUR 3,937 a month (2026); fringe benefits not counted",
+              "check": "salary",
+              "amount": 3937,
+              "currency": "EUR",
+              "per": "month"
+            }
+          ],
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "fi-eu-blue-card",
+          "name": "EU Blue Card",
+          "kind": "requirements",
+          "summary": "For highly qualified jobs of at least six months paying at least EUR 3,937 a month (2026).",
+          "source": "https://migri.fi/en/eu-blue-card",
+          "verified": "search",
+          "note": "Read via search snippets of migri.fi (page blocks automated reading). Degree alternative: equivalent professional experience, usually at least 5 years.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Confirmed job in Finland lasting at least 6 months",
+              "check": "offer"
+            },
+            {
+              "id": "degree",
+              "text": "Higher education of at least 3 years (or usually 5 years' equivalent professional experience)",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "salary",
+              "text": "Gross pay at least EUR 3,937 a month (2026); allowances and fringe benefits not counted",
+              "check": "salary",
+              "amount": 3937,
+              "currency": "EUR",
+              "per": "month"
+            }
+          ],
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "fi-employed-person",
+          "name": "Residence permit for an employed person",
+          "kind": "requirements",
+          "summary": "General work permit for jobs below the specialist level; Migri checks whether suitable workers are available in Finland or the EU first.",
+          "source": "https://migri.fi/en/residence-permit-for-an-employed-person",
+          "verified": "search",
+          "note": "Since 1 January 2025 the TE Office no longer issues a partial decision; Migri does the whole check, including the labour market test. Read via search snippets of migri.fi.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer from an employer in Finland (a zero-hours contract alone usually does not qualify)",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "Total gross pay at least EUR 1,600 a month (2026), and at least the collective agreement rate",
+              "check": "salary",
+              "amount": 1600,
+              "currency": "EUR",
+              "per": "month"
+            },
+            {
+              "id": "labour_market_test",
+              "text": "Migri's labour market test: no suitable worker available in Finland or the EU/EEA within a reasonable time",
+              "check": "you"
+            }
+          ],
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "programs": [
+        {
+          "id": "ch-non-eu-permit",
+          "name": "Work permit for non-EU/EFTA nationals (B or L permit)",
+          "kind": "requirements",
+          "summary": "Only managers, specialists and other highly qualified workers, inside a yearly quota, when the employer shows no suitable Swiss or EU/EFTA candidate exists.",
+          "source": "https://www.sem.admin.ch/en/non-eu-efta-nationals",
+          "verified": "official",
+          "note": "Requirements read on sem.admin.ch. Quotas from SEM / admin.ch press releases via search: 8,500 for 2026 (4,500 B, 4,000 L), same for 2027. No fixed salary, age or language figure is published; 'several years' of experience has no set number.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer from an employer in Switzerland",
+              "check": "offer"
+            },
+            {
+              "id": "degree",
+              "text": "Highly qualified: in practice a university or higher-education degree",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "experience",
+              "text": "Several years of professional experience (no fixed number)",
+              "check": "you"
+            },
+            {
+              "id": "domestic_priority",
+              "text": "Employer shows no suitable person from Switzerland or an EU/EFTA state can fill the job",
+              "check": "you"
+            },
+            {
+              "id": "conditions",
+              "text": "Pay and conditions customary for the region, profession and sector",
+              "check": "you"
+            },
+            {
+              "id": "quota",
+              "text": "A permit must be free in the yearly quota (2026: 4,500 B and 4,000 L permits)",
+              "check": "you"
+            }
+          ],
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "code": "NO",
+      "name": "Norway",
+      "programs": [
+        {
+          "id": "no-skilled-worker",
+          "name": "Residence permit for skilled workers",
+          "kind": "requirements",
+          "summary": "For people with a degree or at least 3 years of upper-secondary vocational training and a full-time job offer from a Norwegian employer at Norwegian pay.",
+          "source": "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/",
+          "verified": "official",
+          "note": "Pay minimums read on udi.no 'Pay and working conditions in Norway' (https://www.udi.no/en/word-definitions/pay-and-working-conditions-in-norway/): NOK 624,700 (master's-level job) and NOK 545,400 (bachelor's-level job) a year pre-tax where there is no collective agreement. The page does not state the effective date; the brief says they rose on 1 May 2026 (previous figures from 1 Sep 2025: NOK 599,200 / 522,600). No fixed figure for vocational-level jobs: pay must be normal for the occupation. Lower pay accepted only with substantial evidence it is normal.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Concrete offer from one Norwegian employer, full-time (at least 80%)",
+              "check": "offer"
+            },
+            {
+              "id": "qualification",
+              "text": "University/college degree, or completed vocational training of at least 3 years at upper secondary level",
+              "check": "degree",
+              "level": "vocational"
+            },
+            {
+              "id": "job_needs_skills",
+              "text": "The job requires the skilled-worker qualification you hold",
+              "check": "you"
+            },
+            {
+              "id": "salary_bachelor",
+              "text": "Bachelor's-level job: at least NOK 545,400 a year pre-tax (2026, no collective agreement)",
+              "check": "salary",
+              "amount": 545400,
+              "currency": "NOK",
+              "per": "year"
+            },
+            {
+              "id": "salary_master",
+              "text": "Master's-level job: at least NOK 624,700 a year pre-tax (2026, no collective agreement)",
+              "check": "you"
+            },
+            {
+              "id": "recognition",
+              "text": "Regulated occupations need Norwegian recognition or authorisation",
+              "check": "answer",
+              "question": "recognition:NO",
+              "met": [
+                "full"
+              ],
+              "not_met": [
+                "not_started",
+                "applied",
+                "partial"
+              ]
+            }
+          ],
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "code": "DK",
+      "name": "Denmark",
+      "programs": [
+        {
+          "id": "dk-pay-limit",
+          "name": "Pay Limit Scheme",
+          "kind": "requirements",
+          "summary": "For any job offer in Denmark paying at least DKK 552,000 a year (2026); no degree needed.",
+          "source": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-limit-scheme",
+          "verified": "official",
+          "note": "Amount adjusted every 1 January.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer in Denmark of at least 30 hours a week",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "At least DKK 552,000 a year (2026); cash pay, pension and holiday allowance count",
+              "check": "salary",
+              "amount": 552000,
+              "currency": "DKK",
+              "per": "year"
+            },
+            {
+              "id": "standards",
+              "text": "Pay and terms meet Danish standards for the field",
+              "check": "you"
+            }
+          ],
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "dk-supplementary-pay-limit",
+          "name": "Supplementary Pay Limit Scheme",
+          "kind": "requirements",
+          "summary": "For full-time jobs paying at least DKK 446,000 a year (2026), open only while Danish unemployment is at most 3.75%.",
+          "source": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/The-Pay-Limit-Schemes/Supplementary-Pay-Limit-scheme",
+          "verified": "official",
+          "note": "Scheme closes for new applications when seasonally adjusted gross unemployment averages above 3.75% over the 3 months before applying.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Full-time job offer in Denmark (normally 37-40 hours a week)",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "At least DKK 446,000 a year (2026)",
+              "check": "salary",
+              "amount": 446000,
+              "currency": "DKK",
+              "per": "year"
+            },
+            {
+              "id": "advertised",
+              "text": "Job posted on Jobnet and EURES for at least 2 weeks, within 6 months before applying",
+              "check": "you"
+            },
+            {
+              "id": "no_fines",
+              "text": "No fine of DKK 3,000 or more under listed Danish laws in the last 2 years",
+              "check": "you"
+            },
+            {
+              "id": "unemployment",
+              "text": "Danish unemployment at most 3.75% (3-month average before applying)",
+              "check": "you"
+            }
+          ],
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "dk-positive-list-higher-ed",
+          "name": "Positive List for People with a Higher Education",
+          "kind": "requirements",
+          "summary": "For graduates offered a job whose title is on Denmark's Positive List, with Danish pay and terms.",
+          "source": "https://www.nyidanmark.dk/de-DE/You-want-to-apply/Work/Positive-List-Higher-Education",
+          "verified": "official",
+          "note": "List updated twice a year (1 July 2026 version: 164 titles; 1 October 2026 added midwife for Eastern Denmark). Some titles apply only in one region. The page is English text under a de-DE address.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer in Denmark for a title on the Positive List",
+              "check": "offer"
+            },
+            {
+              "id": "on_list",
+              "text": "Job title on the Positive List for People with a Higher Education",
+              "check": "ai",
+              "ask": "Is the candidate's target job title on Denmark's current Positive List for People with a Higher Education, and does their degree meet the education level listed for that title?",
+              "list": "dk-positive-list"
+            },
+            {
+              "id": "degree",
+              "text": "Completed higher education relevant to the job (level set per title, at least bachelor's)",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "standards",
+              "text": "Pay and terms meet Danish standards; usually full-time",
+              "check": "you"
+            },
+            {
+              "id": "authorisation",
+              "text": "Danish authorisation for some titles (marked * or **)",
+              "check": "answer",
+              "question": "recognition:DK",
+              "met": [
+                "full",
+                "applied"
+              ],
+              "not_met": [
+                "not_started",
+                "partial"
+              ]
+            }
+          ],
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "dk-positive-list-skilled",
+          "name": "Positive List for Skilled Work",
+          "kind": "requirements",
+          "summary": "A residence and work permit for a skilled job (vocational training) on Denmark's Positive List for Skilled Work, updated every 1 January and 1 July.",
+          "source": "https://nyidanmark.dk/en-GB/You-want-to-apply/Work/The-Positive-Lists/Positive-List-for-skilled-work",
+          "last_checked": "2026-12-22",
+          "verified": "official",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer in Denmark for a title on the Positive List for Skilled Work",
+              "check": "offer"
+            },
+            {
+              "id": "on_list",
+              "text": "Job title on the Positive List for Skilled Work",
+              "check": "ai",
+              "list": "dk-positive-list-skilled",
+              "ask": "Is the candidate's target job on Denmark's Positive List for Skilled Work, and does their vocational training fit that job?"
+            },
+            {
+              "id": "training",
+              "text": "Completed vocational training relevant to the job",
+              "check": "degree",
+              "level": "vocational"
+            },
+            {
+              "id": "standards",
+              "text": "Pay and terms meet Danish standards for a skilled worker",
+              "check": "you"
+            },
+            {
+              "id": "authorisation",
+              "text": "Danish authorisation for some trades",
+              "check": "answer",
+              "question": "recognition:DK",
+              "met": [
+                "full",
+                "applied"
+              ],
+              "not_met": [
+                "not_started",
+                "partial"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dk-fast-track",
+          "name": "Fast-Track Scheme",
+          "kind": "requirements",
+          "summary": "Faster route when the employer is certified by SIRI; the pay limit track needs DKK 552,000 a year (2026).",
+          "source": "https://nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track",
+          "verified": "official",
+          "note": "Other tracks: supplementary pay limit (DKK 446,000), researcher, educational and short-term (no fixed pay figure). Certification needs at least 10 full-time employees.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer from a SIRI-certified employer",
+              "check": "offer"
+            },
+            {
+              "id": "certified_employer",
+              "text": "Employer certified by SIRI under the Fast-Track Scheme",
+              "check": "you"
+            },
+            {
+              "id": "salary",
+              "text": "Pay limit track: at least DKK 552,000 a year (2026)",
+              "check": "salary",
+              "amount": 552000,
+              "currency": "DKK",
+              "per": "year"
+            },
+            {
+              "id": "standards",
+              "text": "Pay and terms meet Danish standards; full-time (37-40 hours)",
+              "check": "you"
+            }
+          ],
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "programs": [
+        {
+          "id": "es-highly-qualified",
+          "name": "Highly qualified professional (Ley 14/2013, national permit, UGE)",
+          "kind": "requirements",
+          "summary": "Spanish national permit for highly qualified jobs, handled by the Large Companies Unit (UGE); valid up to 3 years.",
+          "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-10074",
+          "verified": "official",
+          "note": "Qualification rule read in Ley 14/2013 art. 71.2.b on boe.es. The law sets no fixed salary for this national route (conditions follow UGE instructions); UGE pages block automated reading, so no salary figure is given.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job or contract with a company in Spain needing a highly qualified professional",
+              "check": "offer"
+            },
+            {
+              "id": "qualification",
+              "text": "Higher-education qualification (MECES level 1), or at least 3 years' equivalent professional experience",
+              "check": "degree",
+              "level": "diploma"
+            }
+          ],
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "es-eu-blue-card",
+          "name": "EU Blue Card (Spain)",
+          "kind": "requirements",
+          "summary": "For highly qualified jobs of at least 6 months paying at least 1.4 times Spain's average gross annual earnings.",
+          "source": "https://www.boe.es/boe/dias/2026/01/30/pdfs/BOE-A-2026-2142.pdf",
+          "verified": "official",
+          "note": "Orden PJC/44/2026 (read on boe.es) sets 1.4 x INE average gross annual earnings, x0.8 for CNO groups 1-2 jobs on the shortage catalogue and for people qualified within the last 3 years. The euro amount is published on the UGE site, which blocks automated reading: not confirmed, so left out.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Contract or firm offer for highly qualified work of at least 6 months",
+              "check": "offer"
+            },
+            {
+              "id": "degree",
+              "text": "Higher education of at least 3 years (EQF 6), or 5 years' relevant experience (ICT: 3 years within the last 7)",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "salary",
+              "text": "Gross annual pay at least 1.4 x INE average gross annual earnings (2026 order); 80% of that for shortage jobs or recent graduates",
+              "check": "you"
+            },
+            {
+              "id": "recognition",
+              "text": "Regulated professions need Spanish recognition (homologación)",
+              "check": "answer",
+              "question": "recognition:ES",
+              "met": [
+                "full"
+              ],
+              "not_met": [
+                "not_started",
+                "applied",
+                "partial"
+              ]
+            }
+          ],
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "es-job-search-visa",
+          "name": "Job-search visa (collective recruitment)",
+          "kind": "requirements",
+          "summary": "A 12-month visa to look for work in Spain, but only for children/grandchildren of Spanish nationals or set occupations and areas named in the yearly collective-recruitment order.",
+          "source": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-27014",
+          "verified": "search",
+          "note": "Exists under RD 1155/2024 and Orden ISM/1547/2025 (2026), read via search snippets of boe.es. Not an open job-seeker visa for qualified workers in general; numbers and occupations depend on the yearly order.",
+          "requirements": [
+            {
+              "id": "eligible_group",
+              "text": "Child or grandchild of a Spanish national of origin, or an occupation/area included in the 2026 collective-recruitment order",
+              "check": "you"
+            }
+          ],
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "es-general-work-permit",
+          "name": "Initial residence and work permit (employed, general route)",
+          "kind": "requirements",
+          "summary": "Standard employer-sponsored permit; easiest when the job is on the SEPE shortage list (Catálogo de Ocupaciones de Difícil Cobertura) for the province.",
+          "source": "https://www.sepe.es/HomeSepe/en/empresas/informacion-para-empresas/profesiones-de-dificil-cobertura/profesiones-mas-demandadas.html",
+          "verified": "unconfirmed",
+          "note": "The catalogue is published every quarter per province (e.g. 1st quarter 2026 PDF on sepe.es); otherwise the national employment situation must allow hiring. Full requirement sheet for this permit not read on an official page; criminal-record requirement is from general knowledge of the procedure, not confirmed here.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Signed job offer from an employer in Spain",
+              "check": "offer"
+            },
+            {
+              "id": "shortage_list",
+              "text": "Occupation on the current quarter's Catálogo de Ocupaciones de Difícil Cobertura for that province (or employer passes the employment-situation test)",
+              "check": "ai",
+              "ask": "Is the candidate's occupation on Spain's current SEPE Catálogo de Ocupaciones de Difícil Cobertura for the province of the job?",
+              "list_url": "https://www.sepe.es/HomeSepe/en/empresas/informacion-para-empresas/profesiones-de-dificil-cobertura/profesiones-mas-demandadas.html"
+            },
+            {
+              "id": "police_record",
+              "text": "No criminal record in Spain or prior countries of residence (not confirmed on an official page)",
+              "check": "answer",
+              "question": "police_record",
+              "met": [
+                "no"
+              ],
+              "not_met": [
+                "yes"
+              ]
+            }
+          ],
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "code": "BE",
+      "name": "Belgium",
+      "programs": [
+        {
+          "id": "be-hq-flanders",
+          "name": "Single permit - highly skilled (Flanders)",
+          "kind": "requirements",
+          "summary": "For graduates in a highly skilled job in Flanders paying at least Belgium's average gross annual salary.",
+          "source": "https://www.vlaanderen.be/en/working-enterprise-and-investment/working/employing-a-foreigner-in-flanders/categories/highly-skilled",
+          "verified": "search",
+          "note": "vlaanderen.be blocks automated reading; read via search snippets. The page gives EUR 50,278 (also labelled for 2027); a Flemish draft decree says the 2025 figure was carried over to 2026 because no new average wage was published. 80% of that (EUR 40,223) is possible in some cases (e.g. under 30), not for posted workers aged 30+. Labour market test exemption not confirmed.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer from an employer in Flanders",
+              "check": "offer"
+            },
+            {
+              "id": "degree",
+              "text": "Bachelor's or master's from a recognised (not private) higher-education institution, course at least 3 years",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "salary",
+              "text": "At least EUR 50,278 gross a year (figure on vlaanderen.be for 2026/2027)",
+              "check": "salary",
+              "amount": 50278,
+              "currency": "EUR",
+              "per": "year"
+            }
+          ],
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "be-hq-wallonia",
+          "name": "Single permit - highly qualified (Wallonia)",
+          "kind": "requirements",
+          "summary": "For graduates in a highly qualified job in Wallonia paying at least EUR 53,220 gross a year (2026).",
+          "source": "https://emploi.wallonie.be/home/actualites/actualites/autorisations-de-travail-et-permis-de-travail-b--seuils-salariaux-a-respecter-par-les-employeurs.html",
+          "verified": "search",
+          "note": "Page did not load for automated reading; figures from search snippets of emploi.wallonie.be: 2026 EUR 53,220 (junior under 30: EUR 42,576); 2027 EUR 54,709 (junior EUR 43,767). Snippets of the same page differed slightly; confirm.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer from an employer in Wallonia",
+              "check": "offer"
+            },
+            {
+              "id": "degree",
+              "text": "Higher-education diploma, at least bachelor level",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "salary",
+              "text": "At least EUR 53,220 gross a year (2026); EUR 42,576 if under 30; EUR 54,709 from 2027",
+              "check": "salary",
+              "amount": 53220,
+              "currency": "EUR",
+              "per": "year"
+            }
+          ],
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "be-hq-brussels",
+          "name": "Single permit - highly qualified (Brussels)",
+          "kind": "requirements",
+          "summary": "For highly qualified staff in the Brussels region with basic pay of at least EUR 3,703.44 gross a month (2026).",
+          "source": "https://economy-employment.brussels/single-permit-minimum-remuneration",
+          "verified": "official",
+          "note": "Amount read on the official page: EUR 3,703.44 a month until 31 Dec 2026; EUR 4,015.44 from 1 Jan 2027 (subject to government approval). Diploma requirement not read on the official page.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer from an employer in the Brussels region, over 90 days",
+              "check": "offer"
+            },
+            {
+              "id": "degree",
+              "text": "Higher-education diploma (not confirmed on the official page)",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "salary",
+              "text": "Basic pay at least EUR 3,703.44 gross a month (2026); EUR 4,015.44 from 2027",
+              "check": "salary",
+              "amount": 3703.44,
+              "currency": "EUR",
+              "per": "month"
+            }
+          ],
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "be-eu-blue-card",
+          "name": "EU Blue Card (Belgium)",
+          "kind": "requirements",
+          "summary": "For highly qualified jobs with a higher salary threshold than the regular highly qualified permit; the amount depends on the region.",
+          "source": "https://economy-employment.brussels/single-permit-minimum-remuneration",
+          "verified": "search",
+          "note": "Brussels: EUR 4,748.00 a month (2026), EUR 5,148.00 from 2027 (official page read). Wallonia: EUR 68,815 a year (search snippet, year not certain). Flanders: EUR 63,586 on an older vlaanderen.be page (unconfirmed for 2026). Degree alternative (Wallonia, search): managers or ICT specialists with 3 years' experience in the last 7.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer in Belgium",
+              "check": "offer"
+            },
+            {
+              "id": "degree",
+              "text": "Recognised higher-education diploma (or 3 of last 7 years as manager/ICT specialist)",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "salary",
+              "text": "Regional threshold: Brussels EUR 4,748/month (2026); Wallonia EUR 68,815/year; Flanders about EUR 63,586/year (older figure)",
+              "check": "you"
+            }
+          ],
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "code": "AT",
+      "name": "Austria",
+      "programs": [
+        {
+          "id": "at-rwr-very-highly-qualified",
+          "name": "Red-White-Red Card - very highly qualified workers",
+          "kind": "points",
+          "summary": "Points system: 70 of 100 points needed; with a job offer you get the RWR Card, without one a 6-month job-seeker visa.",
+          "source": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/very-highly-qualified-workers/",
+          "verified": "official",
+          "note": "Points for 'six months of work experience in Austria' (10) as shown on the page; check the official criteria sheet. In the special-qualifications factor only the highest of the degree items counts.",
+          "requirements": [
+            {
+              "id": "offer_or_jsv",
+              "text": "Job offer matching your qualification with adequate pay, or apply for the 6-month job-seeker visa",
+              "check": "you"
+            }
+          ],
+          "last_checked": "2026-12-22",
+          "points": {
+            "scorer": "at_very_high",
+            "pass": 70
+          }
+        },
+        {
+          "id": "at-rwr-shortage",
+          "name": "Red-White-Red Card - skilled workers in shortage occupations",
+          "kind": "points",
+          "summary": "Points system for trained workers in an occupation on Austria's yearly shortage list: 55 of 90 points and a binding job offer.",
+          "source": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/skilled-workers-in-shortage-occupations/",
+          "verified": "official",
+          "note": "Shortage occupations are set each year (Fachkräfteverordnung); Austria-wide and regional lists. 5 bonus points if English is the company's main language.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Binding job offer in Austria",
+              "check": "offer"
+            },
+            {
+              "id": "shortage_list",
+              "text": "Occupation on the current Austria-wide or regional shortage list",
+              "check": "ai",
+              "ask": "Is the candidate's trained occupation on Austria's current Austria-wide or regional shortage occupation list (Fachkräfteverordnung)?",
+              "list_url": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/austria-wide-shortage-occupations/"
+            },
+            {
+              "id": "training",
+              "text": "Completed training in the shortage occupation",
+              "check": "degree",
+              "level": "vocational"
+            },
+            {
+              "id": "pay",
+              "text": "At least the legal or collective-agreement minimum wage",
+              "check": "you"
+            }
+          ],
+          "last_checked": "2026-12-22",
+          "points": {
+            "scorer": "at_shortage",
+            "pass": 55
+          }
+        },
+        {
+          "id": "at-rwr-other-key-workers",
+          "name": "Red-White-Red Card - other key workers",
+          "kind": "points",
+          "summary": "Points system (55 of 90) for qualified workers with a job paying at least EUR 3,465 gross a month (2026), after an AMS labour market test.",
+          "source": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/other-key-workers/",
+          "verified": "official",
+          "note": "Bonus: 5 points if English is the company's main language; 20 for professional athletes/coaches. Austrian salaries are usually paid 14 times a year.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Job offer in Austria",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "At least EUR 3,465 gross a month (2026)",
+              "check": "salary",
+              "amount": 3465,
+              "currency": "EUR",
+              "per": "month"
+            },
+            {
+              "id": "labour_market_test",
+              "text": "AMS finds no equally qualified registered jobseeker for the job",
+              "check": "you"
+            }
+          ],
+          "last_checked": "2026-12-22",
+          "points": {
+            "scorer": "at_key_worker",
+            "pass": 55
+          }
+        },
+        {
+          "id": "at-eu-blue-card",
+          "name": "EU Blue Card (Austria)",
+          "kind": "requirements",
+          "summary": "For graduates (3-year degree) with a job offer paying at least EUR 55,678 gross a year (2026).",
+          "source": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/",
+          "verified": "official",
+          "note": "Issued for 24 months. Annual amount includes special payments.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Binding job offer matching your education",
+              "check": "offer"
+            },
+            {
+              "id": "degree",
+              "text": "Tertiary degree of at least 3 years (ICT: 3 years' experience within the last 7)",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "salary",
+              "text": "At least EUR 55,678 gross a year (2026)",
+              "check": "salary",
+              "amount": 55678,
+              "currency": "EUR",
+              "per": "year"
+            },
+            {
+              "id": "labour_market_test",
+              "text": "AMS finds no equally qualified registered jobseeker",
+              "check": "you"
+            }
+          ],
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "code": "PL",
+      "name": "Poland",
+      "programs": [
+        {
+          "id": "pl-work-permit",
+          "name": "Work permit (formerly type A) with national work visa, or single permit",
+          "kind": "requirements",
+          "summary": "The Polish employer gets a work permit online (praca.gov.pl) and you get a national (D) work visa; once in Poland, a single residence-and-work permit is possible.",
+          "source": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/",
+          "verified": "official",
+          "note": "Permit facts read on mos.cudzoziemcy.gov.pl. The labour market test was dropped from 1 June 2025 (new act of 20 March 2025, via search of gov.pl / Poznan office). Minimum wage PLN 4,806 a month from 1 Jan 2026, PLN 4,950 from 2027 (gov.pl, via search). Visa step not described on the page read.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Contract with an employer registered in Poland; the employer applies",
+              "check": "offer"
+            },
+            {
+              "id": "salary",
+              "text": "At least the national minimum wage: PLN 4,806 gross a month (2026)",
+              "check": "salary",
+              "amount": 4806,
+              "currency": "PLN",
+              "per": "month"
+            },
+            {
+              "id": "not_excluded",
+              "text": "Occupation not on the local starosta's list of excluded occupations",
+              "check": "you"
+            }
+          ],
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "pl-eu-blue-card",
+          "name": "EU Blue Card (Poland)",
+          "kind": "requirements",
+          "summary": "For graduates (or experienced professionals) with a contract of at least 6 months paying at least PLN 160,264.08 a year (2026).",
+          "source": "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/possibilities-legalization/non-eu-continued-stay/permit-temporary/work/blue-card/",
+          "verified": "official",
+          "note": "Threshold = 1.5 x average pay (PLN 8,903.56) x 12, for applications in 2026; changes each year.",
+          "requirements": [
+            {
+              "id": "offer",
+              "text": "Written contract of at least 6 months",
+              "check": "offer"
+            },
+            {
+              "id": "degree",
+              "text": "Higher education of at least 3 years (or 5 years' experience; 3 within 7 for listed professions)",
+              "check": "degree",
+              "level": "bachelor"
+            },
+            {
+              "id": "salary",
+              "text": "At least PLN 160,264.08 gross a year (PLN 13,355.34 a month), 2026",
+              "check": "salary",
+              "amount": 160264.08,
+              "currency": "PLN",
+              "per": "year"
+            },
+            {
+              "id": "not_excluded",
+              "text": "Occupation not on the starosta's list where permits are not issued",
+              "check": "you"
+            }
+          ],
+          "last_checked": "2026-12-22"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,923 @@
+{
+ "name": "Ireland Ineligible Occupations List (IOL) for employment permits",
+ "source": "https://enterprise.gov.ie/en/publications/publication-files/ineligible-occupations-list.docx",
+ "as_of": "2026-11-10",
+ "verified": "official",
+ "codes": "SOC 2010",
+ "occupations": [
+  {
+   "code": "1225",
+   "title": "Leisure and sports facilities managers"
+  },
+  {
+   "code": "1226",
+   "title": "Travel agency managers"
+  },
+  {
+   "code": "1242",
+   "title": "Residential, day and domiciliary care managers",
+   "exceptions": [
+    "with the exception of those working in disability services"
+   ]
+  },
+  {
+   "code": "1251",
+   "title": "Property, housing and estate managers"
+  },
+  {
+   "code": "1252",
+   "title": "Garage managers"
+  },
+  {
+   "code": "1253",
+   "title": "Hairdressing and beauty salon managers"
+  },
+  {
+   "code": "1254",
+   "title": "Shopkeepers – wholesale and retail"
+  },
+  {
+   "code": "1255",
+   "title": "Waste disposal and environmental services managers"
+  },
+  {
+   "code": "1259",
+   "title": "Other managers in other services not elsewhere classified",
+   "detail": "Other managers in other services not elsewhere classified (includes Betting shop manager, Graphic design manager, Library manager, Plant hire manager, Production manager)",
+   "exceptions": [
+    "with the exception of Safety Manager"
+   ]
+  },
+  {
+   "code": "2229",
+   "title": "Other therapy professionals not elsewhere classified",
+   "exceptions": [
+    "with the exception of orthoptists, and chiropractors who are members of the Chiropractic Association of Ireland",
+    "with the exception of Play Therapists working in disability services"
+   ]
+  },
+  {
+   "code": "2443",
+   "title": "Probation officers"
+  },
+  {
+   "code": "2449",
+   "title": "Other welfare professionals not elsewhere classified"
+  },
+  {
+   "code": "3121",
+   "title": "Town planning technicians"
+  },
+  {
+   "code": "3217",
+   "title": "Pharmaceutical technician",
+   "exceptions": [
+    "with the exception of Pharmaceutical Technicians working in healthcare settings that provide medical care, diagnosis, treatment, or preventative services only excluding pharmacies operating in the retail market"
+   ]
+  },
+  {
+   "code": "3219",
+   "title": "Health associate professionals not elsewhere classified",
+   "detail": "Health associate professionals not elsewhere classified (includes Acupuncturists, Homeopaths, Hypnotherapists, Massage therapists, Reflexologists, Sports therapists)",
+   "exceptions": [
+    "with the exception of Genetic Counsellor"
+   ]
+  },
+  {
+   "code": "3231",
+   "title": "Youth and community workers",
+   "exceptions": [
+    "with the exception of Family Support Workers working in disability services"
+   ]
+  },
+  {
+   "code": "3233",
+   "title": "Child and early years officers"
+  },
+  {
+   "code": "3234",
+   "title": "Housing officers"
+  },
+  {
+   "code": "3235",
+   "title": "Counsellors"
+  },
+  {
+   "code": "3239",
+   "title": "Other welfare and housing associate professionals not elsewhere classified",
+   "exceptions": [
+    "with the exception of Project Officer working in disability services",
+    "with the exception of Support Worker",
+    "with the exception of Social Care Worker"
+   ]
+  },
+  {
+   "code": "3311",
+   "title": "NCOs and other ranks"
+  },
+  {
+   "code": "3312",
+   "title": "Police officers (sergeant and below)"
+  },
+  {
+   "code": "3313",
+   "title": "Fire service officers (watch manager and below)"
+  },
+  {
+   "code": "3314",
+   "title": "Prison service officers (below principal officer)"
+  },
+  {
+   "code": "3315",
+   "title": "Police community support officers"
+  },
+  {
+   "code": "3319",
+   "title": "Other protective service associate professionals not elsewhere classified"
+  },
+  {
+   "code": "3443",
+   "title": "Fitness instructors"
+  },
+  {
+   "code": "3520",
+   "title": "Legal associate professionals",
+   "exceptions": [
+    "with the exception of employment of a person fluent in the official language of a State which is not a member of the EEA and is not an official language of an EEA state and who has market knowledge of that non-EEA state"
+   ]
+  },
+  {
+   "code": "3544",
+   "title": "Estate agents and auctioneers"
+  },
+  {
+   "code": "3546",
+   "title": "Conference and exhibition managers and organisers"
+  },
+  {
+   "code": "3561",
+   "title": "Public services associate professionals"
+  },
+  {
+   "code": "3563",
+   "title": "Vocational and industrial trainers and instructors",
+   "exceptions": [
+    "with the exception of mobility instructors and Guide Dog mobility instructors for the visually impaired",
+    "with the exception of Autism Assistance Dog Instructor"
+   ]
+  },
+  {
+   "code": "3564",
+   "title": "Careers advisers and vocational guidance specialists",
+   "exceptions": [
+    "with the exception of career guidance teachers in secondary schools"
+   ]
+  },
+  {
+   "code": "3565",
+   "title": "Inspectors of standards and regulations"
+  },
+  {
+   "code": "3567",
+   "title": "Health and safety officers",
+   "exceptions": [
+    "with the exception of Construction Safety Officers"
+   ]
+  },
+  {
+   "code": "4112",
+   "title": "National government administrative occupations"
+  },
+  {
+   "code": "4113",
+   "title": "Local government administrative occupations"
+  },
+  {
+   "code": "4121",
+   "title": "Credit controllers",
+   "exceptions": [
+    "with the exception of employment of a person fluent in the official language of a State which is not a member of the EEA and is not an official language of an EEA state, in a role in credit control where the employment is supported by an enterprise development agency"
+   ]
+  },
+  {
+   "code": "4122",
+   "title": "Bookkeepers, payroll managers and wages clerks",
+   "exceptions": [
+    "with the exception of employment of a person fluent in the official language of a State which is not a member of the EEA and is not an official language of an EEA state in a role in accounts payable where the employment is supported by an enterprise development agency"
+   ]
+  },
+  {
+   "code": "4123",
+   "title": "Bank and post office clerks"
+  },
+  {
+   "code": "4124",
+   "title": "Finance officers"
+  },
+  {
+   "code": "4129",
+   "title": "Other financial administrative occupations not elsewhere classified"
+  },
+  {
+   "code": "4131",
+   "title": "Records clerks and assistants"
+  },
+  {
+   "code": "4132",
+   "title": "Pensions and insurance clerks and assistants"
+  },
+  {
+   "code": "4133",
+   "title": "Stock control clerks and assistants"
+  },
+  {
+   "code": "4135",
+   "title": "Library clerks and assistants"
+  },
+  {
+   "code": "4138",
+   "title": "Human resources administrative occupations"
+  },
+  {
+   "code": "4151",
+   "title": "Sales administrators"
+  },
+  {
+   "code": "4159",
+   "title": "Other administrative occupations not elsewhere classified"
+  },
+  {
+   "code": "4161",
+   "title": "Office managers"
+  },
+  {
+   "code": "4162",
+   "title": "Office supervisors"
+  },
+  {
+   "code": "4211",
+   "title": "Medical secretaries"
+  },
+  {
+   "code": "4212",
+   "title": "Legal secretaries"
+  },
+  {
+   "code": "4213",
+   "title": "School secretaries"
+  },
+  {
+   "code": "4214",
+   "title": "Company secretaries"
+  },
+  {
+   "code": "4215",
+   "title": "Personal assistants and other secretaries"
+  },
+  {
+   "code": "4216",
+   "title": "Receptionists"
+  },
+  {
+   "code": "4217",
+   "title": "Typists and related keyboard occupations"
+  },
+  {
+   "code": "5111",
+   "title": "Farmers",
+   "exceptions": [
+    "with the exception of Pig Manager"
+   ]
+  },
+  {
+   "code": "5112",
+   "title": "Horticultural trades"
+  },
+  {
+   "code": "5113",
+   "title": "Gardeners and landscape gardeners"
+  },
+  {
+   "code": "5114",
+   "title": "Groundsmen and greenkeepers"
+  },
+  {
+   "code": "5119",
+   "title": "Other agricultural and fishing trades not elsewhere classified",
+   "exceptions": [
+    "with the exception of sea fisher in the Irish fishing fleet",
+    "with the exception of speciality forestry harvesting technician"
+   ]
+  },
+  {
+   "code": "5236",
+   "title": "Boat and ship builders and repairers"
+  },
+  {
+   "code": "5237",
+   "title": "Rail and rolling stock builders and repairers"
+  },
+  {
+   "code": "5244",
+   "title": "TV, video and audio engineers"
+  },
+  {
+   "code": "5249",
+   "title": "Other electrical and electronic trades not elsewhere classified",
+   "exceptions": [
+    "with the exception of lineworker working on behalf of ESB Networks"
+   ]
+  },
+  {
+   "code": "5319",
+   "title": "Other construction and building trades not elsewhere classified",
+   "detail": "Other construction and building trades not elsewhere classified / Plastic Lining Technicians / Steel Fixers / Fencing Operators / Erectors / Curtain Wallers)",
+   "exceptions": [
+    "with the exception of –"
+   ]
+  },
+  {
+   "code": "5411",
+   "title": "Weavers and knitters"
+  },
+  {
+   "code": "5413",
+   "title": "Footwear and leather working trades"
+  },
+  {
+   "code": "5419",
+   "title": "Other textiles, garments and related trades not elsewhere classified"
+  },
+  {
+   "code": "5421",
+   "title": "Pre-press technicians"
+  },
+  {
+   "code": "5423",
+   "title": "Print finishing and binding workers"
+  },
+  {
+   "code": "5432",
+   "title": "Flour confectioners"
+  },
+  {
+   "code": "5433",
+   "title": "Fishmongers and poultry dressers",
+   "exceptions": [
+    "with the exception of fish filleter"
+   ]
+  },
+  {
+   "code": "5434",
+   "title": "Chefs",
+   "detail": "Chefs / Executive Chef with minimum of 5 years’ experience / Head Chef with minimum of 5 years’ experience / Sous Chef with minimum of 5 years’ experience / Chef de Partie with minimum of 2 years’ experience / Commis Chef with minimum of 2 years’ experience / who will be employed in establishments other than fast food outlets)",
+   "exceptions": [
+    "with the exception of –"
+   ]
+  },
+  {
+   "code": "5435",
+   "title": "Cooks"
+  },
+  {
+   "code": "5441",
+   "title": "Glass and ceramics makers, decorators and finishers"
+  },
+  {
+   "code": "5443",
+   "title": "Florists"
+  },
+  {
+   "code": "5449",
+   "title": "All other skilled trades not elsewhere classified"
+  },
+  {
+   "code": "6121",
+   "title": "Nursery nurses and assistants"
+  },
+  {
+   "code": "6122",
+   "title": "Childminders and related occupations"
+  },
+  {
+   "code": "6125",
+   "title": "Teaching assistants"
+  },
+  {
+   "code": "6126",
+   "title": "Educational support assistants"
+  },
+  {
+   "code": "6131",
+   "title": "Veterinary nurses"
+  },
+  {
+   "code": "6132",
+   "title": "Pest control officers"
+  },
+  {
+   "code": "6139",
+   "title": "Other animal care services occupations not elsewhere classified",
+   "exceptions": [
+    "with the exception of work riders"
+   ]
+  },
+  {
+   "code": "6142",
+   "title": "Ambulance staff",
+   "exceptions": [
+    "with the exception of paramedics"
+   ]
+  },
+  {
+   "code": "6143",
+   "title": "Dental nurses"
+  },
+  {
+   "code": "6144",
+   "title": "Houseparents and residential wardens"
+  },
+  {
+   "code": "6146",
+   "title": "Senior care workers",
+   "exceptions": [
+    "with the exception of those working in disability services"
+   ]
+  },
+  {
+   "code": "6147",
+   "title": "Care escorts"
+  },
+  {
+   "code": "6148",
+   "title": "Undertakers, mortuary and crematorium assistants"
+  },
+  {
+   "code": "6211",
+   "title": "Sports and leisure assistants"
+  },
+  {
+   "code": "6212",
+   "title": "Travel agents"
+  },
+  {
+   "code": "6214",
+   "title": "Air travel assistants"
+  },
+  {
+   "code": "6215",
+   "title": "Rail travel assistants"
+  },
+  {
+   "code": "6219",
+   "title": "Other leisure and travel service occupations not elsewhere classified",
+   "exceptions": [
+    "with the exception of tourist guides fluent in the official language of a State which is not a member of the EEA and is not an official language of an EEA state"
+   ]
+  },
+  {
+   "code": "6221",
+   "title": "Hairdressers, barbers, and related occupations"
+  },
+  {
+   "code": "6222",
+   "title": "Beauticians and related occupations"
+  },
+  {
+   "code": "6231",
+   "title": "Housekeepers and related occupations"
+  },
+  {
+   "code": "6232",
+   "title": "Caretakers"
+  },
+  {
+   "code": "6240",
+   "title": "Cleaning and housekeeping managers and supervisors"
+  },
+  {
+   "code": "7111",
+   "title": "Sales and retail assistants"
+  },
+  {
+   "code": "7112",
+   "title": "Retail cashiers and check-out operators"
+  },
+  {
+   "code": "7113",
+   "title": "Telephone salespersons"
+  },
+  {
+   "code": "7114",
+   "title": "Pharmacy and other dispensing assistants"
+  },
+  {
+   "code": "7115",
+   "title": "Vehicle and parts salespersons and advisers"
+  },
+  {
+   "code": "7121",
+   "title": "Collector salespersons and credit agents"
+  },
+  {
+   "code": "7122",
+   "title": "Debt, rent and other cash collectors"
+  },
+  {
+   "code": "7123",
+   "title": "Roundspersons and van salespersons"
+  },
+  {
+   "code": "7124",
+   "title": "Market and street traders and assistants"
+  },
+  {
+   "code": "7125",
+   "title": "Merchandisers and window dressers"
+  },
+  {
+   "code": "7129",
+   "title": "Other sales related occupations not elsewhere classified"
+  },
+  {
+   "code": "7130",
+   "title": "Sales supervisors"
+  },
+  {
+   "code": "7211",
+   "title": "Call and contact centre occupations",
+   "detail": "Call and contact centre occupations / a customer service and sales role with relevant product knowledge, / a specialist online digital marketing and sales role, or / a specialist language support and technical sales support role)",
+   "exceptions": [
+    "with the exception of employment of a person fluent in the official language of a State which is not a member of the EEA and is not an official language of an EEA state, where the employment is supported by an enterprise development agency and is in—"
+   ]
+  },
+  {
+   "code": "7213",
+   "title": "Telephonists"
+  },
+  {
+   "code": "7214",
+   "title": "Communication operators"
+  },
+  {
+   "code": "7215",
+   "title": "Market research interviewers"
+  },
+  {
+   "code": "7219",
+   "title": "Other customer service occupations not elsewhere classified"
+  },
+  {
+   "code": "7220",
+   "title": "Customer service managers and supervisors"
+  },
+  {
+   "code": "8111",
+   "title": "Food, drink and tobacco process operatives",
+   "detail": "Food, drink and tobacco process operatives / Computer Numerical Control Operative / Meat processor operative / Seafood Operative)",
+   "exceptions": [
+    "with the exception of"
+   ]
+  },
+  {
+   "code": "8112",
+   "title": "Glass and ceramics process operatives",
+   "exceptions": [
+    "with the exception of Computer Numerical Control Operative"
+   ]
+  },
+  {
+   "code": "8114",
+   "title": "Chemical and related process operatives",
+   "exceptions": [
+    "with the exception of Computer Numerical Control Operative"
+   ]
+  },
+  {
+   "code": "8115",
+   "title": "Rubber process operatives",
+   "exceptions": [
+    "with the exception of Computer Numerical Control Operative"
+   ]
+  },
+  {
+   "code": "8116",
+   "title": "Plastics process operatives",
+   "exceptions": [
+    "with the exception of Computer Numerical Control Operative"
+   ]
+  },
+  {
+   "code": "8117",
+   "title": "Metal making and treating process operatives",
+   "exceptions": [
+    "with the exception of Computer Numerical Control Operative"
+   ]
+  },
+  {
+   "code": "8118",
+   "title": "Electroplaters",
+   "exceptions": [
+    "with the exception of Computer Numerical Control Operative"
+   ]
+  },
+  {
+   "code": "8119",
+   "title": "Other process operatives not elsewhere classified",
+   "exceptions": [
+    "with the exception of Computer Numerical Control Operative"
+   ]
+  },
+  {
+   "code": "8121",
+   "title": "Paper machine operatives",
+   "exceptions": [
+    "with the exception of Computer Numerical Control Operative"
+   ]
+  },
+  {
+   "code": "8122",
+   "title": "Coal mine operatives",
+   "exceptions": [
+    "with the exception of Computer Numerical Control Operative"
+   ]
+  },
+  {
+   "code": "8123",
+   "title": "Quarry workers and related operatives",
+   "exceptions": [
+    "with the exception of Computer Numerical Control Operative"
+   ]
+  },
+  {
+   "code": "8124",
+   "title": "Energy plant operatives",
+   "exceptions": [
+    "with the exception of Computer Numerical Control Operative"
+   ]
+  },
+  {
+   "code": "8125",
+   "title": "Metal working machine operatives",
+   "exceptions": [
+    "with the exception of Computer Numerical Control Operative"
+   ]
+  },
+  {
+   "code": "8126",
+   "title": "Water and sewerage plant operatives",
+   "exceptions": [
+    "with the exception of Computer Numerical Control Operative"
+   ]
+  },
+  {
+   "code": "8127",
+   "title": "Printing machine assistants",
+   "exceptions": [
+    "with the exception of Computer Numerical Control Operative"
+   ]
+  },
+  {
+   "code": "8129",
+   "title": "Other plant and machine operatives not elsewhere classified",
+   "exceptions": [
+    "with the exception of Computer Numerical Control Operative",
+    "with the exception of Saw Doctor"
+   ]
+  },
+  {
+   "code": "8131",
+   "title": "Assemblers (electrical and electronic products)",
+   "exceptions": [
+    "with the exception of Armature Rewinder"
+   ]
+  },
+  {
+   "code": "8132",
+   "title": "Assemblers (vehicles and metal goods)"
+  },
+  {
+   "code": "8133",
+   "title": "Routine inspectors and testers"
+  },
+  {
+   "code": "8134",
+   "title": "Weighers, graders and sorters"
+  },
+  {
+   "code": "8135",
+   "title": "Tyre, exhaust and windscreen fitters"
+  },
+  {
+   "code": "8137",
+   "title": "Sewing machinists",
+   "exceptions": [
+    "with the exception of Industrial Machine Knitter"
+   ]
+  },
+  {
+   "code": "8139",
+   "title": "Other assemblers and routine operatives not elsewhere classified"
+  },
+  {
+   "code": "8142",
+   "title": "Road construction operatives"
+  },
+  {
+   "code": "8143",
+   "title": "Rail construction and maintenance operatives"
+  },
+  {
+   "code": "8149",
+   "title": "Other construction operatives not elsewhere classified"
+  },
+  {
+   "code": "8211",
+   "title": "Large goods vehicle drivers",
+   "detail": "Large goods vehicle drivers / a category CE or C1E driving licence, or / an equivalent category to a category CE or C1E driving licence identified through a mutual recognition agreement between the Road Safety Authority and the appropriate regulatory authority in another jurisdiction).",
+   "exceptions": [
+    "with the exception of heavy goods vehicle drivers who have-"
+   ]
+  },
+  {
+   "code": "8212",
+   "title": "Van drivers"
+  },
+  {
+   "code": "8213",
+   "title": "Bus and coach drivers",
+   "detail": "Bus and coach drivers / A category D, DE, D1 or D1E driving licence, or / an equivalent category to a category D, DE, D1 or D1E driving licence identified through a mutual recognition agreement between the Road Safety Authority and the appropriate regulatory authority in another jurisdiction)",
+   "exceptions": [
+    "with the exception of bus and coach drivers who have-"
+   ]
+  },
+  {
+   "code": "8214",
+   "title": "Taxi and cab drivers and chauffeurs"
+  },
+  {
+   "code": "8215",
+   "title": "Driving instructors"
+  },
+  {
+   "code": "8222",
+   "title": "Fork-lift truck drivers"
+  },
+  {
+   "code": "8223",
+   "title": "Agricultural machinery drivers"
+  },
+  {
+   "code": "8229",
+   "title": "Other mobile machine drivers and operatives not elsewhere classified",
+   "exceptions": [
+    "with the exception of Concrete Pump Operator"
+   ]
+  },
+  {
+   "code": "8231",
+   "title": "Train and tram drivers"
+  },
+  {
+   "code": "8232",
+   "title": "Marine and waterways transport operatives"
+  },
+  {
+   "code": "8233",
+   "title": "Air transport operatives"
+  },
+  {
+   "code": "8234",
+   "title": "Rail transport operatives"
+  },
+  {
+   "code": "8239",
+   "title": "Other drivers and transport operatives not elsewhere classified"
+  },
+  {
+   "code": "9111",
+   "title": "Farm workers",
+   "exceptions": [
+    "with the exception of dairy farm assistants",
+    "with the exception of pig farm assistants"
+   ]
+  },
+  {
+   "code": "9119",
+   "title": "Other fishing and other general agriculture occupations not elsewhere classified",
+   "exceptions": [
+    "with the exception of horticulture operative"
+   ]
+  },
+  {
+   "code": "9120",
+   "title": "Elementary construction occupations"
+  },
+  {
+   "code": "9132",
+   "title": "Industrial cleaning process occupations"
+  },
+  {
+   "code": "9134",
+   "title": "Packers, bottlers, canners and fillers"
+  },
+  {
+   "code": "9139",
+   "title": "Other elementary process plant occupations not elsewhere classified"
+  },
+  {
+   "code": "9211",
+   "title": "Postal workers, mail sorters, messengers and couriers"
+  },
+  {
+   "code": "9219",
+   "title": "Other elementary administration occupations not elsewhere classified"
+  },
+  {
+   "code": "9231",
+   "title": "Window cleaners"
+  },
+  {
+   "code": "9232",
+   "title": "Street cleaners"
+  },
+  {
+   "code": "9233",
+   "title": "Cleaners and domestics"
+  },
+  {
+   "code": "9234",
+   "title": "Launderers, dry cleaners and pressers"
+  },
+  {
+   "code": "9235",
+   "title": "Refuse and salvage occupations"
+  },
+  {
+   "code": "9236",
+   "title": "Vehicle valeters and cleaners"
+  },
+  {
+   "code": "9239",
+   "title": "Other elementary cleaning occupations not elsewhere classified"
+  },
+  {
+   "code": "9241",
+   "title": "Security guards and related occupations"
+  },
+  {
+   "code": "9242",
+   "title": "Parking and civil enforcement occupations"
+  },
+  {
+   "code": "9244",
+   "title": "School midday and crossing patrol occupations"
+  },
+  {
+   "code": "9249",
+   "title": "Other elementary security occupations not elsewhere classified"
+  },
+  {
+   "code": "9251",
+   "title": "Shelf fillers"
+  },
+  {
+   "code": "9259",
+   "title": "Other elementary sales occupations not elsewhere classified"
+  },
+  {
+   "code": "9260",
+   "title": "Elementary storage occupations"
+  },
+  {
+   "code": "9271",
+   "title": "Hospital porters"
+  },
+  {
+   "code": "9272",
+   "title": "Kitchen and catering assistants"
+  },
+  {
+   "code": "9273",
+   "title": "Waiters and waitresses"
+  },
+  {
+   "code": "9274",
+   "title": "Bar staff"
+  },
+  {
+   "code": "9275",
+   "title": "Leisure and theme park attendants"
+  },
+  {
+   "code": "9279",
+   "title": "Other elementary services occupations not elsewhere classified"
+  },
+  {
+   "code": "All",
+   "title": "Domestic worker",
+   "detail": "Category: Work in the private home (all SOC codes)"
+  }
+ ],
+ "note": "Full list read from the official DETE docx (document dated 10 November 2026). No employment permit for these, except the carve-outs in 'exceptions'. Last entry 'All / Domestic worker' covers work in a private home."
+}

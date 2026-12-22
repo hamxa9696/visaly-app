@@ -1,6 +1,6 @@
 import { useYourTurn } from "../pages/Run";
 import {
-  Activity, Compass, FolderOpen, Map as MapIcon, Menu, MessageCircle, MessagesSquare, Send, Settings, Sun, UserRound,
+  Activity, Compass, FolderOpen, Globe2, Map as MapIcon, Menu, MessageCircle, MessagesSquare, Send, Settings, Sun, UserRound,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation, useSearchParams } from "react-router-dom";
@@ -88,6 +88,7 @@ const NAV = [
 const LOWER = [
   { to: "/activity", label: "Activity", icon: Activity },
   { to: "/strategy", label: "Strategy", icon: MapIcon },
+  { to: "/visa", label: "Visa search", icon: Globe2 },
   { to: "/documents", label: "Documents", icon: FolderOpen },
   { to: "/profile", label: "Profile", icon: UserRound },
   { to: "/settings", label: "Settings", icon: Settings },

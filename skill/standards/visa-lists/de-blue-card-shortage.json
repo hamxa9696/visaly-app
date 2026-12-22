@@ -1,0 +1,475 @@
+{
+ "name": "Germany: EU Blue Card shortage occupations (§18g(1) sentence 2 AufenthG)",
+ "source": "https://www.gesetze-im-internet.de/aufenthg_2004/__18g.html",
+ "as_of": "2026-12-22",
+ "verified": "official",
+ "codes": "ISCO-08",
+ "note": "Two parts. (a) Blue Card, 93 entries: the ISCO-08 groups named in §18g(1) sentence 2 no. 1 AufenthG (132, 133, 134, 21, 221, 222, 225, 226, 23, 25; read from gesetze-im-internet.de on 2026-12-22), expanded to every sub-major/minor/unit group below them with the ILO's official English ISCO-08 titles (ILO 'ISCO-08 EN Structure and definitions.xlsx'). The BA applies the list by ISCO group, so a candidate's occupation matches if its ISCO-08 code starts with one of the ten group codes. (b) Engpassanalyse 2025 (BA, published 2 Sep 2026, press release 2026-32: 157 bottleneck Berufsgattungen, 6 fewer than 2024; Softwareentwicklung, IT-Vertrieb and spanende Metallbearbeitung are no longer bottlenecks). The BA's interactive app (statistik.arbeitsagentur.de) refused automated access (HTTP 429), so the list was taken from the official federal government answer Bundestag Drucksache 21/7546 (10 Aug 2026, https://dserver.bundestag.de/btd/21/075/2107546.pdf), Anhang Tabelle 2, which lists 'ausgeübte Tätigkeiten (KldB 2010), die in der Engpassanalyse 2025 eine Engpassbewertung von größer gleich 2,0 aufwiesen'. It gives 152 individual 5-digit Berufsgattungen plus 3 combined positions (Pflegeberufe aggregate, Podologen, Kinderbetreuung/-erziehung), 155 entries in all. Titles are the BA's abbreviated KldB titles as printed. The source does not itemise which nursing Berufsgattungen inside the 'Pflegeberufe' aggregate are bottlenecks, so the reconciliation with the BA's 157 count is not exact (about 2 Berufsgattungen are inside the aggregates). The 5th digit of a KldB code is the Anforderungsniveau (2 Fachkraft, 3 Spezialist, 4 Experte). No ISCO-KldB crosswalk was applied, so no entry is marked 'both'. The Engpassanalyse is national; the BA's Land-level results were not read.",
+ "occupations": [
+  {
+   "code": "132",
+   "title": "Manufacturing, Mining, Construction and Distribution Managers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 132; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "1321",
+   "title": "Manufacturing Managers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 132; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "1322",
+   "title": "Mining Managers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 132; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "1323",
+   "title": "Construction Managers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 132; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "1324",
+   "title": "Supply, Distribution and Related Managers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 132; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "133",
+   "title": "Information and Communications Technology Service managers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 133; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "1330",
+   "title": "Information and Communications Technology Service Managers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 133; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "134",
+   "title": "Professional Services Managers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 134; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "1341",
+   "title": "Child Care Service Managers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 134; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "1342",
+   "title": "Health Service Managers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 134; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "1343",
+   "title": "Aged Care Service Managers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 134; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "1344",
+   "title": "Social Welfare Managers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 134; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "1345",
+   "title": "Education Managers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 134; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "1346",
+   "title": "Financial and Insurance Services Branch managers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 134; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "1349",
+   "title": "Professional Services Managers Not Elsewhere Classified",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 134; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "21",
+   "title": "Science and Engineering Professionals",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; sub-major group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "211",
+   "title": "Physical and Earth Science Professionals",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2111",
+   "title": "Physicists and Astronomers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2112",
+   "title": "Meteorologists",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2113",
+   "title": "Chemists",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2114",
+   "title": "Geologists and geophysicists",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "212",
+   "title": "Mathematicians, Actuaries and Statisticians",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2120",
+   "title": "Mathematicians, Actuaries and Statisticians",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "213",
+   "title": "Life Science Professionals",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2131",
+   "title": "Biologists, Botanists, Zoologists and Related Professionals",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2132",
+   "title": "Farming, Forestry and Fisheries Advisers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2133",
+   "title": "Environmental Protection Professionals",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "214",
+   "title": "Engineering Professionals (excluding Electrotechnology)",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2141",
+   "title": "Industrial and Production Engineers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2142",
+   "title": "Civil Engineers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2143",
+   "title": "Environmental Engineers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2144",
+   "title": "Mechanical Engineers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2145",
+   "title": "Chemical Engineers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2146",
+   "title": "Mining Engineers, Metallurgists and Related Professionals",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2149",
+   "title": "Engineering Professionals Not Elsewhere Classified",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "215",
+   "title": "Electrotechnology Engineers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2151",
+   "title": "Electrical Engineers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2152",
+   "title": "Electronics Engineers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2153",
+   "title": "Telecommunications Engineers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "216",
+   "title": "Architects, Planners, Surveyors and Designers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2161",
+   "title": "Building Architects",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2162",
+   "title": "Landscape Architects",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2163",
+   "title": "Product and Garment Designers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2164",
+   "title": "Town and Traffic Planners",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2165",
+   "title": "Cartographers and Surveyors",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2166",
+   "title": "Graphic and Multimedia Designers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 21; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "221",
+   "title": "Medical Doctors",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 221; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2211",
+   "title": "Generalist Medical Practitioners",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 221; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2212",
+   "title": "Specialist Medical Practitioners",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 221; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "222",
+   "title": "Nursing and Midwifery Professionals",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 222; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2221",
+   "title": "Nursing Professionals",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 222; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2222",
+   "title": "Midwifery Professionals",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 222; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "225",
+   "title": "Veterinarians",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 225; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2250",
+   "title": "Veterinarians",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 225; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "226",
+   "title": "Other Health Professionals",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 226; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2261",
+   "title": "Dentists",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 226; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2262",
+   "title": "Pharmacists",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 226; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2263",
+   "title": "Environmental and Occupational Health and Hygiene Professionals",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 226; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2264",
+   "title": "Physiotherapists",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 226; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2265",
+   "title": "Dieticians and Nutritionists",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 226; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2266",
+   "title": "Audiologists and Speech Therapists",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 226; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2267",
+   "title": "Optometrists and Ophthalmic Opticians",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 226; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2269",
+   "title": "Health Professionals Not Elsewhere Classified",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 226; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "23",
+   "title": "Teaching Professionals",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; sub-major group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "231",
+   "title": "University and Higher Education Teachers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2310",
+   "title": "University and Higher Education Teachers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "232",
+   "title": "Vocational education teachers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2320",
+   "title": "Vocational Education Teachers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "233",
+   "title": "Secondary Education Teachers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2330",
+   "title": "Secondary Education Teachers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "234",
+   "title": "Primary School and Early Childhood Teachers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2341",
+   "title": "Primary School Teachers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2342",
+   "title": "Early Childhood Educators",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "235",
+   "title": "Other Teaching Professionals",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2351",
+   "title": "Education Methods Specialists",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2352",
+   "title": "Special Needs Teachers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2353",
+   "title": "Other Language Teachers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2354",
+   "title": "Other Music Teachers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2355",
+   "title": "Other Arts Teachers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2356",
+   "title": "Information Technology Trainers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2359",
+   "title": "Teaching Professionals Not Elsewhere Classified",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 23; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "25",
+   "title": "Information and Communications Technology Professionals",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 25; sub-major group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "251",
+   "title": "Software and Applications Developers and Analysts",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 25; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2511",
+   "title": "Systems Analysts",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 25; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2512",
+   "title": "Software Developers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 25; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2513",
+   "title": "Web and Multimedia Developers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 25; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2514",
+   "title": "Applications Programmers",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 25; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2519",
+   "title": "Software and Applications Developers and Analysts Not Elsewhere Classified",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 25; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "252",
+   "title": "Database and Network Professionals",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 25; minor group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2521",
+   "title": "Database Designers and Administrators",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 25; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2522",
+   "title": "Systems Aministrators",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 25; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2523",
+   "title": "Computer Network Professionals",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 25; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  },
+  {
+   "code": "2529",
+   "title": "Database and Network Professionals Not Elsewhere Classified",
+   "detail": "Blue Card (§18g(1) sentence 2 no. 1 AufenthG shortage occupation: ISCO-08 group 25; unit group); reduced salary threshold 45.3% of the pension contribution ceiling, BA approval needed"
+  }
+ ]
+}

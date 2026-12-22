@@ -1,0 +1,1123 @@
+{
+ "as_of": "2026-12-22",
+ "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html",
+ "verified": "official",
+ "verification_detail": {
+  "core, spouse, transferability, additional": "official: canada.ca CRS criteria page (date modified 2026-11-03), read via WebFetch; values cross-checked against the 2026 changes page",
+  "labour_market_integration": "official: CRS criteria page and https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/changes.html (date modified 2026-11-18)",
+  "language_tests": "official: https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html (date modified 2026-10-16)",
+  "draws": "official: canada.ca rounds data file https://www.canada.ca/content/dam/ircc/documents/json/ee_rounds_123_en.json; draw 458 also confirmed by search snippets (CIC News, immigration.ca)",
+  "categories_2026": "official: category-based selection page (2026-11-18) and IRCC news release 2026-02-18; the agriculture removal is secondary"
+ },
+ "notes": [
+  "From 3 November 2026 IRCC replaced the Canadian work experience row of the core factors with a 'Labour Market Integration factor' (max 150 single / 140 with spouse): points for EITHER Canadian work experience (length points + high-wage points) OR a high-wage job offer, not both; the score uses whichever is higher (changes page).",
+  "Core max is now 570 single / 530 with spouse (was 500 / 460). Section maxima: A core 570/530, B spouse 40, C transferability 100, D additional 600. The page does not state a grand total (sum = 1,270, our arithmetic).",
+  "Job offers: LMIA and LMIA-exemption requirements removed for all Express Entry job offers from 3 Nov 2026; an LMIA gives no extra points. Job offer points live in core (Labour Market Integration), not in additional points; additional points no longer have a job offer row.",
+  "Job offer tiers (changes page): 100 if the NOC's median wage is at least 2x the average median wage, 70 at 1.5x to under 2x, 50 at 1.3x to under 1.5x, 0 if not a high-wage occupation. The changes page's 'Calculating the score' table shows a flat 100 for a qualifying offer, inconsistent with the tiers; use the tiers (CRS criteria page shows tiers).",
+  "High-wage = the NOC's median wage across Canada is at least 1.3x the average median wage of the overall workforce; judged by NOC, not by the person's own salary. Official list: https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/high-wage.html#list",
+  "High-wage Canadian work experience needs at least 12 months (1,560 hours) full-time or equal part-time, may be combined across eligible jobs: 70 (>=2x), else 40 (>=1.5x combined), else 20 (>=1.3x combined); same for single and spouse.",
+  "Work-length points: Canadian work experience in TEER 0-3 within the last 10 years (changes page). Skill transferability factors are unchanged and do not use the high-wage rules.",
+  "The online profile still asks for an LMIA; IRCC told candidates to enter placeholders (LMIA number 00000, issued 2026-01-01, expiry 2029-01-01). Do not show this as advice beyond quoting canada.ca.",
+  "Previously (secondary/historical, not on the current CRS page): arranged-employment points (50 or 200) were removed on 25 March 2025; they were reintroduced in the new form above on 3 Nov 2026.",
+  "Valid job offers are still required for eligibility under FSTP, FSWP (for the job-offer factor) and some PNP streams; for program eligibility any TEER 0-3 offer qualifies, not only high-wage.",
+  "From 17 Nov 2026 (researchers category): stipend-based or funded work paid by a Canadian entity counts for NOC 41200; NOC 41201 (teaching and research assistants) no longer eligible for the researchers category.",
+  "Spouse factors apply only if the spouse/partner is coming to Canada and is not a Canadian citizen or PR; otherwise use the 'single' column (long-standing CRS rule, stated on canada.ca)."
+ ],
+ "core": {
+  "age": [
+   {
+    "age": 17,
+    "single": 0,
+    "spouse": 0
+   },
+   {
+    "age": 18,
+    "single": 99,
+    "spouse": 90
+   },
+   {
+    "age": 19,
+    "single": 105,
+    "spouse": 95
+   },
+   {
+    "age": 20,
+    "single": 110,
+    "spouse": 100
+   },
+   {
+    "age": 21,
+    "single": 110,
+    "spouse": 100
+   },
+   {
+    "age": 22,
+    "single": 110,
+    "spouse": 100
+   },
+   {
+    "age": 23,
+    "single": 110,
+    "spouse": 100
+   },
+   {
+    "age": 24,
+    "single": 110,
+    "spouse": 100
+   },
+   {
+    "age": 25,
+    "single": 110,
+    "spouse": 100
+   },
+   {
+    "age": 26,
+    "single": 110,
+    "spouse": 100
+   },
+   {
+    "age": 27,
+    "single": 110,
+    "spouse": 100
+   },
+   {
+    "age": 28,
+    "single": 110,
+    "spouse": 100
+   },
+   {
+    "age": 29,
+    "single": 110,
+    "spouse": 100
+   },
+   {
+    "age": 30,
+    "single": 105,
+    "spouse": 95
+   },
+   {
+    "age": 31,
+    "single": 99,
+    "spouse": 90
+   },
+   {
+    "age": 32,
+    "single": 94,
+    "spouse": 85
+   },
+   {
+    "age": 33,
+    "single": 88,
+    "spouse": 80
+   },
+   {
+    "age": 34,
+    "single": 83,
+    "spouse": 75
+   },
+   {
+    "age": 35,
+    "single": 77,
+    "spouse": 70
+   },
+   {
+    "age": 36,
+    "single": 72,
+    "spouse": 65
+   },
+   {
+    "age": 37,
+    "single": 66,
+    "spouse": 60
+   },
+   {
+    "age": 38,
+    "single": 61,
+    "spouse": 55
+   },
+   {
+    "age": 39,
+    "single": 55,
+    "spouse": 50
+   },
+   {
+    "age": 40,
+    "single": 50,
+    "spouse": 45
+   },
+   {
+    "age": 41,
+    "single": 39,
+    "spouse": 35
+   },
+   {
+    "age": 42,
+    "single": 28,
+    "spouse": 25
+   },
+   {
+    "age": 43,
+    "single": 17,
+    "spouse": 15
+   },
+   {
+    "age": 44,
+    "single": 6,
+    "spouse": 5
+   },
+   {
+    "age": 45,
+    "single": 0,
+    "spouse": 0
+   }
+  ],
+  "education": {
+   "none": [
+    0,
+    0
+   ],
+   "secondary": [
+    30,
+    28
+   ],
+   "one_year": [
+    90,
+    84
+   ],
+   "two_year": [
+    98,
+    91
+   ],
+   "bachelor": [
+    120,
+    112
+   ],
+   "two_or_more": [
+    128,
+    119
+   ],
+   "master": [
+    135,
+    126
+   ],
+   "doctorate": [
+    150,
+    140
+   ]
+  },
+  "education_labels": {
+   "none": "Less than secondary school (high school)",
+   "secondary": "Secondary diploma (high school graduation)",
+   "one_year": "One-year degree, diploma or certificate from a university, college, trade or technical school, or other institute",
+   "two_year": "Two-year program",
+   "bachelor": "Bachelor's degree OR a three or more year program",
+   "two_or_more": "Two or more certificates, diplomas, or degrees. One must be for a program of three or more years",
+   "master": "Master's degree, or professional degree needed to practice in a licensed profession (medicine, veterinary medicine, dentistry, optometry, law, chiropractic medicine, or pharmacy)",
+   "doctorate": "Doctoral level university degree (Ph.D.)"
+  },
+  "first_language_per_ability": [
+   {
+    "clb_min": 10,
+    "single": 34,
+    "spouse": 32
+   },
+   {
+    "clb_min": 9,
+    "single": 31,
+    "spouse": 29
+   },
+   {
+    "clb_min": 8,
+    "single": 23,
+    "spouse": 22
+   },
+   {
+    "clb_min": 7,
+    "single": 17,
+    "spouse": 16
+   },
+   {
+    "clb_min": 6,
+    "single": 9,
+    "spouse": 8
+   },
+   {
+    "clb_min": 4,
+    "single": 6,
+    "spouse": 6
+   },
+   {
+    "clb_min": 0,
+    "single": 0,
+    "spouse": 0
+   }
+  ],
+  "first_language_max": {
+   "single": 136,
+   "spouse": 128
+  },
+  "second_language_per_ability": [
+   {
+    "clb_min": 9,
+    "single": 6,
+    "spouse": 6
+   },
+   {
+    "clb_min": 7,
+    "single": 3,
+    "spouse": 3
+   },
+   {
+    "clb_min": 5,
+    "single": 1,
+    "spouse": 1
+   },
+   {
+    "clb_min": 0,
+    "single": 0,
+    "spouse": 0
+   }
+  ],
+  "second_language_max": {
+   "single": 24,
+   "spouse": 22
+  },
+  "canadian_experience": [
+   {
+    "years": 5,
+    "single": 80,
+    "spouse": 70
+   },
+   {
+    "years": 4,
+    "single": 72,
+    "spouse": 63
+   },
+   {
+    "years": 3,
+    "single": 64,
+    "spouse": 56
+   },
+   {
+    "years": 2,
+    "single": 53,
+    "spouse": 46
+   },
+   {
+    "years": 1,
+    "single": 40,
+    "spouse": 35
+   },
+   {
+    "years": 0,
+    "single": 0,
+    "spouse": 0
+   }
+  ],
+  "labour_market_integration": {
+   "since": "2026-11-03",
+   "max": {
+    "single": 150,
+    "spouse": 140
+   },
+   "rule": "points for either (canadian_experience + high_wage_experience) or high_wage_job_offer, not both; the higher counts",
+   "high_wage_experience": [
+    {
+     "wage_multiple_min": 2.0,
+     "points": 70,
+     "condition": "at least 12 months in one or more high-wage occupations at >=2x the median wage"
+    },
+    {
+     "wage_multiple_min": 1.5,
+     "points": 40,
+     "condition": "if not eligible for 70: at least 12 months combined at >=1.5x"
+    },
+    {
+     "wage_multiple_min": 1.3,
+     "points": 20,
+     "condition": "if not eligible for 40: at least 12 months combined at >=1.3x"
+    },
+    {
+     "wage_multiple_min": 0,
+     "points": 0
+    }
+   ],
+   "high_wage_job_offer": [
+    {
+     "wage_multiple_min": 2.0,
+     "points": 100
+    },
+    {
+     "wage_multiple_min": 1.5,
+     "points": 70
+    },
+    {
+     "wage_multiple_min": 1.3,
+     "points": 50
+    },
+    {
+     "wage_multiple_min": 0,
+     "points": 0,
+     "condition": "not a high-wage occupation"
+    }
+   ],
+   "high_wage_list_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/high-wage.html#list"
+  }
+ },
+ "spouse": {
+  "max": 40,
+  "education": {
+   "none": 0,
+   "secondary": 2,
+   "one_year": 6,
+   "two_year": 7,
+   "bachelor": 8,
+   "two_or_more": 9,
+   "master": 10,
+   "doctorate": 10
+  },
+  "language_per_ability": [
+   {
+    "clb_min": 9,
+    "points": 5
+   },
+   {
+    "clb_min": 7,
+    "points": 3
+   },
+   {
+    "clb_min": 5,
+    "points": 1
+   },
+   {
+    "clb_min": 0,
+    "points": 0
+   }
+  ],
+  "language_max": 20,
+  "canadian_experience": [
+   {
+    "years": 5,
+    "points": 10
+   },
+   {
+    "years": 4,
+    "points": 9
+   },
+   {
+    "years": 3,
+    "points": 8
+   },
+   {
+    "years": 2,
+    "points": 7
+   },
+   {
+    "years": 1,
+    "points": 5
+   },
+   {
+    "years": 0,
+    "points": 0
+   }
+  ]
+ },
+ "transferability": {
+  "max": 100,
+  "group_caps": {
+   "education": {
+    "max": 50,
+    "pairs": [
+     "education_language",
+     "education_canadian_experience"
+    ]
+   },
+   "foreign_work_experience": {
+    "max": 50,
+    "pairs": [
+     "foreign_experience_language",
+     "foreign_experience_canadian_experience"
+    ]
+   },
+   "certificate_of_qualification": {
+    "max": 50,
+    "pairs": [
+     "certificate_language"
+    ]
+   }
+  },
+  "education_buckets": {
+   "secondary_or_less": "Secondary school (high school) credential or less -> maps to core education none/secondary",
+   "post_secondary_1yr_plus": "Post-secondary program credential of one year or longer -> one_year, two_year, bachelor",
+   "two_or_more_or_master_or_doctorate": "Two or more post-secondary credentials AND at least one for a program of three years or longer; OR a master's-level credential or entry-to-practice professional degree (NOC TEER/Skill Level A, licensing by a provincial regulatory body required); OR a doctoral-level credential -> two_or_more, master, doctorate"
+  },
+  "education_language": {
+   "columns": {
+    "clb7": "CLB 7 or more on all first official language abilities, with one or more under CLB 9 (max 25)",
+    "clb9": "CLB 9 or more on all four first official language abilities (max 50)"
+   },
+   "points": {
+    "secondary_or_less": {
+     "clb7": 0,
+     "clb9": 0
+    },
+    "post_secondary_1yr_plus": {
+     "clb7": 13,
+     "clb9": 25
+    },
+    "two_or_more_or_master_or_doctorate": {
+     "clb7": 25,
+     "clb9": 50
+    }
+   }
+  },
+  "education_canadian_experience": {
+   "columns": {
+    "cwe1": "1 year of Canadian work experience (max 25)",
+    "cwe2": "2 years or more of Canadian work experience (max 50)"
+   },
+   "points": {
+    "secondary_or_less": {
+     "cwe1": 0,
+     "cwe2": 0
+    },
+    "post_secondary_1yr_plus": {
+     "cwe1": 13,
+     "cwe2": 25
+    },
+    "two_or_more_or_master_or_doctorate": {
+     "cwe1": 25,
+     "cwe2": 50
+    }
+   }
+  },
+  "foreign_experience_language": {
+   "columns": {
+    "clb7": "CLB 7 or more on all first official language abilities, one or more under CLB 9 (max 25)",
+    "clb9": "CLB 9 or more on all four first official language abilities (max 50)"
+   },
+   "points": {
+    "none": {
+     "clb7": 0,
+     "clb9": 0
+    },
+    "1_or_2_years": {
+     "clb7": 13,
+     "clb9": 25
+    },
+    "3_years_plus": {
+     "clb7": 25,
+     "clb9": 50
+    }
+   }
+  },
+  "foreign_experience_canadian_experience": {
+   "columns": {
+    "cwe1": "1 year of Canadian work experience (max 25)",
+    "cwe2": "2 years or more of Canadian work experience (max 50)"
+   },
+   "points": {
+    "none": {
+     "cwe1": 0,
+     "cwe2": 0
+    },
+    "1_or_2_years": {
+     "cwe1": 13,
+     "cwe2": 25
+    },
+    "3_years_plus": {
+     "cwe1": 25,
+     "cwe2": 50
+    }
+   }
+  },
+  "certificate_language": {
+   "columns": {
+    "clb5": "CLB 5 or more on all first official language abilities, one or more under CLB 7 (max 25)",
+    "clb7": "CLB 7 or more on all four first official language abilities (max 50)"
+   },
+   "points": {
+    "with_certificate_of_qualification": {
+     "clb5": 25,
+     "clb7": 50
+    },
+    "without": {
+     "clb5": 0,
+     "clb7": 0
+    }
+   }
+  },
+  "notes": [
+   "Canadian work experience here is the length only; high-wage rules do not apply to transferability (changes page)."
+  ]
+ },
+ "additional": {
+  "max": 600,
+  "provincial_nomination": 600,
+  "job_offer": 0,
+  "sibling": 15,
+  "french_strong_english_weak": 25,
+  "french_strong_english_strong": 50,
+  "canadian_study_1_2_years": 15,
+  "canadian_study_3_plus": 30,
+  "rules": {
+   "job_offer": "no job offer row in additional points since 3 Nov 2026; job offers score under core.labour_market_integration",
+   "sibling": "brother or sister living in Canada, 18 or older, citizen or permanent resident",
+   "french_strong_english_weak": "NCLC 7 or higher on all four French skills and CLB 4 or lower in English (or no English test)",
+   "french_strong_english_strong": "NCLC 7 or higher on all four French skills and CLB 5 or higher on all four English skills",
+   "canadian_study_1_2_years": "post-secondary credential of one or two years earned in Canada",
+   "canadian_study_3_plus": "post-secondary credential of three years or longer earned in Canada"
+  }
+ },
+ "language_tests": {
+  "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html",
+  "rule": "each value is the minimum score for that CLB/NCLC; a score between two rows takes the lower CLB",
+  "ielts_general": [
+   {
+    "clb": 10,
+    "listening": 8.5,
+    "reading": 8.0,
+    "writing": 7.5,
+    "speaking": 7.5
+   },
+   {
+    "clb": 9,
+    "listening": 8.0,
+    "reading": 7.0,
+    "writing": 7.0,
+    "speaking": 7.0
+   },
+   {
+    "clb": 8,
+    "listening": 7.5,
+    "reading": 6.5,
+    "writing": 6.5,
+    "speaking": 6.5
+   },
+   {
+    "clb": 7,
+    "listening": 6.0,
+    "reading": 6.0,
+    "writing": 6.0,
+    "speaking": 6.0
+   },
+   {
+    "clb": 6,
+    "listening": 5.5,
+    "reading": 5.0,
+    "writing": 5.5,
+    "speaking": 5.5
+   },
+   {
+    "clb": 5,
+    "listening": 5.0,
+    "reading": 4.0,
+    "writing": 5.0,
+    "speaking": 5.0
+   },
+   {
+    "clb": 4,
+    "listening": 4.5,
+    "reading": 3.5,
+    "writing": 4.0,
+    "speaking": 4.0
+   }
+  ],
+  "celpip_general": "CELPIP-General score equals the CLB level in each ability (level 4 = CLB 4 ... level 9 = CLB 9; 10 or higher = CLB 10+). CELPIP General-LS is not accepted.",
+  "pte_core": [
+   {
+    "clb": 10,
+    "listening": 89,
+    "reading": 88,
+    "writing": 90,
+    "speaking": 89
+   },
+   {
+    "clb": 9,
+    "listening": 82,
+    "reading": 78,
+    "writing": 88,
+    "speaking": 84
+   },
+   {
+    "clb": 8,
+    "listening": 71,
+    "reading": 69,
+    "writing": 79,
+    "speaking": 76
+   },
+   {
+    "clb": 7,
+    "listening": 60,
+    "reading": 60,
+    "writing": 69,
+    "speaking": 68
+   },
+   {
+    "clb": 6,
+    "listening": 50,
+    "reading": 51,
+    "writing": 60,
+    "speaking": 59
+   },
+   {
+    "clb": 5,
+    "listening": 39,
+    "reading": 42,
+    "writing": 51,
+    "speaking": 51
+   },
+   {
+    "clb": 4,
+    "listening": 28,
+    "reading": 33,
+    "writing": 41,
+    "speaking": 42
+   }
+  ],
+  "tef_canada": [
+   {
+    "nclc": 10,
+    "listening": 316,
+    "reading": 263,
+    "writing": 393,
+    "speaking": 393,
+    "note": "NCLC 10 row from the NCLC table on the same page (393-450 / 316-360 / 263-300); the 'previous score equivalency' tables group 'NCLC 9 and above'"
+   },
+   {
+    "nclc": 9,
+    "listening": 298,
+    "reading": 248,
+    "writing": 371,
+    "speaking": 371
+   },
+   {
+    "nclc": 8,
+    "listening": 280,
+    "reading": 233,
+    "writing": 349,
+    "speaking": 349
+   },
+   {
+    "nclc": 7,
+    "listening": 249,
+    "reading": 207,
+    "writing": 310,
+    "speaking": 310
+   },
+   {
+    "nclc": 6,
+    "listening": 217,
+    "reading": 181,
+    "writing": 271,
+    "speaking": 271
+   },
+   {
+    "nclc": 5,
+    "listening": 181,
+    "reading": 151,
+    "writing": 226,
+    "speaking": 226
+   },
+   {
+    "nclc": 4,
+    "listening": 145,
+    "reading": 121,
+    "writing": 181,
+    "speaking": 181
+   }
+  ],
+  "tcf_canada": [
+   {
+    "nclc": 10,
+    "listening": 549,
+    "reading": 549,
+    "writing": 16,
+    "speaking": 16
+   },
+   {
+    "nclc": 9,
+    "listening": 523,
+    "reading": 524,
+    "writing": 14,
+    "speaking": 14
+   },
+   {
+    "nclc": 8,
+    "listening": 503,
+    "reading": 499,
+    "writing": 12,
+    "speaking": 12
+   },
+   {
+    "nclc": 7,
+    "listening": 458,
+    "reading": 453,
+    "writing": 10,
+    "speaking": 10
+   },
+   {
+    "nclc": 6,
+    "listening": 398,
+    "reading": 406,
+    "writing": 7,
+    "speaking": 7
+   },
+   {
+    "nclc": 5,
+    "listening": 369,
+    "reading": 375,
+    "writing": 6,
+    "speaking": 6
+   },
+   {
+    "nclc": 4,
+    "listening": 331,
+    "reading": 342,
+    "writing": 4,
+    "speaking": 4
+   }
+  ],
+  "not_accepted": [
+   "IELTS Academic",
+   "IELTS One Skill Retake",
+   "CELPIP General-LS"
+  ]
+ },
+ "draws": [
+  {
+   "date": "2026-12-17",
+   "number": 461,
+   "type": "Researchers with Canadian Work Experience, 2026-Version 2",
+   "invitations": 500,
+   "cutoff": 518,
+   "tie_break": "profiles submitted before October 6, 2026 at 16:31:49 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-12-16",
+   "number": 460,
+   "type": "French-Language proficiency 2026-Version 2",
+   "invitations": 3000,
+   "cutoff": 424,
+   "tie_break": "profiles submitted before November 30, 2026 at 16:33:44 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-12-14",
+   "number": 459,
+   "type": "Skilled Military Recruits, 2026-Version 1",
+   "invitations": 2,
+   "cutoff": 367,
+   "tie_break": "profiles submitted before August 08, 2026 at 17:04:31 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-12-09",
+   "number": 458,
+   "type": "Canadian Experience Class",
+   "invitations": 6000,
+   "cutoff": 550,
+   "tie_break": "profiles submitted before November 30, 2026 at 07:58:29 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-12-07",
+   "number": 457,
+   "type": "Provincial Nominee Program",
+   "invitations": 717,
+   "cutoff": 688,
+   "tie_break": "profiles submitted before October 9, 2026 at 17:41:43 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-11-26",
+   "number": 456,
+   "type": "STEM occupations, 2026-Version 3",
+   "invitations": 600,
+   "cutoff": 547,
+   "tie_break": "profiles submitted before December 02, 2025 at 16:52:51 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-11-25",
+   "number": 455,
+   "type": "French-Language proficiency 2026-Version 2",
+   "invitations": 6000,
+   "cutoff": 401,
+   "tie_break": "profiles submitted before September 12, 2026 at 21:59:55 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-11-23",
+   "number": 454,
+   "type": "Provincial Nominee Program",
+   "invitations": 1999,
+   "cutoff": 673,
+   "tie_break": "profiles submitted before July 31, 2026 at 3:50:44 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-10-28",
+   "number": 453,
+   "type": "Transport Occupations, 2026-Version 2",
+   "invitations": 150,
+   "cutoff": 477,
+   "tie_break": "profiles submitted before June 4, 2026 at 21:48:22 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-10-27",
+   "number": 452,
+   "type": "French-Language proficiency 2026-Version 2",
+   "invitations": 5000,
+   "cutoff": 407,
+   "tie_break": "profiles submitted before July 13, 2026 at 19:22:00 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-10-26",
+   "number": 451,
+   "type": "Provincial Nominee Program",
+   "invitations": 792,
+   "cutoff": 761,
+   "tie_break": "profiles submitted before April 03, 2026 at 18:00:26 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-10-16",
+   "number": 450,
+   "type": "French-Language proficiency 2026-Version 2",
+   "invitations": 5000,
+   "cutoff": 435,
+   "tie_break": "profiles submitted before October 06, 2026 at 21:31:22 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-10-15",
+   "number": 449,
+   "type": "Canadian Experience Class",
+   "invitations": 2500,
+   "cutoff": 519,
+   "tie_break": "profiles submitted before September 21, 2026 at 19:00:47 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-10-13",
+   "number": 448,
+   "type": "Provincial Nominee Program",
+   "invitations": 752,
+   "cutoff": 772,
+   "tie_break": "profiles submitted before July 15, 2026 at 13:57:33 (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-10-01",
+   "number": 447,
+   "type": "Trades Occupations, 2026-Version 3",
+   "invitations": 3500,
+   "cutoff": 476,
+   "tie_break": "profiles submitted before May 28, 2026 at 16:55:23 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-09-29",
+   "number": 446,
+   "type": "Canadian Experience Class",
+   "invitations": 2000,
+   "cutoff": 518,
+   "tie_break": "profiles submitted before February 13, 2026 at 20:48:08 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-09-28",
+   "number": 445,
+   "type": "Provincial Nominee Program",
+   "invitations": 733,
+   "cutoff": 725,
+   "tie_break": "profiles submitted before September 17, 2026 at 01:36:17 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-09-16",
+   "number": 444,
+   "type": "Senior managers with Canadian Work Experience, 2026-Version 1",
+   "invitations": 250,
+   "cutoff": 389,
+   "tie_break": "profiles submitted before September 01, 2026 at 23:05:13 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-09-15",
+   "number": 443,
+   "type": "Canadian Experience Class",
+   "invitations": 2000,
+   "cutoff": 519,
+   "tie_break": "profiles submitted before March 26, 2026 at 00:16:39 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-09-14",
+   "number": 442,
+   "type": "Provincial Nominee Program",
+   "invitations": 576,
+   "cutoff": 734,
+   "tie_break": "profiles submitted before August 29, 2026 at 21:39:50 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-09-04",
+   "number": 441,
+   "type": "Healthcare and Social Services Occupations, 2026-Version 3",
+   "invitations": 3500,
+   "cutoff": 475,
+   "tie_break": "profiles submitted before May 26, 2026 at 00:26:14 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-09-03",
+   "number": 440,
+   "type": "Physicians with Canadian Work Experience, 2026-Version 1",
+   "invitations": 229,
+   "cutoff": 198,
+   "tie_break": "profiles submitted before August 06, 2026 at 19:40:38 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-09-01",
+   "number": 439,
+   "type": "Canadian Experience Class",
+   "invitations": 2000,
+   "cutoff": 521,
+   "tie_break": "profiles submitted before August 18, 2026 at 03:24:13 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-08-31",
+   "number": 438,
+   "type": "Provincial Nominee Program",
+   "invitations": 562,
+   "cutoff": 697,
+   "tie_break": "profiles submitted before April 12th, 2026 at 04:32:26 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-08-19",
+   "number": 437,
+   "type": "French-Language proficiency 2026-Version 2",
+   "invitations": 5000,
+   "cutoff": 382,
+   "tie_break": "profiles submitted before March 1, 2026 at 18:34:05 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-08-18",
+   "number": 436,
+   "type": "Canadian Experience Class",
+   "invitations": 1000,
+   "cutoff": 523,
+   "tie_break": "profiles submitted before August 17, 2026 at 22:09:00 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-08-17",
+   "number": 435,
+   "type": "Provincial Nominee Program",
+   "invitations": 442,
+   "cutoff": 760,
+   "tie_break": "profiles submitted before August 07, 2026 at 18:01:56 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-08-07",
+   "number": 434,
+   "type": "Transport Occupations, 2026-Version 2",
+   "invitations": 300,
+   "cutoff": 470,
+   "tie_break": "profiles submitted before October 11, 2025 at 14:55:49 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-08-06",
+   "number": 433,
+   "type": "French-Language proficiency 2026-Version 2",
+   "invitations": 5000,
+   "cutoff": 391,
+   "tie_break": "profiles submitted before March 18, 2026 at 23:32:40 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  },
+  {
+   "date": "2026-08-05",
+   "number": 432,
+   "type": "Canadian Experience Class",
+   "invitations": 3000,
+   "cutoff": 516,
+   "tie_break": "profiles submitted before July 3rd 2026 at 21:35:13 UTC (among candidates at the cutoff score)",
+   "verified": "official"
+  }
+ ],
+ "draws_notes": [
+  "Values copied from the canada.ca rounds data file; tie_break dates are as published (draws 456 and 434 show 2025 dates, 448 lacks 'UTC' - as on canada.ca).",
+  "Draws from 3 Nov 2026 onward use the new Labour Market Integration scoring; earlier cutoffs are not directly comparable.",
+  "Every round, including 458 (9 December 2026), read from IRCC's official rounds data file on 2026-12-22; no round after 17 December 2026 was listed then."
+ ],
+ "draws_source": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-rounds.html",
+ "draws_data_url": "https://www.canada.ca/content/dam/ircc/documents/json/ee_rounds_123_en.json",
+ "categories_2026": [
+  {
+   "name": "French-language proficiency",
+   "who": "French test results of at least NCLC 7 in all 4 abilities",
+   "list_url": null
+  },
+  {
+   "name": "Healthcare and social services occupations",
+   "who": "12 months full-time (or equal part-time) work in the last 3 years, not necessarily continuous, in one listed occupation, in Canada or abroad (37 occupations)",
+   "list_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html#eligible"
+  },
+  {
+   "name": "Science, Technology, Engineering and Math (STEM) occupations",
+   "who": "12 months in the last 3 years in one listed occupation, in Canada or abroad (11 occupations)",
+   "list_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html#eligible"
+  },
+  {
+   "name": "Trade occupations",
+   "who": "12 months in the last 3 years in one listed occupation, in Canada or abroad (25 occupations)",
+   "list_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html#eligible"
+  },
+  {
+   "name": "Education occupations",
+   "who": "12 months in the last 3 years in one listed occupation, in Canada or abroad (5 occupations)",
+   "list_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html#eligible"
+  },
+  {
+   "name": "Transport occupations",
+   "who": "12 months in the last 3 years in one listed occupation, in Canada or abroad (4 occupations, e.g. pilots, aircraft mechanics and inspectors). New in 2026 (different occupations from the transport category retired in 2025 - secondary)",
+   "list_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html#eligible"
+  },
+  {
+   "name": "Physicians with Canadian work experience",
+   "who": "12 months in the last 3 years in Canada in NOC 31100, 31101 or 31102. New (announced Dec 2025, first draw 2026)",
+   "list_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html#eligible"
+  },
+  {
+   "name": "Senior managers with Canadian work experience",
+   "who": "12 months in the last 3 years in Canada in NOC 00012-00015. New in 2026",
+   "list_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html#eligible"
+  },
+  {
+   "name": "Researchers with Canadian work experience",
+   "who": "12 months full-time (or equal part-time) in Canada in the last 3 years in NOC 41200 (university professors and lecturers); from 17 Nov 2026 funded/stipend work by a Canadian entity counts; NOC 41201 removed. New in 2026",
+   "list_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html#eligible"
+  },
+  {
+   "name": "Skilled military recruits",
+   "who": "foreign military applicant with 10+ years continuous service in a recognized foreign military, an arranged-employment offer from the Canadian Forces Recruiting Group for 3+ years full-time, and at least a 2-year post-secondary credential (NOC 40042, 42102, 43204). New in 2026",
+   "list_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html#eligible"
+  }
+ ],
+ "categories_notes": [
+  "2026 categories announced in the IRCC news release of 18 Feb 2026 (https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/02/canada-prioritizes-top-talent-in-2026-immigration-express-entry-categories.html): new = physicians, researchers, senior managers (all with Canadian work experience), transport, skilled military recruits; continuing = French, healthcare and social services, trades (STEM and education also remain on the official category page and in 2026 draws).",
+  "Agriculture and agri-food occupations is not on the 2026 list (retired; secondary: CIC News).",
+  "Category page date: 2026-11-18. Program-based rounds (Canadian Experience Class, Provincial Nominee Program) continue alongside the categories."
+ ]
+}

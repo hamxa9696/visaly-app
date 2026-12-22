@@ -22,6 +22,7 @@ import Replies from "./pages/Replies";
 import Settings from "./pages/Settings";
 import Strategy from "./pages/Strategy";
 import Today from "./pages/Today";
+import Visa from "./pages/Visa";
 
 /** A page that does not exist, or a part of the app that failed: a way back, never a stack trace. */
 function Lost({ broke }: { broke?: boolean }) {
@@ -56,6 +57,7 @@ const router = createBrowserRouter([
       { path: "documents", element: <Documents /> },
       { path: "profile", element: <Profile /> },
       { path: "strategy", element: <Strategy /> },
+      { path: "visa", element: <Visa /> },
       { path: "settings", element: <Settings /> },
       { path: "*", element: <Lost /> },
     ],

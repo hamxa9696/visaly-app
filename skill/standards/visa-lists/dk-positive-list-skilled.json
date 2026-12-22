@@ -1,0 +1,270 @@
+{
+ "name": "Denmark: Positive List for Skilled Work (Positivlisten for faglært arbejde)",
+ "source": "https://nyidanmark.dk/en-GB/You-want-to-apply/Work/The-Positive-Lists/Positive-List-for-skilled-work",
+ "as_of": "2026-12-22",
+ "verified": "official",
+ "codes": "DISCO-08",
+ "note": "Read in full from SIRI's official list page (newtodenmark.dk, English version) on 2026-12-22; edition in force since 1 July 2026 (updated 1 January and 1 July). The page gives no regional limits or delisting dates for this list. Codes are 6-digit DISCO-08 codes as given by SIRI. Salary must match Danish standards for a skilled worker; a relevant vocational qualification is required.",
+ "occupations": [
+  {
+   "code": "311200",
+   "title": "Foreman",
+   "detail": "Field: Science and Engineering Associate Professionals."
+  },
+  {
+   "code": "311300",
+   "title": "Service Electrician",
+   "detail": "Field: Science and Engineering Associate Professionals."
+  },
+  {
+   "code": "311400",
+   "title": "Oil Burner Technician / Electronics Technician",
+   "detail": "Field: Science and Engineering Associate Professionals."
+  },
+  {
+   "code": "313900",
+   "title": "Foreman, Operations and Production",
+   "detail": "Field: Science and Engineering Associate Professionals."
+  },
+  {
+   "code": "314100",
+   "title": "Food Inspection Technician",
+   "detail": "Field: Science and Engineering Associate Professionals."
+  },
+  {
+   "code": "314200",
+   "title": "Agricultural Technologist",
+   "detail": "Field: Science and Engineering Associate Professionals."
+  },
+  {
+   "code": "315200",
+   "title": "Pilot (maritime)",
+   "detail": "Field: Science and Engineering Associate Professionals."
+  },
+  {
+   "code": "315500",
+   "title": "Aircraft Technician",
+   "detail": "Field: Science and Engineering Associate Professionals."
+  },
+  {
+   "code": "325800",
+   "title": "Ambulance Driver",
+   "detail": "Field: Health Professionals."
+  },
+  {
+   "code": "331210",
+   "title": "Finance Officer, Credit and Analysis",
+   "detail": "Field: Business and Administration Associate Professionals."
+  },
+  {
+   "code": "331220/331230/331240",
+   "title": "Finance Officer, Standard Products",
+   "detail": "Field: Business and Administration Associate Professionals."
+  },
+  {
+   "code": "331300",
+   "title": "Accountant Assistant",
+   "detail": "Field: Business and Administration Associate Professionals."
+  },
+  {
+   "code": "331500",
+   "title": "Valuer",
+   "detail": "Field: Business and Administration Associate Professionals."
+  },
+  {
+   "code": "332110",
+   "title": "Insurer",
+   "detail": "Field: Business and Administration Associate Professionals."
+  },
+  {
+   "code": "332400",
+   "title": "Ship-broker",
+   "detail": "Field: Business and Administration Associate Professionals."
+  },
+  {
+   "code": "333110",
+   "title": "Flight Dispatcher",
+   "detail": "Field: Business and Administration Associate Professionals."
+  },
+  {
+   "code": "333410/333420",
+   "title": "Real Estate Agent",
+   "detail": "Field: Business and Administration Associate Professionals."
+  },
+  {
+   "code": "334400",
+   "title": "Medical Secretary",
+   "detail": "Field: Business and Administration Associate Professionals."
+  },
+  {
+   "code": "335100",
+   "title": "Customs Officer",
+   "detail": "Field: Business and Administration Associate Professionals."
+  },
+  {
+   "code": "335500",
+   "title": "Investigator, Police Work",
+   "detail": "Field: Business and Administration Associate Professionals."
+  },
+  {
+   "code": "335900",
+   "title": "Port Assistant",
+   "detail": "Field: Business and Administration Associate Professionals."
+  },
+  {
+   "code": "343200",
+   "title": "Visual Merchandiser",
+   "detail": "Field: Legal, Social, Cultural and Related Associate Professionals (including Head Chef Work)."
+  },
+  {
+   "code": "431100",
+   "title": "Finance Assistant",
+   "detail": "Field: Numerical and Material Recording Clerks."
+  },
+  {
+   "code": "431200",
+   "title": "Bank Assistant",
+   "detail": "Field: Numerical and Material Recording Clerks."
+  },
+  {
+   "code": "512000",
+   "title": "Chef",
+   "detail": "Field: Personal Services Workers."
+  },
+  {
+   "code": "514100",
+   "title": "Hairdresser",
+   "detail": "Field: Personal Services Workers."
+  },
+  {
+   "code": "532110",
+   "title": "Social and Health Care Worker, institutions and hospitals (excluding nursing homes)",
+   "detail": "Field: Personal Care Workers. Quota of 1,000 permits for Social and Health Care Workers; position is removed when the quota is reached."
+  },
+  {
+   "code": "532120",
+   "title": "Social and Health Care Assistant, institutions and hospitals (excluding nursing homes)",
+   "detail": "Field: Personal Care Workers. Requirement: Danish authorisation."
+  },
+  {
+   "code": "532210",
+   "title": "Social and Health Care Worker, private homes (including nursing homes)",
+   "detail": "Field: Personal Care Workers. Quota of 1,000 permits for Social and Health Care Workers; position is removed when the quota is reached."
+  },
+  {
+   "code": "532220",
+   "title": "Social and Health Care Assistant, private homes (including nursing homes)",
+   "detail": "Field: Personal Care Workers. Requirement: Danish authorisation."
+  },
+  {
+   "code": "541200",
+   "title": "Police officer",
+   "detail": "Field: Rescue and safety work."
+  },
+  {
+   "code": "541300",
+   "title": "Prison officer",
+   "detail": "Field: Rescue and safety work."
+  },
+  {
+   "code": "611100",
+   "title": "Farm Manager (Field Crops, Agriculture) / Farm Manager (Field Crops, Mixed Crops)",
+   "detail": "Field: Market-oriented Skilled Agricultural and Nursery Workers."
+  },
+  {
+   "code": "611320",
+   "title": "Landscape Gardener",
+   "detail": "Field: Market-oriented Skilled Agricultural and Nursery Workers."
+  },
+  {
+   "code": "711210",
+   "title": "Bricklayer",
+   "detail": "Field: Building and Related Trades Workers (excluding Electricians)."
+  },
+  {
+   "code": "712700",
+   "title": "Heat and ventilation technician",
+   "detail": "Field: Building and Related Trades Workers (excluding Electricians)."
+  },
+  {
+   "code": "713100",
+   "title": "House Painter",
+   "detail": "Field: Building and Related Trades Workers (excluding Electricians)."
+  },
+  {
+   "code": "721300",
+   "title": "Sheet Metal Worker / Vehicle Body Technician",
+   "detail": "Field: Metal, Machinery and Related Trades Workers."
+  },
+  {
+   "code": "721400",
+   "title": "Ship Builder / Steel Construction Work",
+   "detail": "Field: Metal, Machinery and Related Trades Workers."
+  },
+  {
+   "code": "722100",
+   "title": "Blacksmith",
+   "detail": "Field: Metal, Machinery and Related Trades Workers."
+  },
+  {
+   "code": "722200",
+   "title": "Metal Worker / Locksmith / Tool Maker",
+   "detail": "Field: Metal, Machinery and Related Trades Workers."
+  },
+  {
+   "code": "722300",
+   "title": "Industrial Technician / CNC Operator",
+   "detail": "Field: Metal, Machinery and Related Trades Workers."
+  },
+  {
+   "code": "723110",
+   "title": "Mechanic, passenger cars and vans",
+   "detail": "Field: Metal, Machinery and Related Trades Workers."
+  },
+  {
+   "code": "723120",
+   "title": "Mechanic, Trucks",
+   "detail": "Field: Metal, Machinery and Related Trades Workers."
+  },
+  {
+   "code": "723190",
+   "title": "Mechanic, other areas (motor vehicles)",
+   "detail": "Field: Metal, Machinery and Related Trades Workers."
+  },
+  {
+   "code": "723300",
+   "title": "Ship's Fitter / Industrial Mechanic / Agricultural Machinery Mechanic / Construction Machinery Mechanic / Ship's Mechanic",
+   "detail": "Field: Metal, Machinery and Related Trades Workers."
+  },
+  {
+   "code": "741100",
+   "title": "Electrician",
+   "detail": "Field: Electrical and Electronic Trades Workers."
+  },
+  {
+   "code": "741300",
+   "title": "Utility Operator",
+   "detail": "Field: Electrical and Electronic Trades Workers."
+  },
+  {
+   "code": "742100",
+   "title": "Automation Technician / Service Technician, Electro Technician",
+   "detail": "Field: Electrical and Electronic Trades Workers."
+  },
+  {
+   "code": "751110",
+   "title": "Butcher, retail trade",
+   "detail": "Field: Food Processing, Woodworking, Garment and Other Craft and Related Trades Workers."
+  },
+  {
+   "code": "751200",
+   "title": "Baker, excluding industrial",
+   "detail": "Field: Food Processing, Woodworking, Garment and Other Craft and Related Trades Workers."
+  },
+  {
+   "code": "752200",
+   "title": "Cabinet Maker",
+   "detail": "Field: Food Processing, Woodworking, Garment and Other Craft and Related Trades Workers."
+  }
+ ]
+}

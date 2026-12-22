@@ -1,0 +1,462 @@
+{
+ "name": "Canada: Express Entry category occupations (2026)",
+ "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html",
+ "as_of": "2026-12-22",
+ "verified": "official",
+ "codes": "NOC 2021",
+ "note": "Read from the official IRCC category-based selection page, eligible occupations section (page date modified 2026-11-18; fetched 2026-12-22 via WebFetch, direct curl timed out). The page lists the current categories without labelling them 2026. Counts per category: healthcare 37, stem 11, trades 25, education 5, transport 4, physicians 3, senior-managers 4, researchers 1, military 3; 90 unique NOC codes (codes 31100-31102 are in both healthcare and physicians). Rules stated on the page: 12 months full-time (or equivalent part-time) work experience in the past 3 years in one listed occupation, continuous or not, in Canada or abroad; for physicians, senior-managers and researchers the experience must be in Canada; skilled military recruits must be Foreign Skilled Military Applicants with 10+ years continuous service, an arranged CAF job offer and a 2-year+ post-secondary credential. The French-language proficiency category (CLB 7 in all four abilities) has no occupation list and is not included. Titles follow the page (STEM title capitalisation normalised). 63100 (STEM) and 63201 (trades) were double-checked verbatim against the page tables.",
+ "occupations": [
+  {
+   "code": "00012",
+   "title": "Senior managers - financial, communications and other business services",
+   "detail": "senior-managers"
+  },
+  {
+   "code": "00013",
+   "title": "Senior managers - health, education, social and community services and membership organizations",
+   "detail": "senior-managers"
+  },
+  {
+   "code": "00014",
+   "title": "Senior managers - trade, broadcasting and other services",
+   "detail": "senior-managers"
+  },
+  {
+   "code": "00015",
+   "title": "Senior managers - construction, transportation, production and utilities",
+   "detail": "senior-managers"
+  },
+  {
+   "code": "20011",
+   "title": "Architecture and science managers",
+   "detail": "stem"
+  },
+  {
+   "code": "21220",
+   "title": "Cybersecurity specialists",
+   "detail": "stem"
+  },
+  {
+   "code": "21300",
+   "title": "Civil engineers",
+   "detail": "stem"
+  },
+  {
+   "code": "21301",
+   "title": "Mechanical engineers",
+   "detail": "stem"
+  },
+  {
+   "code": "21310",
+   "title": "Electrical and electronics engineers",
+   "detail": "stem"
+  },
+  {
+   "code": "21321",
+   "title": "Industrial and manufacturing engineers",
+   "detail": "stem"
+  },
+  {
+   "code": "21331",
+   "title": "Geological engineers",
+   "detail": "stem"
+  },
+  {
+   "code": "22300",
+   "title": "Civil engineering technologists and technicians",
+   "detail": "stem"
+  },
+  {
+   "code": "22301",
+   "title": "Mechanical engineering technologists and technicians",
+   "detail": "stem"
+  },
+  {
+   "code": "22303",
+   "title": "Construction estimators",
+   "detail": "trades"
+  },
+  {
+   "code": "22310",
+   "title": "Electrical and electronics engineering technologists and technicians",
+   "detail": "stem"
+  },
+  {
+   "code": "22313",
+   "title": "Aircraft instrument, electrical and avionics mechanics, technicians and inspectors",
+   "detail": "transport"
+  },
+  {
+   "code": "31100",
+   "title": "Specialists in clinical and laboratory medicine",
+   "detail": "healthcare; physicians"
+  },
+  {
+   "code": "31101",
+   "title": "Specialists in surgery",
+   "detail": "healthcare; physicians"
+  },
+  {
+   "code": "31102",
+   "title": "General practitioners and family physicians",
+   "detail": "healthcare; physicians"
+  },
+  {
+   "code": "31103",
+   "title": "Veterinarians",
+   "detail": "healthcare"
+  },
+  {
+   "code": "31110",
+   "title": "Dentists",
+   "detail": "healthcare"
+  },
+  {
+   "code": "31111",
+   "title": "Optometrists",
+   "detail": "healthcare"
+  },
+  {
+   "code": "31112",
+   "title": "Audiologists and speech-language pathologists",
+   "detail": "healthcare"
+  },
+  {
+   "code": "31120",
+   "title": "Pharmacists",
+   "detail": "healthcare"
+  },
+  {
+   "code": "31121",
+   "title": "Dietitians and nutritionists",
+   "detail": "healthcare"
+  },
+  {
+   "code": "31200",
+   "title": "Psychologists",
+   "detail": "healthcare"
+  },
+  {
+   "code": "31201",
+   "title": "Chiropractors",
+   "detail": "healthcare"
+  },
+  {
+   "code": "31202",
+   "title": "Physiotherapists",
+   "detail": "healthcare"
+  },
+  {
+   "code": "31203",
+   "title": "Occupational therapists",
+   "detail": "healthcare"
+  },
+  {
+   "code": "31209",
+   "title": "Other professional occupations in health diagnosing and treating",
+   "detail": "healthcare"
+  },
+  {
+   "code": "31300",
+   "title": "Nursing coordinators and supervisors",
+   "detail": "healthcare"
+  },
+  {
+   "code": "31301",
+   "title": "Registered nurses and registered psychiatric nurses",
+   "detail": "healthcare"
+  },
+  {
+   "code": "31302",
+   "title": "Nurse practitioners",
+   "detail": "healthcare"
+  },
+  {
+   "code": "31303",
+   "title": "Physician assistants, midwives and allied health professionals",
+   "detail": "healthcare"
+  },
+  {
+   "code": "32101",
+   "title": "Licensed practical nurses",
+   "detail": "healthcare"
+  },
+  {
+   "code": "32102",
+   "title": "Paramedical occupations",
+   "detail": "healthcare"
+  },
+  {
+   "code": "32103",
+   "title": "Respiratory therapists, clinical perfusionists and cardiopulmonary technologists",
+   "detail": "healthcare"
+  },
+  {
+   "code": "32104",
+   "title": "Animal health technologists and veterinary technicians",
+   "detail": "healthcare"
+  },
+  {
+   "code": "32109",
+   "title": "Other technical occupations in therapy and assessment",
+   "detail": "healthcare"
+  },
+  {
+   "code": "32111",
+   "title": "Dental hygienists and dental therapists",
+   "detail": "healthcare"
+  },
+  {
+   "code": "32120",
+   "title": "Medical laboratory technologists",
+   "detail": "healthcare"
+  },
+  {
+   "code": "32121",
+   "title": "Medical radiation technologists",
+   "detail": "healthcare"
+  },
+  {
+   "code": "32122",
+   "title": "Medical sonographers",
+   "detail": "healthcare"
+  },
+  {
+   "code": "32123",
+   "title": "Cardiology technologists and electrophysiological diagnostic technologists",
+   "detail": "healthcare"
+  },
+  {
+   "code": "32124",
+   "title": "Pharmacy technicians",
+   "detail": "healthcare"
+  },
+  {
+   "code": "32129",
+   "title": "Other medical technologists and technicians",
+   "detail": "healthcare"
+  },
+  {
+   "code": "32201",
+   "title": "Massage therapists",
+   "detail": "healthcare"
+  },
+  {
+   "code": "33101",
+   "title": "Medical laboratory assistants and related technical occupations",
+   "detail": "healthcare"
+  },
+  {
+   "code": "33102",
+   "title": "Nurse aides, orderlies and patient service associates",
+   "detail": "healthcare"
+  },
+  {
+   "code": "33103",
+   "title": "Pharmacy technical assistants and pharmacy assistants",
+   "detail": "healthcare"
+  },
+  {
+   "code": "40042",
+   "title": "Commissioned officers of the Canadian Armed Forces",
+   "detail": "military"
+  },
+  {
+   "code": "41200",
+   "title": "University professors and lecturers",
+   "detail": "researchers"
+  },
+  {
+   "code": "41220",
+   "title": "Secondary school teachers",
+   "detail": "education"
+  },
+  {
+   "code": "41221",
+   "title": "Elementary school and kindergarten teachers",
+   "detail": "education"
+  },
+  {
+   "code": "41300",
+   "title": "Social workers",
+   "detail": "healthcare"
+  },
+  {
+   "code": "41301",
+   "title": "Therapists in counselling and related specialized therapies",
+   "detail": "healthcare"
+  },
+  {
+   "code": "42102",
+   "title": "Specialized members of the Canadian Armed Forces",
+   "detail": "military"
+  },
+  {
+   "code": "42201",
+   "title": "Social and community service workers",
+   "detail": "healthcare"
+  },
+  {
+   "code": "42202",
+   "title": "Early childhood educators and assistants",
+   "detail": "education"
+  },
+  {
+   "code": "42203",
+   "title": "Instructors of persons with disabilities",
+   "detail": "education"
+  },
+  {
+   "code": "43100",
+   "title": "Elementary and secondary school teacher assistants",
+   "detail": "education"
+  },
+  {
+   "code": "43204",
+   "title": "Operations Members of the Canadian Armed Forces",
+   "detail": "military"
+  },
+  {
+   "code": "63100",
+   "title": "Insurance agents and brokers",
+   "detail": "stem",
+   "remark": "Listed by IRCC in the STEM table (TEER 3) as shown on the page."
+  },
+  {
+   "code": "63201",
+   "title": "Butchers - retail and wholesale",
+   "detail": "trades",
+   "remark": "Listed by IRCC in the trades table (TEER 3) as shown on the page."
+  },
+  {
+   "code": "70010",
+   "title": "Construction managers",
+   "detail": "trades"
+  },
+  {
+   "code": "70011",
+   "title": "Home building and renovation managers",
+   "detail": "trades"
+  },
+  {
+   "code": "72100",
+   "title": "Machinists and machining and tooling inspectors",
+   "detail": "trades"
+  },
+  {
+   "code": "72102",
+   "title": "Sheet metal workers",
+   "detail": "trades"
+  },
+  {
+   "code": "72106",
+   "title": "Welders and related machine operators",
+   "detail": "trades"
+  },
+  {
+   "code": "72200",
+   "title": "Electricians (except industrial and power system)",
+   "detail": "trades"
+  },
+  {
+   "code": "72201",
+   "title": "Industrial electricians",
+   "detail": "trades"
+  },
+  {
+   "code": "72300",
+   "title": "Plumbers",
+   "detail": "trades"
+  },
+  {
+   "code": "72302",
+   "title": "Gas fitters",
+   "detail": "trades"
+  },
+  {
+   "code": "72310",
+   "title": "Carpenters",
+   "detail": "trades"
+  },
+  {
+   "code": "72311",
+   "title": "Cabinetmakers",
+   "detail": "trades"
+  },
+  {
+   "code": "72320",
+   "title": "Bricklayers",
+   "detail": "trades"
+  },
+  {
+   "code": "72400",
+   "title": "Construction millwrights and industrial mechanics",
+   "detail": "trades"
+  },
+  {
+   "code": "72401",
+   "title": "Heavy-duty equipment mechanics",
+   "detail": "trades"
+  },
+  {
+   "code": "72402",
+   "title": "Heating, refrigeration and air conditioning mechanics",
+   "detail": "trades"
+  },
+  {
+   "code": "72404",
+   "title": "Aircraft mechanics and aircraft inspectors",
+   "detail": "transport"
+  },
+  {
+   "code": "72410",
+   "title": "Automotive service technicians, truck and bus mechanics, and mechanical repairers",
+   "detail": "transport"
+  },
+  {
+   "code": "72422",
+   "title": "Electrical mechanics",
+   "detail": "trades"
+  },
+  {
+   "code": "72501",
+   "title": "Water well drillers",
+   "detail": "trades"
+  },
+  {
+   "code": "72600",
+   "title": "Air pilots, flight engineers and flying instructors",
+   "detail": "transport"
+  },
+  {
+   "code": "72999",
+   "title": "Other technical trades and related occupations",
+   "detail": "trades"
+  },
+  {
+   "code": "73100",
+   "title": "Concrete finishers",
+   "detail": "trades"
+  },
+  {
+   "code": "73110",
+   "title": "Roofers and shinglers",
+   "detail": "trades"
+  },
+  {
+   "code": "73112",
+   "title": "Painters and decorators (except interior decorators)",
+   "detail": "trades"
+  },
+  {
+   "code": "73113",
+   "title": "Floor covering installers",
+   "detail": "trades"
+  },
+  {
+   "code": "82021",
+   "title": "Contractors and supervisors, oil and gas drilling and services",
+   "detail": "trades"
+  }
+ ]
+}

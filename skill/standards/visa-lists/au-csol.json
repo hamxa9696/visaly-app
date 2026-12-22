@@ -1,0 +1,1949 @@
+{
+ "name": "Australia Core Skills Occupation List (CSOL), subclass 482 Skills in Demand – Core Skills stream",
+ "source": "https://www.legislation.gov.au/F2024L01620/latest/text",
+ "as_of": "2025-11-07",
+ "verified": "official",
+ "codes": "ANZSCO",
+ "occupations": [
+  {
+   "code": "111111",
+   "title": "Chief Executive or Managing Director",
+   "excluded_circumstances": [
+    "1"
+   ]
+  },
+  {
+   "code": "111211",
+   "title": "Corporate General Manager",
+   "excluded_circumstances": [
+    "1"
+   ]
+  },
+  {
+   "code": "121111",
+   "title": "Aquaculture Farmer",
+   "excluded_circumstances": [
+    "5"
+   ]
+  },
+  {
+   "code": "121311",
+   "title": "Apiarist",
+   "excluded_circumstances": [
+    "5"
+   ]
+  },
+  {
+   "code": "121313",
+   "title": "Dairy Cattle Farmer",
+   "excluded_circumstances": [
+    "5"
+   ]
+  },
+  {
+   "code": "121315",
+   "title": "Goat Farmer",
+   "excluded_circumstances": [
+    "5"
+   ]
+  },
+  {
+   "code": "121318",
+   "title": "Pig Farmer",
+   "excluded_circumstances": [
+    "5"
+   ]
+  },
+  {
+   "code": "121321",
+   "title": "Poultry Farmer",
+   "excluded_circumstances": [
+    "5"
+   ]
+  },
+  {
+   "code": "121611",
+   "title": "Flower Grower",
+   "excluded_circumstances": [
+    "5"
+   ]
+  },
+  {
+   "code": "131112",
+   "title": "Sales and Marketing Manager",
+   "excluded_circumstances": [
+    "6",
+    "12"
+   ]
+  },
+  {
+   "code": "131113",
+   "title": "Advertising Manager"
+  },
+  {
+   "code": "132111",
+   "title": "Corporate Services Manager",
+   "excluded_circumstances": [
+    "12"
+   ]
+  },
+  {
+   "code": "132211",
+   "title": "Finance Manager"
+  },
+  {
+   "code": "132311",
+   "title": "Human Resource Manager"
+  },
+  {
+   "code": "132411",
+   "title": "Policy and Planning Manager"
+  },
+  {
+   "code": "132511",
+   "title": "Research and Development Manager"
+  },
+  {
+   "code": "133111",
+   "title": "Construction Project Manager"
+  },
+  {
+   "code": "133112",
+   "title": "Project Builder"
+  },
+  {
+   "code": "133211",
+   "title": "Engineering Manager"
+  },
+  {
+   "code": "133511",
+   "title": "Production Manager (Forestry)"
+  },
+  {
+   "code": "133512",
+   "title": "Production Manager (Manufacturing)"
+  },
+  {
+   "code": "133611",
+   "title": "Supply and Distribution Manager",
+   "excluded_circumstances": [
+    "6",
+    "12"
+   ]
+  },
+  {
+   "code": "133612",
+   "title": "Procurement Manager"
+  },
+  {
+   "code": "134211",
+   "title": "Medical Administrator \\ Medical Superintendent"
+  },
+  {
+   "code": "134212",
+   "title": "Nursing Clinical Director"
+  },
+  {
+   "code": "134213",
+   "title": "Primary Health Organisation Manager"
+  },
+  {
+   "code": "134311",
+   "title": "School Principal"
+  },
+  {
+   "code": "134411",
+   "title": "Faculty Head"
+  },
+  {
+   "code": "134499",
+   "title": "Education Managers nec"
+  },
+  {
+   "code": "135111",
+   "title": "Chief Information Officer"
+  },
+  {
+   "code": "135112",
+   "title": "ICT Project Manager"
+  },
+  {
+   "code": "135199",
+   "title": "ICT Managers nec"
+  },
+  {
+   "code": "139911",
+   "title": "Arts Administrator or Manager"
+  },
+  {
+   "code": "139912",
+   "title": "Environmental Manager"
+  },
+  {
+   "code": "139913",
+   "title": "Laboratory Manager"
+  },
+  {
+   "code": "139916",
+   "title": "Quality Assurance Manager"
+  },
+  {
+   "code": "139917",
+   "title": "Regulatory Affairs Manager"
+  },
+  {
+   "code": "141311",
+   "title": "Hotel or Motel Manager",
+   "excluded_circumstances": [
+    "5"
+   ]
+  },
+  {
+   "code": "141411",
+   "title": "Licensed Club Manager"
+  },
+  {
+   "code": "141999",
+   "title": "Accommodation and Hospitality Managers nec"
+  },
+  {
+   "code": "142111",
+   "title": "Retail Manager (General)"
+  },
+  {
+   "code": "142116",
+   "title": "Travel Agency Manager"
+  },
+  {
+   "code": "149411",
+   "title": "Fleet Manager"
+  },
+  {
+   "code": "149911",
+   "title": "Boarding Kennel or Cattery Operator"
+  },
+  {
+   "code": "149912",
+   "title": "Cinema or Theatre Manager"
+  },
+  {
+   "code": "149915",
+   "title": "Equipment Hire Manager"
+  },
+  {
+   "code": "149999",
+   "title": "Hospitality, Retail and Service Managers nec",
+   "excluded_circumstances": [
+    "16"
+   ]
+  },
+  {
+   "code": "211212",
+   "title": "Music Director"
+  },
+  {
+   "code": "212111",
+   "title": "Artistic Director"
+  },
+  {
+   "code": "212315",
+   "title": "Program Director (Television or Radio)"
+  },
+  {
+   "code": "212316",
+   "title": "Stage Manager"
+  },
+  {
+   "code": "212317",
+   "title": "Technical Director"
+  },
+  {
+   "code": "212318",
+   "title": "Video Producer"
+  },
+  {
+   "code": "212413",
+   "title": "Print Journalist"
+  },
+  {
+   "code": "212414",
+   "title": "Radio Journalist"
+  },
+  {
+   "code": "212415",
+   "title": "Technical Writer"
+  },
+  {
+   "code": "212416",
+   "title": "Television Journalist"
+  },
+  {
+   "code": "212499",
+   "title": "Journalists and Other Writers nec"
+  },
+  {
+   "code": "221111",
+   "title": "Accountant (General)",
+   "excluded_circumstances": [
+    "2",
+    "11",
+    "13"
+   ]
+  },
+  {
+   "code": "221112",
+   "title": "Management Accountant",
+   "excluded_circumstances": [
+    "2",
+    "11",
+    "13"
+   ]
+  },
+  {
+   "code": "221113",
+   "title": "Taxation Accountant",
+   "excluded_circumstances": [
+    "2",
+    "11",
+    "13"
+   ]
+  },
+  {
+   "code": "221211",
+   "title": "Company Secretary"
+  },
+  {
+   "code": "221213",
+   "title": "External Auditor"
+  },
+  {
+   "code": "221214",
+   "title": "Internal Auditor"
+  },
+  {
+   "code": "222112",
+   "title": "Finance Broker"
+  },
+  {
+   "code": "222113",
+   "title": "Insurance Broker"
+  },
+  {
+   "code": "222311",
+   "title": "Financial Investment Adviser"
+  },
+  {
+   "code": "223111",
+   "title": "Human Resource Adviser",
+   "excluded_circumstances": [
+    "2"
+   ]
+  },
+  {
+   "code": "223112",
+   "title": "Recruitment Consultant",
+   "excluded_circumstances": [
+    "11",
+    "13"
+   ]
+  },
+  {
+   "code": "223113",
+   "title": "Workplace Relations Adviser",
+   "excluded_circumstances": [
+    "5"
+   ]
+  },
+  {
+   "code": "224111",
+   "title": "Actuary"
+  },
+  {
+   "code": "224112",
+   "title": "Mathematician"
+  },
+  {
+   "code": "224114",
+   "title": "Data Analyst"
+  },
+  {
+   "code": "224115",
+   "title": "Data Scientist"
+  },
+  {
+   "code": "224116",
+   "title": "Statistician"
+  },
+  {
+   "code": "224511",
+   "title": "Land Economist"
+  },
+  {
+   "code": "224512",
+   "title": "Valuer"
+  },
+  {
+   "code": "224712",
+   "title": "Organisation and Methods Analyst"
+  },
+  {
+   "code": "224713",
+   "title": "Management Consultant",
+   "excluded_circumstances": [
+    "11",
+    "13"
+   ]
+  },
+  {
+   "code": "224714",
+   "title": "Supply Chain Analyst"
+  },
+  {
+   "code": "224914",
+   "title": "Patents Examiner"
+  },
+  {
+   "code": "224999",
+   "title": "Information and Organisation Professionals nec"
+  },
+  {
+   "code": "225111",
+   "title": "Advertising Specialist"
+  },
+  {
+   "code": "225113",
+   "title": "Marketing Specialist",
+   "excluded_circumstances": [
+    "6",
+    "11"
+   ]
+  },
+  {
+   "code": "225114",
+   "title": "Content Creator (Marketing)"
+  },
+  {
+   "code": "225211",
+   "title": "ICT Account Manager"
+  },
+  {
+   "code": "225212",
+   "title": "ICT Business Development Manager"
+  },
+  {
+   "code": "225213",
+   "title": "ICT Sales Representative"
+  },
+  {
+   "code": "225311",
+   "title": "Public Relations Professional"
+  },
+  {
+   "code": "225411",
+   "title": "Sales Representative (Industrial Products)"
+  },
+  {
+   "code": "225412",
+   "title": "Sales Representative (Medical and Pharmaceutical Products)"
+  },
+  {
+   "code": "225499",
+   "title": "Technical Sales Representatives nec",
+   "excluded_circumstances": [
+    "6"
+   ]
+  },
+  {
+   "code": "231111",
+   "title": "Aeroplane Pilot"
+  },
+  {
+   "code": "231113",
+   "title": "Flying Instructor"
+  },
+  {
+   "code": "231114",
+   "title": "Helicopter Pilot"
+  },
+  {
+   "code": "231199",
+   "title": "Air Transport Professionals nec"
+  },
+  {
+   "code": "231212",
+   "title": "Ship's Engineer"
+  },
+  {
+   "code": "232111",
+   "title": "Architect"
+  },
+  {
+   "code": "232112",
+   "title": "Landscape Architect"
+  },
+  {
+   "code": "232212",
+   "title": "Surveyor"
+  },
+  {
+   "code": "232213",
+   "title": "Cartographer"
+  },
+  {
+   "code": "232214",
+   "title": "Other Spatial Scientist"
+  },
+  {
+   "code": "232313",
+   "title": "Jewellery Designer"
+  },
+  {
+   "code": "232412",
+   "title": "Illustrator"
+  },
+  {
+   "code": "232413",
+   "title": "Multimedia Designer"
+  },
+  {
+   "code": "232414",
+   "title": "Web Designer"
+  },
+  {
+   "code": "232511",
+   "title": "Interior Designer"
+  },
+  {
+   "code": "232611",
+   "title": "Urban and Regional Planner"
+  },
+  {
+   "code": "233111",
+   "title": "Chemical Engineer"
+  },
+  {
+   "code": "233112",
+   "title": "Materials Engineer"
+  },
+  {
+   "code": "233211",
+   "title": "Civil Engineer"
+  },
+  {
+   "code": "233212",
+   "title": "Geotechnical Engineer"
+  },
+  {
+   "code": "233213",
+   "title": "Quantity Surveyor"
+  },
+  {
+   "code": "233214",
+   "title": "Structural Engineer"
+  },
+  {
+   "code": "233215",
+   "title": "Transport Engineer"
+  },
+  {
+   "code": "233311",
+   "title": "Electrical Engineer"
+  },
+  {
+   "code": "233411",
+   "title": "Electronics Engineer"
+  },
+  {
+   "code": "233511",
+   "title": "Industrial Engineer"
+  },
+  {
+   "code": "233512",
+   "title": "Mechanical Engineer"
+  },
+  {
+   "code": "233513",
+   "title": "Production or Plant Engineer"
+  },
+  {
+   "code": "233611",
+   "title": "Mining Engineer (excluding Petroleum)"
+  },
+  {
+   "code": "233612",
+   "title": "Petroleum Engineer"
+  },
+  {
+   "code": "233911",
+   "title": "Aeronautical Engineer"
+  },
+  {
+   "code": "233912",
+   "title": "Agricultural Engineer"
+  },
+  {
+   "code": "233913",
+   "title": "Biomedical Engineer"
+  },
+  {
+   "code": "233914",
+   "title": "Engineering Technologist"
+  },
+  {
+   "code": "233915",
+   "title": "Environmental Engineer"
+  },
+  {
+   "code": "233916",
+   "title": "Naval Architect \\ Marine Designer"
+  },
+  {
+   "code": "233999",
+   "title": "Engineering Professionals nec"
+  },
+  {
+   "code": "234111",
+   "title": "Agricultural Consultant"
+  },
+  {
+   "code": "234114",
+   "title": "Agricultural Research Scientist"
+  },
+  {
+   "code": "234115",
+   "title": "Agronomist"
+  },
+  {
+   "code": "234116",
+   "title": "Aquaculture or Fisheries Scientist"
+  },
+  {
+   "code": "234211",
+   "title": "Chemist"
+  },
+  {
+   "code": "234212",
+   "title": "Food Technologist"
+  },
+  {
+   "code": "234213",
+   "title": "Wine Maker"
+  },
+  {
+   "code": "234312",
+   "title": "Environmental Consultant"
+  },
+  {
+   "code": "234399",
+   "title": "Environmental Scientists nec"
+  },
+  {
+   "code": "234411",
+   "title": "Geologist"
+  },
+  {
+   "code": "234412",
+   "title": "Geophysicist"
+  },
+  {
+   "code": "234413",
+   "title": "Hydrogeologist"
+  },
+  {
+   "code": "234511",
+   "title": "Life Scientist (General)"
+  },
+  {
+   "code": "234513",
+   "title": "Biochemist"
+  },
+  {
+   "code": "234515",
+   "title": "Botanist"
+  },
+  {
+   "code": "234516",
+   "title": "Marine Biologist"
+  },
+  {
+   "code": "234521",
+   "title": "Entomologist"
+  },
+  {
+   "code": "234522",
+   "title": "Zoologist"
+  },
+  {
+   "code": "234599",
+   "title": "Life Scientists nec"
+  },
+  {
+   "code": "234612",
+   "title": "Respiratory Scientist"
+  },
+  {
+   "code": "234711",
+   "title": "Veterinarian"
+  },
+  {
+   "code": "234911",
+   "title": "Conservator"
+  },
+  {
+   "code": "234912",
+   "title": "Metallurgist"
+  },
+  {
+   "code": "234913",
+   "title": "Meteorologist"
+  },
+  {
+   "code": "234914",
+   "title": "Physicist"
+  },
+  {
+   "code": "234999",
+   "title": "Natural and Physical Science Professionals nec"
+  },
+  {
+   "code": "241111",
+   "title": "Early Childhood (Pre-primary School) Teacher"
+  },
+  {
+   "code": "241213",
+   "title": "Primary School Teacher"
+  },
+  {
+   "code": "241311",
+   "title": "Middle School Teacher \\ Intermediate School Teacher"
+  },
+  {
+   "code": "241411",
+   "title": "Secondary School Teacher"
+  },
+  {
+   "code": "241511",
+   "title": "Special Needs Teacher"
+  },
+  {
+   "code": "241512",
+   "title": "Teacher of the Hearing Impaired"
+  },
+  {
+   "code": "241513",
+   "title": "Teacher of the Sight Impaired"
+  },
+  {
+   "code": "241599",
+   "title": "Special Education Teachers nec"
+  },
+  {
+   "code": "242111",
+   "title": "University Lecturer"
+  },
+  {
+   "code": "242211",
+   "title": "Vocational Education Teacher \\ Polytechnic Teacher"
+  },
+  {
+   "code": "249112",
+   "title": "Education Reviewer"
+  },
+  {
+   "code": "249214",
+   "title": "Music Teacher (Private Tuition)"
+  },
+  {
+   "code": "249299",
+   "title": "Private Tutors and Teachers nec",
+   "excluded_circumstances": [
+    "14"
+   ]
+  },
+  {
+   "code": "251111",
+   "title": "Dietitian"
+  },
+  {
+   "code": "251211",
+   "title": "Medical Diagnostic Radiographer"
+  },
+  {
+   "code": "251212",
+   "title": "Medical Radiation Therapist"
+  },
+  {
+   "code": "251213",
+   "title": "Nuclear Medicine Technologist"
+  },
+  {
+   "code": "251214",
+   "title": "Sonographer"
+  },
+  {
+   "code": "251312",
+   "title": "Occupational Health and Safety Adviser"
+  },
+  {
+   "code": "251411",
+   "title": "Optometrist"
+  },
+  {
+   "code": "251412",
+   "title": "Orthoptist"
+  },
+  {
+   "code": "251511",
+   "title": "Hospital Pharmacist"
+  },
+  {
+   "code": "251512",
+   "title": "Industrial Pharmacist"
+  },
+  {
+   "code": "251513",
+   "title": "Retail Pharmacist"
+  },
+  {
+   "code": "251912",
+   "title": "Orthotist or Prosthetist"
+  },
+  {
+   "code": "251999",
+   "title": "Health Diagnostic and Promotion Professionals nec"
+  },
+  {
+   "code": "252214",
+   "title": "Traditional Chinese Medicine Practitioner",
+   "excluded_circumstances": [
+    "14"
+   ]
+  },
+  {
+   "code": "252299",
+   "title": "Complementary Health Therapists nec"
+  },
+  {
+   "code": "252311",
+   "title": "Dental Specialist"
+  },
+  {
+   "code": "252312",
+   "title": "Dentist"
+  },
+  {
+   "code": "252411",
+   "title": "Occupational Therapist"
+  },
+  {
+   "code": "252511",
+   "title": "Physiotherapist"
+  },
+  {
+   "code": "252611",
+   "title": "Podiatrist"
+  },
+  {
+   "code": "252711",
+   "title": "Audiologist"
+  },
+  {
+   "code": "252712",
+   "title": "Speech Pathologist \\ Speech Language Therapist"
+  },
+  {
+   "code": "253111",
+   "title": "General Practitioner"
+  },
+  {
+   "code": "253112",
+   "title": "Resident Medical Officer"
+  },
+  {
+   "code": "253211",
+   "title": "Anaesthetist"
+  },
+  {
+   "code": "253311",
+   "title": "Specialist Physician (General Medicine)"
+  },
+  {
+   "code": "253312",
+   "title": "Cardiologist"
+  },
+  {
+   "code": "253313",
+   "title": "Clinical Haematologist"
+  },
+  {
+   "code": "253314",
+   "title": "Medical Oncologist"
+  },
+  {
+   "code": "253315",
+   "title": "Endocrinologist"
+  },
+  {
+   "code": "253316",
+   "title": "Gastroenterologist"
+  },
+  {
+   "code": "253317",
+   "title": "Intensive Care Specialist"
+  },
+  {
+   "code": "253318",
+   "title": "Neurologist"
+  },
+  {
+   "code": "253321",
+   "title": "Paediatrician"
+  },
+  {
+   "code": "253322",
+   "title": "Renal Medicine Specialist"
+  },
+  {
+   "code": "253323",
+   "title": "Rheumatologist"
+  },
+  {
+   "code": "253324",
+   "title": "Thoracic Medicine Specialist"
+  },
+  {
+   "code": "253399",
+   "title": "Specialist Physicians nec"
+  },
+  {
+   "code": "253411",
+   "title": "Psychiatrist"
+  },
+  {
+   "code": "253511",
+   "title": "Surgeon (General)"
+  },
+  {
+   "code": "253512",
+   "title": "Cardiothoracic Surgeon"
+  },
+  {
+   "code": "253513",
+   "title": "Neurosurgeon"
+  },
+  {
+   "code": "253514",
+   "title": "Orthopaedic Surgeon"
+  },
+  {
+   "code": "253515",
+   "title": "Otorhinolaryngologist"
+  },
+  {
+   "code": "253516",
+   "title": "Paediatric Surgeon"
+  },
+  {
+   "code": "253517",
+   "title": "Plastic and Reconstructive Surgeon"
+  },
+  {
+   "code": "253518",
+   "title": "Urologist"
+  },
+  {
+   "code": "253521",
+   "title": "Vascular Surgeon"
+  },
+  {
+   "code": "253911",
+   "title": "Dermatologist"
+  },
+  {
+   "code": "253912",
+   "title": "Emergency Medicine Specialist"
+  },
+  {
+   "code": "253913",
+   "title": "Obstetrician and Gynaecologist"
+  },
+  {
+   "code": "253914",
+   "title": "Ophthalmologist"
+  },
+  {
+   "code": "253915",
+   "title": "Pathologist"
+  },
+  {
+   "code": "253917",
+   "title": "Diagnostic and Interventional Radiologist"
+  },
+  {
+   "code": "253918",
+   "title": "Radiation Oncologist"
+  },
+  {
+   "code": "253999",
+   "title": "Medical Practitioners nec"
+  },
+  {
+   "code": "254111",
+   "title": "Midwife"
+  },
+  {
+   "code": "254211",
+   "title": "Nurse Educator"
+  },
+  {
+   "code": "254212",
+   "title": "Nurse Researcher"
+  },
+  {
+   "code": "254411",
+   "title": "Nurse Practitioner"
+  },
+  {
+   "code": "254412",
+   "title": "Registered Nurse (Aged Care)"
+  },
+  {
+   "code": "254413",
+   "title": "Registered Nurse (Child and Family Health)"
+  },
+  {
+   "code": "254414",
+   "title": "Registered Nurse (Community Health)"
+  },
+  {
+   "code": "254415",
+   "title": "Registered Nurse (Critical Care and Emergency)"
+  },
+  {
+   "code": "254416",
+   "title": "Registered Nurse (Developmental Disability)"
+  },
+  {
+   "code": "254417",
+   "title": "Registered Nurse (Disability and Rehabilitation)"
+  },
+  {
+   "code": "254418",
+   "title": "Registered Nurse (Medical)"
+  },
+  {
+   "code": "254421",
+   "title": "Registered Nurse (Medical Practice)"
+  },
+  {
+   "code": "254422",
+   "title": "Registered Nurse (Mental Health)"
+  },
+  {
+   "code": "254423",
+   "title": "Registered Nurse (Perioperative)"
+  },
+  {
+   "code": "254424",
+   "title": "Registered Nurse (Surgical)"
+  },
+  {
+   "code": "254425",
+   "title": "Registered Nurse (Paediatrics)"
+  },
+  {
+   "code": "254499",
+   "title": "Registered Nurses nec"
+  },
+  {
+   "code": "261111",
+   "title": "ICT Business Analyst"
+  },
+  {
+   "code": "261112",
+   "title": "Systems Analyst"
+  },
+  {
+   "code": "261211",
+   "title": "Multimedia Specialist"
+  },
+  {
+   "code": "261212",
+   "title": "Web Developer"
+  },
+  {
+   "code": "261311",
+   "title": "Analyst Programmer"
+  },
+  {
+   "code": "261312",
+   "title": "Developer Programmer"
+  },
+  {
+   "code": "261313",
+   "title": "Software Engineer"
+  },
+  {
+   "code": "261314",
+   "title": "Software Tester"
+  },
+  {
+   "code": "261315",
+   "title": "Cyber Security Engineer"
+  },
+  {
+   "code": "261316",
+   "title": "Devops Engineer"
+  },
+  {
+   "code": "261317",
+   "title": "Penetration Tester"
+  },
+  {
+   "code": "261399",
+   "title": "Software and Applications Programmers nec"
+  },
+  {
+   "code": "262111",
+   "title": "Database Administrator"
+  },
+  {
+   "code": "262113",
+   "title": "Systems Administrator"
+  },
+  {
+   "code": "262114",
+   "title": "Cyber Governance Risk and Compliance Specialist"
+  },
+  {
+   "code": "262115",
+   "title": "Cyber Security Advice and Assessment Specialist"
+  },
+  {
+   "code": "262116",
+   "title": "Cyber Security Analyst"
+  },
+  {
+   "code": "262117",
+   "title": "Cyber Security Architect"
+  },
+  {
+   "code": "262118",
+   "title": "Cyber Security Operations Coordinator"
+  },
+  {
+   "code": "263111",
+   "title": "Computer Network and Systems Engineer"
+  },
+  {
+   "code": "263112",
+   "title": "Network Administrator"
+  },
+  {
+   "code": "263113",
+   "title": "Network Analyst"
+  },
+  {
+   "code": "263211",
+   "title": "ICT Quality Assurance Engineer"
+  },
+  {
+   "code": "263213",
+   "title": "ICT Systems Test Engineer"
+  },
+  {
+   "code": "263299",
+   "title": "ICT Support and Test Engineers nec"
+  },
+  {
+   "code": "263312",
+   "title": "Telecommunications Network Engineer"
+  },
+  {
+   "code": "271111",
+   "title": "Barrister"
+  },
+  {
+   "code": "271214",
+   "title": "Intellectual Property Lawyer"
+  },
+  {
+   "code": "271299",
+   "title": "Judicial and Other Legal Professionals nec"
+  },
+  {
+   "code": "271311",
+   "title": "Solicitor"
+  },
+  {
+   "code": "272112",
+   "title": "Drug and Alcohol Counsellor"
+  },
+  {
+   "code": "272114",
+   "title": "Rehabilitation Counsellor"
+  },
+  {
+   "code": "272115",
+   "title": "Student Counsellor"
+  },
+  {
+   "code": "272311",
+   "title": "Clinical Psychologist"
+  },
+  {
+   "code": "272312",
+   "title": "Educational Psychologist"
+  },
+  {
+   "code": "272313",
+   "title": "Organisational Psychologist"
+  },
+  {
+   "code": "272314",
+   "title": "Psychotherapist"
+  },
+  {
+   "code": "272399",
+   "title": "Psychologists nec"
+  },
+  {
+   "code": "272413",
+   "title": "Translator"
+  },
+  {
+   "code": "272511",
+   "title": "Social Worker"
+  },
+  {
+   "code": "272612",
+   "title": "Recreation Officer \\ Recreation Coordinator"
+  },
+  {
+   "code": "311112",
+   "title": "Agricultural and Agritech Technician"
+  },
+  {
+   "code": "311113",
+   "title": "Animal Husbandry Technician"
+  },
+  {
+   "code": "311114",
+   "title": "Aquaculture or Fisheries Technician"
+  },
+  {
+   "code": "311115",
+   "title": "Irrigation Designer"
+  },
+  {
+   "code": "311211",
+   "title": "Anaesthetic Technician"
+  },
+  {
+   "code": "311212",
+   "title": "Cardiac Technician"
+  },
+  {
+   "code": "311215",
+   "title": "Pharmacy Technician"
+  },
+  {
+   "code": "311217",
+   "title": "Respiratory Technician"
+  },
+  {
+   "code": "311299",
+   "title": "Medical Technicians nec"
+  },
+  {
+   "code": "311312",
+   "title": "Meat Inspector"
+  },
+  {
+   "code": "311314",
+   "title": "Primary Products Quality Assurance Officer"
+  },
+  {
+   "code": "311399",
+   "title": "Primary Products Assurance and Inspection Officers nec"
+  },
+  {
+   "code": "311411",
+   "title": "Chemistry Technician"
+  },
+  {
+   "code": "311412",
+   "title": "Earth Science Technician"
+  },
+  {
+   "code": "311499",
+   "title": "Science Technicians nec"
+  },
+  {
+   "code": "312111",
+   "title": "Architectural Draftsperson"
+  },
+  {
+   "code": "312112",
+   "title": "Building Associate"
+  },
+  {
+   "code": "312113",
+   "title": "Building Inspector"
+  },
+  {
+   "code": "312114",
+   "title": "Construction Estimator"
+  },
+  {
+   "code": "312116",
+   "title": "Surveying or Spatial Science Technician"
+  },
+  {
+   "code": "312199",
+   "title": "Architectural, Building and Surveying Technicians nec"
+  },
+  {
+   "code": "312211",
+   "title": "Civil Engineering Draftsperson"
+  },
+  {
+   "code": "312212",
+   "title": "Civil Engineering Technician"
+  },
+  {
+   "code": "312311",
+   "title": "Electrical Engineering Draftsperson"
+  },
+  {
+   "code": "312312",
+   "title": "Electrical Engineering Technician"
+  },
+  {
+   "code": "312412",
+   "title": "Electronic Engineering Technician"
+  },
+  {
+   "code": "312511",
+   "title": "Mechanical Engineering Draftsperson"
+  },
+  {
+   "code": "312512",
+   "title": "Mechanical Engineering Technician",
+   "excluded_circumstances": [
+    "9"
+   ]
+  },
+  {
+   "code": "312911",
+   "title": "Maintenance Planner"
+  },
+  {
+   "code": "312912",
+   "title": "Metallurgical or Materials Technician"
+  },
+  {
+   "code": "312913",
+   "title": "Mine Deputy"
+  },
+  {
+   "code": "312914",
+   "title": "Other Draftsperson"
+  },
+  {
+   "code": "312999",
+   "title": "Building and Engineering Technicians nec"
+  },
+  {
+   "code": "313111",
+   "title": "Hardware Technician"
+  },
+  {
+   "code": "313112",
+   "title": "ICT Customer Support Officer"
+  },
+  {
+   "code": "313113",
+   "title": "Web Administrator"
+  },
+  {
+   "code": "313199",
+   "title": "ICT Support Technicians nec"
+  },
+  {
+   "code": "313212",
+   "title": "Telecommunications Field Engineer"
+  },
+  {
+   "code": "313213",
+   "title": "Telecommunications Network Planner"
+  },
+  {
+   "code": "313214",
+   "title": "Telecommunications Technical Officer or Technologist"
+  },
+  {
+   "code": "321111",
+   "title": "Automotive Electrician"
+  },
+  {
+   "code": "321211",
+   "title": "Motor Mechanic (General)"
+  },
+  {
+   "code": "321212",
+   "title": "Diesel Motor Mechanic"
+  },
+  {
+   "code": "321213",
+   "title": "Motorcycle Mechanic"
+  },
+  {
+   "code": "321214",
+   "title": "Small Engine Mechanic"
+  },
+  {
+   "code": "322112",
+   "title": "Electroplater"
+  },
+  {
+   "code": "322113",
+   "title": "Farrier"
+  },
+  {
+   "code": "322114",
+   "title": "Metal Casting Trades Worker"
+  },
+  {
+   "code": "322211",
+   "title": "Sheetmetal Worker"
+  },
+  {
+   "code": "322311",
+   "title": "Metal Fabricator"
+  },
+  {
+   "code": "322312",
+   "title": "Pressure Welder"
+  },
+  {
+   "code": "322313",
+   "title": "Welder (First Class)"
+  },
+  {
+   "code": "323111",
+   "title": "Aircraft Maintenance Engineer (Avionics)"
+  },
+  {
+   "code": "323112",
+   "title": "Aircraft Maintenance Engineer (Mechanical)"
+  },
+  {
+   "code": "323113",
+   "title": "Aircraft Maintenance Engineer (Structures)"
+  },
+  {
+   "code": "323211",
+   "title": "Fitter (General)"
+  },
+  {
+   "code": "323212",
+   "title": "Fitter and Turner"
+  },
+  {
+   "code": "323213",
+   "title": "Fitter-Welder"
+  },
+  {
+   "code": "323214",
+   "title": "Metal Machinist (First Class)"
+  },
+  {
+   "code": "323215",
+   "title": "Textile, Clothing and Footwear Mechanic"
+  },
+  {
+   "code": "323299",
+   "title": "Metal Fitters and Machinists nec"
+  },
+  {
+   "code": "323313",
+   "title": "Locksmith"
+  },
+  {
+   "code": "323314",
+   "title": "Precision Instrument Maker and Repairer"
+  },
+  {
+   "code": "323411",
+   "title": "Engineering Patternmaker"
+  },
+  {
+   "code": "323412",
+   "title": "Toolmaker"
+  },
+  {
+   "code": "324111",
+   "title": "Panelbeater"
+  },
+  {
+   "code": "324211",
+   "title": "Vehicle Body Builder"
+  },
+  {
+   "code": "324212",
+   "title": "Vehicle Trimmer"
+  },
+  {
+   "code": "324311",
+   "title": "Vehicle Painter"
+  },
+  {
+   "code": "331111",
+   "title": "Bricklayer"
+  },
+  {
+   "code": "331112",
+   "title": "Stonemason"
+  },
+  {
+   "code": "331211",
+   "title": "Carpenter and Joiner"
+  },
+  {
+   "code": "331212",
+   "title": "Carpenter"
+  },
+  {
+   "code": "331213",
+   "title": "Joiner"
+  },
+  {
+   "code": "332111",
+   "title": "Floor Finisher"
+  },
+  {
+   "code": "332211",
+   "title": "Painter"
+  },
+  {
+   "code": "333111",
+   "title": "Glazier"
+  },
+  {
+   "code": "333211",
+   "title": "Plasterer (Wall and Ceiling)"
+  },
+  {
+   "code": "333212",
+   "title": "Renderer (Solid Plaster)"
+  },
+  {
+   "code": "333311",
+   "title": "Roof Tiler"
+  },
+  {
+   "code": "333411",
+   "title": "Wall and Floor Tiler"
+  },
+  {
+   "code": "334112",
+   "title": "Airconditioning and Mechanical Services Plumber"
+  },
+  {
+   "code": "334113",
+   "title": "Drainer"
+  },
+  {
+   "code": "334114",
+   "title": "Gasfitter"
+  },
+  {
+   "code": "334115",
+   "title": "Roof Plumber"
+  },
+  {
+   "code": "334116",
+   "title": "Plumber (General)"
+  },
+  {
+   "code": "334117",
+   "title": "Fire Protection Plumber"
+  },
+  {
+   "code": "341111",
+   "title": "Electrician (General)"
+  },
+  {
+   "code": "341112",
+   "title": "Electrician (Special Class)"
+  },
+  {
+   "code": "342111",
+   "title": "Airconditioning and Refrigeration Mechanic"
+  },
+  {
+   "code": "342211",
+   "title": "Electrical Linesworker \\ Electrical Line Mechanic"
+  },
+  {
+   "code": "342212",
+   "title": "Technical Cable Jointer"
+  },
+  {
+   "code": "342311",
+   "title": "Business Machine Mechanic"
+  },
+  {
+   "code": "342313",
+   "title": "Electronic Equipment Trades Worker"
+  },
+  {
+   "code": "342314",
+   "title": "Electronic Instrument Trades Worker (General)"
+  },
+  {
+   "code": "342315",
+   "title": "Electronic Instrument Trades Worker (Special Class)"
+  },
+  {
+   "code": "342411",
+   "title": "Cabler (Data and Telecommunications)"
+  },
+  {
+   "code": "342412",
+   "title": "Telecommunications Cable Jointer"
+  },
+  {
+   "code": "342413",
+   "title": "Telecommunications Linesworker \\ Telecommunications Line mechanic"
+  },
+  {
+   "code": "342414",
+   "title": "Telecommunications Technician"
+  },
+  {
+   "code": "351111",
+   "title": "Baker",
+   "excluded_circumstances": [
+    "10"
+   ]
+  },
+  {
+   "code": "351112",
+   "title": "Pastrycook",
+   "excluded_circumstances": [
+    "10"
+   ]
+  },
+  {
+   "code": "351211",
+   "title": "Butcher or Smallgoods Maker"
+  },
+  {
+   "code": "351311",
+   "title": "Chef",
+   "excluded_circumstances": [
+    "3",
+    "4"
+   ]
+  },
+  {
+   "code": "351411",
+   "title": "Cook",
+   "excluded_circumstances": [
+    "3",
+    "4"
+   ]
+  },
+  {
+   "code": "361111",
+   "title": "Dog Handler or Trainer"
+  },
+  {
+   "code": "361112",
+   "title": "Horse Trainer"
+  },
+  {
+   "code": "361311",
+   "title": "Veterinary Nurse"
+  },
+  {
+   "code": "362411",
+   "title": "Nurseryperson"
+  },
+  {
+   "code": "362511",
+   "title": "Arborist"
+  },
+  {
+   "code": "362512",
+   "title": "Tree Worker"
+  },
+  {
+   "code": "362711",
+   "title": "Landscape Gardener"
+  },
+  {
+   "code": "362712",
+   "title": "Irrigation Technician"
+  },
+  {
+   "code": "391111",
+   "title": "Hairdresser"
+  },
+  {
+   "code": "392111",
+   "title": "Print Finisher"
+  },
+  {
+   "code": "392112",
+   "title": "Screen Printer"
+  },
+  {
+   "code": "392211",
+   "title": "Graphic Pre-press Trades Worker"
+  },
+  {
+   "code": "392311",
+   "title": "Printing Machinist"
+  },
+  {
+   "code": "393114",
+   "title": "Shoemaker"
+  },
+  {
+   "code": "393311",
+   "title": "Upholsterer"
+  },
+  {
+   "code": "394112",
+   "title": "Cabinet Maker"
+  },
+  {
+   "code": "394113",
+   "title": "Furniture Maker"
+  },
+  {
+   "code": "394211",
+   "title": "Furniture Finisher"
+  },
+  {
+   "code": "394212",
+   "title": "Picture Framer"
+  },
+  {
+   "code": "394213",
+   "title": "Wood Machinist"
+  },
+  {
+   "code": "394299",
+   "title": "Wood Machinists and Other Wood Trades Workers nec"
+  },
+  {
+   "code": "399111",
+   "title": "Boat Builder and Repairer"
+  },
+  {
+   "code": "399112",
+   "title": "Shipwright"
+  },
+  {
+   "code": "399211",
+   "title": "Chemical Plant Operator"
+  },
+  {
+   "code": "399212",
+   "title": "Gas or Petroleum Operator",
+   "excluded_circumstances": [
+    "15"
+   ]
+  },
+  {
+   "code": "399213",
+   "title": "Power Generation Plant Operator"
+  },
+  {
+   "code": "399513",
+   "title": "Light Technician"
+  },
+  {
+   "code": "399516",
+   "title": "Sound Technician"
+  },
+  {
+   "code": "399599",
+   "title": "Performing Arts Technicians nec"
+  },
+  {
+   "code": "399611",
+   "title": "Signwriter"
+  },
+  {
+   "code": "399911",
+   "title": "Diver"
+  },
+  {
+   "code": "399913",
+   "title": "Optical Dispenser \\ Dispensing Optician"
+  },
+  {
+   "code": "399914",
+   "title": "Optical Mechanic"
+  },
+  {
+   "code": "399916",
+   "title": "Plastics Technician"
+  },
+  {
+   "code": "399918",
+   "title": "Fire Protection Equipment Technician"
+  },
+  {
+   "code": "399999",
+   "title": "Technicians and Trades Workers nec"
+  },
+  {
+   "code": "411111",
+   "title": "Ambulance Officer"
+  },
+  {
+   "code": "411112",
+   "title": "Intensive Care Ambulance Paramedic"
+  },
+  {
+   "code": "411211",
+   "title": "Dental Hygienist"
+  },
+  {
+   "code": "411212",
+   "title": "Dental Prosthetist"
+  },
+  {
+   "code": "411213",
+   "title": "Dental Technician"
+  },
+  {
+   "code": "411214",
+   "title": "Dental Therapist"
+  },
+  {
+   "code": "411311",
+   "title": "Diversional Therapist"
+  },
+  {
+   "code": "411411",
+   "title": "Enrolled Nurse"
+  },
+  {
+   "code": "411611",
+   "title": "Massage Therapist",
+   "excluded_circumstances": [
+    "7"
+   ]
+  },
+  {
+   "code": "411711",
+   "title": "Community Worker"
+  },
+  {
+   "code": "411713",
+   "title": "Family Support Worker"
+  },
+  {
+   "code": "411715",
+   "title": "Residential Care Officer"
+  },
+  {
+   "code": "411716",
+   "title": "Youth Worker"
+  },
+  {
+   "code": "421111",
+   "title": "Child Care Worker"
+  },
+  {
+   "code": "421114",
+   "title": "Out of School Hours Care Worker"
+  },
+  {
+   "code": "431411",
+   "title": "Hotel Service Manager"
+  },
+  {
+   "code": "451111",
+   "title": "Beauty Therapist"
+  },
+  {
+   "code": "451412",
+   "title": "Tour Guide"
+  },
+  {
+   "code": "451612",
+   "title": "Travel Consultant"
+  },
+  {
+   "code": "451711",
+   "title": "Flight Attendant"
+  },
+  {
+   "code": "452311",
+   "title": "Diving Instructor (Open Water)"
+  },
+  {
+   "code": "452317",
+   "title": "Other Sports Coach or Instructor (Wushu Martial Arts Coach or Yoga Instructor Only)",
+   "excluded_circumstances": [
+    "14"
+   ]
+  },
+  {
+   "code": "452321",
+   "title": "Sports Development Officer"
+  },
+  {
+   "code": "511111",
+   "title": "Contract Administrator"
+  },
+  {
+   "code": "511112",
+   "title": "Program or Project Administrator"
+  },
+  {
+   "code": "512111",
+   "title": "Office Manager"
+  },
+  {
+   "code": "521212",
+   "title": "Legal Secretary"
+  },
+  {
+   "code": "599111",
+   "title": "Conveyancer"
+  },
+  {
+   "code": "599211",
+   "title": "Clerk of Court"
+  },
+  {
+   "code": "599612",
+   "title": "Insurance Loss Adjuster"
+  },
+  {
+   "code": "599915",
+   "title": "Clinical Coder"
+  },
+  {
+   "code": "611211",
+   "title": "Insurance Agent"
+  },
+  {
+   "code": "639211",
+   "title": "Retail Buyer",
+   "excluded_circumstances": [
+    "6"
+   ]
+  }
+ ],
+ "note": "Section 6(3) table of LIN 24/089 (Migration (Specification of Occupations—Subclass 482 Visa) Instrument 2024), latest compilation No. 3 dated 7 November 2025 (latest on the Register when read 2026-12-22), 456 items, all read. Codes are ANZSCO as in force 23 Nov 2022 (ANZSCO 2022), not OSCA. 'excluded_circumstances' = column 3 numbers: the occupation does not apply where that Applicable Circumstances List item (s 7(2)) applies. Cross-check with the Home Affairs finder (last updated 6 Aug 2025): codes differ for a handful (instrument 139916/234999/253917/312912 vs finder 139914/149914/121322/263311/452499); instrument used."
+}

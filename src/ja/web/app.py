@@ -1766,6 +1766,36 @@ def profile():
             **{k: data[k] for k in keep if k in data}}
 
 
+# --- visa search ---------------------------------------------------------------------------
+
+
+def _visa(work):
+    from . import visa  # noqa: PLC0415
+
+    try:
+        return work(visa)
+    except visa.Refused as error:
+        fail(str(error), 409)
+
+
+@app.get("/api/visa")
+def visa_overview():
+    """Countries, their work-visa programmes and requirements, and how the candidate stands."""
+    return _visa(lambda v: v.overview())
+
+
+@app.post("/api/visa/answers")
+def visa_answers(body: dict = Body(...)):
+    """What only the candidate can say: date of birth, languages, partner, job offers, marks."""
+    return _visa(lambda v: v.save_answers(body))
+
+
+@app.post("/api/visa/{program_id}/check")
+def visa_check(program_id: str):
+    """The AI reads the candidate's facts against the programme's judgement requirements."""
+    return _visa(lambda v: v.check(program_id))
+
+
 # --- assistant -----------------------------------------------------------------------------
 
 

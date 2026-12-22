@@ -1,0 +1,940 @@
+{
+ "name": "Canada: high-wage occupations (Express Entry, from 3 November 2026)",
+ "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/high-wage.html#list",
+ "as_of": "2026-12-22",
+ "verified": "official",
+ "codes": "NOC 2021",
+ "note": "Read from the official IRCC page 'Express Entry high-wage occupations list' (fetched 2026-12-22 via WebFetch; direct curl timed out). In effect from 3 Nov 2026; the page says the list is based on 2023-2025 data (Job Bank, Labour Force Survey, Census) and each NOC gets the highest level its median wage met in the last 3 years; if the list changes after an ITA, the level on the invitation date is kept. detail = tier: '2.0' = median wage at least twice the average median wage; '1.5' = at least 1.5 but less than 2.0 times; '1.3' = at least 1.3 but less than 1.5 times. Counts: 31 at 2.0, 89 at 1.5, 66 at 1.3 (186 total). The page says only 'NOC' (no version), but the codes are five-digit NOC 2021 codes. Titles were read via a summarizing fetch tool, not a raw HTML download; code-to-tier assignment was cross-checked across two separate fetches and matched exactly.",
+ "occupations": [
+  {
+   "code": "00010",
+   "title": "Legislators",
+   "detail": "1.3"
+  },
+  {
+   "code": "00011",
+   "title": "Senior government managers and officials",
+   "detail": "2.0"
+  },
+  {
+   "code": "00012",
+   "title": "Senior managers - financial, communications and other business services",
+   "detail": "2.0"
+  },
+  {
+   "code": "00013",
+   "title": "Senior managers - health, education, social and community services and membership organizations",
+   "detail": "2.0"
+  },
+  {
+   "code": "00014",
+   "title": "Senior managers - trade, broadcasting and other services",
+   "detail": "1.5"
+  },
+  {
+   "code": "00015",
+   "title": "Senior managers - construction, transportation, production and utilities",
+   "detail": "1.5"
+  },
+  {
+   "code": "10010",
+   "title": "Financial managers",
+   "detail": "2.0"
+  },
+  {
+   "code": "10011",
+   "title": "Human resources managers",
+   "detail": "2.0"
+  },
+  {
+   "code": "10012",
+   "title": "Purchasing managers",
+   "detail": "2.0"
+  },
+  {
+   "code": "10019",
+   "title": "Other administrative services managers",
+   "detail": "1.5"
+  },
+  {
+   "code": "10020",
+   "title": "Insurance, real estate and financial brokerage managers",
+   "detail": "2.0"
+  },
+  {
+   "code": "10021",
+   "title": "Banking, credit and other investment managers",
+   "detail": "2.0"
+  },
+  {
+   "code": "10022",
+   "title": "Advertising, marketing and public relations managers",
+   "detail": "1.5"
+  },
+  {
+   "code": "10029",
+   "title": "Other business services managers",
+   "detail": "1.5"
+  },
+  {
+   "code": "10030",
+   "title": "Telecommunication carriers managers",
+   "detail": "1.5"
+  },
+  {
+   "code": "11100",
+   "title": "Financial auditors and accountants",
+   "detail": "1.3"
+  },
+  {
+   "code": "11101",
+   "title": "Financial and investment analysts",
+   "detail": "1.3"
+  },
+  {
+   "code": "11102",
+   "title": "Financial advisors",
+   "detail": "1.3"
+  },
+  {
+   "code": "11103",
+   "title": "Securities agents, investment dealers and brokers",
+   "detail": "1.5"
+  },
+  {
+   "code": "11109",
+   "title": "Other financial officers",
+   "detail": "1.3"
+  },
+  {
+   "code": "11200",
+   "title": "Human resources professionals",
+   "detail": "1.3"
+  },
+  {
+   "code": "11201",
+   "title": "Professional occupations in business management consulting",
+   "detail": "1.5"
+  },
+  {
+   "code": "12201",
+   "title": "Insurance adjusters and claims examiners",
+   "detail": "1.3"
+  },
+  {
+   "code": "12203",
+   "title": "Assessors, business valuators and appraisers",
+   "detail": "1.3"
+  },
+  {
+   "code": "20010",
+   "title": "Engineering managers",
+   "detail": "2.0"
+  },
+  {
+   "code": "20011",
+   "title": "Architecture and science managers",
+   "detail": "2.0"
+  },
+  {
+   "code": "20012",
+   "title": "Computer and information systems managers",
+   "detail": "2.0"
+  },
+  {
+   "code": "21100",
+   "title": "Physicists and astronomers",
+   "detail": "1.5"
+  },
+  {
+   "code": "21101",
+   "title": "Chemists",
+   "detail": "1.3"
+  },
+  {
+   "code": "21102",
+   "title": "Geoscientists and oceanographers",
+   "detail": "1.5"
+  },
+  {
+   "code": "21103",
+   "title": "Meteorologists and climatologists",
+   "detail": "1.5"
+  },
+  {
+   "code": "21109",
+   "title": "Other professional occupations in physical sciences",
+   "detail": "1.5"
+  },
+  {
+   "code": "21110",
+   "title": "Biologists and related scientists",
+   "detail": "1.3"
+  },
+  {
+   "code": "21111",
+   "title": "Forestry professionals",
+   "detail": "1.5"
+  },
+  {
+   "code": "21112",
+   "title": "Agricultural representatives, consultants and specialists",
+   "detail": "1.3"
+  },
+  {
+   "code": "21120",
+   "title": "Public and environmental health and safety professionals",
+   "detail": "1.5"
+  },
+  {
+   "code": "21200",
+   "title": "Architects",
+   "detail": "1.3"
+  },
+  {
+   "code": "21201",
+   "title": "Landscape architects",
+   "detail": "1.3"
+  },
+  {
+   "code": "21202",
+   "title": "Urban and land use planners",
+   "detail": "1.5"
+  },
+  {
+   "code": "21203",
+   "title": "Land surveyors",
+   "detail": "1.3"
+  },
+  {
+   "code": "21210",
+   "title": "Mathematicians, statisticians and actuaries",
+   "detail": "1.5"
+  },
+  {
+   "code": "21211",
+   "title": "Data scientists",
+   "detail": "1.5"
+  },
+  {
+   "code": "21220",
+   "title": "Cybersecurity specialists",
+   "detail": "1.5"
+  },
+  {
+   "code": "21221",
+   "title": "Business systems specialists",
+   "detail": "1.5"
+  },
+  {
+   "code": "21222",
+   "title": "Information systems specialists",
+   "detail": "1.5"
+  },
+  {
+   "code": "21223",
+   "title": "Database analysts and data administrators",
+   "detail": "1.5"
+  },
+  {
+   "code": "21230",
+   "title": "Computer systems developers and programmers",
+   "detail": "1.5"
+  },
+  {
+   "code": "21231",
+   "title": "Software engineers and designers",
+   "detail": "1.5"
+  },
+  {
+   "code": "21232",
+   "title": "Software developers and programmers",
+   "detail": "1.5"
+  },
+  {
+   "code": "21234",
+   "title": "Web developers and programmers",
+   "detail": "1.3"
+  },
+  {
+   "code": "21300",
+   "title": "Civil engineers",
+   "detail": "1.5"
+  },
+  {
+   "code": "21301",
+   "title": "Mechanical engineers",
+   "detail": "1.5"
+  },
+  {
+   "code": "21310",
+   "title": "Electrical and electronics engineers",
+   "detail": "1.5"
+  },
+  {
+   "code": "21311",
+   "title": "Computer engineers (except software engineers and designers)",
+   "detail": "1.5"
+  },
+  {
+   "code": "21320",
+   "title": "Chemical engineers",
+   "detail": "1.5"
+  },
+  {
+   "code": "21321",
+   "title": "Industrial and manufacturing engineers",
+   "detail": "1.5"
+  },
+  {
+   "code": "21322",
+   "title": "Metallurgical and materials engineers",
+   "detail": "1.5"
+  },
+  {
+   "code": "21330",
+   "title": "Mining engineers",
+   "detail": "2.0"
+  },
+  {
+   "code": "21331",
+   "title": "Geological engineers",
+   "detail": "1.5"
+  },
+  {
+   "code": "21332",
+   "title": "Petroleum engineers",
+   "detail": "2.0"
+  },
+  {
+   "code": "21390",
+   "title": "Aerospace engineers",
+   "detail": "1.5"
+  },
+  {
+   "code": "21399",
+   "title": "Other professional engineers",
+   "detail": "1.5"
+  },
+  {
+   "code": "22214",
+   "title": "Technical occupations in geomatics and meteorology",
+   "detail": "1.3"
+  },
+  {
+   "code": "22231",
+   "title": "Engineering inspectors and regulatory officers",
+   "detail": "1.5"
+  },
+  {
+   "code": "22232",
+   "title": "Occupational health and safety specialists",
+   "detail": "1.3"
+  },
+  {
+   "code": "22233",
+   "title": "Construction inspectors",
+   "detail": "1.3"
+  },
+  {
+   "code": "22310",
+   "title": "Electrical and electronics engineering technologists and technicians",
+   "detail": "1.3"
+  },
+  {
+   "code": "22312",
+   "title": "Industrial instrument technicians and mechanics",
+   "detail": "1.5"
+  },
+  {
+   "code": "22313",
+   "title": "Aircraft instrument, electrical and avionics mechanics, technicians and inspectors",
+   "detail": "1.3"
+  },
+  {
+   "code": "30010",
+   "title": "Managers in health care",
+   "detail": "1.5"
+  },
+  {
+   "code": "31100",
+   "title": "Specialists in clinical and laboratory medicine",
+   "detail": "2.0"
+  },
+  {
+   "code": "31101",
+   "title": "Specialists in surgery",
+   "detail": "2.0"
+  },
+  {
+   "code": "31102",
+   "title": "General practitioners and family physicians",
+   "detail": "2.0"
+  },
+  {
+   "code": "31103",
+   "title": "Veterinarians",
+   "detail": "2.0"
+  },
+  {
+   "code": "31110",
+   "title": "Dentists",
+   "detail": "1.5"
+  },
+  {
+   "code": "31112",
+   "title": "Audiologists and speech-language pathologists",
+   "detail": "1.5"
+  },
+  {
+   "code": "31120",
+   "title": "Pharmacists",
+   "detail": "1.5"
+  },
+  {
+   "code": "31121",
+   "title": "Dietitians and nutritionists",
+   "detail": "1.3"
+  },
+  {
+   "code": "31200",
+   "title": "Psychologists",
+   "detail": "1.5"
+  },
+  {
+   "code": "31202",
+   "title": "Physiotherapists",
+   "detail": "1.5"
+  },
+  {
+   "code": "31203",
+   "title": "Occupational therapists",
+   "detail": "1.5"
+  },
+  {
+   "code": "31300",
+   "title": "Nursing coordinators and supervisors",
+   "detail": "1.5"
+  },
+  {
+   "code": "31301",
+   "title": "Registered nurses and registered psychiatric nurses",
+   "detail": "1.5"
+  },
+  {
+   "code": "31302",
+   "title": "Nurse practitioners",
+   "detail": "2.0"
+  },
+  {
+   "code": "31303",
+   "title": "Physician assistants, midwives and allied health professionals",
+   "detail": "2.0"
+  },
+  {
+   "code": "32102",
+   "title": "Paramedical occupations",
+   "detail": "1.3"
+  },
+  {
+   "code": "32103",
+   "title": "Respiratory therapists, clinical perfusionists and cardiopulmonary technologists",
+   "detail": "1.3"
+  },
+  {
+   "code": "32111",
+   "title": "Dental hygienists and dental therapists",
+   "detail": "1.5"
+  },
+  {
+   "code": "32120",
+   "title": "Medical laboratory technologists",
+   "detail": "1.3"
+  },
+  {
+   "code": "32121",
+   "title": "Medical radiation technologists",
+   "detail": "1.3"
+  },
+  {
+   "code": "32122",
+   "title": "Medical sonographers",
+   "detail": "1.3"
+  },
+  {
+   "code": "40010",
+   "title": "Government managers - health and social policy development and program administration",
+   "detail": "2.0"
+  },
+  {
+   "code": "40011",
+   "title": "Government managers - economic analysis, policy development and program administration",
+   "detail": "2.0"
+  },
+  {
+   "code": "40012",
+   "title": "Government managers - education policy development and program administration",
+   "detail": "2.0"
+  },
+  {
+   "code": "40019",
+   "title": "Other managers in public administration",
+   "detail": "2.0"
+  },
+  {
+   "code": "40020",
+   "title": "Administrators - post-secondary education and vocational training",
+   "detail": "1.5"
+  },
+  {
+   "code": "40021",
+   "title": "School principals and administrators of elementary and secondary education",
+   "detail": "1.5"
+  },
+  {
+   "code": "40030",
+   "title": "Managers in social, community and correctional services",
+   "detail": "1.5"
+  },
+  {
+   "code": "40040",
+   "title": "Commissioned police officers and related occupations in public protection services",
+   "detail": "2.0"
+  },
+  {
+   "code": "40041",
+   "title": "Fire chiefs and senior firefighting officers",
+   "detail": "2.0"
+  },
+  {
+   "code": "40042",
+   "title": "Commissioned officers of the Canadian Armed Forces",
+   "detail": "1.5"
+  },
+  {
+   "code": "41100",
+   "title": "Judges",
+   "detail": "2.0"
+  },
+  {
+   "code": "41101",
+   "title": "Lawyers and Quebec notaries",
+   "detail": "2.0"
+  },
+  {
+   "code": "41200",
+   "title": "University professors and lecturers",
+   "detail": "2.0"
+  },
+  {
+   "code": "41210",
+   "title": "College and other vocational instructors",
+   "detail": "1.5"
+  },
+  {
+   "code": "41220",
+   "title": "Secondary school teachers",
+   "detail": "1.5"
+  },
+  {
+   "code": "41221",
+   "title": "Elementary school and kindergarten teachers",
+   "detail": "1.5"
+  },
+  {
+   "code": "41300",
+   "title": "Social workers",
+   "detail": "1.3"
+  },
+  {
+   "code": "41310",
+   "title": "Police investigators and other investigative occupations",
+   "detail": "1.5"
+  },
+  {
+   "code": "41311",
+   "title": "Probation and parole officers",
+   "detail": "1.5"
+  },
+  {
+   "code": "41320",
+   "title": "Educational counsellors",
+   "detail": "1.5"
+  },
+  {
+   "code": "41400",
+   "title": "Natural and applied science policy researchers, consultants and program officers",
+   "detail": "1.3"
+  },
+  {
+   "code": "41401",
+   "title": "Economists and economic policy researchers and analysts",
+   "detail": "1.5"
+  },
+  {
+   "code": "41402",
+   "title": "Business development officers and market researchers and analysts",
+   "detail": "1.5"
+  },
+  {
+   "code": "41403",
+   "title": "Social policy researchers, consultants and program officers",
+   "detail": "1.3"
+  },
+  {
+   "code": "41404",
+   "title": "Health policy researchers, consultants and program officers",
+   "detail": "1.5"
+  },
+  {
+   "code": "41405",
+   "title": "Education policy researchers, consultants and program officers",
+   "detail": "1.3"
+  },
+  {
+   "code": "41407",
+   "title": "Program officers unique to government",
+   "detail": "1.5"
+  },
+  {
+   "code": "41409",
+   "title": "Other professional occupations in social science",
+   "detail": "1.3"
+  },
+  {
+   "code": "42100",
+   "title": "Police officers (except commissioned)",
+   "detail": "1.5"
+  },
+  {
+   "code": "42101",
+   "title": "Firefighters",
+   "detail": "1.5"
+  },
+  {
+   "code": "43201",
+   "title": "Correctional service officers",
+   "detail": "1.3"
+  },
+  {
+   "code": "43203",
+   "title": "Border services, customs, and immigration officers",
+   "detail": "1.3"
+  },
+  {
+   "code": "50010",
+   "title": "Library, archive, museum and art gallery managers",
+   "detail": "1.5"
+  },
+  {
+   "code": "50011",
+   "title": "Managers - publishing, motion pictures, broadcasting and performing arts",
+   "detail": "1.5"
+  },
+  {
+   "code": "50012",
+   "title": "Recreation, sports and fitness program and service directors",
+   "detail": "1.3"
+  },
+  {
+   "code": "51100",
+   "title": "Librarians",
+   "detail": "1.5"
+  },
+  {
+   "code": "51101",
+   "title": "Conservators and curators",
+   "detail": "1.3"
+  },
+  {
+   "code": "51102",
+   "title": "Archivists",
+   "detail": "1.3"
+  },
+  {
+   "code": "51111",
+   "title": "Authors and writers (except technical)",
+   "detail": "1.3"
+  },
+  {
+   "code": "51112",
+   "title": "Technical writers",
+   "detail": "1.3"
+  },
+  {
+   "code": "51120",
+   "title": "Producers, directors, choreographers and related occupations",
+   "detail": "1.3"
+  },
+  {
+   "code": "52112",
+   "title": "Broadcast technicians",
+   "detail": "1.3"
+  },
+  {
+   "code": "60010",
+   "title": "Corporate sales managers",
+   "detail": "2.0"
+  },
+  {
+   "code": "60020",
+   "title": "Retail and wholesale trade managers",
+   "detail": "1.3"
+  },
+  {
+   "code": "60031",
+   "title": "Accommodation service managers",
+   "detail": "1.3"
+  },
+  {
+   "code": "60040",
+   "title": "Managers in customer and personal services",
+   "detail": "1.3"
+  },
+  {
+   "code": "70010",
+   "title": "Construction managers",
+   "detail": "1.5"
+  },
+  {
+   "code": "70012",
+   "title": "Facility operation and maintenance managers",
+   "detail": "1.5"
+  },
+  {
+   "code": "70020",
+   "title": "Managers in transportation",
+   "detail": "1.5"
+  },
+  {
+   "code": "70021",
+   "title": "Postal and courier services managers",
+   "detail": "1.5"
+  },
+  {
+   "code": "72010",
+   "title": "Contractors and supervisors, machining, metal forming, shaping and erecting trades and related occupations",
+   "detail": "1.3"
+  },
+  {
+   "code": "72011",
+   "title": "Contractors and supervisors, electrical trades and telecommunications occupations",
+   "detail": "1.5"
+  },
+  {
+   "code": "72012",
+   "title": "Contractors and supervisors, pipefitting trades",
+   "detail": "1.5"
+  },
+  {
+   "code": "72013",
+   "title": "Contractors and supervisors, carpentry trades",
+   "detail": "1.3"
+  },
+  {
+   "code": "72014",
+   "title": "Contractors and supervisors, other construction trades, installers, repairers and servicers",
+   "detail": "1.3"
+  },
+  {
+   "code": "72020",
+   "title": "Contractors and supervisors, mechanic trades",
+   "detail": "1.3"
+  },
+  {
+   "code": "72021",
+   "title": "Contractors and supervisors, heavy equipment operator crews",
+   "detail": "1.3"
+  },
+  {
+   "code": "72023",
+   "title": "Supervisors, railway transport operations",
+   "detail": "1.5"
+  },
+  {
+   "code": "72102",
+   "title": "Sheet metal workers",
+   "detail": "1.3"
+  },
+  {
+   "code": "72103",
+   "title": "Boilermakers",
+   "detail": "1.5"
+  },
+  {
+   "code": "72105",
+   "title": "Ironworkers",
+   "detail": "1.3"
+  },
+  {
+   "code": "72201",
+   "title": "Industrial electricians",
+   "detail": "1.3"
+  },
+  {
+   "code": "72202",
+   "title": "Power system electricians",
+   "detail": "1.5"
+  },
+  {
+   "code": "72203",
+   "title": "Electrical power line and cable workers",
+   "detail": "1.5"
+  },
+  {
+   "code": "72301",
+   "title": "Steamfitters, pipefitters and sprinkler system installers",
+   "detail": "1.5"
+  },
+  {
+   "code": "72302",
+   "title": "Gas fitters",
+   "detail": "1.3"
+  },
+  {
+   "code": "72320",
+   "title": "Bricklayers",
+   "detail": "1.3"
+  },
+  {
+   "code": "72321",
+   "title": "Insulators",
+   "detail": "1.3"
+  },
+  {
+   "code": "72401",
+   "title": "Heavy-duty equipment mechanics",
+   "detail": "1.3"
+  },
+  {
+   "code": "72403",
+   "title": "Railway carmen/women",
+   "detail": "1.3"
+  },
+  {
+   "code": "72404",
+   "title": "Aircraft mechanics and aircraft inspectors",
+   "detail": "1.3"
+  },
+  {
+   "code": "72406",
+   "title": "Elevator constructors and mechanics",
+   "detail": "1.5"
+  },
+  {
+   "code": "72500",
+   "title": "Crane operators",
+   "detail": "1.3"
+  },
+  {
+   "code": "72600",
+   "title": "Air pilots, flight engineers and flying instructors",
+   "detail": "1.5"
+  },
+  {
+   "code": "72601",
+   "title": "Air traffic controllers and related occupations",
+   "detail": "1.5"
+  },
+  {
+   "code": "72602",
+   "title": "Deck officers, water transport",
+   "detail": "1.3"
+  },
+  {
+   "code": "72603",
+   "title": "Engineer officers, water transport",
+   "detail": "1.3"
+  },
+  {
+   "code": "72604",
+   "title": "Railway traffic controllers and marine traffic regulators",
+   "detail": "1.5"
+  },
+  {
+   "code": "73310",
+   "title": "Railway and yard locomotive engineers",
+   "detail": "1.5"
+  },
+  {
+   "code": "73311",
+   "title": "Railway conductors and brakemen/women",
+   "detail": "1.3"
+  },
+  {
+   "code": "80010",
+   "title": "Managers in natural resources production and fishing",
+   "detail": "2.0"
+  },
+  {
+   "code": "82010",
+   "title": "Supervisors, logging and forestry",
+   "detail": "1.3"
+  },
+  {
+   "code": "82020",
+   "title": "Supervisors, mining and quarrying",
+   "detail": "1.5"
+  },
+  {
+   "code": "82021",
+   "title": "Contractors and supervisors, oil and gas drilling and services",
+   "detail": "1.5"
+  },
+  {
+   "code": "83100",
+   "title": "Underground production and development miners",
+   "detail": "1.3"
+  },
+  {
+   "code": "83101",
+   "title": "Oil and gas well drillers, servicers, testers and related workers",
+   "detail": "1.5"
+  },
+  {
+   "code": "83120",
+   "title": "Fishing masters and officers",
+   "detail": "1.3"
+  },
+  {
+   "code": "90010",
+   "title": "Manufacturing managers",
+   "detail": "1.5"
+  },
+  {
+   "code": "90011",
+   "title": "Utilities managers",
+   "detail": "2.0"
+  },
+  {
+   "code": "92010",
+   "title": "Supervisors, mineral and metal processing",
+   "detail": "1.3"
+  },
+  {
+   "code": "92011",
+   "title": "Supervisors, petroleum, gas and chemical processing and utilities",
+   "detail": "1.5"
+  },
+  {
+   "code": "92100",
+   "title": "Power engineers and power systems operators",
+   "detail": "1.5"
+  },
+  {
+   "code": "93100",
+   "title": "Central control and process operators, mineral and metal processing",
+   "detail": "1.5"
+  },
+  {
+   "code": "93101",
+   "title": "Central control and process operators, petroleum, gas and chemical processing",
+   "detail": "1.5"
+  },
+  {
+   "code": "93102",
+   "title": "Pulping, papermaking and coating control operators",
+   "detail": "1.3"
+  }
+ ]
+}

@@ -1,0 +1,545 @@
+{
+ "name": "Denmark: Positive List for People with a Higher Education (Positivlisten for personer med en videregående uddannelse)",
+ "source": "https://nyidanmark.dk/en-GB/You-want-to-apply/Work/Positive-List-Higher-Education/",
+ "as_of": "2026-12-22",
+ "verified": "official",
+ "codes": "DISCO-08",
+ "note": "Read in full from SIRI's official list page (newtodenmark.dk, English version) on 2026-12-22; this is the edition in force since 1 October 2026 (last change: Midwife 222200 added by RBR, Capital region only). Codes are the 6-digit DISCO-08 codes SIRI gives; some titles carry several codes separated by '/'. The same title can appear twice with different codes/expiry dates (e.g. Programmer and System Developer). 'detail' carries the professional field, education requirement, the delisting date, and any regional limit (RBR entries apply only to that Regional Labour Market Council's municipalities). '*' = Danish authorisation required, '**' = Danish official permission required. The list is next updated on 1 January 2027 (labour-market balance) and 1 April 2027 (RBR / a-kasser); re-check then.",
+ "occupations": [
+  {
+   "code": "011000",
+   "title": "Officer",
+   "detail": "Field: Military work. Required education: At least three years education at bachelor level. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "111200",
+   "title": "Head of Public Administration",
+   "detail": "Field: Senior Managers in the field of legislative authorities, companies and organisations. Required education: At least three years education at bachelor level. On the list until 31 December 2026. Whole country."
+  },
+  {
+   "code": "112020",
+   "title": "Department Manager / Operations Manager / Head of Operations / Resource Manager",
+   "detail": "Field: Senior Managers in the field of legislative authorities, companies and organisations. Required education: At least three years education at bachelor level. On the list until 30 June 2028. Whole country. | Field: Senior Managers in the field of legislative authorities, companies and organisations. Required education: At least three years education at bachelor level. On the list until 31 December 2027. Whole country. | Field: Senior Managers in the field of legislative authorities, companies and organisations. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "121100",
+   "title": "Head of Finances / Head of Administration / Chief Procurement Officer",
+   "detail": "Field: Managers in the field of administration and business-oriented functions. Required education: At least three years education at bachelor level. On the list until 31 December 2026. Whole country. | Field: Managers in the field of administration and business-oriented functions. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "121320",
+   "title": "Department Manager, Public Administration",
+   "detail": "Field: Managers in the field of administration and business-oriented functions. Required education: At least three years education at bachelor level. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "121320/121990",
+   "title": "Head of Office",
+   "detail": "Field: Managers in the field of administration and business-oriented functions. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "121910",
+   "title": "Facility Manager",
+   "detail": "Field: Managers in the field of administration and business-oriented functions. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "121990",
+   "title": "Head of Department / Head of Quality / Project Leader",
+   "detail": "Field: Managers in the field of administration and business-oriented functions. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country. | Field: Managers in the field of administration and business-oriented functions. Required education: At least three years education at bachelor level. On the list until 31 December 2027. Whole country."
+  },
+  {
+   "code": "122100",
+   "title": "Head of region / Head of Sales / Head of Products / Head of Customer Service",
+   "detail": "Field: Managers in the field of administration and business-oriented functions. Required education: At least three years education at bachelor level. On the list until 31 December 2027. Whole country. | Field: Managers in the field of administration and business-oriented functions. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country. | Field: Managers in the field of administration and business-oriented functions. Required education: At least three years education at bachelor level. On the list until 31 December 2026. Whole country."
+  },
+  {
+   "code": "133010",
+   "title": "Chief Data Officer",
+   "detail": "Field: Managers in the field of production and service. Required education: At least three years education at bachelor level. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "133020",
+   "title": "Head of IT",
+   "detail": "Field: Managers in the field of production and service. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "134100",
+   "title": "Day Care Manager",
+   "detail": "Field: Managers in the field of production and service. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "134200",
+   "title": "Hospital Director",
+   "detail": "Field: Managers in the field of production and service. Required education: At least three years education at bachelor level. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "134500",
+   "title": "Headmaster / Vice Principal / Head of Education",
+   "detail": "Field: Managers in the field of production and service. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country. | Field: Managers in the field of production and service. Required education: At least three years education at bachelor level. On the list until 31 December 2026. Whole country."
+  },
+  {
+   "code": "141200",
+   "title": "Restaurant Manager",
+   "detail": "Field: Hospitality, retail and other service managers. Required education: At least three years education at bachelor level. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "143100",
+   "title": "Library Director",
+   "detail": "Field: Hospitality, retail and other service managers. Required education: At least three years education at bachelor level. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "213110",
+   "title": "Biochemist / Pharmacologist / Biomedical scientist",
+   "detail": "Field: Natural Science and engineering. Required education: Master’s degree. On the list until 30 June 2027. Whole country. | Field: Natural Science and engineering. Required education: Master’s degree. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "213120",
+   "title": "Biologist",
+   "detail": "Field: Natural Science and engineering. Required education: Master’s degree. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "213300",
+   "title": "Environmental Coordinator",
+   "detail": "Field: Natural Science and engineering. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "214100",
+   "title": "Dairy engineer / Automation Engineer / Design engineer",
+   "detail": "Field: Natural Science and engineering. Required education: Professional Bachelor’s degree or Master’s degree. On the list until 30 June 2028. Whole country. | Field: Natural Science and engineering. Required education: Professional Bachelor's degree or Master’s degree. On the list until 31 December 2026. Whole country."
+  },
+  {
+   "code": "214100/214400",
+   "title": "Mechanical Engineer",
+   "detail": "Field: Natural Science and engineering. Required education: Professional Bachelor’s degree or Master’s degree. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "214200",
+   "title": "Architectural Engineer",
+   "detail": "Field: Natural Science and engineering. Required education: Professional Bachelor's degree or Master’s degree. On the list until 31 December 2027. Whole country."
+  },
+  {
+   "code": "214300",
+   "title": "Environmental Engineer",
+   "detail": "Field: Natural Science and engineering. Required education: Professional Bachelor’s degree or Master’s degree. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "214400",
+   "title": "Ship engineer / Operations Planner / Production Engineer",
+   "detail": "Field: Natural Science and engineering. Required education: Professional Bachelor’s degree or Master’s degree. On the list until 31 December 2027. Whole country. | Field: Natural Science and engineering. Required education: Professional Bachelor’s degree or Master’s degree. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "214400/214900",
+   "title": "Quality Engineer",
+   "detail": "Field: Natural Science and engineering. Required education: Professional Bachelor’s degree or Master’s degree. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "215100",
+   "title": "Electrical Engineer",
+   "detail": "Field: Natural Science and engineering. Required education: Professional Bachelor’s degree or Master’s degree. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "215200",
+   "title": "Electronics Engineer / Hardware Developer / Telecommunications Engineer",
+   "detail": "Field: Natural Science and engineering. Required education: Professional Bachelor’s degree or Master’s degree. On the list until 30 June 2028. Whole country. | Field: Natural Science and engineering. Required education: Professional Bachelor’s degree or Master’s degree. On the list until 31 December 2026. Whole country."
+  },
+  {
+   "code": "216400",
+   "title": "Town Planner / Transport Planner",
+   "detail": "Field: Natural Science and engineering. Required education: Master’s degree. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "216500",
+   "title": "Land Surveyor",
+   "detail": "Field: Natural Science and engineering. Required education: Master’s degree + Danish official recognition*. On the list until 31 December 2027. Whole country."
+  },
+  {
+   "code": "216600",
+   "title": "Movie-, TV- and Animation Designer",
+   "detail": "Field: Natural Science and engineering. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "221100",
+   "title": "Chief Physician / Medical Doctor",
+   "detail": "Field: Healthcare. Required education: Master's degree + Danish authorisation*. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "221200",
+   "title": "Doctor with a Specialty",
+   "detail": "Field: Healthcare. Required education: Master’s degree + Danish authorisation*. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "222110/222120/222130",
+   "title": "Nurse",
+   "detail": "Field: Healthcare. Required education: Professional Bachelor's degree + Danish authorisation*. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "222120",
+   "title": "Nurse with a Specialty",
+   "detail": "Field: Healthcare. Required education: Professional Bachelor’s degree + Danish authorisation*. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "222200",
+   "title": "Midwife",
+   "detail": "Field: Healthcare. Required education: Professional Bachelor’s degree + Danish authorisation*. On the list until 30 September 2028. Only for: RBR Capital region."
+  },
+  {
+   "code": "225000",
+   "title": "Veterinarian",
+   "detail": "Field: Healthcare. Required education: Master’s degree + Danish authorisation*. On the list until 31 December 2027. Whole country."
+  },
+  {
+   "code": "226100",
+   "title": "Dentist",
+   "detail": "Field: Healthcare. Required education: Master’s degree + Danish authorisation*. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "226200",
+   "title": "Pharmacist",
+   "detail": "Field: Healthcare. Required education: Master’s degree. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "226300",
+   "title": "Work Environment Consultant",
+   "detail": "Field: Healthcare. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "226610",
+   "title": "Audiologist",
+   "detail": "Field: Healthcare. Required education: At least three years education at bachelor level. On the list until 31 December 2027. Whole country."
+  },
+  {
+   "code": "226620",
+   "title": "Speech Therapist",
+   "detail": "Field: Healthcare. Required education: At least three years education at bachelor level. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "226910",
+   "title": "Occupational Therapist",
+   "detail": "Field: Healthcare. Required education: Professional Bachelor’s degree + Danish authorisation*. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "226990",
+   "title": "Daily Manager, Healthcare / Daily Manager, Institution for Elderly Citizens",
+   "detail": "Field: Healthcare. Required education: At least three years education at bachelor level. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "231010",
+   "title": "Researcher / Researcher, Health Sciences / Researcher, Natural Science and Technology / Researcher, Humanities / Researcher, Theology / PhD, Health Sciences / PhD, Natural Science and Technology / Ph.d., social studies / Ph.d., theology",
+   "detail": "Field: Teaching and educational work. Required education: Master’s degree. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "231020",
+   "title": "Researcher, University College / Researcher, Academy of Arts / PhD, Academy of Arts",
+   "detail": "Field: Teaching and educational work. Required education: Master’s degree. On the list until 30 June 2028. Whole country. | Field: Teaching and educational work. Required education: Master’s degree. On the list until 31 December 2027. Whole country."
+  },
+  {
+   "code": "231030",
+   "title": "Ph.d, University College",
+   "detail": "Field: Teaching and educational work. Required education: Master’s degree. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "232010",
+   "title": "Vocational Upper Secondary School Teacher / Subject Teacher at a Vocational Upper Secondary Education / Upper Secondary School Teacher, Preparatory education for youth",
+   "detail": "Field: Teaching and educational work. Required education: Professional Bachelor’s degree + Danish official recognition*. On the list until 31 December 2027. Whole country. | Field: Teaching and educational work. Required education: Professional Bachelor’s degree + Danish official recognition*. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "232030",
+   "title": "Upper Secondary School Teacher, Adult education Centre / Upper Secondary School Teacher, Preparatory education for adults",
+   "detail": "Field: Teaching and educational work. Required education: Master’s degree + Danish official recognition*. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "233010",
+   "title": "Upper Secondary School Teacher",
+   "detail": "Field: Teaching and educational work. Required education: Master’s degree + Danish official recognition*. On the list until 31 December 2026. Whole country."
+  },
+  {
+   "code": "234120/234130",
+   "title": "Primary School Teacher",
+   "detail": "Field: Teaching and educational work. Required education: Professional Bachelor’s degree + Danish official recognition*. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "234310/234340",
+   "title": "Child Care Worker/Support Worker",
+   "detail": "Field: Teaching and educational work. Required education: Professional Bachelor’s degree. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "234390",
+   "title": "School Child Care Worker / Daily Manager, Institution for Children",
+   "detail": "Field: Teaching and educational work. Required education: Professional Bachelor’s degree. On the list until 30 June 2028. Whole country. | Field: Teaching and educational work. Required education: At least three years education at bachelor level. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "235100",
+   "title": "Educational Adviser / Education Consultant",
+   "detail": "Field: Teaching and educational work. Required education: At least three years education at bachelor level. On the list until 31 December 2026. Whole country. | Field: Teaching and educational work. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "235210/235220/235230",
+   "title": "Special Education Teacher, Dyslexia",
+   "detail": "Field: Teaching and educational work. Required education: Professional Bachelor's degree. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "235220/235230",
+   "title": "Special Education Teacher",
+   "detail": "Field: Teaching and educational work. Required education: Professional Bachelor’s degree. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "235300",
+   "title": "Language Teacher",
+   "detail": "Field: Teaching and educational work. Required education: Professional Bachelor’s degree. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "235710/235720/235730/235740/235750/235760/235790",
+   "title": "Social Education Worker",
+   "detail": "Field: Teaching and educational work. Required education: Professional Bachelor’s degree. On the list until 31 December 2027. Whole country."
+  },
+  {
+   "code": "235910",
+   "title": "Evening School Teacher / Education and Career Guide",
+   "detail": "Field: Teaching and educational work. Required education: At least three years education at bachelor level. On the list until 31 December 2026. Whole country. | Field: Teaching and educational work. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "235920",
+   "title": "Children and Youth Coordinator",
+   "detail": "Field: Teaching and educational work. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "241100",
+   "title": "Auditor / Accounting Controller / Business Controller",
+   "detail": "Field: Economics, administration and sales. Required education: Master's degree. On the list until 30 June 2028. Whole country. | Field: Economics, administration and sales. Required education: At least three years education at bachelor level. On the list until 31 December 2027. Whole country. | Field: Economics, administration and sales. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "241310/241320",
+   "title": "Insurance Analyst",
+   "detail": "Field: Economics, administration and sales. Required education: Master's degree. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "242100",
+   "title": "Advisory Consultant / Business Developer / Management Consultant",
+   "detail": "Field: Economics, administration and sales. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country. | Field: Economics, administration and sales. Required education: At least three years education at bachelor level. On the list until 31 December 2026. Whole country."
+  },
+  {
+   "code": "242200",
+   "title": "Planner at a Municipality",
+   "detail": "Field: Economics, administration and sales. Required education: At least three years education at bachelor level. On the list until 31 December 2026. Whole country."
+  },
+  {
+   "code": "242300",
+   "title": "HR Consultant",
+   "detail": "Field: Economics, administration and sales. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "242400",
+   "title": "Staff Consultant",
+   "detail": "Field: Economics, administration and sales. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "243100",
+   "title": "Marketing Professional",
+   "detail": "Field: Economics, administration and sales. Required education: At least three years education at bachelor level. On the list until 31 December 2026. Whole country."
+  },
+  {
+   "code": "243200",
+   "title": "Communication Coordinator / Fundraiser",
+   "detail": "Field: Economics, administration and sales. Required education: At least three years education at bachelor level. On the list until 31 December 2026. Whole country. | Field: Economics, administration and sales. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "251110/251120/251400/251900/252100/252200/252300/252900",
+   "title": "Computer scientist",
+   "detail": "Field: Information and communication technology. Required education: At least three years IT education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "251120/251220/251400/251900",
+   "title": "IT Engineer",
+   "detail": "Field: Information and communication technology. Required education: At least three years IT education at bachelor level. On the list until 31 December 2026. Whole country."
+  },
+  {
+   "code": "251110/251120/251220/251400/251900/252100/252200/252300/252900",
+   "title": "Programmer and System Developer",
+   "detail": "Field: Information and communication technology. Required education: At least three years IT education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "251210/251120/251220/251400/251900",
+   "title": "Programmer and System Developer",
+   "detail": "Field: Information and communication technology. Required education: At least three years IT education at bachelor level. On the list until 31 December 2027. Whole country."
+  },
+  {
+   "code": "251110",
+   "title": "IT Architect",
+   "detail": "Field: Information and communication technology. Required education: At least three years IT education at bachelor level. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "251110/251120",
+   "title": "System Administrator",
+   "detail": "Field: Information and communication technology. Required education: At least three years IT education at bachelor level. On the list until 31 December 2027. Whole country."
+  },
+  {
+   "code": "251120/251210",
+   "title": "IT Consultant",
+   "detail": "Field: Information and communication technology. Required education: At least three years IT education at bachelor level. On the list until 31 December 2026. Whole country."
+  },
+  {
+   "code": "251120",
+   "title": "IT Accountant",
+   "detail": "Field: Information and communication technology. Required education: At least three years IT education at bachelor level. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "251210",
+   "title": "IT Project Leader",
+   "detail": "Field: Information and communication technology. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "251120/251400/251900",
+   "title": "Software Backend Developer",
+   "detail": "Field: Information and communication technology. Required education: At least three years IT education at bachelor level. On the list until 31 December 2026. Whole country."
+  },
+  {
+   "code": "251220",
+   "title": "Quality Consultant, IT",
+   "detail": "Field: Information and communication technology. Required education: At least three years IT education at bachelor level. On the list until 31 December 2026. Whole country."
+  },
+  {
+   "code": "251300",
+   "title": "Web Developer",
+   "detail": "Field: Information and communication technology. Required education: At least three years IT education at bachelor level. On the list until 31 December 2026. Whole country."
+  },
+  {
+   "code": "251900",
+   "title": "IT Security Consultant",
+   "detail": "Field: Information and communication technology. Required education: At least three years IT education at bachelor level. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "261110",
+   "title": "Attorney-at-law",
+   "detail": "Field: Law, social science and culture. Required education: Master’s degree + Danish official recognition*. On the list until 31 December 2027. Whole country."
+  },
+  {
+   "code": "261200",
+   "title": "Judge",
+   "detail": "Field: Law, social science and culture. Required education: Master’s degree + Danish official recognition*. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "261900",
+   "title": "Data protection officer / Legal Counsel",
+   "detail": "Field: Law, social science and culture. Required education: Master’s degree. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "262200",
+   "title": "Librarian",
+   "detail": "Field: Law, social science and culture. Required education: Master’s degree. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "263100/263300/335900",
+   "title": "Administrative officer",
+   "detail": "Field: Law, social science and culture. Required education: Master’s degree. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "263100",
+   "title": "Economist / Archaeologist",
+   "detail": "Field: Law, social science and culture. Required education: Master’s degree. On the list until 30 June 2028. Whole country. | Field: Law, social science and culture. Required education: Master’s degree. On the list until 31 December 2027. Whole country."
+  },
+  {
+   "code": "263300",
+   "title": "Political Scientist",
+   "detail": "Field: Law, social science and culture. Required education: Master’s degree. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "263400",
+   "title": "Psychologist/clinical psychologist",
+   "detail": "Field: Law, social science and culture. Required education: Master’s degree + Danish official recognition*. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "263500",
+   "title": "Social services manager",
+   "detail": "Field: Law, social science and culture. Required education: Professional Bachelor’s degree. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "263600",
+   "title": "Priest",
+   "detail": "Field: Law, social science and culture. Required education: Master’s degree. On the list until 31 December 2027. Whole country."
+  },
+  {
+   "code": "264200",
+   "title": "Journalist / Communication Consultant / Communication Officer",
+   "detail": "Field: Law, social science and culture. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country. | Field: Law, social science and culture. Required education: At least three years education at bachelor level. On the list until 31 December 2026. Whole country."
+  },
+  {
+   "code": "265200",
+   "title": "Musician / Singer / Choir director",
+   "detail": "Field: Law, social science and culture. Required education: At least three years education at bachelor level. On the list until 31 December 2027. Whole country. | Field: Law, social science and culture. Required education: At least three years education at bachelor level. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "311200",
+   "title": "Construction Manager / Architectural Technology and Construction Manager / Energy Consultant",
+   "detail": "Field: Technician work in science, engineering and shipping and aviation. Required education: Professional Bachelor’s degree. On the list until 31 December 2027. Whole country. | Field: Technician work in science, engineering and shipping and aviation. Required education: Professional Bachelor's degree. On the list until 30 June 2027. Whole country. | Field: Technician work in science, engineering and shipping and aviation. Required education: Higher educational programme. On the list until 30 September 2027. Only for: RBR Central Jutland."
+  },
+  {
+   "code": "311590/315100",
+   "title": "Technology Management and Marine Engineer",
+   "detail": "Field: Technician work in science, engineering and shipping and aviation. Required education: Professional Bachelor’s degree. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "314300",
+   "title": "Forester",
+   "detail": "Field: Technician work in science, engineering and shipping and aviation. Required education: At least three years education at bachelor level. On the list until 31 December 2027. Whole country."
+  },
+  {
+   "code": "315200",
+   "title": "Master Mariner",
+   "detail": "Field: Technician work in science, engineering and shipping and aviation. Required education: Professional Bachelor’s degree. On the list until 31 December 2027. Whole country."
+  },
+  {
+   "code": "315410",
+   "title": "Air Traffic Controller",
+   "detail": "Field: Technician work in science, engineering and shipping and aviation. Required education: Professional Bachelor’s degree. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "321100",
+   "title": "Radiographer",
+   "detail": "Field: Technicians and assistants in healthcare. Required education: Professional Bachelor's degree + Danish authorisation*. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "321310",
+   "title": "Pharmacy Technician",
+   "detail": "Field: Technicians and assistants in healthcare. Required education: Professional Bachelor’s degree + Danish official permission**. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "321400",
+   "title": "Clinical dental technician",
+   "detail": "Field: Technicians and assistants in healthcare. Required education: Professional Bachelor’s degree + Danish official permission**. On the list until 31 December 2027. Whole country."
+  },
+  {
+   "code": "325120",
+   "title": "Dental Hygienist",
+   "detail": "Field: Technicians and assistants in healthcare. Required education: Professional Bachelor’s degree + Danish authorisation*. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "333300",
+   "title": "Job Consultant",
+   "detail": "Field: Work within the field of business services, finance, administration and sales. Required education: Professional Bachelor’s degree. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "341100",
+   "title": "Case Officer, Building and Construction",
+   "detail": "Field: Work within the field of law, social science and culture. Required education: At least three years education at bachelor level. On the list until 30 June 2028. Whole country."
+  },
+  {
+   "code": "341200",
+   "title": "Substance Misuse Worker / Social Worker / Family Counselor / Case Worker / Case Worker at a Municipality / Case Worker, unemployment insurance fund / Welfare worker",
+   "detail": "Field: Work within the field of law, social science and culture. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country. | Field: Work within the field of law, social science and culture. Required education: At least three years education at bachelor level. On the list until 30 June 2028. Whole country. | Field: Work within the field of law, social science and culture. Required education: At least three years education at bachelor level. On the list until 31 December 2027. Whole country."
+  },
+  {
+   "code": "341300",
+   "title": "Parish helper",
+   "detail": "Field: Work within the field of law, social science and culture. Required education: At least three years education at bachelor level. On the list until 31 December 2027. Whole country."
+  },
+  {
+   "code": "343200",
+   "title": "Merchandiser",
+   "detail": "Field: Work within the field of law, social science and culture. Required education: At least three years education at bachelor level. On the list until 30 June 2027. Whole country."
+  },
+  {
+   "code": "343500",
+   "title": "Cultural Consultant",
+   "detail": "Field: Work within the field of law, social science and culture. Required education: At least three years education at bachelor level. On the list until 31 December 2026. Whole country."
+  }
+ ]
+}

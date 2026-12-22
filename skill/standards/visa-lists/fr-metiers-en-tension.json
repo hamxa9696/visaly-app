@@ -1,0 +1,1494 @@
+{
+ "name": "France: métiers en tension (liste des métiers et zones géographiques caractérisés par des difficultés de recrutement, art. L. 414-13 CESEDA)",
+ "source": "https://www.legifrance.gouv.fr/eli/arrete/2025/5/21/TSSD2508346A/jo/texte",
+ "as_of": "2025-05-22",
+ "verified": "secondary",
+ "codes": "FAP-2009 (ROME V3 codes per entry in \"rome\")",
+ "note": "Official text (arrêté of 21 May 2025), read from a copy of the Journal officiel pages because Légifrance blocks automated reading; cross-checked with a second copy and published counts. Arrêté du 21 mai 2025 (NOR TSSD2508346A, JORF n°0119 du 22 mai 2025, texte 21). Légifrance blocks automated reading (bot check), so Annex I and Annex II were parsed from a copy of the official Journal officiel PDF pages of that text (https://avocat-cujas.fr/wp-content/uploads/Liste-mai-2025.pdf) and cross-checked against the press counts (Île-de-France 41 métiers, Bretagne 23) and a second copy of the Légifrance text (https://lelabodescip.fr/wp-content/uploads/2025/05/metiers-en-tension-2025-par-region.pdf). One entry per FAP family (84 families, 413 region-family pairs over the 13 metropolitan regions; 7 families are listed in all 13 regions). \"regions\" lists where the family is en tension; \"rome\" holds the ROME V3 codes the arrêté's Annex II maps to that FAP family. Overseas territories are not in this arrêté (separate arrêtés of 9 June 2026 for some collectivités d'outre-mer, not included). As of 2026-12-22 no replacement national arrêté was found (tpeactu.fr, 20 Dec 2026, says the Interior Ministry still refers to the 21 May 2025 list); re-check Légifrance in early 2027. Note: Annex II marks a few ROME lines with (*) or (**) without an explanatory footnote in the text; markers kept in titles only.",
+ "occupations": [
+  {
+   "code": "E2Z80",
+   "title": "Agents de maîtrise et assimilés des industries de process",
+   "detail": "Regions: Ile-de-France, Pays de la Loire. ROME (annexe II): H2504 Encadrement d’équipe en industrie de transformation.",
+   "regions": [
+    "Ile-de-France",
+    "Pays de la Loire"
+   ],
+   "rome": [
+    "H2504"
+   ]
+  },
+  {
+   "code": "T4Z60",
+   "title": "Agents d’entretien de locaux",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Centre-Val de Loire, Corse, Grand Est, Nouvelle-Aquitaine, Occitanie, Pays de la Loire. ROME (annexe II): I1501 Intervention en grande hauteur; K2202 Lavage de vitres; K2203 Management et inspection en propreté de locaux; K2204 Nettoyage de locaux.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire"
+   ],
+   "rome": [
+    "I1501",
+    "K2202",
+    "K2203",
+    "K2204"
+   ]
+  },
+  {
+   "code": "D4Z41",
+   "title": "Agents qualifiés de traitement thermique et de surface",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Centre-Val de Loire, Grand Est, Nouvelle-Aquitaine, Provence-Alpes-Côte d’Azur. ROME (annexe II): H3401 Conduite de traitement d’abrasion de surface; H3402 Conduite de traitement par dépôt de surface; H3403 Conduite de traitement thermique; H3404 Peinture industrielle.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Centre-Val de Loire",
+    "Grand Est",
+    "Nouvelle-Aquitaine",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "H3401",
+    "H3402",
+    "H3403",
+    "H3404"
+   ]
+  },
+  {
+   "code": "A0Z40",
+   "title": "Agriculteurs salariés",
+   "detail": "Regions: all regions (metropolitan France). ROME (annexe II): A1416 Polyculture, élevage.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Hauts-de-France",
+    "Ile-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "A1416"
+   ]
+  },
+  {
+   "code": "S1Z20",
+   "title": "Aides de cuisine, apprentis de cuisine et employés polyvalents de la restauration",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Bretagne, Centre-Val de Loire, Corse, Grand Est, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Occitanie, Pays de la Loire, Provence-Alpes-Côte d’Azur. ROME (annexe II): G1603 Personnel polyvalent en restauration; G1604 Fabrication de crêpes ou pizzas; G1605 Plonge en restauration.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Hauts-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "G1603",
+    "G1604",
+    "G1605"
+   ]
+  },
+  {
+   "code": "T2A60",
+   "title": "Aides à domicile et aides ménagères",
+   "detail": "Regions: all regions (metropolitan France). ROME (annexe II): K1302 Assistance auprès d’adultes; K1305 Intervention sociale et familiale.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Hauts-de-France",
+    "Ile-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "K1302",
+    "K1305"
+   ]
+  },
+  {
+   "code": "V0Z60",
+   "title": "Aides-soignants",
+   "detail": "Regions: Bourgogne-Franche-Comté, Grand Est, Hauts-de-France, Ile-de-France, Nouvelle-Aquitaine, Occitanie, Pays de la Loire, Provence-Alpes-Côte d’Azur. ROME (annexe II): A1501 Aide aux soins animaux; J1303 Assistance médico-technique; J1304 Aide en puériculture; J1501 Soins d’hygiène, de confort du patient; K1301 Accompagnement médicosocial.",
+   "regions": [
+    "Bourgogne-Franche-Comté",
+    "Grand Est",
+    "Hauts-de-France",
+    "Ile-de-France",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "A1501",
+    "J1303",
+    "J1304",
+    "J1501",
+    "K1301"
+   ]
+  },
+  {
+   "code": "S0Z20",
+   "title": "Apprentis et ouvriers non qualifiés de l’alimentation (hors industries agro-alimentaires)",
+   "detail": "Regions: Nouvelle-Aquitaine, Occitanie. ROME (annexe II): D1101 Boucherie; D1102 Boulangerie - viennoiserie; D1103 Charcuterie - traiteur; D1104 Pâtisserie, confiserie, chocolaterie et glacerie.",
+   "regions": [
+    "Nouvelle-Aquitaine",
+    "Occitanie"
+   ],
+   "rome": [
+    "D1101",
+    "D1102",
+    "D1103",
+    "D1104"
+   ]
+  },
+  {
+   "code": "E0Z24",
+   "title": "Autres ouvriers non qualifiés de type industriel",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Bretagne, Centre-Val de Loire, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Occitanie, Pays de la Loire. ROME (annexe II): H3301 Conduite d’équipement de conditionnement; H3302 Opérations manuelles d’assemblage, tri ou emballage; H3303 …).",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Hauts-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire"
+   ],
+   "rome": [
+    "H3301",
+    "H3302",
+    "H3303"
+   ]
+  },
+  {
+   "code": "E1Z47",
+   "title": "Autres ouvriers qualifiés de type industriel",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Bretagne, Centre-Val de Loire, Normandie, Nouvelle-Aquitaine, Occitanie, Provence-Alpes-Côte d’Azur. ROME (annexe II): H3301 Conduite d’équipement de conditionnement; H3303 …).",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "H3301",
+    "H3303"
+   ]
+  },
+  {
+   "code": "E1Z42",
+   "title": "Autres ouvriers qualifiés des industries agro-alimentaires (hors transformation des viandes)",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Bretagne, Centre-Val de Loire, Corse, Grand Est, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Occitanie, Pays de la Loire, Provence-Alpes-Côte d’Azur. ROME (annexe II): A1412 Fabrication et affinage de fromages; A1413 Fermentation de boissons alcoolisées; H2102 Conduite d’équipement de production alimentaire.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Hauts-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "A1412",
+    "A1413",
+    "H2102"
+   ]
+  },
+  {
+   "code": "S0Z40",
+   "title": "Bouchers",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Centre-Val de Loire, Corse, Grand Est, Occitanie, Provence-Alpes-Côte d’Azur. ROME (annexe II): D1101 Boucherie; H2101 Abattage et découpe des viandes.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Occitanie",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "D1101",
+    "H2101"
+   ]
+  },
+  {
+   "code": "S0Z42",
+   "title": "Boulangers, pâtissiers",
+   "detail": "Regions: Corse. ROME (annexe II): D1102 Boulangerie - viennoiserie; D1104 Pâtisserie, confiserie, chocolaterie et glacerie.",
+   "regions": [
+    "Corse"
+   ],
+   "rome": [
+    "D1102",
+    "D1104"
+   ]
+  },
+  {
+   "code": "A0Z42",
+   "title": "Bûcherons, sylviculteurs salariés et agents forestiers",
+   "detail": "Regions: Centre-Val de Loire, Hauts-de-France, Nouvelle-Aquitaine, Occitanie. ROME (annexe II): A1201 Bûcheronnage et élagage; A1204 Protection du patrimoine naturel; A1205 Sylviculture.",
+   "regions": [
+    "Centre-Val de Loire",
+    "Hauts-de-France",
+    "Nouvelle-Aquitaine",
+    "Occitanie"
+   ],
+   "rome": [
+    "A1201",
+    "A1204",
+    "A1205"
+   ]
+  },
+  {
+   "code": "H0Z91",
+   "title": "Cadres techniques de la maintenance et de l’environnement",
+   "detail": "Regions: Ile-de-France. ROME (annexe II): A1204 Protection du patrimoine naturel; H1302 Management et ingénierie Hygiène Sécurité Environnement -HSE-; H1101 Assistance et support technique client; I1102 Management et ingénierie de maintenance industrielle; K2302 Management et inspection en environnement urbain; K2306 Supervision d’exploitation éco industrielle.",
+   "regions": [
+    "Ile-de-France"
+   ],
+   "rome": [
+    "A1204",
+    "H1302",
+    "H1101",
+    "I1102",
+    "K2302",
+    "K2306"
+   ]
+  },
+  {
+   "code": "G0B40",
+   "title": "Carrossiers automobiles",
+   "detail": "Regions: Ile-de-France. ROME (annexe II): I1606 Réparation de carrosserie.",
+   "regions": [
+    "Ile-de-France"
+   ],
+   "rome": [
+    "I1606"
+   ]
+  },
+  {
+   "code": "B2Z43",
+   "title": "Charpentiers (bois)",
+   "detail": "Regions: Centre-Val de Loire, Provence-Alpes-Côte d’Azur. ROME (annexe II): F1501 Montage de structures et de charpentes bois; F1503 Réalisation - installation d’ossatures bois.",
+   "regions": [
+    "Centre-Val de Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "F1501",
+    "F1503"
+   ]
+  },
+  {
+   "code": "B2Z42",
+   "title": "Charpentiers (métal)",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bretagne, Grand Est. ROME (annexe II): F1502 Montage de structures métalliques.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bretagne",
+    "Grand Est"
+   ],
+   "rome": [
+    "F1502"
+   ]
+  },
+  {
+   "code": "D2Z40",
+   "title": "Chaudronniers, tôliers, traceurs, serruriers, métalliers, forgerons",
+   "detail": "Regions: Ile-de-France. ROME (annexe II): H2902 Chaudronnerie - tôlerie; H2904 Conduite d’équipement de déformation des métaux; H2911 Réalisation de structures métalliques.",
+   "regions": [
+    "Ile-de-France"
+   ],
+   "rome": [
+    "H2902",
+    "H2904",
+    "H2911"
+   ]
+  },
+  {
+   "code": "S1Z80",
+   "title": "Chefs cuisiniers",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Grand Est, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Occitanie, Provence-Alpes-Côte d’Azur. ROME (annexe II): G1601 Management du personnel de cuisine.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Grand Est",
+    "Hauts-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "G1601"
+   ]
+  },
+  {
+   "code": "B6Z73",
+   "title": "Chefs de chantier, conducteurs de travaux (non cadres)",
+   "detail": "Regions: Bretagne, Centre-Val de Loire, Corse, Grand Est, Ile-de-France, Pays de la Loire. ROME (annexe II): F1201 Conduite de travaux du BTP; F1202 Direction de chantier du BTP.",
+   "regions": [
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Ile-de-France",
+    "Pays de la Loire"
+   ],
+   "rome": [
+    "F1201",
+    "F1202"
+   ]
+  },
+  {
+   "code": "N0Z91",
+   "title": "Chercheurs (sauf industrie et enseignement supérieur)",
+   "detail": "Regions: Hauts-de-France, Normandie, Nouvelle-Aquitaine, Pays de la Loire. ROME (annexe II): K2401 Recherche en sciences de l’homme et de la société; K2402 Recherche en sciences de l’univers, de la matière et du vivant.",
+   "regions": [
+    "Hauts-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Pays de la Loire"
+   ],
+   "rome": [
+    "K2401",
+    "K2402"
+   ]
+  },
+  {
+   "code": "A0Z43",
+   "title": "Conducteurs d’engins agricoles ou forestiers",
+   "detail": "Regions: Provence-Alpes-Côte d’Azur. ROME (annexe II): A1101 Conduite d’engins d’exploitation agricole et forestière.",
+   "regions": [
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "A1101"
+   ]
+  },
+  {
+   "code": "B5Z40",
+   "title": "Conducteurs d’engins du bâtiment et des travaux publics",
+   "detail": "Regions: Corse, Provence-Alpes-Côte d’Azur. ROME (annexe II): F1301 Conduite de grue; F1302 Conduite d’engins de terrassement et de carrière; N1104 Manœuvre et conduite d’engins lourds de manutention.",
+   "regions": [
+    "Corse",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "F1301",
+    "F1302",
+    "N1104"
+   ]
+  },
+  {
+   "code": "J3Z42",
+   "title": "Conducteurs et livreurs sur courte distance",
+   "detail": "Regions: Corse, Grand Est. ROME (annexe II): N4104 Courses et livraisons express; N4105 Conduite et livraison par tournées sur courte distance; M1603 Distribution de documents (*).",
+   "regions": [
+    "Corse",
+    "Grand Est"
+   ],
+   "rome": [
+    "N4104",
+    "N4105",
+    "M1603"
+   ]
+  },
+  {
+   "code": "J3Z43",
+   "title": "Conducteurs routiers",
+   "detail": "Regions: Provence-Alpes-Côte d’Azur. ROME (annexe II): N4101 Conduite de transport de marchandises sur longue distance.",
+   "regions": [
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "N4101"
+   ]
+  },
+  {
+   "code": "B2Z44",
+   "title": "Couvreurs",
+   "detail": "Regions: Ile-de-France, Occitanie, Provence-Alpes-Côte d’Azur. ROME (annexe II): F1610 Pose et restauration de couvertures.",
+   "regions": [
+    "Ile-de-France",
+    "Occitanie",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "F1610"
+   ]
+  },
+  {
+   "code": "S1Z40",
+   "title": "Cuisiniers",
+   "detail": "Regions: all regions (metropolitan France). ROME (annexe II): G1602 Personnel de cuisine.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Hauts-de-France",
+    "Ile-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "G1602"
+   ]
+  },
+  {
+   "code": "D6Z71",
+   "title": "Dessinateurs en mécanique et travail des métaux",
+   "detail": "Regions: Ile-de-France. ROME (annexe II): H1203 Conception et dessin produits mécaniques.",
+   "regions": [
+    "Ile-de-France"
+   ],
+   "rome": [
+    "H1203"
+   ]
+  },
+  {
+   "code": "C2Z71",
+   "title": "Dessinateurs en électricité et en électronique",
+   "detail": "Regions: Ile-de-France. ROME (annexe II): H1202 Conception et dessin produits électriques et électroniques.",
+   "regions": [
+    "Ile-de-France"
+   ],
+   "rome": [
+    "H1202"
+   ]
+  },
+  {
+   "code": "B4Z43",
+   "title": "Electriciens du bâtiment",
+   "detail": "Regions: Corse, Grand Est, Provence-Alpes-Côte d’Azur. ROME (annexe II): F1602 Electricité bâtiment; F1605 Montage réseaux électriques et télécoms.",
+   "regions": [
+    "Corse",
+    "Grand Est",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "F1602",
+    "F1605"
+   ]
+  },
+  {
+   "code": "A0Z41",
+   "title": "Eleveurs salariés",
+   "detail": "Regions: all regions (metropolitan France). ROME (annexe II): A1403 Aide d’élevage agricole et aquacole; A1407 Elevage bovin ou équin; A1408 Elevage d’animaux sauvages ou de compagnie; A1409 Elevage de lapins et volailles; A1410 Elevage ovin ou caprin; A1411 Elevage porcin.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Hauts-de-France",
+    "Ile-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "A1403",
+    "A1407",
+    "A1408",
+    "A1409",
+    "A1410",
+    "A1411"
+   ]
+  },
+  {
+   "code": "S2Z60",
+   "title": "Employés de l’hôtellerie",
+   "detail": "Regions: all regions (metropolitan France). ROME (annexe II): G1501 Personnel d’étage; G1502 Personnel polyvalent d’hôtellerie; G1702 Personnel du hall; G1703 Réception en hôtellerie.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Hauts-de-France",
+    "Ile-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "G1501",
+    "G1502",
+    "G1702",
+    "G1703"
+   ]
+  },
+  {
+   "code": "T1Z60",
+   "title": "Employés de maison et personnels de ménage",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Bretagne, Centre-Val de Loire, Corse, Grand Est, Hauts-de-France, Ile-de-France, Nouvelle-Aquitaine, Occitanie, Pays de la Loire, Provence-Alpes-Côte d’Azur. ROME (annexe II): K1304 Services domestiques.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Hauts-de-France",
+    "Ile-de-France",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "K1304"
+   ]
+  },
+  {
+   "code": "W1Z80",
+   "title": "Formateurs",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Nouvelle-Aquitaine, Provence-Alpes-Côte d’Azur. ROME (annexe II): K2110 Formation en conduite de véhicules; K2111 Formation professionnelle.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Nouvelle-Aquitaine",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "K2110",
+    "K2111"
+   ]
+  },
+  {
+   "code": "B6Z70",
+   "title": "Géomètres",
+   "detail": "Regions: Normandie. ROME (annexe II): F1107 Mesures topographiques.",
+   "regions": [
+    "Normandie"
+   ],
+   "rome": [
+    "F1107"
+   ]
+  },
+  {
+   "code": "V1Z80",
+   "title": "Infirmiers",
+   "detail": "Regions: Bourgogne-Franche-Comté, Grand Est, Hauts-de-France, Ile-de-France, Normandie, Occitanie, Provence-Alpes-Côte d’Azur. ROME (annexe II): J1502 Coordination de services médicaux ou paramédicaux; J1503 Soins infirmiers spécialisés en anesthésie; J1504 Soins infirmiers spécialisés en bloc opératoire; J1505 Soins infirmiers spécialisés en prévention; J1506 Soins infirmiers généralistes; J1507 Soins infirmiers spécialisés en puériculture.",
+   "regions": [
+    "Bourgogne-Franche-Comté",
+    "Grand Est",
+    "Hauts-de-France",
+    "Ile-de-France",
+    "Normandie",
+    "Occitanie",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "J1502",
+    "J1503",
+    "J1504",
+    "J1505",
+    "J1506",
+    "J1507"
+   ]
+  },
+  {
+   "code": "H0Z92",
+   "title": "Ingénieurs des méthodes de production, du contrôle qualité",
+   "detail": "Regions: Ile-de-France. ROME (annexe II): H1401 Management et ingénierie gestion industrielle et logistique; H1402 Management et ingénierie méthodes et industrialisation; H1501 Direction de laboratoire d’analyse industrielle; H1502 Management et ingénierie qualité industrielle.",
+   "regions": [
+    "Ile-de-France"
+   ],
+   "rome": [
+    "H1401",
+    "H1402",
+    "H1501",
+    "H1502"
+   ]
+  },
+  {
+   "code": "B7Z91",
+   "title": "Ingénieurs du bâtiment et des travaux publics, chefs de chantier et conducteurs de travaux (cadres)",
+   "detail": "Regions: Ile-de-France, Normandie, Pays de la Loire. ROME (annexe II): F1103 Contrôle et diagnostic technique du bâtiment; F1105 Etudes géologiques; F1106 Ingénierie et études du BTP; F1108 Métré de la construction; F1201 Conduite de travaux du BTP; F1202 Direction de chantier du BTP; F1203 Direction et ingénierie d’exploitation de gisements et de carrières; F1204 Sécurité et protection santé du BTP; I1101 Direction et ingénierie en entretien infrastructure et bâti.",
+   "regions": [
+    "Ile-de-France",
+    "Normandie",
+    "Pays de la Loire"
+   ],
+   "rome": [
+    "F1103",
+    "F1105",
+    "F1106",
+    "F1108",
+    "F1201",
+    "F1202",
+    "F1203",
+    "F1204",
+    "I1101"
+   ]
+  },
+  {
+   "code": "M2Z92",
+   "title": "Ingénieurs et cadres des télécommunications",
+   "detail": "Regions: Hauts-de-France. ROME (annexe II): M1804 Etudes et développement de réseaux de télécoms; M1807 Exploitation de systèmes de communication et de commandement.",
+   "regions": [
+    "Hauts-de-France"
+   ],
+   "rome": [
+    "M1804",
+    "M1807"
+   ]
+  },
+  {
+   "code": "M2Z91",
+   "title": "Ingénieurs et cadres d’administration, maintenance en informatique",
+   "detail": "Regions: Hauts-de-France, Ile-de-France. ROME (annexe II): I1401 Maintenance informatique et bureautique.",
+   "regions": [
+    "Hauts-de-France",
+    "Ile-de-France"
+   ],
+   "rome": [
+    "I1401"
+   ]
+  },
+  {
+   "code": "N0Z90",
+   "title": "Ingénieurs et cadres d’étude, recherche et développement (industrie)",
+   "detail": "Regions: Ile-de-France. ROME (annexe II): H1206 industriel; M1808 Information géographique; M1809 Information météorologique.",
+   "regions": [
+    "Ile-de-France"
+   ],
+   "rome": [
+    "H1206",
+    "M1808",
+    "M1809"
+   ]
+  },
+  {
+   "code": "M2Z90",
+   "title": "Ingénieurs et cadres d’étude, recherche et développement en informatique, chefs de projets informatiques",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Hauts-de-France, Ile-de-France, Occitanie, Pays de la Loire, Provence-Alpes-Côte d’Azur. ROME (annexe II): M1801 Administration de systèmes d’information; M1802 Conseil et maîtrise d’ouvrage en systèmes d’information; M1803 Direction des systèmes d’information; M1805 Etudes et développement informatique; M1806 Expertise et support technique en systèmes d’information; M1810 Production et exploitation de systèmes d’information.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Hauts-de-France",
+    "Ile-de-France",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "M1801",
+    "M1802",
+    "M1803",
+    "M1805",
+    "M1806",
+    "M1810"
+   ]
+  },
+  {
+   "code": "U0Z81",
+   "title": "Interprètes",
+   "detail": "Regions: Provence-Alpes-Côte d’Azur. ROME (annexe II): E1108 Traduction, interprétariat.",
+   "regions": [
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "E1108"
+   ]
+  },
+  {
+   "code": "A1Z41",
+   "title": "Jardiniers salariés",
+   "detail": "Regions: Corse. ROME (annexe II): A1202 Entretien des espaces naturels; A1203 Entretien des espaces verts; F1101 Architecture du BTP (*).",
+   "regions": [
+    "Corse"
+   ],
+   "rome": [
+    "A1202",
+    "A1203",
+    "F1101"
+   ]
+  },
+  {
+   "code": "G0A42",
+   "title": "Mainteniciens en biens électrodomestiques",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Nouvelle-Aquitaine. ROME (annexe II): I1402 Réparation de biens électrodomestiques.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Nouvelle-Aquitaine"
+   ],
+   "rome": [
+    "I1402"
+   ]
+  },
+  {
+   "code": "A1Z40",
+   "title": "Maraîchers, horticulteurs salariés",
+   "detail": "Regions: all regions (metropolitan France). ROME (annexe II): A1402 Aide agricole de production légumière ou végétale; A1414 Horticulture et maraîchage.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Hauts-de-France",
+    "Ile-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "A1402",
+    "A1414"
+   ]
+  },
+  {
+   "code": "B2Z40",
+   "title": "Maçons",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Bretagne, Centre-Val de Loire, Corse, Grand Est, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Occitanie, Pays de la Loire, Provence-Alpes-Côte d’Azur. ROME (annexe II): F1608 Pose de revêtements rigides; F1611 Réalisation et restauration de façades; F1613 Travaux d’étanchéité et d’isolation; F1703 Maçonnerie.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Hauts-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "F1608",
+    "F1611",
+    "F1613",
+    "F1703"
+   ]
+  },
+  {
+   "code": "S2Z81",
+   "title": "Maîtrise de l’hôtellerie",
+   "detail": "Regions: Auvergne-Rhône-Alpes. ROME (annexe II): G1503 Management du personnel d’étage; G1701 Conciergerie en hôtellerie.",
+   "regions": [
+    "Auvergne-Rhône-Alpes"
+   ],
+   "rome": [
+    "G1503",
+    "G1701"
+   ]
+  },
+  {
+   "code": "T4Z62",
+   "title": "Ouvriers de l’assainissement et du traitement des déchets",
+   "detail": "Regions: Bourgogne-Franche-Comté, Pays de la Loire. ROME (annexe II): I1201 Entretien d’affichage et mobilier urbain; I1202 Entretien et surveillance du tracé routier; I1503 Intervention en milieux et produits nocifs; K2301 Distribution et assainissement d’eau; K2303 Nettoyage des espaces urbains; K2304 Revalorisation de produits industriels; K2305 Salubrité et traitement de nuisibles.",
+   "regions": [
+    "Bourgogne-Franche-Comté",
+    "Pays de la Loire"
+   ],
+   "rome": [
+    "I1201",
+    "I1202",
+    "I1503",
+    "K2301",
+    "K2303",
+    "K2304",
+    "K2305"
+   ]
+  },
+  {
+   "code": "J0Z20",
+   "title": "Ouvriers non qualifiés de l’emballage et manutentionnaires",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Centre-Val de Loire, Corse, Grand Est. ROME (annexe II): N1101 Conduite d’engins de déplacement des charges; N1102 Déménagement; N1103 Magasinage et préparation de commandes; N1105 Manutention manuelle de charges; N2203 Exploitation des pistes aéroportuaires; N3203 Manutention portuaire.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est"
+   ],
+   "rome": [
+    "N1101",
+    "N1102",
+    "N1103",
+    "N1105",
+    "N2203",
+    "N3203"
+   ]
+  },
+  {
+   "code": "C0Z20",
+   "title": "Ouvriers non qualifiés de l’électricité et de l’électronique",
+   "detail": "Regions: Ile-de-France, Occitanie, Provence-Alpes-Côte d’Azur. ROME (annexe II): H2601 Bobinage électrique; H2602 Câblage électrique et électromécanique; H2603 électronique et microélectronique; H2604 Montage de produits électriques et électroniques; H2605 Montage et câblage électronique.",
+   "regions": [
+    "Ile-de-France",
+    "Occitanie",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "H2601",
+    "H2602",
+    "H2603",
+    "H2604",
+    "H2605"
+   ]
+  },
+  {
+   "code": "E0Z21",
+   "title": "Ouvriers non qualifiés des industries agro-alimentaires",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Bretagne, Centre-Val de Loire, Corse, Grand Est, Ile-de-France, Nouvelle-Aquitaine, Occitanie, Pays de la Loire, Provence-Alpes-Côte d’Azur. ROME (annexe II): A1412 Fabrication et affinage de fromages; A1413 Fermentation de boissons alcoolisées; H2101 Abattage et découpe des viandes; H2102 Conduite d’équipement de production alimentaire.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Ile-de-France",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "A1412",
+    "A1413",
+    "H2101",
+    "H2102"
+   ]
+  },
+  {
+   "code": "E0Z20",
+   "title": "Ouvriers non qualifiés des industries chimiques et plastiques",
+   "detail": "Regions: Auvergne-Rhône-Alpes. ROME (annexe II): H2301 Conduite d’équipement de production chimique ou pharmaceu; H3201 Conduite d’équipement de formage des plastiques et caoutchoucs.",
+   "regions": [
+    "Auvergne-Rhône-Alpes"
+   ],
+   "rome": [
+    "H2301",
+    "H3201"
+   ]
+  },
+  {
+   "code": "B0Z20",
+   "title": "Ouvriers non qualifiés des travaux publics, du béton et de l’extraction",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Centre-Val de Loire, Corse, Grand Est, Occitanie. ROME (annexe II): F1401 Extraction liquide et gazeuse; F1402 Extraction solide; F1701 Construction en béton; F1702 Construction de routes et voies; F1704 Préparation du gros œuvre et des travaux publics; F1705 Pose de canalisations; I1502 Intervention en milieu subaquatique.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Occitanie"
+   ],
+   "rome": [
+    "F1401",
+    "F1402",
+    "F1701",
+    "F1702",
+    "F1704",
+    "F1705",
+    "I1502"
+   ]
+  },
+  {
+   "code": "B0Z21",
+   "title": "Ouvriers non qualifiés du gros œuvre du bâtiment",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Bretagne, Corse, Grand Est, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Occitanie, Pays de la Loire, Provence-Alpes-Côte d’Azur. ROME (annexe II): F1501 Montage de structures et de charpentes bois; F1502 Montage de structures métalliques; F1503 Réalisation - installation d’ossatures bois; F1608 Pose de revêtements rigides; F1610 Pose et restauration de couvertures; F1611 Réalisation et restauration de façades; F1613 Travaux d’étanchéité et d’isolation; F1703 Maçonnerie.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Corse",
+    "Grand Est",
+    "Hauts-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "F1501",
+    "F1502",
+    "F1503",
+    "F1608",
+    "F1610",
+    "F1611",
+    "F1613",
+    "F1703"
+   ]
+  },
+  {
+   "code": "B3Z20",
+   "title": "Ouvriers non qualifiés du second œuvre du bâtiment",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Centre-Val de Loire, Corse, Grand Est, Hauts-de-France, Ile-de-France, Normandie, Nouvelle-Aquitaine, Occitanie, Pays de la Loire. ROME (annexe II): F1601 Application et décoration en plâtre, stuc et staff; F1602 Electricité bâtiment; F1603 Installation d’équipements sanitaires et thermiques; F1604 Montage d’agencements; F1605 Montage réseaux électriques et télécoms; F1606 Peinture en bâtiment; F1607 Pose de fermetures menuisées; F1609 Pose de revêtements souples; H2206 Réalisation de menuiserie bois et tonnellerie.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Hauts-de-France",
+    "Ile-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire"
+   ],
+   "rome": [
+    "F1601",
+    "F1602",
+    "F1603",
+    "F1604",
+    "F1605",
+    "F1606",
+    "F1607",
+    "F1609",
+    "H2206"
+   ]
+  },
+  {
+   "code": "E0Z22",
+   "title": "Ouvriers non qualifiés en métallurgie, verre, céramique et matériaux de construction",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Occitanie. ROME (annexe II): F1706 Préfabrication en béton industriel; H2801 Conduite d’équipement de transformation du verre; H2803 Façonnage et émaillage en industrie céramique; H2907 Conduite d’installation de production des métaux.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Occitanie"
+   ],
+   "rome": [
+    "F1706",
+    "H2801",
+    "H2803",
+    "H2907"
+   ]
+  },
+  {
+   "code": "D3Z20",
+   "title": "Ouvriers non qualifiés métallerie, serrurerie, montage",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Centre-Val de Loire, Corse, Grand Est, Occitanie, Provence-Alpes-Côte d’Azur. ROME (annexe II): H2901 Ajustement et montage de fabrication; H2909 Montage - assemblage mécanique; H2911 Réalisation de structures métalliques (*); H2913 Soudage manuel (*); H3401 Conduite de traitement d’abrasion de surface; H3402 Conduite de traitement par dépôt de surface; H3403 Conduite de traitement thermique; H3404 Peinture industrielle; I1603 agricoles (**); I1604 Mécanique automobile (**); I1606 Réparation de carrosserie (**); I1607 Réparation de cycles, motocycles et motoculteurs de loisirs (**).",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Occitanie",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "H2901",
+    "H2909",
+    "H2911",
+    "H2913",
+    "H3401",
+    "H3402",
+    "H3403",
+    "H3404",
+    "I1603",
+    "I1604",
+    "I1606",
+    "I1607"
+   ]
+  },
+  {
+   "code": "D0Z20",
+   "title": "Ouvriers non qualifiés travaillant par enlèvement ou formage de métal",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Ile-de-France, Provence-Alpes-Côte d’Azur. ROME (annexe II): H2902 Chaudronnerie - tôlerie; H2903 Conduite d’équipement d’usinage; H2904 Conduite d’équipement de déformation des métaux; H2905 Conduite d’équipement de formage et découpage des matériaux; H2906 mécanique; H2914 Réalisation et montage en tuyauterie; H3203 Fabrication de pièces en matériaux composites.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Ile-de-France",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "H2902",
+    "H2903",
+    "H2904",
+    "H2905",
+    "H2906",
+    "H2914",
+    "H3203"
+   ]
+  },
+  {
+   "code": "G0A40",
+   "title": "Ouvriers qualifiés de la maintenance en mécanique",
+   "detail": "Regions: Bretagne, Centre-Val de Loire, Ile-de-France. ROME (annexe II): B1604 Réparation - montage en systèmes horlogers; I1310 Maintenance mécanique industrielle; I1601 Installation et maintenance en nautisme; I1602 Maintenance d’aéronefs; I1605 Mécanique de marine.",
+   "regions": [
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Ile-de-France"
+   ],
+   "rome": [
+    "B1604",
+    "I1310",
+    "I1601",
+    "I1602",
+    "I1605"
+   ]
+  },
+  {
+   "code": "B4Z44",
+   "title": "Ouvriers qualifiés de la peinture et de la finition du bâtiment",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Centre-Val de Loire, Corse, Grand Est, Hauts-de-France, Ile-de-France, Normandie, Nouvelle-Aquitaine, Occitanie, Pays de la Loire, Provence-Alpes-Côte d’Azur. ROME (annexe II): F1601 Application et décoration en plâtre, stuc et staff; F1606 Peinture en bâtiment; F1609 Pose de revêtements souples.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Hauts-de-France",
+    "Ile-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "F1601",
+    "F1606",
+    "F1609"
+   ]
+  },
+  {
+   "code": "C1Z40",
+   "title": "Ouvriers qualifiés de l’électricité et de l’électronique",
+   "detail": "Regions: Ile-de-France, Provence-Alpes-Côte d’Azur. ROME (annexe II): H1504 électronique; H2601 Bobinage électrique; H2602 Câblage électrique et électromécanique; H2603 Conduite d’installation automatisée de production électrique,; H2604 Montage de produits électriques et électroniques; H2605 Montage et câblage électronique.",
+   "regions": [
+    "Ile-de-France",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "H1504",
+    "H2601",
+    "H2602",
+    "H2603",
+    "H2604",
+    "H2605"
+   ]
+  },
+  {
+   "code": "B1Z40",
+   "title": "Ouvriers qualifiés des travaux publics, du béton et de l’extraction",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Corse, Grand Est, Hauts-de-France, Occitanie, Pays de la Loire, Provence-Alpes-Côte d’Azur. ROME (annexe II): F1401 Extraction liquide et gazeuse; F1402 Extraction solide; F1701 Construction en béton; F1702 Construction de routes et voies; F1705 Pose de canalisations; I1502 Intervention en milieu subaquatique.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Corse",
+    "Grand Est",
+    "Hauts-de-France",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "F1401",
+    "F1402",
+    "F1701",
+    "F1702",
+    "F1705",
+    "I1502"
+   ]
+  },
+  {
+   "code": "J1Z40",
+   "title": "Ouvriers qualifiés du magasinage et de la manutention",
+   "detail": "Regions: Centre-Val de Loire. ROME (annexe II): N1101 Conduite d’engins de déplacement des charges; N1102 Déménagement; N1103 Magasinage et préparation de commandes; N1105 Manutention manuelle de charges; N2203 Exploitation des pistes aéroportuaires; N3203 Manutention portuaire.",
+   "regions": [
+    "Centre-Val de Loire"
+   ],
+   "rome": [
+    "N1101",
+    "N1102",
+    "N1103",
+    "N1105",
+    "N2203",
+    "N3203"
+   ]
+  },
+  {
+   "code": "F1Z41",
+   "title": "Ouvriers qualifiés du travail artisanal du textile et du cuir",
+   "detail": "Regions: Grand Est, Hauts-de-France, Nouvelle-Aquitaine, Occitanie, Provence-Alpes-Côte d’Azur. ROME (annexe II): B1801 Réalisation d’articles de chapellerie; B1802 Réalisation d’articles en cuir et matériaux souples (hors vêtement); B1803 Réalisation de vêtements sur mesure ou en petite série; B1804 Réalisation d’ouvrages d’art en fils (*); D1206 Réparation d’articles en cuir et matériaux souples; D1207 Retouches en habillement.",
+   "regions": [
+    "Grand Est",
+    "Hauts-de-France",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "B1801",
+    "B1802",
+    "B1803",
+    "B1804",
+    "D1206",
+    "D1207"
+   ]
+  },
+  {
+   "code": "F3Z41",
+   "title": "Ouvriers qualifiés du travail du bois et de l’ameublement",
+   "detail": "Regions: Ile-de-France, Provence-Alpes-Côte d’Azur. ROME (annexe II): H2201 Assemblage d’ouvrages en bois; H2202 Conduite d’équipement de fabrication de l’ameublement et du bois; H2205 Première transformation de bois d’œuvre.",
+   "regions": [
+    "Ile-de-France",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "H2201",
+    "H2202",
+    "H2205"
+   ]
+  },
+  {
+   "code": "D1Z41",
+   "title": "Ouvriers qualifiés travaillant par enlèvement de métal",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bretagne, Ile-de-France, Pays de la Loire. ROME (annexe II): H2903 Conduite d’équipement d’usinage; H2905 Conduite d’équipement de formage et découpage des matériaux; H2906 mécanique; H2908 Modelage de matériaux non métalliques; H2910 Moulage sable; H3203 Fabrication de pièces en matériaux composites.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bretagne",
+    "Ile-de-France",
+    "Pays de la Loire"
+   ],
+   "rome": [
+    "H2903",
+    "H2905",
+    "H2906",
+    "H2908",
+    "H2910",
+    "H3203"
+   ]
+  },
+  {
+   "code": "A3Z40",
+   "title": "Pêcheurs, aquaculteurs salariés",
+   "detail": "Regions: Bretagne, Normandie, Nouvelle-Aquitaine, Pays de la Loire. ROME (annexe II): A1404 Aquaculture; A1415 Equipage de la pêche; A1417 Saliculture.",
+   "regions": [
+    "Bretagne",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Pays de la Loire"
+   ],
+   "rome": [
+    "A1404",
+    "A1415",
+    "A1417"
+   ]
+  },
+  {
+   "code": "J4Z80",
+   "title": "Responsables logistiques (non cadres)",
+   "detail": "Regions: Ile-de-France. ROME (annexe II): H1403 Intervention technique en gestion industrielle et logistique; N1201 Affrètement transport; N1202 chandises; N1301 Conception et organisation de la chaîne logistique; N1303 Intervention technique d’exploitation logistique; N2204 Préparation des vols; N3201 Exploitation des opérations portuaires et du transport maritime; N3202 Exploitation du transport fluvial; N4201 Direction d’exploitation des transports routiers de marchandises; N4202 Direction d’exploitation des transports routiers de personnes; N4203 marchandises; N4204 personnes.",
+   "regions": [
+    "Ile-de-France"
+   ],
+   "rome": [
+    "H1403",
+    "N1201",
+    "N1202",
+    "N1301",
+    "N1303",
+    "N2204",
+    "N3201",
+    "N3202",
+    "N4201",
+    "N4202",
+    "N4203",
+    "N4204"
+   ]
+  },
+  {
+   "code": "D1Z40",
+   "title": "Régleurs",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Ile-de-France, Normandie. ROME (annexe II): H2912 Réglage d’équipement de production industrielle.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Ile-de-France",
+    "Normandie"
+   ],
+   "rome": [
+    "H2912"
+   ]
+  },
+  {
+   "code": "S2Z61",
+   "title": "Serveurs de cafés restaurants",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Centre-Val de Loire, Grand Est, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Occitanie, Pays de la Loire. ROME (annexe II): G1801 Café, bar brasserie; G1803 Service en restauration.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Centre-Val de Loire",
+    "Grand Est",
+    "Hauts-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire"
+   ],
+   "rome": [
+    "G1801",
+    "G1803"
+   ]
+  },
+  {
+   "code": "D2Z42",
+   "title": "Soudeurs",
+   "detail": "Regions: Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Bretagne, Centre-Val de Loire, Grand Est, Nouvelle-Aquitaine, Occitanie, Pays de la Loire, Provence-Alpes-Côte d’Azur. ROME (annexe II): H2913 Soudage manuel.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Grand Est",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "H2913"
+   ]
+  },
+  {
+   "code": "V5Z82",
+   "title": "Sportifs et animateurs sportifs",
+   "detail": "Regions: Nouvelle-Aquitaine. ROME (annexe II): G1204 Education en activités sportives; L1401 Sportif professionnel.",
+   "regions": [
+    "Nouvelle-Aquitaine"
+   ],
+   "rome": [
+    "G1204",
+    "L1401"
+   ]
+  },
+  {
+   "code": "L4Z81",
+   "title": "Techniciens des services comptables et financiers",
+   "detail": "Regions: Centre-Val de Loire, Ile-de-France, Pays de la Loire. ROME (annexe II): M1203 Comptabilité.",
+   "regions": [
+    "Centre-Val de Loire",
+    "Ile-de-France",
+    "Pays de la Loire"
+   ],
+   "rome": [
+    "M1203"
+   ]
+  },
+  {
+   "code": "J5Z80",
+   "title": "Techniciens des transports et du tourisme",
+   "detail": "Regions: Ile-de-France. ROME (annexe II): D1204 Location de véhicules ou de matériel de loisirs; G1102 Promotion du tourisme local; G1301 Conception de produits touristiques; G1303 Vente de voyages; N1301 Conception et organisation de la chaîne logistique; N3201 Exploitation des opérations portuaires et du transport maritime; N3202 Exploitation du transport fluvial; N4201 Direction d’exploitation des transports routiers de marchandises; N4202 Direction d’exploitation des transports routiers de personnes; N4203 marchandises; N4204 personnes.",
+   "regions": [
+    "Ile-de-France"
+   ],
+   "rome": [
+    "D1204",
+    "G1102",
+    "G1301",
+    "G1303",
+    "N1301",
+    "N3201",
+    "N3202",
+    "N4201",
+    "N4202",
+    "N4203",
+    "N4204"
+   ]
+  },
+  {
+   "code": "M1Z80",
+   "title": "Techniciens d’étude et de développement en informatique",
+   "detail": "Regions: Provence-Alpes-Côte d’Azur. ROME (annexe II): M1805 Etudes et développement informatique.",
+   "regions": [
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "M1805"
+   ]
+  },
+  {
+   "code": "D6Z70",
+   "title": "Techniciens en mécanique et travail des métaux",
+   "detail": "Regions: Bourgogne-Franche-Comté, Centre-Val de Loire, Hauts-de-France, Normandie, Occitanie, Pays de la Loire, Provence-Alpes-Côte d’Azur. ROME (annexe II): H1506 Intervention technique qualité en mécanique et travail des métaux; H2908 Modelage de matériaux non métalliques; H2910 Moulage sable; H2912 Réglage d’équipement de production industrielle.",
+   "regions": [
+    "Bourgogne-Franche-Comté",
+    "Centre-Val de Loire",
+    "Hauts-de-France",
+    "Normandie",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "H1506",
+    "H2908",
+    "H2910",
+    "H2912"
+   ]
+  },
+  {
+   "code": "C2Z70",
+   "title": "Techniciens en électricité et en électronique",
+   "detail": "Regions: Bourgogne-Franche-Comté, Bretagne, Centre-Val de Loire, Ile-de-France, Normandie, Pays de la Loire. ROME (annexe II): H1207 Rédaction technique (**); H1209 Intervention technique en études et développement électronique; H1504 électronique.",
+   "regions": [
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Ile-de-France",
+    "Normandie",
+    "Pays de la Loire"
+   ],
+   "rome": [
+    "H1207",
+    "H1209",
+    "H1504"
+   ]
+  },
+  {
+   "code": "G1Z70",
+   "title": "Techniciens et agents de maîtrise de la maintenance et de l’environnement",
+   "detail": "Regions: Bretagne, Ile-de-France, Pays de la Loire. ROME (annexe II): A1204 Protection du patrimoine naturel; B1604 Réparation - montage en systèmes horlogers; H1101 Assistance et support technique client; H1208 Intervention technique en études et conception en automatisme; H1303 industriel; I1301 Installation et maintenance d’ascenseurs; I1302 Installation et maintenance d’automatismes; I1304 tation; I1305 Installation et maintenance électronique; I1306 Installation et maintenance en froid, conditionnement d’air; I1307 Installation et maintenance télécoms et courants faibles; I1308 Maintenance d’installation de chauffage; I1309 Maintenance électrique; I1310 Maintenance mécanique industrielle; I1503 Intervention en milieux et produits nocifs; I1601 Installation et maintenance en nautisme; I1602 Maintenance d’aéronefs; I1603 agricoles; I1604 Mécanique automobile; I1605 Mécanique de marine; I1607 Réparation de cycles, motocycles et motoculteurs de loisirs; K2301 Distribution et assainissement d’eau.",
+   "regions": [
+    "Bretagne",
+    "Ile-de-France",
+    "Pays de la Loire"
+   ],
+   "rome": [
+    "A1204",
+    "B1604",
+    "H1101",
+    "H1208",
+    "H1303",
+    "I1301",
+    "I1302",
+    "I1304",
+    "I1305",
+    "I1306",
+    "I1307",
+    "I1308",
+    "I1309",
+    "I1310",
+    "I1503",
+    "I1601",
+    "I1602",
+    "I1603",
+    "I1604",
+    "I1605",
+    "I1607",
+    "K2301"
+   ]
+  },
+  {
+   "code": "B6Z71",
+   "title": "Techniciens et chargés d’études du bâtiment et des travaux publics",
+   "detail": "Regions: Ile-de-France. ROME (annexe II): F1103 Contrôle et diagnostic technique du bâtiment; F1105 Etudes géologiques; F1106 Ingénierie et études du BTP; F1108 Métré de la construction; F1204 Sécurité et protection santé du BTP.",
+   "regions": [
+    "Ile-de-France"
+   ],
+   "rome": [
+    "F1103",
+    "F1105",
+    "F1106",
+    "F1108",
+    "F1204"
+   ]
+  },
+  {
+   "code": "G1Z71",
+   "title": "Techniciens experts",
+   "detail": "Regions: Ile-de-France, Normandie. ROME (annexe II): H1301 Inspection de conformité; I1103 Supervision d’entretien et gestion de véhicules; K2306 Supervision d’exploitation éco industrielle.",
+   "regions": [
+    "Ile-de-France",
+    "Normandie"
+   ],
+   "rome": [
+    "H1301",
+    "I1103",
+    "K2306"
+   ]
+  },
+  {
+   "code": "D2Z41",
+   "title": "Tuyauteurs",
+   "detail": "Regions: Ile-de-France. ROME (annexe II): H2914 Réalisation et montage en tuyauterie.",
+   "regions": [
+    "Ile-de-France"
+   ],
+   "rome": [
+    "H2914"
+   ]
+  },
+  {
+   "code": "A1Z42",
+   "title": "Viticulteurs, arboriculteurs salariés",
+   "detail": "Regions: all regions (metropolitan France). ROME (annexe II): A1401 Aide agricole de production fruitière ou viticole; A1405 Arboriculture et viticulture.",
+   "regions": [
+    "Auvergne-Rhône-Alpes",
+    "Bourgogne-Franche-Comté",
+    "Bretagne",
+    "Centre-Val de Loire",
+    "Corse",
+    "Grand Est",
+    "Hauts-de-France",
+    "Ile-de-France",
+    "Normandie",
+    "Nouvelle-Aquitaine",
+    "Occitanie",
+    "Pays de la Loire",
+    "Provence-Alpes-Côte d’Azur"
+   ],
+   "rome": [
+    "A1401",
+    "A1405"
+   ]
+  }
+ ]
+}
