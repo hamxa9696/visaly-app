@@ -1556,6 +1556,53 @@ def attest_route(kind, origin, destination):
             "verified": weakest, "note": home.get("note")}
 
 
+COVER_LETTER = {
+    "id": "cover-letter", "kind": "motivation_letter", "group": "letter", "optional": True,
+    "name": "Cover letter or statement of purpose",
+    "must_show": "Who you are, the job or plan, why this country and programme, how you meet each requirement, "
+                 "and the documents that prove it",
+    "required": "Optional: your choice; the official checklist does not ask for one",
+    "who": "you", "where": "Add it where the application takes extra documents (often 'other documents' or a "
+                           "letter of explanation)",
+    "stage": "apply", "attest": "none", "length": "One page",
+    "note": "A short, factual letter helps the officer find your evidence. Never claim anything your documents "
+            "do not show.",
+}
+
+
+def program_documents(program):
+    """The programme's documents as researched, and a cover letter (optional) where none of its
+    own letters is one."""
+    docs = list(program.get("documents") or [])
+    if program.get("overview") or not docs:
+        return docs
+    if not any(d.get("kind") == "motivation_letter" for d in docs):
+        docs.append(dict(COVER_LETTER))
+    return docs
+
+
+def doc_group(doc):
+    """Where a document sits on the page: a form to fill in, a letter you write, a document you
+    gather, or one your employer or an office provides."""
+    if doc.get("who", "you") != "you":
+        return "employer"
+    if doc.get("group") in ("form", "letter"):
+        return doc["group"]
+    if doc.get("kind") == "application_form":
+        return "form"
+    if doc.get("kind") == "motivation_letter":
+        return "letter"
+    return "document"
+
+
+def doc_key(program_id, doc):
+    """One file serves every programme for a kind of document (a passport, a degree); a form, a
+    letter or anything else is written for one programme, so it is kept for that one."""
+    if doc_group(doc) in ("form", "letter") or doc.get("kind") == "other":
+        return f"{program_id}/{doc['id']}"
+    return doc.get("kind")
+
+
 def _doc_text(name):
     """The words Visaly read from one of the candidate's documents ('' when there are none)."""
     from .. import onboard  # noqa: PLC0415
@@ -1573,7 +1620,7 @@ def _digest(text):
 def documents_of(program, country, origin, mine, reviews, texts):
     """The programme's documents: what each must show, where it goes, how to attest it from the
     candidate's home country, the file they linked and the AI's review of it."""
-    items = program.get("documents") or []
+    items = program_documents(program)
     if not items and not program.get("submit"):
         return None
     linked = mine.get("visa_docs") or {}
@@ -1582,7 +1629,8 @@ def documents_of(program, country, origin, mine, reviews, texts):
         item = dict(doc)
         if doc.get("attest") in ATTESTED:
             item["route"] = attest_route(doc.get("kind"), origin, country)
-        name = linked.get(doc.get("kind"))
+        item["group"] = doc_group(doc)
+        name = linked.get(doc_key(program["id"], doc))
         if name and name not in texts:
             texts[name] = _doc_text(name)
         item["file"] = name
@@ -1664,12 +1712,13 @@ def review_document(program_id, doc_id, invoker=None):
     """The strongest model reads one linked document against what the programme asks of it,
     the candidate's facts and their other documents, and says what to fix."""
     country, program = _programme(program_id)
-    doc = next((d for d in program.get("documents") or [] if d["id"] == doc_id), None)
+    doc = next((d for d in program_documents(program) if d["id"] == doc_id), None)
     if not doc:
         raise Refused("This programme does not ask for that document.")
     mine = answers()
     linked = mine.get("visa_docs") or {}
-    name = linked.get(doc["kind"])
+    key = doc_key(program_id, doc)
+    name = linked.get(key)
     if not name:
         raise Refused("Add the document first.")
     text = _doc_text(name)
@@ -1688,12 +1737,13 @@ def review_document(program_id, doc_id, invoker=None):
     who = candidate(profile, mine, kb_education=_kb_education())
     route = attest_route(doc["kind"], home, country["code"]) if doc.get("attest") in ATTESTED else None
     others = [{"kind": kind, "excerpt": " ".join(_doc_text(other).split())[:1500]}
-              for kind, other in linked.items() if kind != doc["kind"] and other][:4]
+              for kind, other in linked.items() if kind != key and other and "/" not in kind][:4]
     payload = {
         "today": date.today().isoformat(),
         "programme": program["name"], "country": country["name"], "source": program["source"],
-        "document": {k: doc.get(k) for k in ("name", "kind", "must_show", "required", "where", "stage",
-                                             "attest", "translation", "note")},
+        "document": {**{k: doc.get(k) for k in ("name", "kind", "must_show", "required", "where", "stage",
+                                                "attest", "translation", "note", "form", "language", "length")},
+                     "group": doc_group(doc)},
         "attestation": {"destination_rule": program.get("attestation_note"),
                         "home_country": _countries().get(home or "", {}).get("name"),
                         "steps": [s.get("step") for s in (route or {}).get("steps") or []]} if route else None,
@@ -1838,7 +1888,13 @@ def save_answers(change):
         else:
             mine["documents"][qid] = " ".join(str(name).split())[:200]
     for kind, name in (change.get("visa_docs") or {}).items():
-        if kind not in DOC_KINDS:
+        if "/" in kind:
+            pid, _, did = kind.partition("/")
+            _country, program = _programme(pid)
+            doc = next((d for d in program_documents(program) if d["id"] == did), None)
+            if not doc or doc_key(pid, doc) != kind:
+                raise Refused(f"No such document to add: {kind}")
+        elif kind not in DOC_KINDS:
             raise Refused(f"Not a kind of visa document: {kind}")
         if name is None:
             mine["visa_docs"].pop(kind, None)

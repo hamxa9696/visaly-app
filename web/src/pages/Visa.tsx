@@ -33,6 +33,8 @@ type Doc = {
   id: string; kind: string; name: string; must_show: string; required: true | string; who: "you" | "employer" | "authority";
   where: string; stage: "before" | "apply" | "appointment" | "arrival"; attest: string; translation?: string | null; note?: string | null;
   route?: Route; file?: string | null; review?: Review; review_stale?: boolean;
+  group: "form" | "letter" | "document" | "employer"; form?: string | null; url?: string | null; online?: boolean | null;
+  language?: string | null; length?: string | null;
 };
 type Docs = {
   items: Doc[]; submit?: { how: string; where: string; url?: string } | null; note?: string | null; about?: string | null; source?: string; checked?: string;
@@ -75,7 +77,7 @@ type View = {
 };
 type Ctx = {
   view: View; save: (change: Record<string, unknown>) => Promise<void>; check: (id: string) => void; busy: boolean; checking: string | null;
-  review: (programme: string, doc: string) => void;
+  review: (programme: string, doc: string, quiet?: boolean) => Promise<void>;
 };
 
 const RANK: Record<Verdict, number> = { eligible: 0, likely: 1, needs_offer: 2, possible: 3, not_yet: 4 };
@@ -792,24 +794,37 @@ const APPLIES: Record<Help["applies"], [string, string]> = {
 
 function docState(d: Doc): [string, string] {
   if (d.review) return [`AI ${d.review.score}/10`, d.review.verdict === "ready" ? "bg-emerald-50 text-emerald-700 ring-emerald-200" : d.review.score >= 6 ? "bg-amber-50 text-amber-700 ring-amber-200" : "bg-rose-50 text-rose-700 ring-rose-200"];
-  if (d.file) return ["Added", "bg-sky-50 text-sky-700 ring-sky-200"];
-  if (d.who !== "you") return [d.who === "employer" ? "Employer provides" : "Issued to you", "bg-black/[.03] text-muted ring-line"];
-  if (d.required !== true) return ["Only in some cases", "bg-black/[.03] text-muted ring-line"];
-  return ["Missing", "bg-rose-50 text-rose-700 ring-rose-200"];
+  if (d.file) return ["Added · not reviewed", "bg-sky-50 text-sky-700 ring-sky-200"];
+  if (d.group === "employer") return ["Employer provides", "bg-black/[.03] text-muted ring-line"];
+  if (d.required !== true) return [d.required.startsWith("Recommended") ? "Recommended" : d.required.startsWith("Optional") ? "Optional" : "Only in some cases", "bg-black/[.03] text-muted ring-line"];
+  return [d.group === "form" ? "To fill in" : d.group === "letter" ? "To write" : "Missing", "bg-rose-50 text-rose-700 ring-rose-200"];
 }
 
-/** Add a file for a kind of document, or use one already among your documents; one file
- *  serves every programme that asks for that kind. */
-function DocFile({ d, ctx, library }: { d: Doc; ctx: Ctx; library: { name: string }[] }) {
+const GROUPS: { key: Doc["group"]; title: string; hint: string }[] = [
+  { key: "form", title: "Forms to fill in", hint: "Fill them in, then add the completed copy for the AI to check every answer." },
+  { key: "letter", title: "Letters you write", hint: "Write them in your own words, then add them: the AI checks how well they make your case and suggests improvements." },
+  { key: "document", title: "Documents to gather", hint: "Add each one: the AI checks it against what this programme asks and your other documents." },
+  { key: "employer", title: "From your employer or an office", hint: "Ask for these; add them when you have them." },
+];
+/** The group the server gives; worked out here too, so a page newer than its server still lists everything. */
+const groupOf = (d: Doc): Doc["group"] => d.who && d.who !== "you" ? "employer"
+  : d.group === "form" || d.group === "letter" ? d.group
+    : d.kind === "application_form" ? "form" : d.kind === "motivation_letter" ? "letter" : "document";
+const keyOf = (p: Program, d: Doc) => (d.group === "form" || d.group === "letter" || d.kind === "other" ? `${p.id}/${d.id}` : d.kind);
+
+/** Add a file, or use one already among your documents. A passport or degree serves every
+ *  programme; a form or letter belongs to this programme alone. */
+function DocFile({ p, d, ctx, library }: { p: Program; d: Doc; ctx: Ctx; library: { name: string }[] }) {
   const input = useRef<HTMLInputElement>(null);
   const [sending, setSending] = useState(false);
   const toast = useToast();
+  const key = keyOf(p, d);
   const send = async (file: File) => {
     setSending(true);
     try {
       const added = await api<{ name: string; warning?: string | null }>("/documents", { name: file.name, data: await readFile(file), folder: "Visa" });
-      await ctx.save({ visa_docs: { [d.kind]: added.name || file.name } });
-      toast(added.warning || "Added to your documents.", added.warning ? "error" : undefined);
+      await ctx.save({ visa_docs: { [key]: added.name || file.name } });
+      toast(added.warning || "Added. Now ask the AI to review it.", added.warning ? "error" : undefined);
     } catch (e) { toast((e as Error).message, "error"); }
     finally { setSending(false); }
   };
@@ -817,11 +832,11 @@ function DocFile({ d, ctx, library }: { d: Doc; ctx: Ctx; library: { name: strin
     <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
       <input ref={input} type="file" hidden accept=".pdf,.docx,.txt,.md" onChange={(e) => e.target.files?.[0] && send(e.target.files[0])} />
       <button className="btn btn-ghost h-7 px-2.5 text-xs" disabled={sending || ctx.busy} onClick={() => input.current?.click()}>
-        {sending ? <Spinner className="size-3" /> : <FileUp className="size-3.5" />}{d.file ? "Replace" : "Add the file"}
+        {sending ? <Spinner className="size-3" /> : <FileUp className="size-3.5" />}{d.file ? "Replace the file" : "Add the file"}
       </button>
       {library.length > 0 && (
         <select className="h-7 max-w-[220px] rounded-lg bg-white px-2 text-xs ring-1 ring-inset ring-line" value=""
-          disabled={ctx.busy} onChange={(e) => e.target.value && ctx.save({ visa_docs: { [d.kind]: e.target.value } })}>
+          disabled={ctx.busy} onChange={(e) => e.target.value && ctx.save({ visa_docs: { [key]: e.target.value } })}>
           <option value="">{d.file ? "Use another of your documents…" : "Or use one of your documents…"}</option>
           {library.map((x) => <option key={x.name} value={x.name}>{x.name}</option>)}
         </select>
@@ -834,9 +849,9 @@ function DocFile({ d, ctx, library }: { d: Doc; ctx: Ctx; library: { name: strin
 function ReviewBox({ r }: { r: Review }) {
   const [label, tone] = VERDICT[r.verdict];
   return (
-    <div className="mt-2 rounded-xl bg-white p-3 ring-1 ring-inset ring-line">
+    <div className="rounded-xl bg-white p-3 ring-1 ring-inset ring-line">
       <div className="flex flex-wrap items-baseline gap-x-2">
-        <span className="text-[18px] font-semibold tabular-nums">{r.score}<span className="text-faint text-sm">/10</span></span>
+        <span className="text-[18px] font-semibold tabular-nums">{r.score}<span className="text-sm text-faint">/10</span></span>
         <span className={`text-xs font-semibold ${tone}`}>{label}</span>
         <span className="ml-auto text-[11px] text-faint">AI review · {day(r.at)}</span>
       </div>
@@ -856,84 +871,143 @@ function ReviewBox({ r }: { r: Review }) {
   );
 }
 
-/** What to hand in for this programme: each document, where it goes, how to attest it from
- *  your home country, and the AI's review of the file you added. */
+/** The AI part of one document: what it will do, the button, and its last review. */
+function AIPart({ p, x, ctx }: { p: Program; x: Doc; ctx: Ctx }) {
+  const key = `${p.id}/${x.id}`;
+  const busy = ctx.checking === key;
+  return (
+    <div className="rounded-xl bg-violet-50/60 p-3 ring-1 ring-inset ring-violet-200/70">
+      <div className="flex flex-wrap items-center gap-2">
+        <Sparkles className="size-3.5 text-violet-600" />
+        <span className="text-xs font-semibold text-ink">AI evaluation</span>
+        {x.file && (
+          <button className="btn btn-ghost ml-auto h-7 px-2.5 text-xs" disabled={ctx.busy || !!ctx.checking} onClick={() => ctx.review(p.id, x.id)}>
+            {busy ? <><Spinner className="size-3" />Reviewing, about a minute…</> : <>{x.review ? "Review again" : "Review with AI"}</>}
+          </button>
+        )}
+      </div>
+      {!x.file && <p className="mt-1 text-xs text-muted">Add the {x.group === "form" ? "completed form" : x.group === "letter" ? "letter" : "file"} and the strongest AI model reads it against what {p.name} asks, your profile and your other documents: a score out of 10, what to fix, and how.</p>}
+      {x.review_stale && !x.review && <p className="mt-1 text-xs text-amber-700">The file changed since the last review: review it again.</p>}
+      {x.review && <div className="mt-2"><ReviewBox r={x.review} /></div>}
+    </div>
+  );
+}
+
+/** What to hand in for this programme, in four groups (forms, letters, documents, the
+ *  employer's), each with where it goes, how to attest it, and the AI's evaluation. */
 function DocsTab({ p, d, ctx }: { p: Program; d: Docs; ctx: Ctx }) {
   const [open, setOpen] = useState<string | null>(null);
+  const [running, setRunning] = useState(false);
   const { data: lib } = useApi<{ documents: { name: string }[] }>("/documents");
   const library = lib?.documents ?? [];
-  const order = (x: Doc) => (x.who !== "you" ? 3 : x.required !== true ? 2 : x.file ? 1 : 0);
-  const items = [...d.items].sort((a, b) => order(a) - order(b));
+  const added = d.items.filter((x) => x.file);
+  const reviewed = added.filter((x) => x.review);
+  const waiting = added.filter((x) => !x.review);
+  const serious = reviewed.reduce((n, x) => n + x.review!.issues.filter((i) => i.severity === "high").length, 0);
+  const average = reviewed.length ? Math.round((reviewed.reduce((n, x) => n + x.review!.score, 0) / reviewed.length) * 10) / 10 : null;
+  const reviewAll = async () => {
+    setRunning(true);
+    for (const x of waiting) await ctx.review(p.id, x.id, true);
+    setRunning(false);
+  };
+  const order = (x: Doc) => (x.required !== true ? 2 : x.file ? 1 : 0);
   return (
     <section className="mt-4">
-      {d.submit && (
-        <div className="rounded-2xl bg-canvas p-4 ring-1 ring-inset ring-line text-[13px]">
-          <div className="font-semibold">How you apply</div>
-          <div className="mt-1 text-muted">{d.submit.how}</div>
-          <div className="mt-0.5 text-xs text-muted">{d.submit.where}</div>
-          {d.submit.url && <a className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-teal-700 hover:underline" href={d.submit.url} target="_blank" rel="noreferrer">Where to apply <ExternalLink className="size-3" /></a>}
+      <div className="grid gap-3 md:grid-cols-2">
+        {d.submit && (
+          <div className="rounded-2xl bg-canvas p-4 text-[13px] ring-1 ring-inset ring-line">
+            <div className="font-semibold">How you apply</div>
+            <div className="mt-1 text-muted">{d.submit.how}</div>
+            <div className="mt-0.5 text-xs text-muted">{d.submit.where}</div>
+            {d.submit.url && <a className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-teal-700 hover:underline" href={d.submit.url} target="_blank" rel="noreferrer">Where to apply <ExternalLink className="size-3" /></a>}
+          </div>
+        )}
+        <div className="rounded-2xl bg-violet-50/60 p-4 text-[13px] ring-1 ring-inset ring-violet-200/70">
+          <div className="flex items-center gap-2 font-semibold"><Sparkles className="size-4 text-violet-600" />AI evaluation of your documents</div>
+          <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+            <span><b className="font-semibold text-ink">{added.length}</b> added</span>
+            <span><b className="font-semibold text-ink">{reviewed.length}</b> reviewed</span>
+            {average != null && <span>average <b className="font-semibold text-ink">{average}/10</b></span>}
+            {serious > 0 && <span className="text-rose-700">{serious} serious {serious === 1 ? "issue" : "issues"} to fix</span>}
+          </div>
+          {waiting.length > 0 ? (
+            <button className="btn btn-primary mt-2.5 h-8 text-xs" disabled={running || ctx.busy || !!ctx.checking} onClick={reviewAll}>
+              {running ? <><Spinner className="size-3.5" />Reviewing {waiting.length}…</> : <><Sparkles className="size-3.5" />Review {waiting.length === 1 ? "the added document" : `all ${waiting.length} added`}</>}
+            </button>
+          ) : (
+            <p className="mt-1.5 text-xs text-muted">{added.length ? "Every added document has been reviewed. Replace a file to review it again." : "Add a form, letter or document below: the strongest AI model checks it against what this programme asks and says exactly what to fix."}</p>
+          )}
         </div>
-      )}
+      </div>
       {!d.origin && <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted">To see how to attest documents from your home country: <Answer need="home_country" ctx={ctx} compact /></div>}
       {d.about && <p className="mt-3 flex gap-2 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800"><AlertTriangle className="mt-px size-3.5 shrink-0" />{d.about}</p>}
-      {d.note && <p className="mt-3 flex gap-2 text-xs text-muted"><Info className="mt-px size-3.5 shrink-0 text-sky-600" />{d.note}</p>}
-      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h4 className="text-[13px] font-semibold">Documents</h4>
-        <span className="text-xs text-muted"><b className="font-semibold text-ink">{d.ready} of {d.needed}</b> of yours added</span>
-      </div>
-      <ul className="mt-1 divide-y divide-line/70">
-        {items.map((x) => {
-          const [state, tone] = docState(x);
-          const on = open === x.id;
-          const key = `${p.id}/${x.id}`;
-          return (
-            <li key={x.id} className="py-2">
-              <button className="flex w-full items-center gap-3 py-1 text-left text-[13px]" onClick={() => setOpen(on ? null : x.id)} aria-expanded={on}>
-                <span className={`min-w-0 flex-1 ${x.who !== "you" ? "text-muted" : ""}`}>{x.name}
-                  {x.required !== true && <span className="block text-xs text-faint">{x.required}</span>}
-                </span>
-                <span className={`chip shrink-0 ring-1 ring-inset ${tone}`}>{state}</span>
-                <span className="text-faint">{on ? "▴" : "▾"}</span>
-              </button>
-              {on && (
-                <div className="space-y-2 pb-2 pl-0.5 text-xs text-muted">
-                  <p><b className="font-semibold text-ink">Must show</b> · {x.must_show}</p>
-                  <p><b className="font-semibold text-ink">Where</b> · {x.where} <span className="text-faint">· {STAGE[x.stage] ?? x.stage}</span></p>
-                  {x.translation && <p><b className="font-semibold text-ink">Translation</b> · {x.translation}</p>}
-                  {x.note && <p>{x.note}</p>}
-                  {x.route && (x.route.known && x.route.steps?.length ? (
-                    <div className="rounded-xl bg-canvas p-3 ring-1 ring-inset ring-line">
-                      <div className="font-semibold text-ink">Attest it in {d.origin_name ?? "your home country"} · {x.route.steps.length} steps, {HOW[x.route.how ?? ""] ?? ""}</div>
-                      <ol className="mt-1.5 space-y-1">
-                        {x.route.steps.map((s, i) => (
-                          <li key={i} className="flex gap-2"><span className="grid size-4 shrink-0 place-items-center rounded-full bg-line text-[10px] font-semibold text-ink">{i + 1}</span>
-                            <span>{s.url ? <a className="hover:underline" href={s.url} target="_blank" rel="noreferrer">{s.step}</a> : s.step}</span></li>
-                        ))}
-                      </ol>
-                      {x.route.verified && x.route.verified !== "official" && <p className="mt-1.5 text-amber-700">From {x.route.verified === "search" ? "search results of the official sites" : "a secondary source"}: check with the office before you go.</p>}
-                    </div>
-                  ) : (
-                    <p className="rounded-xl bg-amber-50 px-3 py-2 text-amber-800">This must be attested{d.origin_name ? ` in ${d.origin_name}` : ""}. Visaly has no confirmed route for {d.origin_name ?? "your country"} yet: ask its foreign ministry how to apostille or legalise it for {p.country_name ?? "this country"}.</p>
-                  ))}
-                  {x.who === "you" && <DocFile d={x} ctx={ctx} library={library} />}
-                  {x.who === "you" && x.file && (
-                    <button className="btn btn-ghost h-7 px-2.5 text-xs" disabled={ctx.busy || ctx.checking === key} onClick={() => ctx.review(p.id, x.id)}>
-                      {ctx.checking === key ? <Spinner className="size-3" /> : <Sparkles className="size-3.5" />}{x.review ? "Review again with AI" : "Review with AI"}
+      {GROUPS.map((g) => {
+        const rows = d.items.map((x) => ({ ...x, group: groupOf(x) })).filter((x) => x.group === g.key).sort((a, b) => order(a) - order(b));
+        if (!rows.length) return null;
+        const mine = rows.filter((x) => x.required === true && g.key !== "employer");
+        return (
+          <div key={g.key} className="mt-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 className="text-[13px] font-semibold">{g.title} <span className="font-normal text-faint">({rows.length})</span></h4>
+              {mine.length > 0 && <span className="text-xs text-muted"><b className="font-semibold text-ink">{mine.filter((x) => x.file).length} of {mine.length}</b> added</span>}
+            </div>
+            <p className="text-xs text-faint">{g.hint}</p>
+            <ul className="mt-1 divide-y divide-line/70">
+              {rows.map((x) => {
+                const [state, tone] = docState(x);
+                const on = open === x.id;
+                return (
+                  <li key={x.id} className="py-2">
+                    <button className="flex w-full items-center gap-3 py-1 text-left text-[13px]" onClick={() => setOpen(on ? null : x.id)} aria-expanded={on}>
+                      <span className={`min-w-0 flex-1 ${g.key === "employer" ? "text-muted" : ""}`}>{x.name}
+                        {x.required !== true && <span className="block text-xs text-faint">{x.required}</span>}
+                      </span>
+                      {x.review && <Sparkles className="size-3.5 shrink-0 text-violet-500" />}
+                      <span className={`chip shrink-0 ring-1 ring-inset ${tone}`}>{state}</span>
+                      {g.key !== "employer" && !on
+                        ? <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-teal-700"><FileUp className="size-3.5" />{x.file ? "Open" : "Add file"}</span>
+                        : <span className="text-faint">{on ? "▴" : "▾"}</span>}
                     </button>
-                  )}
-                  {x.review_stale && !x.review && <p className="text-amber-700">The file changed since the last review: review it again.</p>}
-                  {x.review && <ReviewBox r={x.review} />}
-                </div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+                    {on && (
+                      <div className="space-y-2 pb-2 pl-0.5 text-xs text-muted">
+                        {x.form && <p><b className="font-semibold text-ink">Form</b> · {x.form}{x.online != null && <span className="text-faint"> · {x.online ? "filled in online" : "on paper or PDF"}</span>}</p>}
+                        {x.url && <a className="inline-flex items-center gap-1 font-medium text-teal-700 hover:underline" href={x.url} target="_blank" rel="noreferrer">{x.group === "form" ? "Open the form" : "Official guidance"} <ExternalLink className="size-3" /></a>}
+                        <p><b className="font-semibold text-ink">{x.group === "letter" ? "Should cover" : "Must show"}</b> · {x.must_show}</p>
+                        {(x.language || x.length) && <p><b className="font-semibold text-ink">Format</b> · {[x.language, x.length].filter(Boolean).join(", ")}</p>}
+                        <p><b className="font-semibold text-ink">Where</b> · {x.where} <span className="text-faint">· {STAGE[x.stage] ?? x.stage}</span></p>
+                        {x.translation && <p><b className="font-semibold text-ink">Translation</b> · {x.translation}</p>}
+                        {x.note && <p>{x.note}</p>}
+                        {x.route && (x.route.known && x.route.steps?.length ? (
+                          <div className="rounded-xl bg-canvas p-3 ring-1 ring-inset ring-line">
+                            <div className="font-semibold text-ink">Attest it in {d.origin_name ?? "your home country"} · {x.route.steps.length} steps, {HOW[x.route.how ?? ""] ?? ""}</div>
+                            <ol className="mt-1.5 space-y-1">
+                              {x.route.steps.map((s, i) => (
+                                <li key={i} className="flex gap-2"><span className="grid size-4 shrink-0 place-items-center rounded-full bg-line text-[10px] font-semibold text-ink">{i + 1}</span>
+                                  <span>{s.url ? <a className="hover:underline" href={s.url} target="_blank" rel="noreferrer">{s.step}</a> : s.step}</span></li>
+                              ))}
+                            </ol>
+                            {x.route.verified && x.route.verified !== "official" && <p className="mt-1.5 text-amber-700">From {x.route.verified === "search" ? "search results of the official sites" : "a secondary source"}: check with the office before you go.</p>}
+                          </div>
+                        ) : (
+                          <p className="rounded-xl bg-amber-50 px-3 py-2 text-amber-800">This must be attested{d.origin_name ? ` in ${d.origin_name}` : ""}. Visaly has no confirmed route for {d.origin_name ?? "your country"} yet: ask its foreign ministry how to apostille or legalise it for {p.country_name ?? "this country"}.</p>
+                        ))}
+                        <DocFile p={p} d={x} ctx={ctx} library={library} />
+                        <AIPart p={p} x={x} ctx={ctx} />
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
+      {d.note && <p className="mt-4 flex gap-2 text-xs text-muted"><Info className="mt-px size-3.5 shrink-0 text-sky-600" />{d.note}</p>}
       <p className="mt-3 flex flex-wrap gap-x-2 text-[11.5px] text-faint">
         {d.source && <a className="text-teal-700 hover:underline" href={d.source} target="_blank" rel="noreferrer">Official checklist</a>}
         {d.checked && <span>checked {day(d.checked)}</span>}
         {d.verified && d.verified !== "official" && <span className="text-amber-700">· {d.verified === "search" ? "via search of the official site" : "from a secondary source"}</span>}
-        <span>· The AI reads only the file you choose, when you ask.</span>
+        <span>· The AI reads only the files you add, when you ask.</span>
       </p>
     </section>
   );
@@ -1060,9 +1134,9 @@ export default function Visa() {
     catch (e) { toast((e as Error).message, "error"); }
     finally { setChecking(null); }
   };
-  const review = async (programme: string, doc: string) => {
+  const review = async (programme: string, doc: string, quiet?: boolean) => {
     setChecking(`${programme}/${doc}`);
-    try { setData(await api<View>(`/visa/${programme}/documents/${doc}/review`, {})); toast("The AI reviewed your document."); }
+    try { setData(await api<View>(`/visa/${programme}/documents/${doc}/review`, {})); if (!quiet) toast("The AI reviewed your document."); }
     catch (e) { toast((e as Error).message, "error"); }
     finally { setChecking(null); }
   };

@@ -626,7 +626,10 @@ class DocumentTests(EndpointTests):
              "required": True, "who": "you", "where": "Upload in the online form", "stage": "apply",
              "attest": "apostille_or_legalisation", "translation": None, "note": None},
             {"id": "permit", "kind": "sponsorship", "name": "Employment permit", "must_show": "The permit",
-             "required": True, "who": "employer", "where": "Upload", "stage": "apply", "attest": "none"}]
+             "required": True, "who": "employer", "where": "Upload", "stage": "apply", "attest": "none"},
+            {"id": "sop", "kind": "motivation_letter", "group": "letter", "name": "Statement of purpose",
+             "must_show": "Why this job", "required": "Recommended: the mission asks for one", "who": "you",
+             "where": "Upload", "stage": "apply", "attest": "none"}]
     RULES = {"origins": {"PK": {"apostille_member": True, "steps": {"degree": [{"step": "Verify with the HEC"}]},
                                 "apostille_step": {"step": "Apostille at the foreign ministry"},
                                 "legalisation_step": {"step": "Foreign ministry, then the embassy"},
@@ -677,6 +680,23 @@ class DocumentTests(EndpointTests):
             app.visa_answers({"visa_docs": {"degree": "not-there.pdf"}})
         with self.assertRaises(HTTPException):
             app.visa_answers({"visa_docs": {"spaceship": "degree.pdf"}})
+
+    def test_a_letter_is_kept_for_its_own_programme_and_a_degree_for_all(self):
+        self.add("sop.pdf", "I want to work in Ireland because Northwind Ltd needs a product manager. " * 3)
+        item = self.ie(app.visa_answers({"visa_docs": {"ie-csep/sop": "sop.pdf", "degree": "degree.pdf"}}))
+        groups = {d["id"]: (d["group"], d["file"]) for d in item["documents"]["items"]}
+        self.assertEqual(groups, {"degree": ("document", "degree.pdf"), "permit": ("employer", None),
+                                  "sop": ("letter", "sop.pdf")})
+        self.assertNotIn("cover-letter", groups)  # the programme has its own letter
+        de = next(p for c in app.visa_overview()["countries"] if c["code"] == "DE"
+                  for p in c["programs"] if p["id"] == "de-blue-card")
+        cover = next(d for d in de["documents"]["items"] if d["id"] == "cover-letter")
+        self.assertTrue(cover["required"].startswith("Optional"))
+        self.assertEqual(de["documents"]["needed"], sum(1 for d in de["documents"]["items"]
+                                                         if d["required"] is True and d["who"] == "you"))
+        self.assertEqual(visa.answers()["visa_docs"]["ie-csep/sop"], "sop.pdf")
+        with self.assertRaises(HTTPException):  # a degree is kept by its kind, not per programme
+            app.visa_answers({"visa_docs": {"ie-csep/degree": "degree.pdf"}})
 
     def test_the_ai_review_is_checked_kept_and_dropped_when_the_file_changes(self):
         app.visa_answers({"visa_docs": {"degree": "degree.pdf"}})

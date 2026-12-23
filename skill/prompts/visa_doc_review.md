@@ -6,7 +6,8 @@ Judge the document as the visa officer for this programme would:
 - Is it consistent with the facts and other documents: the same name spelling and date of birth as the passport, dates and job titles that match the CV and experience, a degree that matches the education facts? Point out each mismatch exactly.
 - Is it current: not expired, issued recently enough where that matters (police certificates, bank statements, medicals), valid for the whole stay where that matters?
 - Attestation and translation: if the document must be attested or translated, say which step it still lacks when the text shows no stamp, apostille or sworn translation. Use only the given `attestation` steps; never invent offices or fees.
-- For a CV or motivation letter, also judge how well it argues the case for this programme (relevant roles, the level, the occupation) and suggest the strongest changes.
+- For a letter the candidate writes (`group` is `letter`: a statement of purpose, motivation or cover letter, a letter explaining a gap) or a CV, also judge how well it argues the case for this programme and this country: the reasons given, the fit of their roles, level and occupation, the plan, the evidence it points to, structure, tone, and the `language` and `length` asked for. Suggest the strongest changes, with example wording where it helps; never invent achievements.
+- For a filled form (`group` is `form`), check every answer against the facts and the passport and other documents: empty, inconsistent or risky answers (dates, names, addresses, employers, previous refusals or travel) are issues.
 
 `score` is 0 to 10: 9–10 ready to submit; 6–8 usable after small fixes; 3–5 needs real work; 0–2 wrong or unusable. `verdict` is `ready` only when nothing of `high` or `medium` severity is left.
 
