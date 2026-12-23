@@ -150,7 +150,7 @@ def answers():
     return {"birth_date": born, "languages": mine.get("languages") or {},
             "partner": mine.get("partner"), "offers": mine.get("offers") or {},
             "marks": mine.get("marks") or {}, "values": mine.get("values") or {},
-            "documents": mine.get("documents") or {}}
+            "documents": mine.get("documents") or {}, "visa_docs": mine.get("visa_docs") or {}}
 
 
 def _keep(mine):
@@ -167,8 +167,8 @@ def _keep(mine):
         standing["personal"] = personal
     else:
         standing.pop("personal", None)
-    standing["visa"] = {k: mine[k] for k in ("languages", "partner", "offers", "marks", "values", "documents")
-                        if mine.get(k)}
+    standing["visa"] = {k: mine[k] for k in ("languages", "partner", "offers", "marks", "values", "documents",
+                                                  "visa_docs") if mine.get(k)}
     if not standing["visa"]:
         standing.pop("visa")
     desktop.write_private(state.folder() / "answers.json", json.dumps(standing, ensure_ascii=False, indent=2))
@@ -1463,6 +1463,8 @@ def overview(today=None):
     digest = _facts_digest(profile)
     home, home_from = home_country(profile, mine)
     fx = fx_rates()
+    nationality = _nationality(profile, mine, home)
+    reviews, texts = _read("reviews.json", {}), {}
     try:
         targets = state.search_countries()
     except Exception:  # noqa: BLE001 - the order is a nicety
@@ -1474,7 +1476,9 @@ def overview(today=None):
             found = checks.get(program["id"]) or {}
             fresh = found.get("facts") == digest
             item = assess(program, country["code"], who, found.get("answers") if fresh else None)
-            item.update(fees=fees_of(program, country["code"], home, fx))
+            item.update(fees=fees_of(program, country["code"], home, fx),
+                        documents=documents_of(program, country["code"], home, mine, reviews, texts),
+                        fee_help=fee_help_of(program, nationality))
             item.update(country=country["code"], country_name=country["name"],
                         ai_at=found.get("at"), ai_stale=bool(found) and not fresh)
             programs.append(item)
@@ -1495,6 +1499,227 @@ def overview(today=None):
         "answers": mine, "top": top, "asks": asks(countries, all_questions, mine, ranked)[:12],
         "questions": all_questions, "countries": countries,
     }
+
+
+# ------------------------------------------------- documents, attestation and ways to pay less
+
+DOC_REVIEW = "visa_doc_review"
+DOC_KINDS = ("passport", "photo", "application_form", "degree", "transcript", "school_certificate",
+             "professional_licence", "recognition", "skills_assessment", "experience_letter", "cv",
+             "payslips", "job_offer", "contract", "sponsorship", "language_test", "police_certificate",
+             "medical", "health_insurance", "funds", "accommodation", "marriage_certificate",
+             "birth_certificate", "motivation_letter", "other")
+ATTESTED = ("apostille_or_legalisation", "varies")
+REVIEW_VERDICTS = ("ready", "fix", "wrong_document", "unreadable")
+SEVERITIES = ("high", "medium", "low")
+
+
+def attestation_rules():
+    """skill/standards/attestation.json: how each home country attests its documents, and what
+    each destination accepts (cached until the file changes)."""
+    path = skill_root() / "standards" / "attestation.json"
+    stamp = path.stat().st_mtime if path.is_file() else None
+    if _loaded.get("attest_stamp") != stamp:
+        data = json.loads(path.read_text("utf-8")) if stamp else {}
+        _loaded.update(attest_stamp=stamp, attest={"origins": data.get("origins") or {},
+                                                   "destinations": data.get("destinations") or {}})
+    return _loaded["attest"]
+
+
+def attest_route(kind, origin, destination):
+    """The steps, in the home country, that make a document of this kind usable in the
+    destination: the home country's own checks, then an apostille, the destination embassy's
+    legalisation, or what the destination asks instead."""
+    rules = attestation_rules()
+    home = rules["origins"].get(origin or "")
+    if not home:
+        return {"known": False}
+    there = rules["destinations"].get(destination) or {}
+    steps = [dict(s) for s in (home.get("steps") or {}).get(kind) or []]
+    instead = (there.get("instead") or {})
+    instead = instead.get(origin) or instead.get("*")
+    if instead:
+        how, last = "destination", {"step": instead, "verified": there.get("instead_verified") or there.get("verified"),
+                                    "url": next((u for u in there.get("instead_sources") or []
+                                                 if origin and origin.lower() in u), there.get("source"))}
+    elif home.get("apostille_member") and there.get("apostille_member") \
+            and origin not in (there.get("objects_to") or []):
+        how, last = "apostille", home.get("apostille_step")
+    else:
+        how, last = "legalisation", home.get("legalisation_step")
+    if last:
+        steps.append(dict(last))
+    rank = ("official", "search", "secondary")
+    marks = [s.get("verified") for s in steps if s.get("verified") in rank] + [home.get("verified")]
+    weakest = max((m for m in marks if m in rank), key=rank.index, default=None)
+    return {"known": True, "how": how, "steps": steps, "source": home.get("source"),
+            "verified": weakest, "note": home.get("note")}
+
+
+def _doc_text(name):
+    """The words Visaly read from one of the candidate's documents ('' when there are none)."""
+    from .. import onboard  # noqa: PLC0415
+
+    if not name:
+        return ""
+    path = onboard.workspace(state.folder()).parent / f"{name}.txt"
+    return path.read_text("utf-8", errors="replace") if path.is_file() else ""
+
+
+def _digest(text):
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:16]
+
+
+def documents_of(program, country, origin, mine, reviews, texts):
+    """The programme's documents: what each must show, where it goes, how to attest it from the
+    candidate's home country, the file they linked and the AI's review of it."""
+    items = program.get("documents") or []
+    if not items and not program.get("submit"):
+        return None
+    linked = mine.get("visa_docs") or {}
+    out = []
+    for doc in items:
+        item = dict(doc)
+        if doc.get("attest") in ATTESTED:
+            item["route"] = attest_route(doc.get("kind"), origin, country)
+        name = linked.get(doc.get("kind"))
+        if name and name not in texts:
+            texts[name] = _doc_text(name)
+        item["file"] = name
+        found = reviews.get(f"{program['id']}/{doc['id']}")
+        if found and name and found.get("file") == name and found.get("digest") == _digest(texts.get(name, "")):
+            item["review"] = {k: found.get(k) for k in ("at", "score", "verdict", "summary", "issues", "strengths")}
+        elif found:
+            item["review_stale"] = True
+        out.append(item)
+    yours = [d for d in out if d.get("required") is True and d.get("who", "you") == "you"]
+    return {"items": out, "submit": program.get("submit"), "note": program.get("attestation_note"),
+            "about": program.get("documents_note"),
+            "source": program.get("documents_source"), "checked": program.get("documents_checked"),
+            "verified": program.get("documents_verified"), "origin": origin,
+            "origin_name": _countries().get(origin or "", {}).get("name"),
+            "ready": sum(1 for d in yours if d.get("file")), "needed": len(yours)}
+
+
+def fee_help_of(program, nationality):
+    """Ways to pay less, each marked: `no` when it is only for other nationalities, `ask` for
+    what an employer or sponsor may pay, `check` for the rest (the candidate's case decides)."""
+    out = []
+    for help_ in program.get("fee_help") or []:
+        only = help_.get("nationalities") or []
+        if only and nationality:
+            applies = "yes" if nationality in only else "no"
+        elif help_.get("kind") in ("employer", "sponsor"):
+            applies = "ask"
+        else:
+            applies = "check"
+        out.append({**help_, "applies": applies})
+    return out
+
+
+def _nationality(profile, mine, home):
+    try:
+        standing, onboarding = _standing()
+    except Refused:
+        standing, onboarding = {}, {}
+    for source in (standing, onboarding, profile or {}):
+        code = country_code(source.get("nationality") or (source.get("personal") or {}).get("nationality"))
+        if code:
+            return code
+    return home
+
+
+def _review_validator(value):
+    score = value.get("score")
+    if not isinstance(score, int) or not 0 <= score <= 10:
+        raise ValueError("`score` must be a whole number from 0 to 10.")
+    verdict = value.get("verdict")
+    if verdict not in REVIEW_VERDICTS:
+        raise ValueError(f"`verdict` must be one of {', '.join(REVIEW_VERDICTS)}.")
+    summary = " ".join(str(value.get("summary") or "").split())
+    if not summary:
+        raise ValueError("Give a one or two sentence `summary`.")
+    issues = []
+    for item in value.get("issues") or []:
+        if item.get("severity") not in SEVERITIES:
+            raise ValueError(f"Each issue's `severity` must be one of {', '.join(SEVERITIES)}.")
+        problem = " ".join(str(item.get("problem") or "").split())
+        fix = " ".join(str(item.get("fix") or "").split())
+        if not problem or not fix:
+            raise ValueError("Each issue needs a `problem` and a `fix`.")
+        if re.search(r"\bF\d+\b", problem + " " + fix):
+            raise ValueError("Don't write fact numbers (F12) in `problem` or `fix`: the candidate can't see them; "
+                             "name the fact itself.")
+        issues.append({"severity": item["severity"], "problem": problem[:600], "fix": fix[:600]})
+    if verdict != "ready" and not issues:
+        raise ValueError("A verdict other than ready must list the issues to fix.")
+    strengths = [re.sub(r"\s*\((?:F\d+(?:[–-]F?\d+)?(?:,\s*)?)+\)", "", " ".join(str(s).split()))[:240]
+                 for s in value.get("strengths") or [] if str(s).strip()]
+    order = {s: i for i, s in enumerate(SEVERITIES)}
+    return {"score": score, "verdict": verdict, "summary": summary[:500],
+            "issues": sorted(issues, key=lambda i: order[i["severity"]])[:8], "strengths": strengths[:5]}
+
+
+def review_document(program_id, doc_id, invoker=None):
+    """The strongest model reads one linked document against what the programme asks of it,
+    the candidate's facts and their other documents, and says what to fix."""
+    country, program = _programme(program_id)
+    doc = next((d for d in program.get("documents") or [] if d["id"] == doc_id), None)
+    if not doc:
+        raise Refused("This programme does not ask for that document.")
+    mine = answers()
+    linked = mine.get("visa_docs") or {}
+    name = linked.get(doc["kind"])
+    if not name:
+        raise Refused("Add the document first.")
+    text = _doc_text(name)
+    if len(text.strip()) < 80:
+        raise Refused("Visaly could not read the words in that file (a scan or a photo?). "
+                      "Save it as a text PDF and add it again.")
+    profile = _profile()
+    from .extract import cloud_host  # noqa: PLC0415
+
+    host = cloud_host()
+    if not host:
+        raise Refused("Choose a writer (Claude or Codex) in Settings first.")
+    if hosts.limited(host):
+        host = hosts.fallback(host) or host
+    home, _ = home_country(profile, mine)
+    who = candidate(profile, mine, kb_education=_kb_education())
+    route = attest_route(doc["kind"], home, country["code"]) if doc.get("attest") in ATTESTED else None
+    others = [{"kind": kind, "excerpt": " ".join(_doc_text(other).split())[:1500]}
+              for kind, other in linked.items() if kind != doc["kind"] and other][:4]
+    payload = {
+        "today": date.today().isoformat(),
+        "programme": program["name"], "country": country["name"], "source": program["source"],
+        "document": {k: doc.get(k) for k in ("name", "kind", "must_show", "required", "where", "stage",
+                                             "attest", "translation", "note")},
+        "attestation": {"destination_rule": program.get("attestation_note"),
+                        "home_country": _countries().get(home or "", {}).get("name"),
+                        "steps": [s.get("step") for s in (route or {}).get("steps") or []]} if route else None,
+        "programme_requirements": [r["text"] for r in program.get("requirements") or []],
+        "candidate": {"headline": (profile or {}).get("headline"), "age": who["age"],
+                      "education": LEVEL_LABEL.get(who["education"]), "education_line": who["education_line"],
+                      "years_of_work": _years(who["months"]), "languages": who["languages"]},
+        "facts": _facts(profile) if profile else [],
+        "other_documents": others,
+        "document_text": text[:30000],
+    }
+
+    def log(kind_, ref, host_name, tier, est_in, est_out, outcome):
+        with state.db() as connection:
+            hosts.record(connection, kind_, ref, host_name, tier, est_in, est_out, outcome)
+
+    try:
+        found, _tier = hosts.ask(DOC_REVIEW, payload, _review_validator, host=host,
+                                 ref=f"{program_id}/{doc_id}", log=log, invoker=invoker or hosts.invoke)
+    except hosts.TaskFailed as error:
+        raise Refused("The AI's review could not be read; try again in a minute.") from error
+    reviews = _read("reviews.json", {})
+    reviews[f"{program_id}/{doc_id}"] = {"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "file": name,
+                                         "digest": _digest(text), **found}
+    _write("reviews.json", reviews)
+    return overview()
 
 
 # --------------------------------------------------------------------------- saving answers
@@ -1612,6 +1837,16 @@ def save_answers(change):
             mine["documents"].pop(qid, None)
         else:
             mine["documents"][qid] = " ".join(str(name).split())[:200]
+    for kind, name in (change.get("visa_docs") or {}).items():
+        if kind not in DOC_KINDS:
+            raise Refused(f"Not a kind of visa document: {kind}")
+        if name is None:
+            mine["visa_docs"].pop(kind, None)
+            continue
+        name = " ".join(str(name).split())[:200]
+        if not _doc_text(name):
+            raise Refused("That document is not among your documents, or Visaly could not read it.")
+        mine["visa_docs"][kind] = name
     _keep(mine)
     return overview()
 

@@ -25,6 +25,7 @@ tasks:                                 # default tier per task type
   rewrite_part: standard            # the words the candidate selected in a CV or letter, rewritten as they asked
   suggest_answer: standard          # a suggested answer for a question left to the candidate
   visa_check: top                   # visa requirements that need judgement, read against the candidate's facts
+  visa_doc_review: top              # one visa document read against what the programme asks of it
 prompt_files:                      # task types that share a prompt
   answer_question_long: answer_question
 hosts:

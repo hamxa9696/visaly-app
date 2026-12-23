@@ -1,0 +1,873 @@
+{
+  "generated": "2026-12-23",
+  "origins": {
+    "PK": {
+      "apostille_member": true,
+      "apostille_since": "2023-03-09",
+      "apostille_authority": "Ministry of Foreign Affairs, Islamabad, and its liaison offices in Lahore, Karachi, Peshawar, Quetta and Gujrat. Apply first at apostille.mofa.gov.pk (required since 27 July 2026); since 12 October 2026 general and apostille attestation can also be submitted at portal-attestation.mofa.gov.pk and an e-Certificate is emailed. Fee Rs 3,000 per personal or educational document.",
+      "steps": {
+        "degree": [
+          {
+            "step": "Attest the degree with the Higher Education Commission (HEC) online at eservices.hec.gov.pk: HEC checks your details with NADRA, your university verifies the degree, then HEC emails an e-Attestation Certificate (Rs 3,000 per document). Foreign degrees: HEC attests only its own equivalence letter.",
+            "url": "https://www.hec.gov.pk/english/services/students/DAS/Pages/Degree-Attestation.aspx",
+            "verified": "official"
+          }
+        ],
+        "transcript": [
+          {
+            "step": "Attest the transcript with HEC through the same online system (transcripts can be attested before the degree is issued; mark incomplete transcripts as such).",
+            "url": "https://www.hec.gov.pk/english/services/students/DAS/Pages/Degree-Attestation.aspx",
+            "verified": "official"
+          }
+        ],
+        "school_certificate": [
+          {
+            "step": "Get the Matric/Intermediate certificate verified by the Board (BISE) that issued it.",
+            "url": "https://ibcc.edu.pk/attestation-application-process/",
+            "verified": "official"
+          },
+          {
+            "step": "Have it attested by the Inter Board Committee of Chairmen (IBCC): register at attest.ibcc.edu.pk, book an appointment or courier, pay, then hand in the board verification, original and copy, and CNIC copy.",
+            "url": "https://ibcc.edu.pk/attestation-application-process/",
+            "verified": "official"
+          }
+        ],
+        "police_certificate": [
+          {
+            "step": "Get a police character certificate issued by the District Police Officer (DPO) of your district (Political Agent in former tribal areas). Apply through your province's service: Punjab at a Police Khidmat Markaz (pkm.punjab.gov.pk), Sindh at prvs.sindhpolice.gov.pk, Islamabad at islamabadpolice.gov.pk, Balochistan at pkm.balochistanpolice.gov.pk, Khyber Pakhtunkhwa in person at the SSP office. From abroad, apply through the Pakistani embassy or consulate.",
+            "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/medical-police/police-certificates/how/pakistan.html",
+            "verified": "official",
+            "note": "DPO requirement from the MOFA attestation SOPs (May 2026); provincial portals from the Canadian government page."
+          }
+        ],
+        "birth_certificate": [
+          {
+            "step": "Get the NADRA computerised birth certificate from your Union Council, signed by the Union Council Secretary (a hospital certificate must be signed and stamped by the Medical Superintendent or Deputy).",
+            "url": "https://mofa.gov.pk//storage/files/1/6a8535a9aff29.pdf",
+            "verified": "official"
+          }
+        ],
+        "marriage_certificate": [
+          {
+            "step": "Bring the original Nikah Nama signed and stamped by the Nikah Registrar with the NADRA Marriage Registration Certificate (MRC) from the Union Council, plus the bride's CNIC showing her husband's name (or a NADRA Family Registration Certificate).",
+            "url": "https://mofa.gov.pk//storage/files/1/6a8535a9aff29.pdf",
+            "verified": "official"
+          }
+        ],
+        "experience_letter": [
+          {
+            "step": "Get the letter on the employer's letterhead with the named seal and signature of the Head of HR. Some professions need an extra attestation first: engineers by the Pakistan Engineering Council, doctors, nurses and pharmacists by the Ministry of National Health Services, teachers by the District Education Officer or university Registrar, technicians by NAVTTC.",
+            "url": "https://mofa.gov.pk//storage/files/1/6a8535a9aff29.pdf",
+            "verified": "official"
+          }
+        ]
+      },
+      "apostille_step": {
+        "step": "Apostille at the Ministry of Foreign Affairs: register and apply at apostille.mofa.gov.pk (or portal-attestation.mofa.gov.pk), pay the emailed challan, then visit on the given date or use an authorised courier.",
+        "url": "https://mofa.gov.pk/consular-service-attestation-of-documents",
+        "verified": "official"
+      },
+      "legalisation_step": {
+        "step": "General attestation at the Ministry of Foreign Affairs (no fee, revenue stamps only; apply at portal-attestation.mofa.gov.pk), then legalisation at the destination country's embassy where it asks for it.",
+        "url": "https://mofa.gov.pk/consular-service-attestation-of-documents",
+        "verified": "official"
+      },
+      "source": "https://mofa.gov.pk/consular-service-attestation-of-documents",
+      "verified": "official",
+      "note": "Pakistan's declaration to HCCH says the Convention does not apply to India. Its apostilles are not accepted by Germany, the Netherlands, Austria, Finland, Denmark, Poland, Greece and the Czech Republic (objections in the HCCH table). MOFA posted short suspensions of counter services in November 2026 and points applicants to the online portal."
+    },
+    "IN": {
+      "apostille_member": true,
+      "apostille_since": "2005-07-14",
+      "apostille_authority": "Ministry of External Affairs (CPV Division, New Delhi, branch secretariats and some passport offices), through its outsourced collection agencies; online via e-Sanad (esanad.nic.in) for documents held in a digital depository (CBSE from 2014, National Academic Depository, and states being added: Punjab, Tamil Nadu, Puducherry).",
+      "steps": {
+        "degree": [
+          {
+            "step": "If the degree is in the National Academic Depository, apply on e-Sanad (esanad.nic.in): the university verifies it online and MEA apostilles it.",
+            "url": "https://esanad.nic.in/",
+            "verified": "official"
+          },
+          {
+            "step": "Otherwise, have it authenticated first by the education (HRD) department of the state that issued it.",
+            "url": "https://www.mea.gov.in/apostille-menu.htm",
+            "verified": "search"
+          }
+        ],
+        "transcript": [
+          {
+            "step": "Authenticate through e-Sanad if held digitally, otherwise by the issuing state's education (HRD) department.",
+            "url": "https://www.mea.gov.in/apostille-menu.htm",
+            "verified": "search"
+          }
+        ],
+        "school_certificate": [
+          {
+            "step": "CBSE certificates from 2014 on: apply on e-Sanad. State board certificates: authentication by the state education department first.",
+            "url": "https://esanad.nic.in/",
+            "verified": "official",
+            "note": "CBSE route official (esanad.nic.in); state-board route from MEA search snippet."
+          }
+        ],
+        "police_certificate": [
+          {
+            "step": "Apply for a Police Clearance Certificate (PCC) on the Passport Seva portal and attend the Passport Seva Kendra or Regional Passport Office; local police stations do not issue it.",
+            "url": "https://www.passportindia.gov.in/",
+            "verified": "search"
+          }
+        ],
+        "birth_certificate": [
+          {
+            "step": "Have it authenticated by the Home Department or General Administration Department (GAD) of the state that issued it.",
+            "url": "https://www.mea.gov.in/apostille-menu.htm",
+            "verified": "search"
+          }
+        ],
+        "marriage_certificate": [
+          {
+            "step": "Have it authenticated by the Home Department or General Administration Department (GAD) of the issuing state.",
+            "url": "https://www.mea.gov.in/apostille-menu.htm",
+            "verified": "search"
+          }
+        ]
+      },
+      "apostille_step": {
+        "step": "Apostille by the Ministry of External Affairs, handed in and collected through its outsourced agencies (or online through e-Sanad).",
+        "url": "https://esanad.nic.in/",
+        "verified": "official"
+      },
+      "legalisation_step": {
+        "step": "Attestation by the Ministry of External Affairs, then by the destination country's embassy (the UAE Embassy in New Delhi requires MEA attestation first).",
+        "url": "https://www.mofa.gov.ae/en/Missions/New-Delhi/Services/Services-for-Individuals/Attestation-Information",
+        "verified": "official"
+      },
+      "source": "https://esanad.nic.in/",
+      "verified": "official",
+      "note": "mea.gov.in did not answer today; state-level steps come from search snippets of MEA pages. Germany still objects to India's accession; Belgium, Finland, the Netherlands and Spain withdrew theirs."
+    },
+    "BD": {
+      "apostille_member": true,
+      "apostille_since": "2025-03-30",
+      "apostille_authority": "Ministry of Foreign Affairs (e-Apostilles since 23 April 2025; e-Register at mofa-servicedirectory.apostille.mygov.bd)",
+      "steps": {
+        "degree": [
+          {
+            "step": "Get the degree attested by the university that issued it and by the Ministry of Education before MOFA.",
+            "url": "https://www.vfsglobal.com/one-pager/italy/bangladesh/consular-services/english/pdf/Checklist_for_Legalization-Mar-2026.pdf",
+            "verified": "search"
+          }
+        ],
+        "school_certificate": [
+          {
+            "step": "Get the certificate attested by the education board that issued it and by the Ministry of Education before MOFA.",
+            "url": "https://www.vfsglobal.com/one-pager/italy/bangladesh/consular-services/english/pdf/Checklist_for_Legalization-Mar-2026.pdf",
+            "verified": "search"
+          }
+        ],
+        "birth_certificate": [
+          {
+            "step": "Get the birth certificate from the registry office where the birth was registered (Union Parishad, Pourashava, City Corporation or Cantonment Board).",
+            "url": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/bangladesh",
+            "verified": "official"
+          }
+        ],
+        "marriage_certificate": [
+          {
+            "step": "Muslim marriage: get the certificate (Nikahnama) from the registrar (Kazi) who solemnised the marriage.",
+            "url": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/bangladesh",
+            "verified": "official"
+          }
+        ]
+      },
+      "apostille_step": {
+        "step": "e-Apostille from the Ministry of Foreign Affairs; the receiver can check it on the e-Register.",
+        "url": "https://mofa-servicedirectory.apostille.mygov.bd",
+        "verified": "official"
+      },
+      "legalisation_step": {
+        "step": "Attestation by the Ministry of Foreign Affairs, then by the destination's embassy. For the Netherlands: notary, then Ministry of Justice, then Ministry of Foreign Affairs.",
+        "url": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/bangladesh",
+        "verified": "official"
+      },
+      "source": "https://assets.hcch.net/docs/c0923c8c-b3b1-4662-904c-edbc25765f07.pdf",
+      "verified": "official",
+      "note": "Apostille date and authority from HCCH; education steps only from search. 12 states objected, among them Germany, the Netherlands, Belgium, France, Austria, Finland and Denmark. No police certificate route confirmed."
+    },
+    "PH": {
+      "apostille_member": true,
+      "apostille_since": "2019-05-14",
+      "apostille_authority": "Department of Foreign Affairs (DFA), Office of Consular Affairs; e-Apostille online for PSA eCertificates and CHED eCAVs",
+      "steps": {
+        "degree": [
+          {
+            "step": "Get certified true copies of the diploma from your school and a Certification, Authentication and Verification (CAV) from CHED (private or local colleges) or from the school itself (state universities); TESDA CAV for technical-vocational courses.",
+            "url": "https://consular.dfa.gov.ph/requirements-of-documents",
+            "verified": "search"
+          }
+        ],
+        "transcript": [
+          {
+            "step": "Get a certified true copy of the Transcript of Records and a CAV, as for the diploma (CHED eCAV can be apostilled fully online).",
+            "url": "https://consular.dfa.gov.ph/requirements-of-documents",
+            "verified": "search"
+          }
+        ],
+        "school_certificate": [
+          {
+            "step": "Get certified true copies of Form 137 and the diploma and a CAV from the DepEd regional office.",
+            "url": "https://consular.dfa.gov.ph/requirements-of-documents",
+            "verified": "search",
+            "note": "Sources differ on DepEd or TESDA."
+          }
+        ],
+        "police_certificate": [
+          {
+            "step": "Get an original NBI Clearance with the dry seal (copies and laminated clearances are refused).",
+            "url": "https://consular.dfa.gov.ph/requirements-of-documents",
+            "verified": "search"
+          }
+        ],
+        "birth_certificate": [
+          {
+            "step": "Request the birth certificate from the Philippine Statistics Authority (PSA); a PSA eCertificate can be apostilled fully online.",
+            "url": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/philippines",
+            "verified": "official"
+          }
+        ],
+        "marriage_certificate": [
+          {
+            "step": "Request the marriage certificate from the Philippine Statistics Authority (PSA).",
+            "url": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/philippines",
+            "verified": "official"
+          }
+        ]
+      },
+      "apostille_step": {
+        "step": "Apostille at the DFA (book an appointment; e-Apostille for PSA eCertificates and CHED eCAVs). Germany cannot legalise e-Apostilles.",
+        "url": "https://consular.dfa.gov.ph/requirements-of-documents",
+        "verified": "search"
+      },
+      "legalisation_step": null,
+      "source": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/philippines",
+      "verified": "search",
+      "note": "DFA pages are behind a bot check; steps from search snippets. Germany still objects (Austria, Greece and Finland withdrew). PSA source is official (NetherlandsWorldwide)."
+    },
+    "NG": {
+      "apostille_member": false,
+      "apostille_since": null,
+      "apostille_authority": null,
+      "steps": {
+        "degree": [
+          {
+            "step": "Have the certificate attested by the Federal Ministry of Education before the Ministry of Foreign Affairs.",
+            "url": "https://www.mondaq.com/nigeria/court-procedure/754614/document-authentication-and-legalization-nigeria",
+            "verified": "search"
+          }
+        ],
+        "birth_certificate": [
+          {
+            "step": "Get the birth certificate from the National Population Commission (NPC), the only issuing authority.",
+            "url": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/nigeria",
+            "verified": "official"
+          }
+        ],
+        "marriage_certificate": [
+          {
+            "step": "Get the marriage certificate from the Federal Marriage Registry (marriages before 23 January 2019: re-issue through the Federal Ministry of Interior).",
+            "url": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/nigeria",
+            "verified": "official"
+          }
+        ]
+      },
+      "apostille_step": null,
+      "legalisation_step": {
+        "step": "Authentication by the Ministry of Foreign Affairs, Abuja, then legalisation by the destination's embassy where it asks for it (the Netherlands needs only the Nigerian MFA step).",
+        "url": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/nigeria",
+        "verified": "official"
+      },
+      "source": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/nigeria",
+      "verified": "official",
+      "note": "No official Nigerian checklist found; education step from a law-firm page."
+    },
+    "EG": {
+      "apostille_member": false,
+      "apostille_since": null,
+      "apostille_authority": null,
+      "steps": {
+        "degree": [
+          {
+            "step": "Public university: stamp of the faculty, then of the university's Secretary-General. Private universities and higher institutes: Ministry of Higher Education. Al-Azhar degrees: Al-Azhar University.",
+            "url": "https://www.mfa.gov.eg/ar/RatificationOffices/AuthenticationProcedure",
+            "verified": "official"
+          }
+        ],
+        "transcript": [
+          {
+            "step": "Same as the degree: faculty, then the university's Secretary-General (public universities).",
+            "url": "https://www.mfa.gov.eg/ar/RatificationOffices/AuthenticationProcedure",
+            "verified": "official"
+          }
+        ],
+        "police_certificate": [
+          {
+            "step": "An electronic criminal record certificate needs no prior stamp; a paper one needs the stamp of the main Criminal Evidence department.",
+            "url": "https://www.mfa.gov.eg/ar/RatificationOffices/AuthenticationProcedure",
+            "verified": "official"
+          }
+        ],
+        "birth_certificate": [
+          {
+            "step": "Civil Status stamp (Abbassia, Giza or other approved civil registry; in governorates the civil registry approved by MFA). Paper certificates from health offices: Ministry of Health or the governorate health directorate, then the governorate Secretary-General.",
+            "url": "https://www.mfa.gov.eg/ar/RatificationOffices/AuthenticationProcedure",
+            "verified": "official"
+          }
+        ],
+        "marriage_certificate": [
+          {
+            "step": "Civil Status stamp from an approved civil registry.",
+            "url": "https://www.mfa.gov.eg/ar/RatificationOffices/AuthenticationProcedure",
+            "verified": "official"
+          }
+        ],
+        "experience_letter": [
+          {
+            "step": "Non-government employer: stamp of the branch notary office (Shahr al-Aqari), then of its Secretary-General.",
+            "url": "https://www.mfa.gov.eg/ar/RatificationOffices/AuthenticationProcedure",
+            "verified": "official"
+          }
+        ]
+      },
+      "apostille_step": null,
+      "legalisation_step": {
+        "step": "Authentication at a Ministry of Foreign Affairs authentication office (EGP 115 ordinary), then legalisation at the destination's embassy in Cairo (the Netherlands requires the Dutch embassy step).",
+        "url": "https://www.mfa.gov.eg/ar/RatificationOffices/AuthenticationProcedure",
+        "verified": "official"
+      },
+      "source": "https://www.mfa.gov.eg/ar/RatificationOffices/AuthenticationProcedure",
+      "verified": "official",
+      "note": "Page is in Arabic."
+    },
+    "LK": {
+      "apostille_member": false,
+      "apostille_since": null,
+      "apostille_authority": null,
+      "steps": {
+        "degree": [
+          {
+            "step": "Bring the original degree and copies certified by the university Registrar; the Ministry confirms it with the university before attesting.",
+            "url": "https://www.mfa.gov.lk/public/sites/default/files/2026-01/consular-guidlines-new.pdf",
+            "verified": "official"
+          }
+        ],
+        "school_certificate": [
+          {
+            "step": "GCE O/L and A/L after 2001: request at certificate.doenets.lk, choosing 'Foreign Ministry Certificate (Direct to Foreign Ministry)', then finish online at the MFA consular portal. Older results: apply at the Department of Examinations, which forwards them. School leaving certificates: certified by the Zonal Director of Education.",
+            "url": "https://www.mfa.gov.lk/certificates-issued-by-the-department-of-examinations",
+            "verified": "official"
+          }
+        ],
+        "police_certificate": [
+          {
+            "step": "Get a Police Clearance Report from Police Headquarters on its own format.",
+            "url": "https://www.mfa.gov.lk/public/sites/default/files/2026-01/consular-guidlines-new.pdf",
+            "verified": "official"
+          }
+        ],
+        "birth_certificate": [
+          {
+            "step": "Get a certified copy from the District Registrar (issued or re-certified on or after 1 January 2008).",
+            "url": "https://www.mfa.gov.lk/public/sites/default/files/2026-01/consular-guidlines-new.pdf",
+            "verified": "official"
+          }
+        ],
+        "marriage_certificate": [
+          {
+            "step": "Get a certified copy from the District Registrar (issued or re-certified on or after 1 January 2008).",
+            "url": "https://www.mfa.gov.lk/public/sites/default/files/2026-01/consular-guidlines-new.pdf",
+            "verified": "official"
+          }
+        ],
+        "experience_letter": [
+          {
+            "step": "Private sector: original service certificate, a copy certified by the head of the company, plus the appointment letter and proof of employment (last three months' salary or EPF/ETF).",
+            "url": "https://www.mfa.gov.lk/public/sites/default/files/2026-01/consular-guidlines-new.pdf",
+            "verified": "official"
+          }
+        ]
+      },
+      "apostille_step": null,
+      "legalisation_step": {
+        "step": "Attestation by the Consular Affairs Division of the Ministry of Foreign Affairs through the electronic system e-DAS (appointment needed; Rs 1,200 per document; valid one year), then by the destination's embassy, which downloads it electronically.",
+        "url": "https://www.mfa.gov.lk/public/sites/default/files/2026-01/consular-guidlines-new.pdf",
+        "verified": "official"
+      },
+      "source": "https://www.mfa.gov.lk/public/sites/default/files/2026-01/consular-guidlines-new.pdf",
+      "verified": "official",
+      "note": null
+    },
+    "NP": {
+      "apostille_member": false,
+      "apostille_since": null,
+      "apostille_authority": null,
+      "steps": {
+        "degree": [
+          {
+            "step": "Get the certificate verified by the authority that issued it (university, Office of the Controller of Examinations, CTEVT for vocational).",
+            "url": "https://bd.nepalembassy.gov.np/attestation/",
+            "verified": "search"
+          }
+        ],
+        "school_certificate": [
+          {
+            "step": "Get SLC/SEE or +2 certificates verified by the issuing board (Office of the Controller of Examinations or NEB).",
+            "url": "https://bd.nepalembassy.gov.np/attestation/",
+            "verified": "search"
+          }
+        ],
+        "birth_certificate": [
+          {
+            "step": "Get the birth certificate from the ward/municipality office (formerly Village Development Committee); births before 1977 need a delayed birth certificate first.",
+            "url": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/nepal",
+            "verified": "official"
+          }
+        ]
+      },
+      "apostille_step": null,
+      "legalisation_step": {
+        "step": "Attestation by the Department of Consular Services, Ministry of Foreign Affairs (Tripureshwor, Kathmandu; online e-attestation available), then the destination's embassy.",
+        "url": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/nepal",
+        "verified": "official"
+      },
+      "source": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/nepal",
+      "verified": "official",
+      "note": "Consular department site did not answer; education steps from Nepali embassy pages via search."
+    },
+    "KE": {
+      "apostille_member": false,
+      "apostille_since": null,
+      "apostille_authority": null,
+      "steps": {
+        "degree": [
+          {
+            "step": "Have the academic certificate certified and stamped by the Director of Quality Assurance and Standards at the Ministry of Education.",
+            "url": "https://mfa.go.ke/authentication/",
+            "verified": "search"
+          }
+        ],
+        "police_certificate": [
+          {
+            "step": "Apply on eCitizen for the Certificate of Good Conduct from the Directorate of Criminal Investigations (DCI).",
+            "url": "https://mfa.go.ke/authentication/",
+            "verified": "search"
+          }
+        ],
+        "birth_certificate": [
+          {
+            "step": "Get an official copy from the Department of Civil Registration in Nairobi.",
+            "url": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/kenya",
+            "verified": "official"
+          }
+        ],
+        "marriage_certificate": [
+          {
+            "step": "Civil marriage: copy from the marriage register at the Attorney General's Office (Sheria House); Muslim marriage: from the Kadhi court.",
+            "url": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/kenya",
+            "verified": "official"
+          }
+        ]
+      },
+      "apostille_step": null,
+      "legalisation_step": {
+        "step": "Digital legalisation by the Ministry of Foreign and Diaspora Affairs via mfa.ecitizen.go.ke (PDF with a QR code), then the destination's embassy (the UAE does both its embassy and MoFA steps in one digital application).",
+        "url": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/kenya",
+        "verified": "official"
+      },
+      "source": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/kenya",
+      "verified": "official",
+      "note": "mfa.go.ke did not answer; education and police steps from search snippets."
+    },
+    "GH": {
+      "apostille_member": false,
+      "apostille_since": null,
+      "apostille_authority": null,
+      "steps": {
+        "degree": [
+          {
+            "step": "Have the certificate issued and signed by the university or institution, then notarised.",
+            "url": "https://seoul.mfa.gov.gh/?p=1665",
+            "verified": "search"
+          }
+        ],
+        "police_certificate": [
+          {
+            "step": "Get a criminal check certificate from the Ghana Police Service, then notarise it.",
+            "url": "https://london.mfa.gov.gh/consular-documents",
+            "verified": "search"
+          }
+        ],
+        "birth_certificate": [
+          {
+            "step": "Get an official copy from the Registry of Births and Deaths, Accra.",
+            "url": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/ghana",
+            "verified": "official"
+          }
+        ],
+        "marriage_certificate": [
+          {
+            "step": "Get an official copy where the marriage took place (as stated on the certificate).",
+            "url": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/ghana",
+            "verified": "official"
+          }
+        ]
+      },
+      "apostille_step": null,
+      "legalisation_step": {
+        "step": "Notary public, then a cover note from the Judicial Service confirming the notary's signature, then legalisation by the Ministry of Foreign Affairs (Legal and Consular Bureau), then the destination's embassy where needed.",
+        "url": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/ghana",
+        "verified": "official"
+      },
+      "source": "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/ghana",
+      "verified": "official",
+      "note": "mfa.gov.gh did not answer."
+    }
+  },
+  "destinations": {
+    "GB": {
+      "apostille_member": true,
+      "objects_to": [],
+      "instead": {},
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null
+    },
+    "CA": {
+      "apostille_member": true,
+      "objects_to": [],
+      "instead": {},
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null
+    },
+    "AU": {
+      "apostille_member": true,
+      "objects_to": [],
+      "instead": {},
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null
+    },
+    "NZ": {
+      "apostille_member": true,
+      "objects_to": [],
+      "instead": {},
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null
+    },
+    "DE": {
+      "apostille_member": true,
+      "objects_to": [
+        "PK",
+        "IN",
+        "BD",
+        "PH"
+      ],
+      "instead": {
+        "PK": "No apostille or legalisation. If a German authority wants the documents checked, it asks the German embassy in Islamabad (or consulate in Karachi for Sindh and Balochistan) for a verification (Urkundenüberprüfung) by a trusted Pakistani lawyer; you cannot apply yourself. About PKR 79,000; often 10 to 12 months.",
+        "IN": "Legalisation stopped in 2000. A German authority can ask the embassy in New Delhi for a document verification by a vetted lawyer (about EUR 400 to 550, 2 to 4 months); private people cannot request it.",
+        "BD": "Legalisation suspended (June 2026 notice). Only a German authority can ask the embassy in Dhaka for a verification (about BDT 35,000).",
+        "PH": "A Philippine apostille alone has no effect in Germany. Civil-status documents with a paper DFA apostille are legalised by the German Embassy in Manila (e-Apostilles cannot be legalised)."
+      },
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null,
+      "instead_verified": "search",
+      "instead_sources": [
+        "https://pakistan.diplo.de/pk-de/service/1793682-1793682",
+        "https://india.diplo.de/in-en/service/2775256-2775256",
+        "https://dhaka.diplo.de/bd-en/service/2713644-2713644",
+        "https://manila.diplo.de/ph-en/service/-/2673916"
+      ]
+    },
+    "NL": {
+      "apostille_member": true,
+      "objects_to": [
+        "PK",
+        "BD"
+      ],
+      "instead": {
+        "PK": "Legalisation by the Pakistani Ministry of Foreign Affairs (Islamabad or a camp office) is enough; no Dutch embassy step.",
+        "BD": "The Netherlands does not accept the Bangladeshi apostille: notary, then Bangladeshi Ministry of Justice, then Ministry of Foreign Affairs.",
+        "NG": "Legalisation by the Nigerian Ministry of Foreign Affairs is enough.",
+        "EG": "Egyptian Ministry of Foreign Affairs, then the Dutch embassy in Cairo (online appointment).",
+        "LK": "Digital legalisation by the Sri Lankan Ministry of Foreign Affairs is enough.",
+        "NP": "Legalisation by the Nepali Ministry of Foreign Affairs is enough.",
+        "KE": "Digital legalisation by the Kenyan Ministry of Foreign Affairs via eCitizen is enough.",
+        "GH": "Notary, then Judicial Service cover note, then Ghanaian Ministry of Foreign Affairs."
+      },
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null,
+      "instead_sources": [
+        "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/pakistan",
+        "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/bangladesh",
+        "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/nigeria",
+        "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/egypt",
+        "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/sri-lanka",
+        "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/nepal",
+        "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/kenya",
+        "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/ghana"
+      ],
+      "instead_verified": "official"
+    },
+    "IE": {
+      "apostille_member": true,
+      "objects_to": [],
+      "instead": {},
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null
+    },
+    "SE": {
+      "apostille_member": true,
+      "objects_to": [],
+      "instead": {},
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null
+    },
+    "FR": {
+      "apostille_member": true,
+      "objects_to": [
+        "BD"
+      ],
+      "instead": {},
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null
+    },
+    "IT": {
+      "apostille_member": true,
+      "objects_to": [],
+      "instead": {},
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null
+    },
+    "PT": {
+      "apostille_member": true,
+      "objects_to": [],
+      "instead": {},
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": "Portugal's objection to India arrived after the deadline and has no legal effect (HCCH)."
+    },
+    "ES": {
+      "apostille_member": true,
+      "objects_to": [],
+      "instead": {},
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null
+    },
+    "BE": {
+      "apostille_member": true,
+      "objects_to": [
+        "BD"
+      ],
+      "instead": {
+        "PK": "Belgium accepts the Pakistani apostille; the embassy in Islamabad no longer legalises. For student visas, degrees and transcripts are attested by HEC or IBCC rather than apostilled.",
+        "BD": "Legalisation by the Bangladeshi Ministry of Foreign Affairs, then the Honorary Consulate of Belgium in Dhaka."
+      },
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null,
+      "instead_sources": [
+        "https://pakistan.diplomatie.belgium.be/en/apostille-or-legalisation",
+        "https://india.diplomatie.belgium.be/en/legalisation-documents"
+      ],
+      "instead_verified": "official for PK, search for BD"
+    },
+    "AT": {
+      "apostille_member": true,
+      "objects_to": [
+        "PK",
+        "BD"
+      ],
+      "instead": {
+        "PK": "Pakistani documents need legalisation by the Pakistani MOFA and then the Austrian Embassy in Islamabad; some universities also want verification by a lawyer recommended by the embassy."
+      },
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null,
+      "instead_sources": [
+        "https://www.fh-joanneum.at/en/?p=56727"
+      ],
+      "instead_verified": "search"
+    },
+    "LU": {
+      "apostille_member": true,
+      "objects_to": [],
+      "instead": {},
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null
+    },
+    "FI": {
+      "apostille_member": true,
+      "objects_to": [
+        "PK",
+        "BD"
+      ],
+      "instead": {
+        "PK": "Legalise at the Pakistani Ministry of Foreign Affairs and send directly to the Finnish authority, which decides. The embassy in Islamabad closed on 16 June 2026 (consular matters: embassy in Doha)."
+      },
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null,
+      "instead_sources": [
+        "https://finlandabroad.fi/web/pak/legalisation-of-documents"
+      ],
+      "instead_verified": "search"
+    },
+    "DK": {
+      "apostille_member": true,
+      "objects_to": [
+        "PK",
+        "BD"
+      ],
+      "instead": {
+        "PK": "Since 1 January 2020 the Danish embassy in Islamabad no longer legalises Pakistani documents; ask the Danish authority that requested the document how it will check it."
+      },
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null,
+      "instead_sources": [
+        "https://um.dk/pakistan/en/travel-and-residence/legalisations/"
+      ],
+      "instead_verified": "official"
+    },
+    "NO": {
+      "apostille_member": true,
+      "objects_to": [],
+      "instead": {},
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null
+    },
+    "CH": {
+      "apostille_member": true,
+      "objects_to": [],
+      "instead": {},
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null
+    },
+    "PL": {
+      "apostille_member": true,
+      "objects_to": [
+        "PK"
+      ],
+      "instead": {
+        "PK": "The Polish consul in Islamabad legalises Pakistani documents after the Pakistani authentication (book a legal-issue appointment on e-Konsulat)."
+      },
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null,
+      "instead_sources": [
+        "https://www.gov.pl/web/pakistan-en/legalisation"
+      ],
+      "instead_verified": "official"
+    },
+    "AE": {
+      "apostille_member": false,
+      "objects_to": [],
+      "instead": {
+        "PK": "Pakistani MOFA attestation, then UAE digital attestation (apply on mofa.gov.ae with UAE Pass; one application covers the UAE Embassy in Islamabad and the UAE MoFA; originals collected by courier; 2 to 3 business days). GAMCA medical reports skip the Pakistani MOFA step.",
+        "IN": "Ministry of External Affairs attestation (or apostille, one per document), then UAE digital attestation covering the UAE Embassy in New Delhi and the UAE MoFA.",
+        "BD": "Bangladeshi MOFA attestation, then UAE digital attestation through the UAE Embassy in Dhaka.",
+        "NG": "Nigerian Ministry of Foreign Affairs, then UAE digital attestation through the UAE Embassy in Abuja.",
+        "EG": "Egyptian Ministry of Foreign Affairs, then UAE digital attestation through the UAE Embassy in Cairo.",
+        "LK": "Sri Lankan Ministry of Foreign Affairs, then UAE digital attestation through the UAE Embassy in Colombo.",
+        "NP": "Nepali Ministry of Foreign Affairs, then UAE digital attestation through the UAE Embassy in Kathmandu.",
+        "KE": "Kenyan Ministry of Foreign and Diaspora Affairs, then UAE digital attestation through the UAE Embassy in Nairobi."
+      },
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": "Not a party to the Apostille Convention. No UAE page found today for the Philippines or Ghana.",
+      "instead_sources": [
+        "https://www.mofa.gov.ae/en/Missions/Islamabad/Services/Services-for-Individuals/Attestation-Information",
+        "https://www.mofa.gov.ae/en/Missions/New-Delhi/Services/Services-for-Individuals/Attestation-Information",
+        "https://www.mofa.gov.ae/en/missions/dhaka/services/attestation-information",
+        "https://www.mofa.gov.ae/en/Missions/Abuja/Services/Services-for-Individuals/Attestation-Information",
+        "https://www.mofa.gov.ae/en/Missions/Cairo/Services/Services-for-Individuals/Attestation-Information",
+        "https://www.mofa.gov.ae/en/Missions/Colombo/Services/Services-for-Individuals/Attestation-Information",
+        "https://www.mofa.gov.ae/en/Missions/Kathmandu/Services/Services-for-Individuals/Attestation-Information",
+        "https://www.mofa.gov.ae/en/Missions/Kenya/Services/Services-for-Individuals/Attestation-Information"
+      ],
+      "instead_verified": "official (BD from search)"
+    },
+    "SA": {
+      "apostille_member": true,
+      "objects_to": [],
+      "instead": {},
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": "Party since 7 December 2022; no objections to these origins."
+    },
+    "QA": {
+      "apostille_member": false,
+      "objects_to": [],
+      "instead": {
+        "PK": "Home Ministry of Foreign Affairs, then the Qatari mission in that country; or use Qatar MOFA's 'Complete Attestation Outside Qatar' service, which sends the documents to the mission for you (QAR 150 + QAR 120 + the home ministry's fee). Degrees must come from a university on Qatar's recognised list.",
+        "IN": "Home Ministry of Foreign Affairs, then the Qatari mission in that country; or use Qatar MOFA's 'Complete Attestation Outside Qatar' service, which sends the documents to the mission for you (QAR 150 + QAR 120 + the home ministry's fee). Degrees must come from a university on Qatar's recognised list.",
+        "BD": "Home Ministry of Foreign Affairs, then the Qatari mission in that country; or use Qatar MOFA's 'Complete Attestation Outside Qatar' service, which sends the documents to the mission for you (QAR 150 + QAR 120 + the home ministry's fee). Degrees must come from a university on Qatar's recognised list.",
+        "PH": "Home Ministry of Foreign Affairs, then the Qatari mission in that country; or use Qatar MOFA's 'Complete Attestation Outside Qatar' service, which sends the documents to the mission for you (QAR 150 + QAR 120 + the home ministry's fee). Degrees must come from a university on Qatar's recognised list.",
+        "NG": "Home Ministry of Foreign Affairs, then the Qatari mission in that country; or use Qatar MOFA's 'Complete Attestation Outside Qatar' service, which sends the documents to the mission for you (QAR 150 + QAR 120 + the home ministry's fee). Degrees must come from a university on Qatar's recognised list.",
+        "EG": "Home Ministry of Foreign Affairs, then the Qatari mission in that country; or use Qatar MOFA's 'Complete Attestation Outside Qatar' service, which sends the documents to the mission for you (QAR 150 + QAR 120 + the home ministry's fee). Degrees must come from a university on Qatar's recognised list.",
+        "LK": "Home Ministry of Foreign Affairs, then the Qatari mission in that country; or use Qatar MOFA's 'Complete Attestation Outside Qatar' service, which sends the documents to the mission for you (QAR 150 + QAR 120 + the home ministry's fee). Degrees must come from a university on Qatar's recognised list.",
+        "NP": "Home Ministry of Foreign Affairs, then the Qatari mission in that country; or use Qatar MOFA's 'Complete Attestation Outside Qatar' service, which sends the documents to the mission for you (QAR 150 + QAR 120 + the home ministry's fee). Degrees must come from a university on Qatar's recognised list.",
+        "KE": "Home Ministry of Foreign Affairs, then the Qatari mission in that country; or use Qatar MOFA's 'Complete Attestation Outside Qatar' service, which sends the documents to the mission for you (QAR 150 + QAR 120 + the home ministry's fee). Degrees must come from a university on Qatar's recognised list.",
+        "GH": "Home Ministry of Foreign Affairs, then the Qatari mission in that country; or use Qatar MOFA's 'Complete Attestation Outside Qatar' service, which sends the documents to the mission for you (QAR 150 + QAR 120 + the home ministry's fee). Degrees must come from a university on Qatar's recognised list."
+      },
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": "Not a party to the Apostille Convention.",
+      "instead_sources": [
+        "https://mofa.gov.qa/en/eservices/attestation/complete-attestation-outside-qatar",
+        "https://mofa.gov.qa/en/eservices/attestation/academic-certificates"
+      ],
+      "instead_verified": "official"
+    },
+    "KW": {
+      "apostille_member": false,
+      "objects_to": [],
+      "instead": {},
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": "Not a party to the Apostille Convention. Only third-country pages (UK, Canada) were found: a foreign document legalised by Kuwait's Ministry of Foreign Affairs is sufficient for use in Kuwait; no per-origin chain recorded.",
+      "instead_verified": "search"
+    },
+    "OM": {
+      "apostille_member": true,
+      "objects_to": [],
+      "instead": {},
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null
+    },
+    "BH": {
+      "apostille_member": true,
+      "objects_to": [],
+      "instead": {},
+      "source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "verified": "official",
+      "note": null
+    }
+  },
+  "hcch_objection_sources": {
+    "PK": "https://www.hcch.net/en/instruments/conventions/status-table/notifications/?csid=1466&disp=type",
+    "IN": "https://www.hcch.net/en/instruments/conventions/status-table/notifications/?csid=929&disp=type",
+    "BD": "https://www.hcch.net/en/instruments/conventions/status-table/notifications/?csid=1533&disp=type",
+    "PH": "https://www.hcch.net/en/instruments/conventions/status-table/notifications/?csid=1398&disp=type"
+  }
+}

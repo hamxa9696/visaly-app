@@ -1796,6 +1796,12 @@ def visa_check(program_id: str):
     return _visa(lambda v: v.check(program_id))
 
 
+@app.post("/api/visa/{program_id}/documents/{doc_id}/review")
+def visa_review(program_id: str, doc_id: str):
+    """The strongest model reviews one document against what the programme asks of it."""
+    return _visa(lambda v: v.review_document(program_id, doc_id))
+
+
 # --- assistant -----------------------------------------------------------------------------
 
 

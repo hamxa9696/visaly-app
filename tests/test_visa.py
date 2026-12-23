@@ -1,6 +1,7 @@
 """Visa search: the programmes file, the points worked out from the candidate's own profile,
 requirements met, not met or unknown, the candidate's answers, and the AI's judgement."""
 
+import copy
 import json
 import time
 import re
@@ -321,6 +322,25 @@ class FeeTests(unittest.TestCase):
                     self.assertIn(fee["currency"], rates)
                     self.assertIn(fee["who"], ("you", "employer"))
 
+    def test_every_programme_lists_its_documents_and_where_they_go(self):
+        rules = visa.attestation_rules()
+        self.assertIn("PK", rules["origins"])
+        for country in visa.programmes()["countries"]:
+            for item in country["programs"]:
+                if item.get("overview"):
+                    continue
+                self.assertTrue(item["documents"], item["id"])
+                self.assertTrue(item["documents_source"].startswith("https://"), item["id"])
+                self.assertIn(item["documents_verified"], ("official", "search", "secondary"))
+                ids = [d["id"] for d in item["documents"]]
+                self.assertEqual(len(ids), len(set(ids)), item["id"])
+                for doc in item["documents"]:
+                    self.assertIn(doc["kind"], visa.DOC_KINDS)
+                    self.assertIn(doc["stage"], ("before", "apply", "appointment", "arrival"))
+                    self.assertTrue(doc["must_show"] and doc["where"])
+                for help_ in item.get("fee_help") or []:
+                    self.assertTrue(help_["title"] and help_["detail"])
+
     def test_a_country_is_found_in_free_text(self):
         self.assertEqual(visa.country_code("Lahore, Pakistan"), "PK")
         self.assertEqual(visa.country_code("Pakistani"), "PK")
@@ -599,6 +619,96 @@ class AICheckTests(EndpointTests):
     def test_a_programme_unchecked_for_half_a_year_is_flagged(self):
         data = visa.overview(today=date(2027, 9, 1))
         self.assertTrue(all(p["stale"] for c in data["countries"] for p in c["programs"]))
+
+
+class DocumentTests(EndpointTests):
+    DOCS = [{"id": "degree", "kind": "degree", "name": "Degree certificate", "must_show": "Your name and the award",
+             "required": True, "who": "you", "where": "Upload in the online form", "stage": "apply",
+             "attest": "apostille_or_legalisation", "translation": None, "note": None},
+            {"id": "permit", "kind": "sponsorship", "name": "Employment permit", "must_show": "The permit",
+             "required": True, "who": "employer", "where": "Upload", "stage": "apply", "attest": "none"}]
+    RULES = {"origins": {"PK": {"apostille_member": True, "steps": {"degree": [{"step": "Verify with the HEC"}]},
+                                "apostille_step": {"step": "Apostille at the foreign ministry"},
+                                "legalisation_step": {"step": "Foreign ministry, then the embassy"},
+                                "source": "https://example.org", "verified": "official"}},
+             "destinations": {"IE": {"apostille_member": True}, "DE": {"apostille_member": True, "objects_to": ["PK"]},
+                              "AE": {"apostille_member": False, "instead": {"*": "Embassy, then the UAE foreign ministry"}}}}
+
+    def setUp(self):
+        super().setUp()
+        data = copy.deepcopy(visa.programmes())
+        ie = next(p for c in data["countries"] if c["code"] == "IE" for p in c["programs"] if p["id"] == "ie-csep")
+        ie.update(documents=self.DOCS, submit={"how": "Online", "where": "EPOS"},
+                  fee_help=[{"kind": "employer", "title": "Employer may pay", "detail": "x"},
+                            {"kind": "waiver", "title": "Only for Turkish nationals", "detail": "y", "nationalities": ["TR"]}])
+        for patch in (mock.patch.object(visa, "programmes", return_value=data),
+                      mock.patch.object(visa, "attestation_rules", return_value=self.RULES)):
+            patch.start()
+            self.addCleanup(patch.stop)
+        from ja import onboard
+        self.sources = onboard.workspace(self.folder)
+        self.add("degree.pdf", "Bachelor of Business Administration awarded to Jordan Lee, Northwind University, 2016. " * 3)
+
+    def add(self, name, text):
+        self.sources.mkdir(parents=True, exist_ok=True)
+        (self.sources / name).write_bytes(b"%PDF")
+        (self.sources.parent / f"{name}.txt").write_text(text, "utf-8")
+
+    def ie(self, data):
+        return next(p for c in data["countries"] if c["code"] == "IE" for p in c["programs"] if p["id"] == "ie-csep")
+
+    def test_the_route_ends_with_an_apostille_legalisation_or_what_the_destination_asks(self):
+        self.assertEqual([s["step"] for s in visa.attest_route("degree", "PK", "IE")["steps"]],
+                         ["Verify with the HEC", "Apostille at the foreign ministry"])
+        self.assertEqual(visa.attest_route("degree", "PK", "DE")["how"], "legalisation")  # objects to PK
+        self.assertEqual(visa.attest_route("degree", "PK", "AE")["steps"][-1]["step"], "Embassy, then the UAE foreign ministry")
+        self.assertFalse(visa.attest_route("degree", "XX", "IE")["known"])
+
+    def test_documents_fee_help_and_a_linked_file_show_on_the_programme(self):
+        with mock.patch.object(visa, "home_country", return_value=("PK", "your address")):
+            item = self.ie(app.visa_answers({"visa_docs": {"degree": "degree.pdf"}}))
+        docs = item["documents"]
+        self.assertEqual((docs["ready"], docs["needed"]), (1, 1))  # the employer's permit is not yours to add
+        degree = docs["items"][0]
+        self.assertEqual(degree["file"], "degree.pdf")
+        self.assertEqual(degree["route"]["how"], "apostille")
+        self.assertEqual([h["applies"] for h in item["fee_help"]], ["ask", "no"])
+        with self.assertRaises(HTTPException):
+            app.visa_answers({"visa_docs": {"degree": "not-there.pdf"}})
+        with self.assertRaises(HTTPException):
+            app.visa_answers({"visa_docs": {"spaceship": "degree.pdf"}})
+
+    def test_the_ai_review_is_checked_kept_and_dropped_when_the_file_changes(self):
+        app.visa_answers({"visa_docs": {"degree": "degree.pdf"}})
+        prompts = []
+
+        def invoke(host, tier, prompt, config=None):
+            prompts.append(prompt)
+            if len(prompts) == 1:  # fact numbers mean nothing to the candidate
+                return json.dumps({"score": 6, "verdict": "fix", "summary": "x",
+                                   "issues": [{"severity": "high", "problem": "Dates differ from F42", "fix": "Fix"}]})
+            return json.dumps({"score": 6, "verdict": "fix", "summary": "Not attested yet.",
+                               "issues": [{"severity": "low", "problem": "Polish", "fix": "Tidy"},
+                                          {"severity": "high", "problem": "No apostille", "fix": "Get it apostilled"}],
+                               "strengths": ["Names the award"]})
+        with mock.patch.object(hosts, "invoke", invoke):
+            data = app.visa_review("ie-csep", "degree")
+        self.assertEqual(len(prompts), 2)
+        self.assertIn("Northwind University", prompts[0])
+        self.assertIn("fact numbers", prompts[1])
+        with self.assertRaises(ValueError):  # a verdict other than ready must say what to fix
+            visa._review_validator({"score": 6, "verdict": "fix", "summary": "Needs work.", "issues": []})
+        self.assertIn("Degree certificate", prompts[0])
+        review = self.ie(data)["documents"]["items"][0]["review"]
+        self.assertEqual(review["score"], 6)
+        self.assertEqual(review["issues"][0]["severity"], "high")  # most serious first
+        self.add("degree.pdf", "A different degree certificate text for someone, long enough to read properly. " * 2)
+        degree = self.ie(app.visa_overview())["documents"]["items"][0]
+        self.assertNotIn("review", degree)
+        self.assertTrue(degree["review_stale"])
+        with self.assertRaises(HTTPException):
+            app.visa_review("ie-csep", "permit")  # nothing added for it
+
 
 
 if __name__ == "__main__":
