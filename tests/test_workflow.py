@@ -105,6 +105,23 @@ class WorkflowTests(unittest.TestCase):
             self.assertGreater(workflow.ledger(db)["est_out"], 0)
             self.assertFalse((self.folder / "applications").exists())
 
+    def test_long_or_missing_source_span_is_tidied_not_fatal(self):
+        raw = read_object(FIXTURES / "profile.json")
+        items = raw["evidence"] if isinstance(raw["evidence"], list) else list(raw["evidence"].values())
+        long_item, empty_item = items[0], items[1]
+        long_item["source_span"] = "word " * 80 + "\n  end"
+        empty_item["source_span"] = ""
+        candidate, _ = compile_profile(raw, (FIXTURES / "sources").resolve())
+        spans = {entry["id"]: entry["source_span"] for entry in candidate["evidence"]} if isinstance(
+            candidate["evidence"], list) else {k: v["source_span"] for k, v in candidate["evidence"].items()}
+        long_span = spans[long_item["id"]]
+        self.assertLessEqual(len(long_span), 160)
+        self.assertTrue(long_span.endswith("…"))
+        self.assertNotIn("\n", long_span)
+        empty_span = spans[empty_item["id"]].rstrip("…")
+        self.assertTrue(empty_span)
+        self.assertTrue(" ".join(empty_item["description"].split()).startswith(empty_span))
+
     def test_draft_provenance_and_market_models(self):
         candidate, _ = compile_profile(
             read_object(FIXTURES / "profile.json"), (FIXTURES / "sources").resolve()

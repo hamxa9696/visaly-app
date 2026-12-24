@@ -100,6 +100,16 @@ def validate_claim(claim, evidence, *, where):
     return {"text": claim_text, "evidence_ids": ids}
 
 
+def locator(value, fallback, limit=160):
+    """A source span only helps the candidate find the passage: tidy it rather than fail."""
+    span = " ".join(value.split()) if isinstance(value, str) else ""
+    span = span or " ".join(fallback.split())
+    if len(span) > limit:
+        cut = span[: limit - 1].rsplit(" ", 1)[0] or span[: limit - 1]
+        span = cut.rstrip(" ,;:.") + "…"
+    return span
+
+
 def compile_profile(raw, source_dir):
     evidence = {}
     source_files = {}
@@ -125,7 +135,7 @@ def compile_profile(raw, source_dir):
             "description": description,
             "source": filename,
             "source_digest": source_files[filename][0],
-            "source_span": text(item.get("source_span"), f"{key} source span", 160),
+            "source_span": locator(item.get("source_span"), description),
         }
         if kind == "role":
             entry.update(
