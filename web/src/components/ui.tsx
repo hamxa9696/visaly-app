@@ -55,6 +55,11 @@ export const statusLabel = (s: string) => STATUS_LABEL[s] ?? s;
 
 /** The candidate's computer: words and shortcuts follow it (File Explorer and Ctrl on Windows). */
 export const onWindows = () => /Win/i.test(navigator.platform || navigator.userAgent);
+export const mailOpened = (opened?: string) => (opened === "drafts"
+  ? "The email is in your mailbox's Drafts with your CV and cover letter attached. Drafts is open in your browser: read it and press Send."
+  : opened === "file"
+    ? "To have your CV and cover letter attached for you, store your mailbox's app password (see the Replies page). For now the email is open and the PDFs are selected in its folder."
+    : "The email is open in Mail. Read it and press Send.");
 export const folderApp = () => (onWindows() ? "File Explorer" : /Mac/i.test(navigator.platform) ? "Finder" : "its folder");
 export const modKey = () => (/Mac/i.test(navigator.platform) ? "⌘" : "Ctrl ");
 

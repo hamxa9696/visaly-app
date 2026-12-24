@@ -1496,10 +1496,10 @@ def run_mail(body: dict = Body(...)):
     from . import mailer  # noqa: PLC0415
 
     try:
-        mailer.open_draft(json.loads(path.read_text("utf-8")), root)
+        opened = mailer.open_draft(json.loads(path.read_text("utf-8")), root)
     except RuntimeError as error:
         fail(str(error))
-    return {"ok": True}
+    return {"ok": True, "opened": opened}
 
 
 # --- applying runs ---------------------------------------------------------------------------

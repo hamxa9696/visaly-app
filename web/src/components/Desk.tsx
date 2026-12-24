@@ -6,7 +6,7 @@ import {
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ago, api, useApi } from "../api";
-import { Empty, flag, folderApp, statusLabel, useToast } from "./ui";
+import { Empty, flag, folderApp, mailOpened, onWindows, statusLabel, useToast } from "./ui";
 
 type Tone = "teal" | "amber" | "green" | "grey" | "red";
 type Code = "working" | "queued" | "answer" | "signin" | "robot" | "submit" | "email" | "confirm" | "sent" | "sent_you" | "skipped" | "failed";
@@ -119,7 +119,7 @@ function NeedCard({ row, view, reload }: { row: NeedRow; view: DeskView; reload:
     try {
       if (a === "retry") { await api(`/queue/${row.app_id}/retry`, {}); toast("Visaly is sending it again. Watch it under Working on now."); }
       if (a === "sent") { await api(`/applications/${row.app_id}/outcome`, { status: "submitted" }); toast("Marked as sent."); }
-      if (a === "mail") { await api("/run/mail", { app_id: row.app_id }); toast("The email is open in Mail. Read it and press Send."); }
+      if (a === "mail") { const r = await api<{ opened?: string }>("/run/mail", { app_id: row.app_id }); toast(mailOpened(r.opened)); }
       if (a === "own") { await api(`/handoff/${row.app_id}/fill`, {}); toast("Visaly is opening the form in Visaly's browser and filling it in. It takes under a minute."); }
       if (a === "files") { await api(`/applications/${row.app_id}/reveal`, {}); toast("Your CV and cover letter are showing in their folder. Drag the CV onto the form."); }
       if (a === "answer") { await api("/run/answer", { app_id: row.app_id, answers }); toast("Answers saved. Visaly is sending it now."); }
@@ -127,7 +127,7 @@ function NeedCard({ row, view, reload }: { row: NeedRow; view: DeskView; reload:
     } catch (e) { toast((e as Error).message, "error"); } finally { setBusy(null); }
   };
   const label: Record<Action, string> = {
-    answer: "Save and send", mail: "Open in Mail", own: row.tab?.state === "ready" ? "Open the filled form again" : "Open the filled form", files: `Show my CV in ${folderApp()}`,
+    answer: "Save and send", mail: onWindows() ? "Open the email" : "Open in Mail", own: row.tab?.state === "ready" ? "Open the filled form again" : "Open the filled form", files: `Show my CV in ${folderApp()}`,
     open: filling ? "Filling the form…" : row.tab ? "Go to the filled form" : "Open the filled form",
     retry: row.code === "confirm" ? "No, send it again" : "Let Visaly try again",
     sent: row.code === "confirm" ? "Yes, it was sent" : "I already sent it",

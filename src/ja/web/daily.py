@@ -47,10 +47,24 @@ def wait_until(now=None):
     """When the next search may start (24 hours after the last one started), or None when it
     may start now. Pressing Find jobs follows the same rule as the schedule."""
     last = settings()["last"]
-    if not last:
+    if not last or _cancelled_unstarted(last):
         return None
     upcoming = datetime.fromisoformat(last) + EVERY
     return upcoming.isoformat(timespec="seconds") if (now or datetime.now(UTC)) < upcoming else None
+
+
+def _cancelled_unstarted(last):
+    """The search queued at `last` was cancelled before it began (by the candidate, or an
+    update that cleared the queue): nothing was searched, so it does not count as the day's."""
+    try:
+        until = (datetime.fromisoformat(last) + timedelta(minutes=1)).isoformat()
+        with state.db() as connection:  # the search queued with `last` (Find jobs, tasks.py)
+            row = connection.execute(
+                "SELECT status, started_at FROM web_tasks WHERE kind='daily' AND created_at >= ? "
+                "AND created_at < ? ORDER BY created_at DESC LIMIT 1", (last[:19], until)).fetchone()
+    except Exception:  # noqa: BLE001 — no database yet: the usual 24-hour rule
+        return False
+    return bool(row) and row["status"] == "cancelled" and not row["started_at"]
 
 
 def due(now=None):

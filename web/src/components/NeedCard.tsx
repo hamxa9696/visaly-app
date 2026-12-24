@@ -3,13 +3,13 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ago, api } from "../api";
 import type { Need } from "../queue";
-import { folderApp, useToast } from "./ui";
+import { folderApp, mailOpened, onWindows, useToast } from "./ui";
 
 const ICON: Record<Need["type"], typeof Bell> = {
   robot: ShieldAlert, signin: KeyRound, question: HelpCircle, link: Link2Off, form: FileWarning,
   check: SearchIcon, error: AlertTriangle, prep: PenLine, email: Mail,
 };
-const LABEL = { open: "Open the filled form", own: "Open the filled form", files: "Show my CV in its folder", sent: "I sent it", retry: "Try again", review: "Open application", answer: "Save and send", mail: "Open in Mail" };
+const LABEL = { open: "Open the filled form", own: "Open the filled form", files: "Show my CV in its folder", sent: "I sent it", retry: "Try again", review: "Open application", answer: "Save and send", mail: onWindows() ? "Open the email" : "Open in Mail" };
 const clean = (q: string) => q.replace(/\*\s*$/, "").trim();
 
 /** A job that stopped for the candidate: what happened, the steps, and the buttons to finish. */
@@ -28,7 +28,7 @@ export default function NeedCard({ need, reload, compact = false }: { need: Need
       if (a === "review") { navigate(`/applications/${need.application_id}`); return; }
       if (a === "retry") { await api(`/queue/${need.application_id}/retry`, {}); toast("Sending again"); }
       if (a === "sent") { await api(`/applications/${need.application_id}/outcome`, { status: "submitted" }); toast("Marked as sent"); }
-      if (a === "mail") { await api("/run/mail", { app_id: need.application_id }); toast("The email is open in Mail. Read it and press Send."); return; }
+      if (a === "mail") { const r = await api<{ opened?: string }>("/run/mail", { app_id: need.application_id }); toast(mailOpened(r.opened)); return; }
       if (a === "answer") { await api("/run/answer", { app_id: need.application_id, answers }); toast("Answers saved. Sending again."); }
       reload();
     } catch (e) { toast((e as Error).message, "error"); }

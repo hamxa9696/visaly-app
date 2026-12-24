@@ -37,7 +37,10 @@ def application_email(package, how, given, job_number, docs):
     name = given.get("Full name") or ""
     title, company = package.get("title") or "advertised", package.get("company") or ""
     letter = screening.letter_text(docs.parent.parent, docs.name)
-    opening = next((p for p in letter.split("\n\n") if len(p) > 120), "")
+    long = [p for p in letter.split("\n\n") if len(p) > 120]
+    # the letter's first proof (a paragraph with a figure: "I closed US$2M+ ..."), not its
+    # career story, which read as generic on its own in a short email
+    opening = next((p for p in long if any(c.isdigit() for c in p)), long[0] if long else "")
     replies = [f"{q}\n{given[q]}" for q in how["questions"] if given.get(q)]
     city = given.get("City") or ""
     body = "\n\n".join(filter(None, [

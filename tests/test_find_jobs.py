@@ -14,7 +14,7 @@ class FindJobsTests(unittest.TestCase):
         # employer boards and showed a few dozen jobs
         queued = self.queue(["CA", "NL", "IE"])
         kinds = [kind for kind, _, _ in queued]
-        self.assertEqual(["jobbank", "jobbank", "daily", "workable", "eures", "boards"], kinds)
+        self.assertEqual(["daily", "workable", "eures", "boards", "jobbank", "jobbank"], kinds)
         boards = queued[kinds.index("boards")]
         self.assertEqual(40, boards[2]["limit"])
         self.assertIsNone(boards[2]["countries"])  # the candidate's own countries

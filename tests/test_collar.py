@@ -141,6 +141,16 @@ class SponsorshipSupport(unittest.TestCase):
         self.assertEqual(support_line(folder, {"country": "GB"}), "I will support the process.")
         self.assertEqual(support_line(folder, {"country": "CA"}),
                          "I will support the process. I can provide Canadian references.")
+        # notes, not sentences: each said under its topic, never run together
+        (folder / "answers.json").write_text(json.dumps({
+            "sponsorship_support": "Willing to provide all the support",
+            "canada_references": "Renesis Tech Inc."}), "utf-8")
+        self.assertEqual(support_line(folder, {"country": "CA"}),
+                         "On sponsorship: Willing to provide all the support. "
+                         "References in Canada: Renesis Tech Inc.")
+        (folder / "answers.json").write_text(json.dumps({
+            "sponsorship_support": "I will support the process.", "needs_sponsorship": {"default": True},
+            "canada_references": "I can provide Canadian references."}), "utf-8")
         facts = screening.Facts(folder, {"name": "A B"}, {"country": "GB"})
         ask = lambda kind, options: screening.rule_answer(  # noqa: E731
             "sponsorship", {"label": "Do you need sponsorship?", "type": kind, "options": options}, facts)

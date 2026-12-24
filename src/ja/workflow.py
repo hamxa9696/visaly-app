@@ -147,10 +147,25 @@ def support_line(folder, job):
                  folder / "answers.json"):
         if path.is_file():
             said.update(json.loads(path.read_text("utf-8")))
-    parts = [said.get("sponsorship_support")]
+    parts = [_sentence(said.get("sponsorship_support"), "On sponsorship")]
     if job.get("country", "").upper() == "CA":
-        parts.append(said.get("canada_references"))
-    return " ".join(p.strip() for p in parts if p and p.strip()) or None
+        parts.append(_sentence(said.get("canada_references"), "References in Canada"))
+    return " ".join(p for p in parts if p) or None
+
+
+def _sentence(text, topic):
+    """The candidate's own words as a sentence a reader can follow. A full sentence ("I can
+    provide Canadian references.") stands as written; a note ("Renesis Tech Inc.", "Willing to
+    provide all the support") is said under its topic and closed, so two notes side by side
+    never read as one wrong sentence ("...all the support Renesis Tech Inc.")."""
+    text = " ".join(str(text or "").split())
+    if not text:
+        return None
+    first = text.split(" ", 1)[0]
+    if first in ("I", "I'm", "I’m", "My", "We", "Our") and len(text.split()) >= 4:
+        return text if text[-1] in ".!?" else text + "."
+    text = text[0].upper() + text[1:]
+    return f"{topic}: {text}" + ("" if text[-1] in ".!?" else ".")
 
 
 def prepare(connection, job_id):

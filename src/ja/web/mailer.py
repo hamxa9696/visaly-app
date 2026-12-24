@@ -3,8 +3,9 @@
 On a Mac they go through the Mail app (the candidate's account; no password here). On Windows
 and Linux there is no Mail app to drive: `send` uses the candidate's mailbox over SMTP with the
 app password they stored themselves for reading replies (Credential Manager or the desktop
-keyring; Visaly never asks for it), and `open_draft` opens the email, attachments included, in
-the computer's own mail program for the candidate to send.
+keyring; Visaly never asks for it), and `open_draft` saves the email, attachments included, in
+that mailbox's own Drafts and opens Drafts in the browser for the candidate to send. Without
+the app password it falls back to an .eml file opened in the computer's mail program.
 
 `open_draft` shows the email for the candidate to send; `send` sends it, only when the candidate
 turned on automatic email applications.
@@ -121,11 +122,73 @@ def _open_file(path):
         subprocess.run(["xdg-open", str(path)], check=False, timeout=30)  # noqa: S607
 
 
+WEBMAIL_DRAFTS = {"imap.gmail.com": "https://mail.google.com/mail/u/?authuser={user}#drafts",
+                  "outlook.office365.com": "https://outlook.live.com/mail/0/drafts",
+                  "imap.mail.me.com": "https://www.icloud.com/mail/",
+                  "imap.mail.yahoo.com": "https://mail.yahoo.com/d/folders/3"}
+
+
+def _drafts_folder(client):
+    """The mailbox's Drafts folder, quoted for IMAP: the one marked \\Drafts (Gmail's is
+    "[Gmail]/Drafts", or its name in the account's language), else one named Drafts."""
+    import re  # noqa: PLC0415
+
+    kind, rows = client.list()
+    names = []
+    for row in rows if kind == "OK" else []:
+        found = re.match(rb'\((?P<flags>[^)]*)\) (?:"[^"]*"|NIL) (?P<name>.+)$',
+                         row if isinstance(row, bytes) else b"")
+        if not found:
+            continue
+        name = found["name"].decode("utf-8", "replace").strip()
+        if b"\\drafts" in found["flags"].lower():
+            return name if name.startswith('"') else f'"{name}"'
+        names.append(name.strip('"'))
+    for name in ("Drafts", "Draft", "INBOX.Drafts"):
+        if name in names:
+            return f'"{name}"'
+    raise RuntimeError("Mail: your mailbox has no Drafts folder Visaly could find.")
+
+
+def _save_draft(email, root, sender, settings):
+    """Put the email, CV and cover letter attached, in the mailbox's own Drafts: the candidate
+    opens it in their mailbox and presses Send. Returns the webmail page that shows Drafts."""
+    import imaplib  # noqa: PLC0415
+    import time  # noqa: PLC0415
+
+    message = _message(email, root, sender, draft=False)
+    try:
+        client = mail.connect(settings)
+        try:
+            kind, _ = client.append(_drafts_folder(client), "(\\Draft \\Seen)",
+                                    imaplib.Time2Internaldate(time.time()), bytes(message))
+        finally:
+            client.logout()
+    except (imaplib.IMAP4.error, OSError, ValueError) as error:
+        raise RuntimeError(f"Mail: the email could not be saved in your mailbox's Drafts: "
+                           f"{str(error)[:200]}") from error
+    if kind != "OK":
+        raise RuntimeError("Mail: your mailbox did not accept the draft.")
+    return WEBMAIL_DRAFTS.get(settings["host"], "").format(user=sender)
+
+
 def open_draft(email, root):
+    """Show the email, attachments included, for the candidate to send. Returns where it is:
+    "mail" (the Mac's Mail app), "drafts" (their mailbox's Drafts, opened in the browser) or
+    "file" (a saved .eml opened in the computer's mail program: no app password stored)."""
     root = Path(root).resolve()
     if mail_app():
         _run(_script(email, root, send=False))
-        return
+        return "mail"
+    sender = _sender()
+    settings = mail.imap_for(sender) if sender else None
+    if settings:
+        page = _save_draft(email, root, sender, settings)
+        if page:
+            import webbrowser  # noqa: PLC0415
+
+            webbrowser.open(page)
+        return "drafts"
     outbox = root.parent / "outbox"
     outbox.mkdir(mode=0o700, parents=True, exist_ok=True)
     name = "".join(c if c.isalnum() or c in " -_" else "_" for c in email["subject"])[:80]
@@ -136,6 +199,23 @@ def open_draft(email, root):
     except OSError as error:
         raise RuntimeError(f"Mail: no mail program opened the email. It is saved at {path}; "
                            "open it, or send it from your own mailbox.") from error
+    _show_attachments(email, root)
+    return "file"
+
+
+def _show_attachments(email, root):
+    """Windows: also show the CV and cover letter, selected in File Explorer. The new Outlook
+    (and webmail) opens a saved email as a message received, not a draft: a reply, or the text
+    pasted into a new email, leaves the attachments behind, so they are one drag away."""
+    if sys.platform != "win32":
+        return
+    from .. import desktop  # noqa: PLC0415
+
+    for file in email.get("attachments", []):
+        path = Path(file).resolve()
+        if path.is_relative_to(root) and path.is_file():
+            desktop.reveal(path)
+            return
 
 
 def send(email, root):

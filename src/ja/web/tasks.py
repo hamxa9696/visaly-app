@@ -569,10 +569,6 @@ def find_jobs():
         return busy  # one search at a time
     daily.save(last=state.now())
     countries = state.search_countries()
-    if "CA" in countries:  # Canada's Job Bank: read only for someone looking in Canada
-        add("jobbank", "daily", {"pages": 1})
-        # and the candidate's own kinds of role from employers open to applicants abroad
-        add("jobbank", "roles", {"roles": True, "pages": 2})
     first = add("daily")
     # the wider search: Workable's job site, and the job boards of employers on the official
     # sponsor lists (40 more checked each time, then every board found so far is read). Without
@@ -582,6 +578,13 @@ def find_jobs():
     add("boards", "all", {"countries": None, "limit": 40})
     if "GB" in countries:
         add("s1jobs", "all", {})  # Scotland's own job site
+    # Canada's Job Bank last: read only for someone looking in Canada, and the slowest read
+    # (most of an hour on some computers). Searches run one at a time, so first it held up
+    # every other country, and a search cut short found jobs in Canada only.
+    if "CA" in countries:
+        add("jobbank", "daily", {"pages": 1})
+        # and the candidate's own kinds of role from employers open to applicants abroad
+        add("jobbank", "roles", {"roles": True, "pages": 2})
     return first
 
 
