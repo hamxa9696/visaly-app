@@ -12,7 +12,11 @@ import { fromDrop, fromInput, send, summary, type Picked } from "../files";
 export type SetupStatus = {
   started: boolean; done: boolean; step: string | null; candidate?: string;
   system: "mac" | "windows" | "other"; writers: { codex: boolean; claude: boolean };
-  build: { state: "idle" | "running" | "done" | "error"; error: string | null };
+  build: {
+    state: "idle" | "running" | "done" | "error"; error: string | null;
+    stage?: "reading" | "writing" | "retrying" | "checking" | "done" | null; detail?: string | null;
+    started?: number | null; now?: number; elapsed?: number | null; writer?: string | null;
+  };
   steps?: Record<string, boolean>; answers?: Record<string, any>; consent_text?: string;
   skipped?: boolean; missing?: string[]; knowledge?: "missing" | "unconfirmed" | "confirmed";
   details?: { found: Found; by: string; at?: string };
@@ -362,12 +366,57 @@ function Writer({ reload }: { status: SetupStatus; reload: () => void }) {
   );
 }
 
+const STAGES = [
+  ["reading", "Gather your documents"],
+  ["writing", "Your writer drafts your profile"],
+  ["checking", "Check every claim against your documents"],
+] as const;
+
+function clock(seconds: number) {
+  const s = Math.max(0, Math.floor(seconds));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+/** What the writer is doing while it drafts the profile, and for how long: a person waiting
+ * sees the steps and a clock, not only a spinner. */
+function BuildProgress({ build }: { build: SetupStatus["build"] }) {
+  // the server's clock says how long it has run; this page counts on from there each second
+  const [base] = useState(() => ({ at: Date.now(), elapsed: build.started && build.now ? build.now - build.started : 0 }));
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
+  const elapsed = base.elapsed + (now - base.at) / 1000;
+  const stage = build.stage === "retrying" ? "writing" : build.stage || "reading";
+  const at = STAGES.findIndex(([key]) => key === stage);
+  const writer = build.writer === "claude" ? "Claude" : build.writer === "codex" ? "Codex" : "Your writer";
+  return (
+    <div aria-live="polite">
+      <h2 className="text-lg font-semibold">Building your profile</h2>
+      <p className="mb-4 mt-1 text-sm text-muted">{writer} reads your documents once and lists your roles and achievements. It usually takes 1 to 4 minutes; you can leave this page and come back.</p>
+      <div className="mb-4 flex items-center gap-3 rounded-xl border border-line p-3">
+        <Spinner />
+        <div className="min-w-0 flex-1 text-sm">{build.detail || "Starting"}</div>
+        <div className="font-mono text-sm tabular-nums" title="Time since it started">{clock(elapsed)}</div>
+      </div>
+      <ol className="space-y-2 text-sm">
+        {STAGES.map(([key, label], i) => (
+          <li key={key} className={`flex items-center gap-2 ${i > at ? "text-muted" : ""}`}>
+            {i < at ? <Check className="size-4 text-emerald-600" /> : i === at ? <span className="size-4 rounded-full border-2 border-current" /> : <span className="size-4 rounded-full border border-line" />}
+            <span className={i === at ? "font-medium" : ""}>{label}</span>
+            {key === "writing" && build.stage === "retrying" && <span className="chip bg-amber-100 text-amber-800">Correcting the draft</span>}
+          </li>
+        ))}
+      </ol>
+      {elapsed > 360 && <p className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">This is taking longer than usual. Long documents or a busy writer can take up to 10 minutes. If nothing changes after that, check that {writer} is still signed in on this computer, then try again.</p>}
+    </div>
+  );
+}
+
 function ProfileStep({ status, reload }: { status: SetupStatus; reload: () => void }) {
   const { busy, save } = useSave(reload);
   const running = status.build.state === "running";
   useEffect(() => { if (!running) return; const t = setInterval(reload, 3000); return () => clearInterval(t); }, [running, reload]);
   const d = status.draft;
-  if (running) return <div className="flex items-center gap-3 text-sm"><Spinner />Your writer is reading your documents and drafting your profile. This takes a minute or two.</div>;
+  if (running) return <BuildProgress build={status.build} />;
   if (!d) return (
     <>
       <h2 className="text-lg font-semibold">Your profile</h2>

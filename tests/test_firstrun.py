@@ -83,10 +83,27 @@ class FirstRunTests(unittest.TestCase):
         firstrun.form_checked()
         self.assertEqual("profile", firstrun.status()["step"])
 
-        fake = FakeHost({"compile_profile": [read_object(FIXTURES / "profile.json")]})
-        firstrun.build_profile(runner=Now, invoker=fake)
+        # the first draft is wrong and the writer corrects it: the page hears every stage
+        fake = FakeHost({"compile_profile": [{"evidence": "nope"}, read_object(FIXTURES / "profile.json")]})
+        seen, real = [], onboard.compile_and_stage
+
+        def spy(*args, progress, **kwargs):
+            def hear(stage, detail):
+                seen.append((stage, detail, firstrun.status()["build"]["state"]))
+                progress(stage, detail)
+            return real(*args, progress=hear, **kwargs)
+
+        with mock.patch.object(onboard, "compile_and_stage", spy):
+            firstrun.build_profile(runner=Now, invoker=fake)
+        self.assertEqual(["reading", "writing", "retrying", "checking"], [s for s, _, _ in seen])
+        self.assertEqual({"running"}, {state for _, _, state in seen})
+        self.assertIn("1 document", seen[1][1])
+        self.assertIn("try 2 of 3", seen[2][1])
         status = firstrun.status()
         self.assertEqual("done", status["build"]["state"])
+        self.assertEqual("codex", status["build"]["writer"])
+        self.assertIsInstance(status["build"]["elapsed"], int)
+        self.assertGreaterEqual(status["build"]["now"], status["build"]["started"])
         self.assertTrue(status["draft"]["roles"])
         with self.assertRaisesRegex(ValueError, "changed"):
             firstrun.confirm("0" * 64)

@@ -210,9 +210,17 @@ def compile_payload(folder: Path) -> dict:
     return {"sources": sources, "answers": json.loads(sources[ANSWERS_FILE]), "example": example}
 
 
-def compile_and_stage(folder: Path, *, host=None, invoker=hosts.invoke) -> dict:
-    """Ask the top tier to draft the profile once, validate it in code, and stage it for review."""
+def compile_and_stage(folder: Path, *, host=None, invoker=hosts.invoke, progress=None) -> dict:
+    """Ask the top tier to draft the profile once, validate it in code, and stage it for review.
+
+    `progress(stage, detail)` hears each step, so the app can show what is happening."""
+    progress = progress or (lambda stage, detail: None)
+    progress("reading", "Gathering your documents")
     payload = compile_payload(folder)
+    documents = [name for name in payload["sources"] if name != ANSWERS_FILE]
+    words = sum(len(payload["sources"][name].split()) for name in documents)
+    progress("writing", f"Your writer is reading {len(documents)} document"
+             f"{'' if len(documents) == 1 else 's'} (about {words:,} words) and drafting your profile")
     source_dir = workspace(folder)
     settings = policy.load(folder)
     host = host or settings.get("host", "auto")
@@ -226,13 +234,20 @@ def compile_and_stage(folder: Path, *, host=None, invoker=hosts.invoke) -> dict:
         compile_profile(result, source_dir.resolve())
         return result
 
+    tries = []
+
     def log(kind, ref, host_name, tier, est_in, est_out, outcome):
         with transaction(folder, create=True) as connection:
             hosts.record(connection, kind, ref, host_name, tier, est_in, est_out, outcome)
+        if outcome == "invalid":
+            tries.append(outcome)
+            progress("retrying", f"The draft had something to fix; your writer is correcting it "
+                     f"(try {len(tries) + 1} of 3)")
 
     draft, tier = hosts.ask(
         "compile_profile", payload, validate, host=host, ref="onboarding", log=log, invoker=invoker
     )
+    progress("checking", "Checking every claim against your documents")
     draft_path = folder / "onboarding" / "profile-draft.json"
     draft_path.write_text(json.dumps(draft, ensure_ascii=False, indent=2) + "\n", "utf-8")
     with transaction(folder, create=True) as connection:

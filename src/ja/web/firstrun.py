@@ -15,6 +15,7 @@ the Replies page; Visaly never asks for a password.
 import json
 import re
 import threading
+import time
 import unicodedata
 from pathlib import Path
 
@@ -25,7 +26,8 @@ from . import state
 
 FAMILIES = ("project_delivery", "business_development_sales")
 EMAIL = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
-_build = {"state": "idle", "error": None}
+_build = {"state": "idle", "error": None, "stage": None, "detail": None, "started": None,
+          "elapsed": None, "writer": None}
 _lock = threading.Lock()
 
 
@@ -84,7 +86,7 @@ def chosen_writer(folder):
 def status():
     candidate, folder = current()
     out = {"system": "windows" if keystore.windows() else "mac" if mail.mailapp_available()
-           else "other", "writers": writers(), "writer_details": writer_details(), "build": dict(_build),
+           else "other", "writers": writers(), "writer_details": writer_details(), "build": {**_build, "now": time.time()},
            "writer": None}
     if not folder:
         return {**out, "started": False, "done": False, "step": "start"}
@@ -364,16 +366,23 @@ def build_profile(*, runner=threading.Thread, invoker=None):
     with _lock:
         if _build["state"] == "running":
             return status()
-        _build.update(state="running", error=None)
+        _build.update(state="running", error=None, stage="reading", detail="Starting",
+                      started=time.time(), elapsed=None, writer=host)
+
+    def progress(stage, detail):
+        _build.update(stage=stage, detail=detail)
+
+    def finish(**values):
+        _build.update(elapsed=round(time.time() - (_build["started"] or time.time())), **values)
 
     def work():
         try:
             kwargs = {"invoker": invoker} if invoker else {}
-            staged = onboard.compile_and_stage(folder, host=host, **kwargs)
+            staged = onboard.compile_and_stage(folder, host=host, progress=progress, **kwargs)
             _write(folder / "onboarding" / "staged.json", {"digest": staged["digest"]})
-            _build.update(state="done", error=None)
+            finish(state="done", error=None, stage="done", detail=None)
         except Exception as error:  # noqa: BLE001 - shown to the candidate, who can try again
-            _build.update(state="error", error=_plain(error))
+            finish(state="error", error=_plain(error))
 
     runner(target=work, daemon=True).start()
     return status()
