@@ -194,6 +194,45 @@ export function Stat({ label, value, hint }: { label: string; value: ReactNode; 
   );
 }
 
+export type Notice = { title: string; lines: string[] };
+const NoticeCtx = createContext<(notice: Notice) => void>(() => {});
+/** A message that stays on screen until the candidate closes it (a toast disappears). */
+export const useNotice = () => useContext(NoticeCtx);
+export function NoticeProvider({ children }: { children: ReactNode }) {
+  const [notice, setNotice] = useState<Notice | null>(null);
+  const close = useCallback(() => setNotice(null), []);
+  useEffect(() => {
+    if (!notice) return;
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [notice, close]);
+  return (
+    <NoticeCtx.Provider value={setNotice}>
+      {children}
+      {notice && (
+        <div className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-deep/35 p-4 backdrop-blur-md" onClick={close}>
+          <div role="alertdialog" aria-modal="true" aria-labelledby="notice-title" className="card my-auto w-full max-w-md !bg-white/95 p-7" onClick={(e) => e.stopPropagation()}>
+            <h2 id="notice-title" className="text-xl font-semibold tracking-[-0.01em]">{notice.title}</h2>
+            {notice.lines.map((line, i) => <p key={i} className="mt-2 text-sm text-muted">{line}</p>)}
+            <div className="mt-6 flex justify-end"><button autoFocus onClick={close} className="btn btn-primary">OK</button></div>
+          </div>
+        </div>
+      )}
+    </NoticeCtx.Provider>
+  );
+}
+
+/** What to say after "Open the email": a notice when it went to the mailbox's Drafts. */
+export type MailResult = { opened?: string; to?: string; subject?: string; attached?: number };
+export const draftsNotice = (r: MailResult): Notice => ({
+  title: "Your email is in Drafts. Please review it and send it.",
+  lines: [
+    `Visaly saved the email${r.to ? ` to ${r.to}` : ""}${r.attached ? `, with your CV and cover letter attached,` : ""} in your mailbox's Drafts folder. Nothing has been sent yet.`,
+    `Drafts is open in your browser. Click the email${r.subject ? ` "${r.subject}"` : ""}, check it, and press Send.`,
+  ],
+});
+
 type Toast = { id: number; text: string; tone: "ok" | "error" };
 const ToastCtx = createContext<(text: string, tone?: "ok" | "error") => void>(() => {});
 export const useToast = () => useContext(ToastCtx);

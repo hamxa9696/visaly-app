@@ -10,7 +10,7 @@ polyfillCountryFlagEmojis("Twemoji Country Flags", flagFont);
 if (/Windows/i.test(navigator.userAgent)) document.documentElement.classList.add("os-windows");
 import Gate from "./components/Gate";
 import Layout from "./components/Layout";
-import { ToastProvider } from "./components/ui";
+import { NoticeProvider, ToastProvider } from "./components/ui";
 import Activity from "./pages/Activity";
 import ApplicationDetail from "./pages/ApplicationDetail";
 import DocumentEditor from "./pages/DocumentEditor";
@@ -65,7 +65,7 @@ const router = createBrowserRouter([
 ]);
 
 createRoot(document.getElementById("root")!).render(
-  <StrictMode><ToastProvider><RouterProvider router={router} /></ToastProvider></StrictMode>,
+  <StrictMode><ToastProvider><NoticeProvider><RouterProvider router={router} /></NoticeProvider></ToastProvider></StrictMode>,
 );
 
 if ("serviceWorker" in navigator && import.meta.env.PROD) {

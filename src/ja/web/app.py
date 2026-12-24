@@ -1495,11 +1495,13 @@ def run_mail(body: dict = Body(...)):
         fail("No email is ready for this application.", 404)
     from . import mailer  # noqa: PLC0415
 
+    email = json.loads(path.read_text("utf-8"))
     try:
-        opened = mailer.open_draft(json.loads(path.read_text("utf-8")), root)
+        opened = mailer.open_draft(email, root)
     except RuntimeError as error:
         fail(str(error))
-    return {"ok": True, "opened": opened}
+    return {"ok": True, "opened": opened, "to": email.get("to"), "subject": email.get("subject"),
+            "attached": len(email.get("attachments") or [])}
 
 
 # --- applying runs ---------------------------------------------------------------------------

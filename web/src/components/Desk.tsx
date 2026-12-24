@@ -6,7 +6,7 @@ import {
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ago, api, useApi } from "../api";
-import { Empty, flag, folderApp, mailOpened, onWindows, statusLabel, useToast } from "./ui";
+import { Empty, flag, folderApp, type MailResult, draftsNotice, mailOpened, onWindows, statusLabel, useNotice, useToast } from "./ui";
 
 type Tone = "teal" | "amber" | "green" | "grey" | "red";
 type Code = "working" | "queued" | "answer" | "signin" | "robot" | "submit" | "email" | "confirm" | "sent" | "sent_you" | "skipped" | "failed";
@@ -110,6 +110,7 @@ function Docs({ row }: { row: Base }) {
 /** One application that waits for the candidate: the code, what to do in one sentence, one main button. */
 function NeedCard({ row, view, reload }: { row: NeedRow; view: DeskView; reload: () => void }) {
   const toast = useToast();
+  const notice = useNotice();
   const [busy, setBusy] = useState<Action | null>(null);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [copied, setCopied] = useState<string | null>(null);
@@ -119,7 +120,7 @@ function NeedCard({ row, view, reload }: { row: NeedRow; view: DeskView; reload:
     try {
       if (a === "retry") { await api(`/queue/${row.app_id}/retry`, {}); toast("Visaly is sending it again. Watch it under Working on now."); }
       if (a === "sent") { await api(`/applications/${row.app_id}/outcome`, { status: "submitted" }); toast("Marked as sent."); }
-      if (a === "mail") { const r = await api<{ opened?: string }>("/run/mail", { app_id: row.app_id }); toast(mailOpened(r.opened)); }
+      if (a === "mail") { const r = await api<MailResult>("/run/mail", { app_id: row.app_id }); if (r.opened === "drafts") notice(draftsNotice(r)); else toast(mailOpened(r.opened)); }
       if (a === "own") { await api(`/handoff/${row.app_id}/fill`, {}); toast("Visaly is opening the form in Visaly's browser and filling it in. It takes under a minute."); }
       if (a === "files") { await api(`/applications/${row.app_id}/reveal`, {}); toast("Your CV and cover letter are showing in their folder. Drag the CV onto the form."); }
       if (a === "answer") { await api("/run/answer", { app_id: row.app_id, answers }); toast("Answers saved. Visaly is sending it now."); }

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ago, api } from "../api";
 import type { Need } from "../queue";
-import { folderApp, mailOpened, onWindows, useToast } from "./ui";
+import { folderApp, type MailResult, draftsNotice, mailOpened, onWindows, useNotice, useToast } from "./ui";
 
 const ICON: Record<Need["type"], typeof Bell> = {
   robot: ShieldAlert, signin: KeyRound, question: HelpCircle, link: Link2Off, form: FileWarning,
@@ -16,6 +16,7 @@ const clean = (q: string) => q.replace(/\*\s*$/, "").trim();
 export default function NeedCard({ need, reload, compact = false }: { need: Need; reload: () => void; compact?: boolean }) {
   const navigate = useNavigate();
   const toast = useToast();
+  const notice = useNotice();
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const Icon = ICON[need.type] ?? AlertTriangle;
@@ -28,7 +29,7 @@ export default function NeedCard({ need, reload, compact = false }: { need: Need
       if (a === "review") { navigate(`/applications/${need.application_id}`); return; }
       if (a === "retry") { await api(`/queue/${need.application_id}/retry`, {}); toast("Sending again"); }
       if (a === "sent") { await api(`/applications/${need.application_id}/outcome`, { status: "submitted" }); toast("Marked as sent"); }
-      if (a === "mail") { const r = await api<{ opened?: string }>("/run/mail", { app_id: need.application_id }); toast(mailOpened(r.opened)); return; }
+      if (a === "mail") { const r = await api<MailResult>("/run/mail", { app_id: need.application_id }); if (r.opened === "drafts") notice(draftsNotice(r)); else toast(mailOpened(r.opened)); return; }
       if (a === "answer") { await api("/run/answer", { app_id: need.application_id, answers }); toast("Answers saved. Sending again."); }
       reload();
     } catch (e) { toast((e as Error).message, "error"); }
