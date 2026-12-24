@@ -25,6 +25,10 @@ It installs everything, starts Visaly and opens it in your browser at the first 
 You only sign in to your writer and answer the set-up questions. The steps it follows are in
 [RUN.md](RUN.md).
 
+**Want it to guide you all the way to your first applications?** Paste the prompt in
+[SETUP-PROMPT.md](SETUP-PROMPT.md) into Claude Code or Codex instead: it installs Visaly, then
+walks you through set-up, email applications, the first job search and the first applications.
+
 **By hand:**
 
 You need: **Python 3.11 or newer**, **Google Chrome**, **git**, and **Claude Code or Codex**
