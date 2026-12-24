@@ -379,6 +379,81 @@ class FeeTests(unittest.TestCase):
                 self.assertEqual(fetch.call_count, 1)  # kept for the day
 
 
+class AnyCandidateTests(unittest.TestCase):
+    """Visaly is used by candidates from every country: each gets fees in their own currency and a
+    way to attest their documents, not only the countries researched one by one."""
+
+    def setUp(self):
+        visa._loaded.clear()
+        self.programmes = [(c, p) for c in visa.programmes()["countries"] for p in c["programs"]
+                           if not p.get("overview")]
+
+    def route(self, origin, destination="DE", kind="degree"):
+        return visa.attest_route(kind, origin, destination)
+
+    def test_every_apostille_party_and_un_member_is_a_home_country_with_a_rate(self):
+        rules = visa.attestation_rules()
+        names = visa._countries()
+        self.assertGreaterEqual(len(names), 195)
+        self.assertEqual([], [c for c in rules["members"] if c not in names])
+        rates = json.loads((visa.skill_root() / "standards" / "fx.json").read_text("utf-8"))["rates"]
+        self.assertEqual([], [c for c, v in names.items() if v["currency"] not in rates])
+        for text, code in (("Russian Federation", "RU"), ("Viet Nam", "VN"), ("Eswatini", "SZ"),
+                           ("Bridgetown, Barbados", "BB"), ("Türkiye", "TR")):
+            self.assertEqual(code, visa.country_code(text), text)
+
+    def test_a_country_without_researched_steps_gets_the_general_rule(self):
+        us = self.route("US")
+        self.assertEqual((True, "apostille", "general"), (us["known"], us["how"], us["verified"]))
+        self.assertIn("United States", us["steps"][-1]["step"])
+        self.assertTrue(us["steps"][0]["step"].startswith("Have the university"))  # a degree is checked first
+        self.assertEqual(1, len(self.route("US", kind="police_certificate")["steps"]))
+        # an objection to the country's joining is a caution, not a promise the apostille works
+        self.assertIn("objected", self.route("CN")["note"])
+        # not a party to the Apostille Convention: legalisation through the embassy
+        tv = self.route("TV")
+        self.assertEqual("legalisation", tv["how"])
+        self.assertIn("Germany embassy", tv["steps"][-1]["step"])
+        # a destination that is not a party (the UAE) always legalises
+        self.assertEqual("legalisation", self.route("US", "AE")["how"])
+        # researched countries keep their own steps; no home country, no guess
+        self.assertNotIn("general", self.route("PK"))
+        self.assertFalse(self.route(None)["known"])
+        self.assertFalse(self.route("XX")["known"])
+
+    def test_every_programme_works_for_any_home_country(self):
+        fx = visa.fx_rates()
+        for home in ("US", "BR", "CN", "ZA", "TV", "BB", "PK", None):
+            for country, program in self.programmes:
+                docs = visa.documents_of(program, country["code"], home, {}, {}, {})
+                self.assertTrue(docs["items"], program["id"])
+                for item in docs["items"]:
+                    if item.get("route") is not None and home:
+                        self.assertTrue(item["route"]["known"], (home, program["id"], item["id"]))
+                visa.fee_help_of(program, home)
+                if home:
+                    fees = visa.fees_of(program, country["code"], home, fx)
+                    self.assertIn(visa._countries()[home]["currency"], fees["rates"], (home, program["id"]))
+
+    def test_two_different_documents_never_share_one_file(self):
+        # a passport and a copy of it may be the same scan; travel and health insurance may not
+        for _, program in self.programmes:
+            seen = {}
+            for doc in visa.program_documents(program):
+                if visa.doc_group(doc) == "employer":
+                    continue
+                key = visa.doc_key(program["id"], doc)
+                if key in seen:
+                    self.assertIn(doc["kind"], ("passport", "photo"), (program["id"], seen[key], doc["name"]))
+                seen[key] = doc["name"]
+
+    def test_every_link_is_https(self):
+        found = re.findall(r'"(https?://[^"]+)"', (visa.skill_root() / "standards" / "visas.json").read_text("utf-8"))
+        found += re.findall(r'"(https?://[^"]+)"', (visa.skill_root() / "standards" / "attestation.json").read_text("utf-8"))
+        self.assertGreater(len(found), 200)
+        self.assertEqual([], [u for u in found if not u.startswith("https://")])
+
+
 class EndpointTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

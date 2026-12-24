@@ -1887,7 +1887,7 @@
           "name": "Skills in Demand visa (subclass 482)",
           "kind": "requirements",
           "summary": "Temporary visa with an approved Australian sponsor, for up to 4 years, with a pathway to permanent residence.",
-          "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-482",
+          "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-skill-shortage-482",
           "last_checked": "2026-12-22",
           "requirements": [
             {
@@ -2221,20 +2221,20 @@
               "title": "Sponsor pays the nomination fee",
               "detail": "Nomination fee (AUD 330) is paid by the employer.",
               "who_qualifies": "All sponsored workers",
-              "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-482"
+              "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-skill-shortage-482"
             },
             {
               "kind": "reduction",
               "title": "Lower charge for Pacific Island and Timor-Leste citizens",
               "detail": "A lower visa cost applies to eligible Pacific Island and Timor-Leste citizens from 1 July 2026.",
               "who_qualifies": "Eligible Pacific Island and Timor-Leste citizens",
-              "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-482"
+              "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-skill-shortage-482"
             }
           ],
           "submit": {
             "how": "Employer sponsorship and nomination, then your online visa application",
             "where": "ImmiAccount online",
-            "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-482"
+            "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-skill-shortage-482"
           },
           "attestation_note": "Not confirmed: the Home Affairs pages blocked automated reading, and search snippets did not state an apostille or legalisation rule.",
           "documents_source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/core-skills-stream",
@@ -3593,7 +3593,7 @@
           "name": "EU Blue Card (Netherlands)",
           "kind": "requirements",
           "summary": "Residence for graduates with a job offer of at least 6 months paying the Blue Card threshold.",
-          "source": "https://ind.nl/en/residence-permits/work/european-blue-card",
+          "source": "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit",
           "last_checked": "2026-12-22",
           "requirements": [
             {
@@ -8104,6 +8104,51 @@
               "where": "With the nulla osta request",
               "stage": "before",
               "attest": "none"
+            },
+            {
+              "id": "national-visa",
+              "kind": "application_form",
+              "group": "form",
+              "name": "National visa application",
+              "form": "Visa application at the Italian embassy or consulate (form not named on the page)",
+              "online": false,
+              "must_show": "Filed after the nulla osta is issued",
+              "required": true,
+              "who": "you",
+              "where": "Italian embassy or consulate",
+              "stage": "apply",
+              "attest": "none",
+              "note": "The same steps as every Italian work entry: the visa once the nulla osta is granted, then the stay contract and permit within 8 days of arrival."
+            },
+            {
+              "id": "stay-contract",
+              "kind": "application_form",
+              "group": "form",
+              "name": "Residence contract (contratto di soggiorno)",
+              "form": "Contratto di soggiorno, signed at the Sportello Unico",
+              "online": false,
+              "must_show": "Signed with originals or certified copies of your qualifications",
+              "required": true,
+              "who": "you",
+              "where": "Sportello Unico per l'Immigrazione",
+              "stage": "arrival",
+              "attest": "none",
+              "note": "The same steps as every Italian work entry: the visa once the nulla osta is granted, then the stay contract and permit within 8 days of arrival."
+            },
+            {
+              "id": "permesso",
+              "kind": "application_form",
+              "group": "form",
+              "name": "Residence permit application (permesso di soggiorno)",
+              "form": "Application at the Questura (form not named on the page)",
+              "online": false,
+              "must_show": "Filed after signing the stay contract",
+              "required": true,
+              "who": "you",
+              "where": "Questura",
+              "stage": "arrival",
+              "attest": "none",
+              "note": "The same steps as every Italian work entry: the visa once the nulla osta is granted, then the stay contract and permit within 8 days of arrival."
             }
           ],
           "fee_help": [],
@@ -8334,7 +8379,8 @@
               "stage": "arrival",
               "attest": "none",
               "translation": null,
-              "note": null
+              "note": null,
+              "group": "form"
             },
             {
               "id": "nif",
@@ -8614,7 +8660,7 @@
             },
             {
               "id": "insurance",
-              "kind": "health_insurance",
+              "kind": "other",
               "name": "Travel insurance",
               "must_show": "Covers medical costs, urgent care and repatriation",
               "required": "Not needed if your contract already provides it",
@@ -8714,7 +8760,8 @@
               "stage": "arrival",
               "attest": "none",
               "translation": null,
-              "note": null
+              "note": null,
+              "group": "form"
             },
             {
               "id": "nif",
@@ -15596,7 +15643,7 @@
               "group": "form",
               "name": "Job-seeker visa application form",
               "form": "Antragsformular Visum D (job-seeker visa)",
-              "url": "https://www.bmeia.gv.at/fileadmin/user_upload/Allgemein/Formulare/Antragsformular_Visum_D_NEU.pdf",
+              "url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Einreise/files/421_2025_Formular_Visa_D_20251010_BF.pdf",
               "online": false,
               "must_show": "Every section complete and signed",
               "required": "If you apply without a job offer (job-seeker visa)",
@@ -15657,7 +15704,7 @@
               "group": "form",
               "name": "Visa D application form",
               "form": "Antragsformular Visum D",
-              "url": "https://www.bmeia.gv.at/fileadmin/user_upload/Allgemein/Formulare/Antragsformular_Visum_D_NEU.pdf",
+              "url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Einreise/files/421_2025_Formular_Visa_D_20251010_BF.pdf",
               "online": false,
               "must_show": "Every section complete and signed",
               "required": "If you need a visa: to enter and collect the card",
@@ -15899,7 +15946,7 @@
               "group": "form",
               "name": "Visa D application form",
               "form": "Antragsformular Visum D",
-              "url": "https://www.bmeia.gv.at/fileadmin/user_upload/Allgemein/Formulare/Antragsformular_Visum_D_NEU.pdf",
+              "url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Einreise/files/421_2025_Formular_Visa_D_20251010_BF.pdf",
               "online": false,
               "must_show": "Every section complete and signed",
               "required": "If you need a visa: to enter and collect the card",
@@ -16136,7 +16183,7 @@
               "group": "form",
               "name": "Visa D application form",
               "form": "Antragsformular Visum D",
-              "url": "https://www.bmeia.gv.at/fileadmin/user_upload/Allgemein/Formulare/Antragsformular_Visum_D_NEU.pdf",
+              "url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Einreise/files/421_2025_Formular_Visa_D_20251010_BF.pdf",
               "online": false,
               "must_show": "Every section complete and signed",
               "required": "If you need a visa: to enter and collect the card",
@@ -16375,7 +16422,7 @@
               "group": "form",
               "name": "Visa D application form",
               "form": "Antragsformular Visum D",
-              "url": "https://www.bmeia.gv.at/fileadmin/user_upload/Allgemein/Formulare/Antragsformular_Visum_D_NEU.pdf",
+              "url": "https://www.bmi.gv.at/202/Fremdenpolizei_und_Grenzkontrolle/Einreise/files/421_2025_Formular_Visa_D_20251010_BF.pdf",
               "online": false,
               "must_show": "Every section complete and signed",
               "required": "If you need a visa: to enter and collect the card",

@@ -81,7 +81,9 @@
   "BO": {
    "name": "Bolivia",
    "currency": "BOB",
-   "aliases": []
+   "aliases": [
+    "bolivia (plurinational state of)"
+   ]
   },
   "BA": {
    "name": "Bosnia and Herzegovina",
@@ -167,7 +169,9 @@
    "name": "Côte d'Ivoire",
    "currency": "XOF",
    "aliases": [
-    "ivory coast"
+    "ivory coast",
+    "côte d'ivoire",
+    "cote d'ivoire"
    ]
   },
   "HR": {
@@ -190,7 +194,8 @@
    "currency": "CZK",
    "aliases": [
     "czech republic",
-    "czech"
+    "czech",
+    "czechia"
    ]
   },
   "DK": {
@@ -465,7 +470,9 @@
   "MD": {
    "name": "Moldova",
    "currency": "MDL",
-   "aliases": []
+   "aliases": [
+    "republic of moldova"
+   ]
   },
   "MN": {
    "name": "Mongolia",
@@ -615,7 +622,10 @@
   "RU": {
    "name": "Russia",
    "currency": "RUB",
-   "aliases": []
+   "aliases": [
+    "russian federation",
+    "russian"
+   ]
   },
   "RW": {
    "name": "Rwanda",
@@ -823,13 +833,16 @@
   "VE": {
    "name": "Venezuela",
    "currency": "VES",
-   "aliases": []
+   "aliases": [
+    "venezuela (bolivarian republic of)"
+   ]
   },
   "VN": {
    "name": "Vietnam",
    "currency": "VND",
    "aliases": [
-    "vietnamese"
+    "vietnamese",
+    "viet nam"
    ]
   },
   "YE": {
@@ -846,6 +859,342 @@
    "name": "Zimbabwe",
    "currency": "ZWG",
    "aliases": []
+  },
+  "AD": {
+   "name": "Andorra",
+   "currency": "EUR",
+   "aliases": [
+    "andorran"
+   ]
+  },
+  "AG": {
+   "name": "Antigua and Barbuda",
+   "currency": "XCD",
+   "aliases": [
+    "antiguan",
+    "antigua"
+   ]
+  },
+  "BS": {
+   "name": "Bahamas",
+   "currency": "BSD",
+   "aliases": [
+    "bahamian",
+    "the bahamas"
+   ]
+  },
+  "BB": {
+   "name": "Barbados",
+   "currency": "BBD",
+   "aliases": [
+    "barbadian",
+    "bajan"
+   ]
+  },
+  "BZ": {
+   "name": "Belize",
+   "currency": "BZD",
+   "aliases": [
+    "belizean"
+   ]
+  },
+  "CV": {
+   "name": "Cabo Verde",
+   "currency": "CVE",
+   "aliases": [
+    "cape verde",
+    "cape verdean"
+   ]
+  },
+  "CF": {
+   "name": "Central African Republic",
+   "currency": "XAF",
+   "aliases": [
+    "central african"
+   ]
+  },
+  "TD": {
+   "name": "Chad",
+   "currency": "XAF",
+   "aliases": [
+    "chadian"
+   ]
+  },
+  "KM": {
+   "name": "Comoros",
+   "currency": "KMF",
+   "aliases": [
+    "comorian"
+   ]
+  },
+  "CK": {
+   "name": "Cook Islands",
+   "currency": "NZD",
+   "aliases": [
+    "cook islander"
+   ]
+  },
+  "DJ": {
+   "name": "Djibouti",
+   "currency": "DJF",
+   "aliases": [
+    "djiboutian"
+   ]
+  },
+  "DM": {
+   "name": "Dominica",
+   "currency": "XCD",
+   "aliases": []
+  },
+  "GQ": {
+   "name": "Equatorial Guinea",
+   "currency": "XAF",
+   "aliases": [
+    "equatoguinean"
+   ]
+  },
+  "ER": {
+   "name": "Eritrea",
+   "currency": "ERN",
+   "aliases": [
+    "eritrean"
+   ]
+  },
+  "SZ": {
+   "name": "Eswatini",
+   "currency": "SZL",
+   "aliases": [
+    "swaziland",
+    "swazi"
+   ]
+  },
+  "GD": {
+   "name": "Grenada",
+   "currency": "XCD",
+   "aliases": [
+    "grenadian"
+   ]
+  },
+  "GW": {
+   "name": "Guinea-Bissau",
+   "currency": "XOF",
+   "aliases": [
+    "guinea bissau",
+    "bissau-guinean"
+   ]
+  },
+  "GY": {
+   "name": "Guyana",
+   "currency": "GYD",
+   "aliases": [
+    "guyanese"
+   ]
+  },
+  "VA": {
+   "name": "Holy See",
+   "currency": "EUR",
+   "aliases": [
+    "vatican"
+   ]
+  },
+  "KI": {
+   "name": "Kiribati",
+   "currency": "AUD",
+   "aliases": [
+    "i-kiribati"
+   ]
+  },
+  "XK": {
+   "name": "Kosovo",
+   "currency": "EUR",
+   "aliases": [
+    "kosovar",
+    "kosovan"
+   ]
+  },
+  "LS": {
+   "name": "Lesotho",
+   "currency": "LSL",
+   "aliases": [
+    "basotho",
+    "mosotho"
+   ]
+  },
+  "LR": {
+   "name": "Liberia",
+   "currency": "LRD",
+   "aliases": [
+    "liberian"
+   ]
+  },
+  "LI": {
+   "name": "Liechtenstein",
+   "currency": "CHF",
+   "aliases": [
+    "liechtensteiner"
+   ]
+  },
+  "MO": {
+   "name": "Macao",
+   "currency": "MOP",
+   "aliases": [
+    "macau",
+    "macanese"
+   ]
+  },
+  "MH": {
+   "name": "Marshall Islands",
+   "currency": "USD",
+   "aliases": [
+    "marshallese"
+   ]
+  },
+  "FM": {
+   "name": "Micronesia",
+   "currency": "USD",
+   "aliases": [
+    "micronesian",
+    "federated states of micronesia"
+   ]
+  },
+  "MC": {
+   "name": "Monaco",
+   "currency": "EUR",
+   "aliases": [
+    "monegasque"
+   ]
+  },
+  "NR": {
+   "name": "Nauru",
+   "currency": "AUD",
+   "aliases": [
+    "nauruan"
+   ]
+  },
+  "NU": {
+   "name": "Niue",
+   "currency": "NZD",
+   "aliases": [
+    "niuean"
+   ]
+  },
+  "PW": {
+   "name": "Palau",
+   "currency": "USD",
+   "aliases": [
+    "palauan"
+   ]
+  },
+  "PR": {
+   "name": "Puerto Rico",
+   "currency": "USD",
+   "aliases": [
+    "puerto rican"
+   ]
+  },
+  "CG": {
+   "name": "Republic of the Congo",
+   "currency": "XAF",
+   "aliases": [
+    "congo brazzaville",
+    "congo republic"
+   ]
+  },
+  "KN": {
+   "name": "Saint Kitts and Nevis",
+   "currency": "XCD",
+   "aliases": [
+    "st kitts",
+    "kittitian"
+   ]
+  },
+  "LC": {
+   "name": "Saint Lucia",
+   "currency": "XCD",
+   "aliases": [
+    "st lucia",
+    "saint lucian"
+   ]
+  },
+  "VC": {
+   "name": "Saint Vincent and the Grenadines",
+   "currency": "XCD",
+   "aliases": [
+    "st vincent",
+    "vincentian"
+   ]
+  },
+  "WS": {
+   "name": "Samoa",
+   "currency": "WST",
+   "aliases": [
+    "samoan"
+   ]
+  },
+  "SM": {
+   "name": "San Marino",
+   "currency": "EUR",
+   "aliases": [
+    "sammarinese"
+   ]
+  },
+  "ST": {
+   "name": "Sao Tome and Principe",
+   "currency": "STN",
+   "aliases": [
+    "são tomé and príncipe",
+    "santomean"
+   ]
+  },
+  "SC": {
+   "name": "Seychelles",
+   "currency": "SCR",
+   "aliases": [
+    "seychellois"
+   ]
+  },
+  "SB": {
+   "name": "Solomon Islands",
+   "currency": "SBD",
+   "aliases": [
+    "solomon islander"
+   ]
+  },
+  "SR": {
+   "name": "Suriname",
+   "currency": "SRD",
+   "aliases": [
+    "surinamese"
+   ]
+  },
+  "TL": {
+   "name": "Timor-Leste",
+   "currency": "USD",
+   "aliases": [
+    "east timor",
+    "timorese"
+   ]
+  },
+  "TO": {
+   "name": "Tonga",
+   "currency": "TOP",
+   "aliases": [
+    "tongan"
+   ]
+  },
+  "TV": {
+   "name": "Tuvalu",
+   "currency": "AUD",
+   "aliases": [
+    "tuvaluan"
+   ]
+  },
+  "VU": {
+   "name": "Vanuatu",
+   "currency": "VUV",
+   "aliases": [
+    "ni-vanuatu"
+   ]
   }
  }
 }

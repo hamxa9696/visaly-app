@@ -943,7 +943,15 @@ function DocsTab({ p, d, ctx }: { p: Program; d: Docs; ctx: Ctx }) {
       {d.about && <p className="mt-3 flex gap-2 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800"><AlertTriangle className="mt-px size-3.5 shrink-0" />{d.about}</p>}
       {GROUPS.map((g) => {
         const rows = d.items.map((x) => ({ ...x, group: groupOf(x) })).filter((x) => x.group === g.key).sort((a, b) => order(a) - order(b));
-        if (!rows.length) return null;
+        if (!rows.length) {
+          const theirs = g.key === "form" && d.items.some((x) => groupOf(x) === "employer" && x.kind === "application_form");
+          return theirs ? (
+            <div key={g.key} className="mt-5">
+              <h4 className="text-[13px] font-semibold">{g.title} <span className="font-normal text-faint">(0)</span></h4>
+              <p className="text-xs text-muted">None for you: your employer or sponsor files the application forms, listed under From your employer or an office.</p>
+            </div>
+          ) : null;
+        }
         const mine = rows.filter((x) => x.required === true && g.key !== "employer");
         return (
           <div key={g.key} className="mt-5">
@@ -986,10 +994,15 @@ function DocsTab({ p, d, ctx }: { p: Program; d: Docs; ctx: Ctx }) {
                                   <span>{s.url ? <a className="hover:underline" href={s.url} target="_blank" rel="noreferrer">{s.step}</a> : s.step}</span></li>
                               ))}
                             </ol>
-                            {x.route.verified && x.route.verified !== "official" && <p className="mt-1.5 text-amber-700">From {x.route.verified === "search" ? "search results of the official sites" : "a secondary source"}: check with the office before you go.</p>}
+                            {x.route.note && <p className="mt-1.5">{x.route.note}</p>}
+                            {x.route.verified && x.route.verified !== "official" && <p className="mt-1.5 text-amber-700">{x.route.verified === "general"
+                              ? `The general rule from the Hague Apostille table: ask ${d.origin_name ?? "your country"}'s foreign ministry for the exact office and fee before you go.`
+                              : <>From {x.route.verified === "search" ? "search results of the official sites" : "a secondary source"}: check with the office before you go.</>}</p>}
                           </div>
                         ) : (
-                          <p className="rounded-xl bg-amber-50 px-3 py-2 text-amber-800">This must be attested{d.origin_name ? ` in ${d.origin_name}` : ""}. Visaly has no confirmed route for {d.origin_name ?? "your country"} yet: ask its foreign ministry how to apostille or legalise it for {p.country_name ?? "this country"}.</p>
+                          <p className="rounded-xl bg-amber-50 px-3 py-2 text-amber-800">{d.origin_name
+                            ? `This must be attested in ${d.origin_name}: ask its foreign ministry how to apostille or legalise it for ${p.country_name ?? "this country"}.`
+                            : "This must be attested in the country that issued it. Say where you live under Where you stand, and Visaly shows the steps."}</p>
                         ))}
                         <DocFile p={p} d={x} ctx={ctx} library={library} />
                         <AIPart p={p} x={x} ctx={ctx} />

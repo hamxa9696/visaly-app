@@ -412,14 +412,14 @@
         "degree": [
           {
             "step": "Get the certificate verified by the authority that issued it (university, Office of the Controller of Examinations, CTEVT for vocational).",
-            "url": "https://bd.nepalembassy.gov.np/attestation/",
+            "url": "https://bd.nepalembassy.gov.np/?p=1515",
             "verified": "search"
           }
         ],
         "school_certificate": [
           {
             "step": "Get SLC/SEE or +2 certificates verified by the issuing board (Office of the Controller of Examinations or NEB).",
-            "url": "https://bd.nepalembassy.gov.np/attestation/",
+            "url": "https://bd.nepalembassy.gov.np/?p=1515",
             "verified": "search"
           }
         ],
@@ -449,14 +449,14 @@
         "degree": [
           {
             "step": "Have the academic certificate certified and stamped by the Director of Quality Assurance and Standards at the Ministry of Education.",
-            "url": "https://mfa.go.ke/authentication/",
+            "url": "https://mfa.ecitizen.go.ke/",
             "verified": "search"
           }
         ],
         "police_certificate": [
           {
             "step": "Apply on eCitizen for the Certificate of Good Conduct from the Directorate of Criminal Investigations (DCI).",
-            "url": "https://mfa.go.ke/authentication/",
+            "url": "https://mfa.ecitizen.go.ke/",
             "verified": "search"
           }
         ],
@@ -869,5 +869,529 @@
     "IN": "https://www.hcch.net/en/instruments/conventions/status-table/notifications/?csid=929&disp=type",
     "BD": "https://www.hcch.net/en/instruments/conventions/status-table/notifications/?csid=1533&disp=type",
     "PH": "https://www.hcch.net/en/instruments/conventions/status-table/notifications/?csid=1398&disp=type"
-  }
+  },
+  "apostille_members": {
+    "AD": {
+      "in_force": "1996-12-31",
+      "objections": false
+    },
+    "AG": {
+      "in_force": "1981-11-01",
+      "objections": false
+    },
+    "AL": {
+      "in_force": "2004-05-09",
+      "objections": false
+    },
+    "AM": {
+      "in_force": "1994-08-14",
+      "objections": false
+    },
+    "AR": {
+      "in_force": "1988-02-18",
+      "objections": false
+    },
+    "AT": {
+      "in_force": "1968-01-13",
+      "objections": false
+    },
+    "AU": {
+      "in_force": "1995-03-16",
+      "objections": false
+    },
+    "AZ": {
+      "in_force": "2005-03-02",
+      "objections": true
+    },
+    "BA": {
+      "in_force": "1992-03-06",
+      "objections": false
+    },
+    "BB": {
+      "in_force": "1966-11-30",
+      "objections": false
+    },
+    "BD": {
+      "in_force": "2025-03-30",
+      "objections": true
+    },
+    "BE": {
+      "in_force": "1976-02-09",
+      "objections": false
+    },
+    "BG": {
+      "in_force": "2001-04-29",
+      "objections": false
+    },
+    "BH": {
+      "in_force": "2013-12-31",
+      "objections": false
+    },
+    "BI": {
+      "in_force": "2015-02-13",
+      "objections": true
+    },
+    "BN": {
+      "in_force": "1987-12-03",
+      "objections": false
+    },
+    "BO": {
+      "in_force": "2018-05-07",
+      "objections": false
+    },
+    "BR": {
+      "in_force": "2016-08-14",
+      "objections": false
+    },
+    "BS": {
+      "in_force": "1973-07-10",
+      "objections": false
+    },
+    "BW": {
+      "in_force": "1966-09-30",
+      "objections": false
+    },
+    "BY": {
+      "in_force": "1992-05-31",
+      "objections": false
+    },
+    "BZ": {
+      "in_force": "1993-04-11",
+      "objections": false
+    },
+    "CA": {
+      "in_force": "2024-01-11",
+      "objections": false
+    },
+    "CH": {
+      "in_force": "1973-03-11",
+      "objections": false
+    },
+    "CK": {
+      "in_force": "2005-04-30",
+      "objections": false
+    },
+    "CL": {
+      "in_force": "2016-08-30",
+      "objections": false
+    },
+    "CN": {
+      "in_force": "2023-11-07",
+      "objections": true
+    },
+    "CO": {
+      "in_force": "2001-01-30",
+      "objections": false
+    },
+    "CR": {
+      "in_force": "2011-12-14",
+      "objections": false
+    },
+    "CV": {
+      "in_force": "2010-02-13",
+      "objections": false
+    },
+    "CY": {
+      "in_force": "1973-04-30",
+      "objections": false
+    },
+    "CZ": {
+      "in_force": "1999-03-16",
+      "objections": false
+    },
+    "DE": {
+      "in_force": "1966-02-13",
+      "objections": false
+    },
+    "DK": {
+      "in_force": "2006-12-29",
+      "objections": false
+    },
+    "DM": {
+      "in_force": "1978-11-03",
+      "objections": false
+    },
+    "DO": {
+      "in_force": "2009-08-30",
+      "objections": true
+    },
+    "DZ": {
+      "in_force": "2026-07-09",
+      "objections": true
+    },
+    "EC": {
+      "in_force": "2005-04-02",
+      "objections": false
+    },
+    "EE": {
+      "in_force": "2001-09-30",
+      "objections": false
+    },
+    "ES": {
+      "in_force": "1978-09-25",
+      "objections": false
+    },
+    "FI": {
+      "in_force": "1985-08-26",
+      "objections": false
+    },
+    "FJ": {
+      "in_force": "1970-10-10",
+      "objections": false
+    },
+    "FR": {
+      "in_force": "1965-01-24",
+      "objections": false
+    },
+    "GB": {
+      "in_force": "1965-01-24",
+      "objections": false
+    },
+    "GD": {
+      "in_force": "2002-04-07",
+      "objections": false
+    },
+    "GE": {
+      "in_force": "2007-05-14",
+      "objections": false
+    },
+    "GR": {
+      "in_force": "1985-05-18",
+      "objections": false
+    },
+    "GT": {
+      "in_force": "2017-09-18",
+      "objections": false
+    },
+    "GY": {
+      "in_force": "2019-04-18",
+      "objections": false
+    },
+    "HN": {
+      "in_force": "2004-09-30",
+      "objections": false
+    },
+    "HR": {
+      "in_force": "1991-10-08",
+      "objections": false
+    },
+    "HU": {
+      "in_force": "1973-01-18",
+      "objections": false
+    },
+    "ID": {
+      "in_force": "2022-06-04",
+      "objections": false
+    },
+    "IE": {
+      "in_force": "1999-03-09",
+      "objections": false
+    },
+    "IL": {
+      "in_force": "1978-08-14",
+      "objections": false
+    },
+    "IN": {
+      "in_force": "2005-07-14",
+      "objections": true
+    },
+    "IS": {
+      "in_force": "2004-11-27",
+      "objections": false
+    },
+    "IT": {
+      "in_force": "1978-02-11",
+      "objections": false
+    },
+    "JM": {
+      "in_force": "2021-07-03",
+      "objections": false
+    },
+    "JP": {
+      "in_force": "1970-07-27",
+      "objections": false
+    },
+    "KG": {
+      "in_force": "2011-07-31",
+      "objections": true
+    },
+    "KN": {
+      "in_force": "1994-12-14",
+      "objections": false
+    },
+    "KR": {
+      "in_force": "2007-07-14",
+      "objections": false
+    },
+    "KZ": {
+      "in_force": "2001-01-30",
+      "objections": false
+    },
+    "LC": {
+      "in_force": "2002-07-31",
+      "objections": false
+    },
+    "LI": {
+      "in_force": "1972-09-17",
+      "objections": false
+    },
+    "LR": {
+      "in_force": "1996-02-08",
+      "objections": true
+    },
+    "LS": {
+      "in_force": "1966-10-04",
+      "objections": false
+    },
+    "LT": {
+      "in_force": "1997-07-19",
+      "objections": false
+    },
+    "LU": {
+      "in_force": "1979-06-03",
+      "objections": false
+    },
+    "LV": {
+      "in_force": "1996-01-30",
+      "objections": false
+    },
+    "MA": {
+      "in_force": "2016-08-14",
+      "objections": true
+    },
+    "MC": {
+      "in_force": "2002-12-31",
+      "objections": false
+    },
+    "MD": {
+      "in_force": "2007-03-16",
+      "objections": false
+    },
+    "ME": {
+      "in_force": "2006-06-03",
+      "objections": false
+    },
+    "MH": {
+      "in_force": "1992-08-14",
+      "objections": false
+    },
+    "MK": {
+      "in_force": "1991-11-17",
+      "objections": false
+    },
+    "MN": {
+      "in_force": "2009-12-31",
+      "objections": true
+    },
+    "MT": {
+      "in_force": "1968-03-03",
+      "objections": false
+    },
+    "MU": {
+      "in_force": "1968-03-12",
+      "objections": false
+    },
+    "MW": {
+      "in_force": "1967-12-02",
+      "objections": false
+    },
+    "MX": {
+      "in_force": "1995-08-14",
+      "objections": false
+    },
+    "NA": {
+      "in_force": "2001-01-30",
+      "objections": false
+    },
+    "NI": {
+      "in_force": "2013-05-14",
+      "objections": false
+    },
+    "NL": {
+      "in_force": "1965-10-08",
+      "objections": false
+    },
+    "NO": {
+      "in_force": "1983-07-29",
+      "objections": false
+    },
+    "NU": {
+      "in_force": "1999-03-02",
+      "objections": false
+    },
+    "NZ": {
+      "in_force": "2001-11-22",
+      "objections": false
+    },
+    "OM": {
+      "in_force": "2012-01-30",
+      "objections": false
+    },
+    "PA": {
+      "in_force": "1991-08-04",
+      "objections": false
+    },
+    "PE": {
+      "in_force": "2010-09-30",
+      "objections": true
+    },
+    "PH": {
+      "in_force": "2019-05-14",
+      "objections": true
+    },
+    "PK": {
+      "in_force": "2023-03-09",
+      "objections": true
+    },
+    "PL": {
+      "in_force": "2005-08-14",
+      "objections": false
+    },
+    "PT": {
+      "in_force": "1969-02-04",
+      "objections": false
+    },
+    "PW": {
+      "in_force": "2020-06-23",
+      "objections": false
+    },
+    "PY": {
+      "in_force": "2014-08-30",
+      "objections": false
+    },
+    "RO": {
+      "in_force": "2001-03-16",
+      "objections": false
+    },
+    "RS": {
+      "in_force": "1992-04-27",
+      "objections": false
+    },
+    "RU": {
+      "in_force": "1992-05-31",
+      "objections": false
+    },
+    "RW": {
+      "in_force": "2024-06-05",
+      "objections": true
+    },
+    "SA": {
+      "in_force": "2022-12-07",
+      "objections": false
+    },
+    "SC": {
+      "in_force": "1979-03-31",
+      "objections": false
+    },
+    "SE": {
+      "in_force": "1999-05-01",
+      "objections": false
+    },
+    "SG": {
+      "in_force": "2021-09-16",
+      "objections": false
+    },
+    "SI": {
+      "in_force": "1991-06-25",
+      "objections": false
+    },
+    "SK": {
+      "in_force": "2002-02-18",
+      "objections": false
+    },
+    "SM": {
+      "in_force": "1995-02-13",
+      "objections": false
+    },
+    "SN": {
+      "in_force": "2023-03-23",
+      "objections": true
+    },
+    "SR": {
+      "in_force": "1975-11-25",
+      "objections": false
+    },
+    "ST": {
+      "in_force": "2008-09-13",
+      "objections": false
+    },
+    "SV": {
+      "in_force": "1996-05-31",
+      "objections": false
+    },
+    "SZ": {
+      "in_force": "1968-09-06",
+      "objections": false
+    },
+    "TH": {
+      "in_force": "2027-02-28",
+      "objections": false
+    },
+    "TJ": {
+      "in_force": "2015-10-31",
+      "objections": true
+    },
+    "TN": {
+      "in_force": "2018-03-30",
+      "objections": true
+    },
+    "TO": {
+      "in_force": "1970-06-04",
+      "objections": false
+    },
+    "TR": {
+      "in_force": "1985-09-29",
+      "objections": false
+    },
+    "TT": {
+      "in_force": "2000-07-14",
+      "objections": false
+    },
+    "UA": {
+      "in_force": "2003-12-22",
+      "objections": false
+    },
+    "US": {
+      "in_force": "1981-10-15",
+      "objections": false
+    },
+    "UY": {
+      "in_force": "2012-10-14",
+      "objections": false
+    },
+    "UZ": {
+      "in_force": "2012-04-15",
+      "objections": true
+    },
+    "VC": {
+      "in_force": "1979-10-27",
+      "objections": false
+    },
+    "VE": {
+      "in_force": "1999-03-16",
+      "objections": false
+    },
+    "VN": {
+      "in_force": "2026-09-11",
+      "objections": true
+    },
+    "VU": {
+      "in_force": "1980-07-30",
+      "objections": false
+    },
+    "WS": {
+      "in_force": "1999-09-13",
+      "objections": false
+    },
+    "XK": {
+      "in_force": "2016-07-14",
+      "objections": true
+    },
+    "ZA": {
+      "in_force": "1995-04-30",
+      "objections": false
+    }
+  },
+  "apostille_members_source": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+  "apostille_members_checked": "2026-12-23"
 }

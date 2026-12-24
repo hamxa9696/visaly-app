@@ -1522,7 +1522,9 @@ def attestation_rules():
     if _loaded.get("attest_stamp") != stamp:
         data = json.loads(path.read_text("utf-8")) if stamp else {}
         _loaded.update(attest_stamp=stamp, attest={"origins": data.get("origins") or {},
-                                                   "destinations": data.get("destinations") or {}})
+                                                   "destinations": data.get("destinations") or {},
+                                                   "members": data.get("apostille_members") or {},
+                                                   "members_source": data.get("apostille_members_source")})
     return _loaded["attest"]
 
 
@@ -1533,7 +1535,7 @@ def attest_route(kind, origin, destination):
     rules = attestation_rules()
     home = rules["origins"].get(origin or "")
     if not home:
-        return {"known": False}
+        return _general_route(kind, origin, destination, rules)
     there = rules["destinations"].get(destination) or {}
     steps = [dict(s) for s in (home.get("steps") or {}).get(kind) or []]
     instead = (there.get("instead") or {})
@@ -1554,6 +1556,47 @@ def attest_route(kind, origin, destination):
     weakest = max((m for m in marks if m in rank), key=rank.index, default=None)
     return {"known": True, "how": how, "steps": steps, "source": home.get("source"),
             "verified": weakest, "note": home.get("note")}
+
+
+HCCH_AUTHORITIES = "https://www.hcch.net/en/instruments/conventions/authorities1/?cid=41"
+EDUCATION = ("degree", "transcript", "school_certificate", "professional_licence")
+
+
+def _general_route(kind, origin, destination, rules):
+    """For a home country without its own researched steps: the general rule from the Hague
+    Apostille table (an apostille where both countries are parties, else legalisation), marked
+    as general so the candidate checks the exact office."""
+    names = _countries()
+    if not origin or origin not in names:
+        return {"known": False}
+    there = rules["destinations"].get(destination) or {}
+    home_name = names[origin]["name"]
+    there_name = names.get(destination, {}).get("name") or "the destination"
+    steps = []
+    if kind in EDUCATION:
+        steps.append({"step": f"Have the university, board or authority that issued it verify it first, where "
+                              f"{home_name} asks for that before the foreign ministry will attest it."})
+    instead = (there.get("instead") or {}).get(origin) or (there.get("instead") or {}).get("*")
+    member = (rules["members"].get(origin) or {})
+    in_force = bool(member) and member.get("in_force", "9999") <= date.today().isoformat()
+    note = None
+    if instead:
+        how = "destination"
+        steps.append({"step": instead, "url": there.get("source")})
+    elif in_force and there.get("apostille_member") and origin not in (there.get("objects_to") or []):
+        how = "apostille"
+        steps.append({"step": f"Apostille from {home_name}'s competent authority (often the foreign ministry or a "
+                              f"court); the Hague Conference lists the authority for each country.",
+                      "url": HCCH_AUTHORITIES})
+        if member.get("objections"):
+            note = (f"Some countries objected when {home_name} joined the Apostille Convention: check that "
+                    f"{there_name} accepts its apostilles, or legalise instead.")
+    else:
+        how = "legalisation"
+        steps += [{"step": f"Authentication by {home_name}'s foreign ministry."},
+                  {"step": f"Legalisation by the {there_name} embassy or consulate that covers {home_name}."}]
+    return {"known": True, "general": True, "how": how, "steps": steps,
+            "source": rules.get("members_source"), "verified": "general", "note": note}
 
 
 COVER_LETTER = {
