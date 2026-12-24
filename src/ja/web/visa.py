@@ -1409,8 +1409,12 @@ def _fetch_rates():
 
 def fx_rates():
     """Exchange rates against USD: today's, fetched at most once a day and kept with the
-    candidate's visa answers, else the dated copy shipped with Visaly."""
-    cached = _read("fx.json", {}) if state.folder().exists() else {}
+    candidate's visa answers, else the dated copy shipped with Visaly. Before set-up there is
+    no candidate folder to keep them in: the shipped copy (a new computer crashed here)."""
+    try:
+        cached = _read("fx.json", {}) if state.folder().exists() else {}
+    except ValueError:  # no candidate is set up yet
+        return json.loads((skill_root() / "standards" / "fx.json").read_text("utf-8"))
     if cached.get("rates") and time.time() - cached.get("fetched", 0) < FX_MAX_AGE:
         return cached
     if time.time() - cached.get("tried", 0) > 3600:
