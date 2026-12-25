@@ -1,21 +1,21 @@
 import { DocLink } from "../docLink";
 import {
   Check, CheckCheck, CircleSlash, Clock, Copy, ExternalLink, FolderOpen, FileText, HelpCircle, KeyRound, ListChecks, Loader2, Mail,
-  MousePointerClick, Pause, Play, RotateCw, SearchCheck, ShieldAlert, XCircle,
+  MousePointerClick, Pause, Play, RotateCw, SearchCheck, Send, ShieldAlert, XCircle,
 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ago, api, useApi } from "../api";
-import { Empty, flag, folderApp, type MailResult, draftsNotice, mailOpened, onWindows, statusLabel, useNotice, useToast } from "./ui";
+import { Empty, flag, folderApp, type MailResult, composeNotice, draftsNotice, mailOpened, statusLabel, useNotice, useToast } from "./ui";
 
 type Tone = "teal" | "amber" | "green" | "grey" | "red";
-type Code = "working" | "queued" | "answer" | "signin" | "robot" | "submit" | "email" | "confirm" | "sent" | "sent_you" | "skipped" | "failed";
+type Code = "working" | "queued" | "answer" | "signin" | "robot" | "submit" | "email" | "confirm" | "posting" | "ready" | "stuck" | "board" | "sent" | "sent_you" | "skipped" | "failed";
 type Doc = { file: string; name: string };
 type Base = { app_id: string | null; vacancy_id?: string | null; company: string; title: string; country?: string | null; url?: string | null; documents: Doc[]; code: Code };
 type NowRow = Base & { task_id: string | null; step: string; progress: string | null; since: string | null };
-type Action = "answer" | "open" | "retry" | "mail" | "sent" | "own" | "files";
+type Action = "answer" | "open" | "retry" | "mail" | "sent" | "own" | "files" | "posting";
 type NeedRow = Base & {
-  headline: string; todo: string; actions: Action[]; questions: string[]; at: string | null;
+  headline: string; todo: string; actions: Action[]; questions: string[]; at: string | null; batch?: number | null;
   tab: { state: string; filled: number; missing: string[]; note: string; home?: string | null } | null;
   answers: { label: string; value: string }[];
 };
@@ -44,7 +44,7 @@ const TONE: Record<Tone, { chip: string; dot: string; edge: string }> = {
 const STEP_NAME: Record<string, string> = { read: "reading the ad", write: "writing the CV and letter", send: "filling the form" };
 const ICON: Record<Code, typeof Check> = {
   working: Loader2, queued: Clock, answer: HelpCircle, signin: KeyRound, robot: ShieldAlert, submit: MousePointerClick,
-  email: Mail, confirm: SearchCheck, sent: Check, sent_you: CheckCheck, skipped: CircleSlash, failed: XCircle,
+  email: Mail, confirm: SearchCheck, posting: ExternalLink, ready: Send, stuck: Mail, board: RotateCw, sent: Check, sent_you: CheckCheck, skipped: CircleSlash, failed: XCircle,
 };
 
 /** The status code of a row: one colour and one short label, the same everywhere. */
@@ -107,6 +107,51 @@ function Docs({ row }: { row: Base }) {
   );
 }
 
+/** Cards by the batch they were prepared in, newest batch first; those from before batches
+ * were remembered come last. */
+function byBatch(rows: NeedRow[]): [number | null, NeedRow[]][] {
+  const groups = new Map<number | null, NeedRow[]>();
+  for (const r of rows) groups.set(r.batch ?? null, [...(groups.get(r.batch ?? null) ?? []), r]);
+  return [...groups.entries()].sort(([a], [b]) => (b ?? -1) - (a ?? -1));
+}
+
+/** One batch's applications that wait for the candidate, with Send all for those Visaly can
+ * send again by itself. */
+function BatchGroup({ batch, rows, view, reload }: { batch: number | null; rows: NeedRow[]; view: DeskView; reload: () => void }) {
+  const toast = useToast();
+  const [busy, setBusy] = useState(false);
+  // not "confirm" (it may have gone) nor "stuck" (the email still sits in the Outbox: sending
+  // again could send it twice); each card's own button is there for those
+  const sendable = rows.filter((r) => r.app_id && r.actions.includes("retry") && r.code !== "confirm" && r.code !== "stuck");
+  const sendAll = async () => {
+    setBusy(true);
+    // one that cannot be sent again (sent meanwhile, documents gone) no longer stops the rest
+    let queued = 0;
+    const failed: string[] = [];
+    try {
+      for (const r of sendable) {
+        try { await api(`/queue/${r.app_id}/retry`, {}); queued += 1; }
+        catch (e) { failed.push(`${r.company || r.title}: ${(e as Error).message}`); }
+      }
+      if (!failed.length) toast(`Sending ${queued}. Watch them under Working on now.`);
+      else toast(`${queued ? `Sending ${queued}. ` : ""}${failed.length} could not be sent again: ${failed.slice(0, 2).join(" ")}${failed.length > 2 ? ` And ${failed.length - 2} more.` : ""}`, "error");
+      reload();
+    } finally { setBusy(false); }
+  };
+  return (
+    <section className="mb-5">
+      <div className="mb-2 flex flex-wrap items-center gap-3">
+        <h4 className="text-[14px] font-semibold">{batch ? `Batch ${batch}` : "Earlier batches"}</h4>
+        <span className="text-xs text-muted">{rows.length} {rows.length === 1 ? "application" : "applications"}</span>
+        {sendable.length > 1 && <button onClick={sendAll} disabled={busy} className="btn btn-ghost ml-auto h-8 px-3 text-xs">
+          {busy ? <Loader2 className="size-3.5 animate-spin" /> : <Send className="size-3.5" />}Send all {sendable.length}
+        </button>}
+      </div>
+      <ul className="space-y-3">{rows.map((r) => <NeedCard key={r.app_id} row={r} view={view} reload={reload} />)}</ul>
+    </section>
+  );
+}
+
 /** One application that waits for the candidate: the code, what to do in one sentence, one main button. */
 function NeedCard({ row, view, reload }: { row: NeedRow; view: DeskView; reload: () => void }) {
   const toast = useToast();
@@ -118,9 +163,15 @@ function NeedCard({ row, view, reload }: { row: NeedRow; view: DeskView; reload:
   const act = async (a: Action) => {
     setBusy(a);
     try {
+      if (a === "posting") {
+        // in Visaly's browser, beside the filled forms; the everyday browser only when it cannot open
+        try { await api(`/applications/${row.app_id}/posting`, {}); toast("The posting is open in Visaly's browser."); }
+        catch (e) { if (row.url) window.open(row.url, "_blank", "noopener"); toast(`${(e as Error).message} It opened in your usual browser instead.`, "error"); }
+        return;
+      }
       if (a === "retry") { await api(`/queue/${row.app_id}/retry`, {}); toast("Visaly is sending it again. Watch it under Working on now."); }
       if (a === "sent") { await api(`/applications/${row.app_id}/outcome`, { status: "submitted" }); toast("Marked as sent."); }
-      if (a === "mail") { const r = await api<MailResult>("/run/mail", { app_id: row.app_id }); if (r.opened === "drafts") notice(draftsNotice(r)); else toast(mailOpened(r.opened)); }
+      if (a === "mail") { const r = await api<MailResult>("/run/mail", { app_id: row.app_id }); if (r.opened === "drafts") notice(draftsNotice(r)); else if (r.opened === "compose") notice(composeNotice(r)); else toast(mailOpened(r.opened)); }
       if (a === "own") { await api(`/handoff/${row.app_id}/fill`, {}); toast("Visaly is opening the form in Visaly's browser and filling it in. It takes under a minute."); }
       if (a === "files") { await api(`/applications/${row.app_id}/reveal`, {}); toast("Your CV and cover letter are showing in their folder. Drag the CV onto the form."); }
       if (a === "answer") { await api("/run/answer", { app_id: row.app_id, answers }); toast("Answers saved. Visaly is sending it now."); }
@@ -128,9 +179,9 @@ function NeedCard({ row, view, reload }: { row: NeedRow; view: DeskView; reload:
     } catch (e) { toast((e as Error).message, "error"); } finally { setBusy(null); }
   };
   const label: Record<Action, string> = {
-    answer: "Save and send", mail: onWindows() ? "Open the email" : "Open in Mail", own: row.tab?.state === "ready" ? "Open the filled form again" : "Open the filled form", files: `Show my CV in ${folderApp()}`,
+    posting: "Open the posting", answer: "Save and send", mail: "Open the email", own: row.tab?.state === "ready" ? "Open the filled form again" : "Open the filled form", files: `Show my CV in ${folderApp()}`,
     open: filling ? "Filling the form…" : row.tab ? "Go to the filled form" : "Open the filled form",
-    retry: row.code === "confirm" ? "No, send it again" : "Let Visaly try again",
+    retry: row.code === "confirm" ? "No, send it again" : row.code === "ready" || row.code === "stuck" ? "Send now" : "Let Visaly try again",
     sent: row.code === "confirm" ? "Yes, it was sent" : "I already sent it",
   };
   const answered = row.questions.some((q) => answers[q]?.trim());
@@ -332,9 +383,8 @@ export default function Desk() {
         {needs.length === 0 ? (
           <div className="card flex items-center gap-3 px-5 py-4 text-sm text-muted"><Check className="size-4 text-emerald-600" />Nothing needs you.</div>
         ) : <>
-          <ul className="space-y-3">{needs.map((r) => <NeedCard key={r.app_id} row={r} view={view} reload={reload} />)}</ul>
+          {byBatch(needs).map(([batch, rows]) => <BatchGroup key={batch ?? "earlier"} batch={batch} rows={rows} view={view} reload={reload} />)}
         </>}
-        {view.later.length > 0 && <p className="mt-3 text-[13px] text-muted">{view.later.length} earlier {view.later.length === 1 ? "application" : "applications"} ({[...new Set(view.later.map((l) => l.company))].slice(0, 4).join(", ")}) will be tried again by Visaly in the next run.</p>}
       </Band>
 
       <Band id="sent" tone="green" title="Submitted" count={sent.length} hint="Confirmed by the employer's own page, or marked sent by you.">

@@ -202,55 +202,63 @@ it**, using the notes below, and wait until I tell you I've finished it.
 
 When set-up is done, Visaly shows the **Today** page.
 
-### Phase 6: Email applications (me, one time)
+### Phase 6: Connect my email (me, one time, about 3 minutes)
 
 Many employers (most Canadian Job Bank jobs, for example) take applications by email. Visaly
-writes the email and attaches my CV and cover letter.
+writes the email for that job. Connected to my mailbox, it puts each one in my **Drafts** with my
+**CV and cover letter already attached**, sends the automatic ones from my own mailbox (they
+show in my Sent folder), and reads employers' replies. **Not connected, an email opens written
+but without the PDFs**, and I must drag them in myself: Gmail and other webmail take no files
+through a link. This is the same on a Mac and on Windows.
 
-**On a Mac:** it uses the **Mail** app. Check that Mail has my email account set up (Mail >
-Settings > Accounts). Nothing else is needed. "Open in Mail" opens the email with the PDFs
-attached; I read it and press Send.
+Visaly shows every step itself: **Settings > Your email** (also in set-up's last step, and on
+the Replies page), with Copy buttons and a **Test the connection** button. Point me there and
+walk me through it. It works for Gmail, Outlook/Hotmail, iCloud and Yahoo addresses.
 
-**On Windows:** there's no Mail app Visaly can drive, so Visaly works with my mailbox directly.
-For that I must create and store an **app password** once. Without it, the PDFs won't be
-attached automatically. Walk me through this:
+1. **2-Step Verification on.** App passwords only exist with it on. Gmail:
+   <https://myaccount.google.com/signinoptions/twosv>
+2. **Create an app password named Visaly.** It is **not my normal password**. Gmail:
+   <https://myaccount.google.com/apppasswords>, type `Visaly`, press **Create**. Google shows 16
+   letters in four groups (`abcd efgh ijkl mnop`); I copy it and keep the page open until step 3
+   is done, because it is shown only once. (Outlook, iCloud and Yahoo: Visaly's page links to
+   theirs.)
+3. **Save it on this computer.** Visaly's page shows the exact line with my address and a
+   **Copy** button. It never sees the password; it stays in the computer's password store.
+   - **Mac:** press ⌘ Space, type `Terminal`, press Return. Paste the line (⌘V), press Return:
 
-1. An app password is **not my normal email password**. For Gmail:
-   - go to <https://myaccount.google.com/security> and turn on **2-Step Verification** if it's
-     off (app passwords only exist with it on);
-   - go to <https://myaccount.google.com/apppasswords>, type `Visaly` as the app name, press
-     **Create**;
-   - Google shows a code of **16 lowercase letters**, like `abcd efgh ijkl mnop`. Copy it.
-     (Outlook/Hotmail, iCloud and Yahoo have app passwords in their security settings too.)
-2. Store it in **Windows Credential Manager**: Visaly's **Replies** page shows the exact line
-   with my address. It looks like this (with my real address in both places):
+     ```bash
+     security add-generic-password -U -s rolecraft-imap -a "you@gmail.com" -w
+     ```
 
-   ```powershell
-   cmdkey /generic:"rolecraft-imap:you@gmail.com" /user:"you@gmail.com" /pass
-   ```
+     At `password data for new item:` paste the app password and press Return; at
+     `retype password data for new item:` paste it again and press Return. Nothing shows while
+     pasting; that's normal. It stays in the Mac's Keychain.
+   - **Windows:** press the Windows key, type `PowerShell`, press Enter. Paste the line with a
+     right-click, press Enter:
 
-   I paste that into PowerShell and press Enter. At the password prompt I **paste with a
-   right-click** (Ctrl+V can type the wrong characters there), then press Enter. Nothing shows
-   while pasting; that's normal. It should say `CMDKEY: Credential added successfully.`
-3. You check it worked (this only signs in and changes nothing), from the Visaly folder:
+     ```powershell
+     cmdkey /generic:"rolecraft-imap:you@gmail.com" /user:"you@gmail.com" /pass
+     ```
 
-   ```powershell
-   .venv\Scripts\python -c "from ja.web import mailer; from ja import mail; s=mailer._sender(); c=mail.connect(mail.imap_for(s)); print('OK, Drafts folder:', mailer._drafts_folder(c)); c.logout()"
-   ```
+     At the password prompt **paste with a right-click** (Ctrl+V can type the wrong characters
+     there) and press Enter. It says `CMDKEY: Credential added successfully.` It stays in
+     Windows Credential Manager.
+4. **Test it:** press **Test the connection** on that page. It signs in once and changes
+   nothing.
+   - "It works" means every email now arrives in Drafts with both PDFs attached.
+   - "did not accept the stored app password" means it was pasted with a letter missing: make a
+     new one (step 2) and save it again (step 3).
+   - "refused your normal password" means my **normal** password was saved instead of the app
+     password: do steps 2 and 3 again.
 
-   - `OK, Drafts folder: ...` means it works.
-   - `Invalid credentials` means a wrong value was stored, or it was pasted badly: repeat step 2.
-   - `Application-specific password required` means my **normal** password was stored instead
-     of the 16-letter app password: repeat steps 1 and 2.
+You never read, type or ask for the app password: I paste it myself, only into Terminal or
+PowerShell. To stop Visaly using my mailbox, I delete the app password at my provider.
 
-What happens after that, on Windows: pressing **Open the email** on an application puts the
-email, **with the CV and cover letter already attached**, into my mailbox's **Drafts** folder
-and opens Drafts in my browser. A pop-up says so. I click the draft, read it, and press Send.
-If I turn on **automatic email applications** in Settings, Visaly sends them for me instead.
-Only turn that on if I ask.
-
-The same app password also lets Visaly read employers' replies (Replies page, every 30
-minutes).
+After that, pressing **Open the email** on an application puts the email, **with the CV and
+cover letter attached**, into my **Drafts** and opens Drafts in Chrome (or my usual browser). A
+pop-up says so. I click the draft, read it, and press Send. If I turn on **automatic email
+applications** in Settings, Visaly sends them from my mailbox instead. Only turn that on if I
+ask.
 
 ### Phase 7: The first job search
 
@@ -337,7 +345,7 @@ again.
 | The writer check says not signed in | Phase 4 |
 | Set-up says it needs a writer, or writing fails with a plan or rate limit | my plan's limit was reached: wait, or switch writer in Settings |
 | Only Canadian jobs, or very few | the search isn't finished (Activity page), or it was cancelled. Wait and reload the Jobs page. If "Find jobs" says to wait 24 hours but nothing ran, the search was cancelled before it began: on an up-to-date Visaly the button works again, so update first |
-| Email opened but no CV or letter attached (Windows) | the app password isn't stored or is wrong: Phase 6 |
+| Email opened but no CV or letter attached | the email is not connected yet, or its app password is wrong: Settings > Your email, Test the connection (Phase 6) |
 | The email opened, but nothing is written and nothing was sent | it's in **Drafts**: click the draft in the list. Nothing is sent until I press Send (or turn on automatic emails) |
 | A strange sentence in a letter or email, such as a company name stuck on the end | a **Form answer** was written as a note; rewrite it as a full sentence (Phase 5), then ask Visaly to write that application again (its card, or `/api/applications/<id>/write`) |
 | A form shows a CAPTCHA or "verify you're human" | that's mine to do; Visaly and you never get past it |

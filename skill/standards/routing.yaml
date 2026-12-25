@@ -26,6 +26,9 @@ tasks:                                 # default tier per task type
   suggest_answer: standard          # a suggested answer for a question left to the candidate
   visa_check: top                   # visa requirements that need judgement, read against the candidate's facts
   visa_doc_review: top              # one visa document read against what the programme asks of it
+  application_email: standard       # the middle of an application email, from the posting, CV and letter
+  find_employer: standard           # an employer's own site and application email, when a job board names no way to apply
+web_tasks: [find_employer]         # the only tasks whose writer may search the web
 prompt_files:                      # task types that share a prompt
   answer_question_long: answer_question
 hosts:

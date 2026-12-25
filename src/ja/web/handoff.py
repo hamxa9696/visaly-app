@@ -1406,6 +1406,22 @@ def eures_message(how):
             f"posting says: {how.get('text') or 'not stated. Open the posting on EURES to see.'}")
 
 
+def open_page(url, opener=None):
+    """Open a page (a posting, an employer's site) in Visaly's browser, where the filled forms
+    open and the candidate's sign-ins are kept, rather than in their everyday browser."""
+    try:
+        url = forms.safe_url(url or "")
+    except ValueError:
+        url = ""
+    if not url.startswith("https://"):
+        raise ValueError("This posting has no web address to open.")
+    folder, build = helper("window")
+    if not _main_pid(browser_binary(), profile()):
+        _write(_started_with(), build)
+    (opener or launch)("window", url, folder)
+    return url
+
+
 def open_filled(app_id, say=lambda text: None):
     """Open the form in a plain browser whose helper fills it in. Returns what the helper
     did. No program drives the browser: nothing here can press Submit."""

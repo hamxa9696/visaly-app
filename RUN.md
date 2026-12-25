@@ -99,12 +99,17 @@ Tell the user, in plain words:
 
 > Visaly is installed and running at http://127.0.0.1:8765 (it should already be open in your
 > browser). It now asks you, one step at a time: your name, your CV and documents, the
-> countries and jobs you want, and your writer. Next time, start it with `visaly` (Windows: the
+> countries and jobs you want, and your writer. Its last step, **Connect your email**, takes
+> about 3 minutes: with it, every application email arrives in your Drafts with your CV and
+> cover letter attached (Settings > Your email shows each step if you skip it now). Next time, start it with `visaly` (Windows: the
 > Visaly icon on the desktop). In Claude Code you can also talk to it with `/rolecraft`, in
 > Codex with `$rolecraft`.
 
 The set-up questions are the user's to answer, in the browser. Don't answer them for the user,
-and don't type their details in.
+and don't type their details in. Connecting their email needs an **app password** the user
+creates at their provider and pastes themselves into Terminal or PowerShell (Visaly's page
+gives the line and the steps; SETUP-PROMPT.md Phase 6 has them too). Never ask for it, read it
+or type it.
 
 ## Check it is really running
 

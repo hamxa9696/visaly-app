@@ -3,13 +3,16 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ago, api } from "../api";
 import type { Need } from "../queue";
-import { folderApp, type MailResult, draftsNotice, mailOpened, onWindows, useNotice, useToast } from "./ui";
+import { folderApp, type MailResult, composeNotice, draftsNotice, mailOpened, useNotice, useToast } from "./ui";
 
 const ICON: Record<Need["type"], typeof Bell> = {
   robot: ShieldAlert, signin: KeyRound, question: HelpCircle, link: Link2Off, form: FileWarning,
   check: SearchIcon, error: AlertTriangle, prep: PenLine, email: Mail,
 };
-const LABEL = { open: "Open the filled form", own: "Open the filled form", files: "Show my CV in its folder", sent: "I sent it", retry: "Try again", review: "Open application", answer: "Save and send", mail: onWindows() ? "Open the email" : "Open in Mail" };
+// "posting" comes from the job boards' cards (Job Bank, EURES): the server sends it though
+// Need's type does not name it, and a button without a label was drawn empty and did nothing
+type Act = Need["actions"][number] | "posting";
+const LABEL: Record<Act, string> = { open: "Open the filled form", own: "Open the filled form", files: "Show my CV in its folder", sent: "I sent it", retry: "Try again", review: "Open application", answer: "Save and send", mail: "Open the email", posting: "Open the posting" };
 const clean = (q: string) => q.replace(/\*\s*$/, "").trim();
 
 /** A job that stopped for the candidate: what happened, the steps, and the buttons to finish. */
@@ -21,21 +24,27 @@ export default function NeedCard({ need, reload, compact = false }: { need: Need
   const [busy, setBusy] = useState(false);
   const Icon = ICON[need.type] ?? AlertTriangle;
   const questions = need.questions ?? [];
-  const act = async (a: Need["actions"][number]) => {
+  const act = async (a: Act) => {
     setBusy(true);
     try {
+      if (a === "posting") {
+        try { await api(`/applications/${need.application_id}/posting`, {}); toast("The posting is open in Visaly's browser."); }
+        catch (e) { if (need.url) window.open(need.url, "_blank", "noopener"); toast(`${(e as Error).message} It opened in your usual browser instead.`, "error"); }
+        return;
+      }
       if (a === "open" || a === "own") { await api(`/handoff/${need.application_id}/fill`, {}); toast("Opening the form in Visaly's browser, filled in"); reload(); return; }
       if (a === "files") { await api(`/applications/${need.application_id}/reveal`, {}); toast(`Your CV and cover letter are showing in ${folderApp()}.`); return; }
       if (a === "review") { navigate(`/applications/${need.application_id}`); return; }
       if (a === "retry") { await api(`/queue/${need.application_id}/retry`, {}); toast("Sending again"); }
       if (a === "sent") { await api(`/applications/${need.application_id}/outcome`, { status: "submitted" }); toast("Marked as sent"); }
-      if (a === "mail") { const r = await api<MailResult>("/run/mail", { app_id: need.application_id }); if (r.opened === "drafts") notice(draftsNotice(r)); else toast(mailOpened(r.opened)); return; }
+      if (a === "mail") { const r = await api<MailResult>("/run/mail", { app_id: need.application_id }); if (r.opened === "drafts") notice(draftsNotice(r)); else if (r.opened === "compose") notice(composeNotice(r)); else toast(mailOpened(r.opened)); return; }
       if (a === "answer") { await api("/run/answer", { app_id: need.application_id, answers }); toast("Answers saved. Sending again."); }
       reload();
     } catch (e) { toast((e as Error).message, "error"); }
     finally { setBusy(false); }
   };
-  const actions = need.actions.filter((a) => a !== "answer" || questions.length);
+  // only actions this card knows how to draw
+  const actions = (need.actions as Act[]).filter((a) => a in LABEL && (a !== "answer" || questions.length));
   const answered = questions.some((q) => answers[q]?.trim());
   return (
     <article className={`card attention relative overflow-hidden ${compact ? "p-4" : "p-5"}`}>

@@ -57,6 +57,8 @@ export const statusLabel = (s: string) => STATUS_LABEL[s] ?? s;
 export const onWindows = () => /Win/i.test(navigator.platform || navigator.userAgent);
 export const mailOpened = (opened?: string) => (opened === "drafts"
   ? "The email is in your mailbox's Drafts with your CV and cover letter attached. Drafts is open in your browser: read it and press Send."
+  : opened === "compose"
+    ? "Gmail is open with the email written. Drag in your CV and cover letter from the folder that opened, then press Send. To have them attached for you, store a Gmail app password on the Replies page."
   : opened === "file"
     ? "To have your CV and cover letter attached for you, store your mailbox's app password (see the Replies page). For now the email is open and the PDFs are selected in its folder."
     : "The email is open in Mail. Read it and press Send.");
@@ -194,7 +196,7 @@ export function Stat({ label, value, hint }: { label: string; value: ReactNode; 
   );
 }
 
-export type Notice = { title: string; lines: string[] };
+export type Notice = { title: string; lines: string[]; code?: string; link?: { href: string; label: string; same?: boolean } };
 const NoticeCtx = createContext<(notice: Notice) => void>(() => {});
 /** A message that stays on screen until the candidate closes it (a toast disappears). */
 export const useNotice = () => useContext(NoticeCtx);
@@ -215,7 +217,12 @@ export function NoticeProvider({ children }: { children: ReactNode }) {
           <div role="alertdialog" aria-modal="true" aria-labelledby="notice-title" className="card my-auto w-full max-w-md !bg-white/95 p-7" onClick={(e) => e.stopPropagation()}>
             <h2 id="notice-title" className="text-xl font-semibold tracking-[-0.01em]">{notice.title}</h2>
             {notice.lines.map((line, i) => <p key={i} className="mt-2 text-sm text-muted">{line}</p>)}
-            <div className="mt-6 flex justify-end"><button autoFocus onClick={close} className="btn btn-primary">OK</button></div>
+            {notice.code && <code className="mt-3 block select-all break-all rounded-lg bg-black/[.05] px-3 py-2 text-xs">{notice.code}</code>}
+            <div className="mt-6 flex flex-wrap justify-end gap-2">
+              {notice.code && <button onClick={() => navigator.clipboard?.writeText(notice.code ?? "")} className="btn btn-ghost">Copy the line</button>}
+              {notice.link && <a href={notice.link.href} {...(notice.link.same ? { onClick: close } : { target: "_blank", rel: "noopener noreferrer" })} className="btn btn-ghost">{notice.link.label}</a>}
+              <button autoFocus onClick={close} className="btn btn-primary">OK</button>
+            </div>
           </div>
         </div>
       )}
@@ -223,13 +230,23 @@ export function NoticeProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** What to say after "Open the email": a notice when it went to the mailbox's Drafts. */
-export type MailResult = { opened?: string; to?: string; subject?: string; attached?: number };
+/** What to say after "Open the email": a notice when it went to the mailbox's Drafts, and
+ * one that says how to have the PDFs attached when it opened without them. */
+export type MailResult = { opened?: string; to?: string; subject?: string; attached?: number; store?: string | null; system?: string };
+export const composeNotice = (_r: MailResult): Notice => ({
+  title: "The email is written. Your CV and cover letter need adding.",
+  lines: [
+    "Gmail does not let any app add files through a link, so they are not attached yet. For this email, drag the two PDFs from the folder that opened into the Gmail window, then press Send.",
+    "To have every email arrive in your Drafts with both PDFs already attached, connect your email once. It takes about 3 minutes, and Settings shows every step.",
+  ],
+  link: { href: "/settings#email", label: "Connect your email", same: true },
+});
 export const draftsNotice = (r: MailResult): Notice => ({
   title: "Your email is in Drafts. Please review it and send it.",
   lines: [
     `Visaly saved the email${r.to ? ` to ${r.to}` : ""}${r.attached ? `, with your CV and cover letter attached,` : ""} in your mailbox's Drafts folder. Nothing has been sent yet.`,
     `Drafts is open in your browser. Click the email${r.subject ? ` "${r.subject}"` : ""}, check it, and press Send.`,
+    "Visaly sees it in your Sent folder within a minute and marks the application as sent. You don't need to do anything else.",
   ],
 });
 

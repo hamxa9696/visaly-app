@@ -221,6 +221,39 @@ class MailTests(unittest.TestCase):
             {"a1": ["submitted"], "a2": ["submitted"], "a3": ["submitted"]}, statuses(self.folder)
         )
 
+    def test_newsletters_and_notifications_that_name_an_employer_are_not_replies(self):
+        # "Signal" in a code review, "anthropic" in a news digest, offers: all matched once
+        imap = FakeIMAP(
+            {
+                1: message("notifications@github.com", "[team/crm] PR run failed: Fallow Transit fixes",
+                           "Fallow Transit Ltd workflow failed. Hiring pipeline step.", alert=True),
+                2: message("dailydozen@email.news.example", "A Look Back At 2026",
+                           "Fallow Transit is hiring across Europe. Careers news.", alert=True),
+                3: message("support@email.classes.example", "Christmas Eve only: 50% off",
+                           "Learn from Fallow Transit leaders.", alert=True),
+                4: message("notification@smartrecruiters.com",
+                           "Fallow Transit & Alex / Thanks for your application / Project Coordinator",
+                           "Thank you for applying to Fallow Transit Ltd. We will review your application."),
+            }
+        )
+        summary = self.check(imap)
+        self.assertEqual(3, summary["unmatched"])
+        self.assertEqual(["submitted", "acknowledged"], statuses(self.folder)["a1"])
+
+    def test_wrong_emails_already_kept_to_read_yourself_are_set_aside(self):
+        with transaction(self.folder) as connection:
+            for key, sender, subject in (
+                    ("k1", "newsletters-noreply@linkedin.com", "AI helped your team ship twice as fast"),
+                    ("k2", "notification@smartrecruiters.com", "Thanks for your application")):
+                connection.execute(
+                    "INSERT INTO mail_seen(message_key, mailbox, uid, sender, subject, application_id, "
+                    "action, seen_at) VALUES (?, 'INBOX', 1, ?, ?, 'a1', 'unclear', '2026-12-24')",
+                    (key, sender, subject))
+            self.assertEqual(1, mail.retire_unclear(connection))
+            left = [r[0] for r in connection.execute(
+                "SELECT message_key FROM mail_seen WHERE action = 'unclear'")]
+        self.assertEqual(["k2"], left)
+
     def test_unclear_messages_go_to_the_small_model_as_data(self):
         calls = []
 

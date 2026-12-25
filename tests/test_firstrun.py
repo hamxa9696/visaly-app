@@ -208,7 +208,8 @@ class EmailOnWindowsTests(unittest.TestCase):
 
     def test_draft_opens_in_the_computers_mail_program(self):
         with mock.patch.object(sys, "platform", "win32"), \
-                mock.patch.object(mailer, "_sender", return_value="cand@gmail.com"), \
+                mock.patch.object(mailer, "_sender", return_value="cand@example.org"), \
+                mock.patch.object(mailer, "_show_attachments"), \
                 mock.patch.object(mailer, "_open_file") as opened:
             mailer.open_draft(self.email, self.root)
         path = opened.call_args[0][0]
@@ -217,11 +218,41 @@ class EmailOnWindowsTests(unittest.TestCase):
         self.assertIn("cv.pdf", text)
         self.assertEqual("outbox", path.parent.name)
 
-    def test_mac_keeps_the_mail_app(self):
+    def mac(self, outbox):
+        """Mail on a Mac whose Outbox keeps the email `outbox` times when asked."""
+        said = []
+
+        def run(script):
+            said.append(script)
+            if "email addresses of every account" in script:
+                return "cand@gmail.com, other@example.com"
+            if "messages of outbox" in script:
+                return "1" if sum("messages of outbox" in s for s in said) <= outbox else "0"
+            return ""
+        return said, run
+
+    def test_mac_keeps_the_mail_app_and_sends_from_the_candidate_s_address(self):
+        said, run = self.mac(outbox=1)  # still there at the first look, gone at the next
         with mock.patch.object(sys, "platform", "darwin"), \
-                mock.patch.object(mailer, "_run") as run:
+                mock.patch.object(mailer, "_sender", return_value="cand@gmail.com"), \
+                mock.patch.object(mailer.mail, "imap_for", return_value=None), \
+                mock.patch.object(mailer, "_run", side_effect=run), \
+                mock.patch("time.sleep"):
             mailer.send(self.email, self.root)
-        self.assertIn('tell application "Mail"', run.call_args[0][0])
+        sent = next(s for s in said if "outgoing message" in s)
+        self.assertIn('tell application "Mail"', sent)
+        self.assertIn('sender:"cand@gmail.com"', sent)
+
+    def test_an_email_left_in_mail_s_outbox_is_not_sent(self):
+        # six applications stayed in Mail's Outbox and were recorded as sent (2026-12-24)
+        _said, run = self.mac(outbox=99)
+        with mock.patch.object(sys, "platform", "darwin"), \
+                mock.patch.object(mailer, "_sender", return_value="nobody@example.org"), \
+                mock.patch.object(mailer.mail, "imap_for", return_value=None), \
+                mock.patch.object(mailer, "_run", side_effect=run), \
+                mock.patch("time.sleep"), \
+                self.assertRaisesRegex(RuntimeError, "still waiting in Mail's Outbox"):
+            mailer.send(self.email, self.root)
 
 
 class LinuxTests(unittest.TestCase):

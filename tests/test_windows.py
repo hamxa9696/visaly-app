@@ -182,7 +182,7 @@ class MailTests(unittest.TestCase):
         with WIN, mock.patch.object(mailer, "_sender", return_value="a@example.com"), \
                 mock.patch.object(mail, "imap_for", return_value=settings), \
                 mock.patch.object(mail, "connect", return_value=client), \
-                mock.patch("webbrowser.open") as browser, \
+                mock.patch("ja.desktop.browse") as browser, \
                 mock.patch.object(mailer, "_open_file") as eml:
             self.assertEqual("drafts", mailer.open_draft(email, root))
         folder, flags, _, raw = client.append.call_args.args
@@ -193,18 +193,168 @@ class MailTests(unittest.TestCase):
         self.assertIn("mail.google.com", browser.call_args.args[0])
         eml.assert_not_called()
 
-    def test_the_mac_still_opens_the_email_in_mail_with_its_attachments(self):
-        # the Mac is unchanged: Mail attaches the PDFs; no mailbox password, no Drafts upload
+    def test_a_mac_without_an_app_password_or_gmail_opens_the_email_in_mail(self):
         from ja.web import mailer
 
         root = Path(tempfile.mkdtemp())
         with mock.patch.object(sys, "platform", "darwin"), \
-                mock.patch.object(mailer, "_run") as run, \
+                mock.patch.object(mailer, "_sender", return_value="a@example.org"), \
+                mock.patch.object(mail, "imap_for", return_value=None), \
+                mock.patch.object(mailer, "_run", return_value="") as run, \
                 mock.patch.object(mail, "connect") as connect:
             self.assertEqual("mail", mailer.open_draft(
                 {"to": "hr@example.com", "subject": "S", "body": "B", "attachments": []}, root))
         self.assertIn('tell application "Mail"', run.call_args.args[0])
         connect.assert_not_called()
+
+
+class GmailTests(unittest.TestCase):
+    """The email opens in Gmail itself for a Gmail address, on a Mac as on Windows (it opened
+    in the Mail app on a Mac, whose Outbox kept six applications)."""
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        cv = self.root / "APP-1" / "named" / "CV.pdf"
+        cv.parent.mkdir(parents=True)
+        cv.write_bytes(b"%PDF")
+        self.email = {"to": "hr@example.com", "subject": "Application – Coordinator",
+                      "body": "Dear team,\nHello", "attachments": [str(cv)]}
+
+    def test_with_an_app_password_a_mac_saves_it_in_the_mailbox_s_drafts_too(self):
+        from ja.web import mailer
+
+        client = mock.Mock()
+        client.list.return_value = ("OK", [b'(\\HasNoChildren \\Drafts) "/" "[Gmail]/Drafts"'])
+        client.append.return_value = ("OK", [b""])
+        settings = {"host": "imap.gmail.com", "port": 993, "user": "a@gmail.com", "folder": "INBOX"}
+        with mock.patch.object(sys, "platform", "darwin"), \
+                mock.patch.object(mailer, "_sender", return_value="a@gmail.com"), \
+                mock.patch.object(mail, "imap_for", return_value=settings), \
+                mock.patch.object(mail, "connect", return_value=client), \
+                mock.patch("ja.desktop.browse") as browser, \
+                mock.patch.object(mailer, "_run") as mail_app:
+            self.assertEqual("drafts", mailer.open_draft(self.email, self.root))
+        self.assertIn("mail.google.com", browser.call_args.args[0])
+        mail_app.assert_not_called()
+
+    def test_gmail_without_an_app_password_opens_gmail_written_with_the_pdfs_shown(self):
+        from urllib.parse import parse_qs, urlsplit
+
+        from ja import desktop
+        from ja.web import mailer
+
+        for system in ("darwin", "win32"):
+            with self.subTest(system), mock.patch.object(sys, "platform", system), \
+                    mock.patch.object(mailer, "_sender", return_value="a@gmail.com"), \
+                    mock.patch.object(mail, "imap_for", return_value=None), \
+                    mock.patch("ja.desktop.browse") as browser, \
+                    mock.patch.object(desktop, "reveal") as reveal, \
+                    mock.patch.object(mailer, "_run") as mail_app:
+                self.assertEqual("compose", mailer.open_draft(self.email, self.root))
+                url = urlsplit(browser.call_args.args[0])
+                fields = parse_qs(url.query)
+                self.assertEqual("mail.google.com", url.netloc)
+                self.assertEqual((["hr@example.com"], ["Application – Coordinator"],
+                                  ["Dear team,\nHello"], ["a@gmail.com"]),
+                                 (fields["to"], fields["su"], fields["body"], fields["authuser"]))
+                reveal.assert_called_once()
+                mail_app.assert_not_called()
+
+    def test_automatic_sends_go_from_the_mailbox_itself_on_a_mac(self):
+        from ja.web import mailer
+
+        with mock.patch.object(sys, "platform", "darwin"), \
+                mock.patch.object(mailer, "_sender", return_value="a@gmail.com"), \
+                mock.patch.object(mail, "imap_for", return_value={"host": "imap.gmail.com"}), \
+                mock.patch.object(mailer, "_smtp_send") as smtp, \
+                mock.patch.object(mailer, "_run") as mail_app:
+            mailer.send(self.email, self.root)
+        self.assertEqual("a@gmail.com", smtp.call_args.args[1])
+        mail_app.assert_not_called()
+
+
+class ChromeTests(unittest.TestCase):
+    """The mailbox opens in Chrome, where the candidate is signed in, not in Safari."""
+
+    def test_a_mac_with_chrome_opens_it_there(self):
+        from ja import desktop
+
+        runner = mock.Mock(return_value=mock.Mock(returncode=0))
+        with mock.patch.object(sys, "platform", "darwin"), \
+                mock.patch.object(os.path, "isdir", return_value=True):
+            self.assertEqual("chrome", desktop.browse("https://mail.google.com/", runner=runner))
+        self.assertEqual(["/usr/bin/open", "-a", "Google Chrome", "https://mail.google.com/"],
+                         runner.call_args.args[0])
+
+    def test_windows_with_chrome_opens_it_there(self):
+        from ja import desktop
+
+        with WIN, mock.patch.object(desktop, "_chrome_windows", return_value=r"C:\Chrome\chrome.exe"), \
+                mock.patch.object(desktop.subprocess, "Popen") as popen:
+            self.assertEqual("chrome", desktop.browse("https://mail.google.com/"))
+        self.assertEqual([r"C:\Chrome\chrome.exe", "https://mail.google.com/"], popen.call_args.args[0])
+
+    def test_without_chrome_the_default_browser(self):
+        from ja import desktop
+
+        opener = mock.Mock()
+        with WIN, mock.patch.object(desktop, "_chrome_windows", return_value=None):
+            self.assertEqual("default", desktop.browse("https://x.example/", opener=opener))
+        opener.assert_called_once_with("https://x.example/")
+
+
+class EmailConnectTests(unittest.TestCase):
+    """Settings > Your email: the steps for the candidate's provider and computer, and a check
+    that says in plain words what went wrong."""
+
+    def status(self, system, address="cand@gmail.com", stored=False):
+        from ja.web import emailsetup, inbox
+
+        platform = mock.patch.object(sys, "platform", "win32") if system == "windows" else \
+            mock.patch.object(sys, "platform", "darwin")
+        with platform, mock.patch.object(inbox, "_address", return_value=address), \
+                mock.patch.object(emailsetup.state, "folder", return_value=Path(tempfile.mkdtemp())), \
+                mock.patch.object(mail, "has_secret", return_value=stored), \
+                mock.patch.object(mail, "mailapp_available", return_value=system == "mac"):
+            return emailsetup.status()
+
+    def test_each_computer_gets_its_own_line_and_the_provider_s_pages(self):
+        mac, win = self.status("mac"), self.status("windows")
+        self.assertIn("security add-generic-password", mac["command"])
+        self.assertIn("cmdkey", win["command"])
+        for info in (mac, win):
+            self.assertIn("cand@gmail.com", info["command"])
+            self.assertEqual("https://myaccount.google.com/apppasswords",
+                             info["provider_info"]["app_passwords"])
+        self.assertEqual(("mac", "windows"), (mac["system"], win["system"]))
+        self.assertEqual("outlook", self.status("mac", "a@hotmail.com")["provider"])
+        self.assertIsNone(self.status("mac", "a@northwind.example")["provider"])
+
+    def test_the_check_says_what_went_wrong(self):
+        import imaplib
+
+        from ja.web import emailsetup
+
+        def refused(message):
+            def connect(settings):
+                raise imaplib.IMAP4.error(message)
+            return connect
+        base = {"address": "cand@gmail.com", "provider": "gmail"}
+        with mock.patch.object(emailsetup, "status", return_value=base), \
+                mock.patch.object(mail, "imap_for", return_value={"host": "imap.gmail.com"}):
+            wrong = emailsetup.test(connect=refused("[AUTHENTICATIONFAILED] Invalid credentials"))
+            normal = emailsetup.test(connect=refused("Application-specific password required"))
+            client = mock.Mock()
+            client.list.return_value = ("OK", [b'(\\Drafts) "/" "[Gmail]/Drafts"'])
+            good = emailsetup.test(connect=lambda settings: client)
+        self.assertIn("offline", emailsetup.explain(OSError(51, "Network is unreachable")))
+        self.assertIn("missing letter", wrong["error"])
+        self.assertIn("normal password", normal["error"])
+        self.assertEqual({"ok": True, "drafts": "[Gmail]/Drafts"}, good)
+        client.logout.assert_called_once()
+        with mock.patch.object(emailsetup, "status", return_value=base), \
+                mock.patch.object(mail, "imap_for", return_value=None):
+            self.assertIn("step 3", emailsetup.test()["error"])
 
 
 class ScheduleTests(unittest.TestCase):
@@ -361,8 +511,9 @@ class DesktopTests(unittest.TestCase):
     def test_reveal_opens_file_explorer_on_windows(self):
         runner = mock.Mock()
         with WIN:
-            desktop.reveal(r"C:\data\cv.pdf", runner=runner)
-        self.assertEqual(["explorer", r"/select,C:\data\cv.pdf"], runner.call_args[0][0])
+            desktop.reveal(r"C:\My files\cv.pdf", runner=runner)
+        # explorer reads the quotes itself: /select,"path", not "/select,path" (Documents opened)
+        self.assertEqual(r'explorer /select,"C:\My files\cv.pdf"', runner.call_args[0][0])
 
     def test_memory_on_windows(self):
         gib = 2**30

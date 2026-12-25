@@ -1,6 +1,7 @@
 import { Check, FileUp, FolderUp, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { api, useApi, type Task } from "../api";
+import EmailConnect from "../components/EmailConnect";
 import { Spinner, useToast } from "../components/ui";
 import FormAnswers from "../components/FormAnswers";
 import WriterPicker from "../components/WriterPicker";
@@ -515,6 +516,11 @@ function Sending({ status, reload }: { status: SetupStatus; reload: () => void }
     <>
       <h2 className="text-lg font-semibold">Sending applications</h2>
       <p className="mb-3 mt-1 text-sm text-muted">Visaly can send applications for you when every check passes, or prepare them for you to look at first. You can change this any time in Settings.</p>
+      <div className="mb-5 rounded-2xl bg-white/60 p-4 ring-1 ring-inset ring-black/[.05]">
+        <h3 className="mb-1 font-semibold">Connect your email (recommended, 3 minutes)</h3>
+        <p className="mb-3 text-sm text-muted">Many employers take applications by email. Connected, each one arrives in your Drafts written, with your CV and cover letter attached, and Visaly reads employers' replies. You can also do this later in Settings.</p>
+        <EmailConnect compact />
+      </div>
       <blockquote className="mb-4 rounded-xl bg-canvas p-3 text-sm">{status.consent_text}</blockquote>
       <div className="flex flex-wrap gap-2">
         <button className="btn btn-primary" disabled={busy} onClick={() => save("/setup/sending", { auto: true })}>I agree: send for me</button>

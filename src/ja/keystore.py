@@ -96,7 +96,7 @@ def get(service, account=None, *, timeout=20):
     if windows():
         try:
             return _windows_read(target(service, account))
-        except (OSError, AttributeError, ValueError):
+        except Exception:  # noqa: BLE001 - Credential Manager missing, locked or refusing
             return None
     if secret_service():
         return _secret_tool(service, account, timeout)

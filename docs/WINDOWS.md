@@ -98,7 +98,8 @@ shows it, and `ja schedule remove --candidate <your id>` removes it.
 | Visaly's browser window with the form helper | yes | yes (the browser installed by `install.ps1`) |
 | Reading employer replies | Mail app, or the mailbox directly | the mailbox directly only (app password, see above) |
 | Where keys and app passwords are stored | Keychain | Windows Credential Manager |
-| Sending email applications for you | through the Mail app | from your own mailbox, with the app password from the Replies step (Gmail, Outlook, iCloud, Yahoo); when automatic sending is off, the email opens in your mail program, attachments included |
+| Sending email applications for you | from your own mailbox once it is connected (Settings > Your email), else through the Mail app | from your own mailbox once it is connected (Settings > Your email: Gmail, Outlook, iCloud, Yahoo) |
+| Opening an email application for you to send | connected: in your Drafts with the CV and letter attached; a Gmail address not connected: Gmail opens written, PDFs shown in Finder to drag in; other addresses: the Mail app | the same, with File Explorer; an Outlook or Hotmail address not connected: Outlook on the web opens written, PDFs shown; other addresses: your mail program. A refused app password or an offline mailbox falls back to the next way and says why |
 | Daily schedule | launchd | Task Scheduler |
 | Notifications | Notification Center | Windows notifications |
 | Writer that runs on your own computer | built in on Apple Silicon (MLX) | only with [Ollama](https://ollama.com) installed and `ollama pull qwen3:4b`; needs about 4 GB free memory, so it is not advised on an 8 GB PC. Without it, Visaly uses Codex or Claude. |
@@ -138,6 +139,16 @@ Not yet run on a real Windows PC, so these need a first check there:
 - The `msvcrt` lock with two Visaly processes at once (exit 7, "busy").
 - Sending an email application over SMTP from a real mailbox, and an `.eml` draft opening in
   Outlook or the Windows Mail app.
+- `explorer /select,"C:\Users\Name With Space\…\CV.pdf"` (one command line, quotes around the
+  path only) selecting the PDF in a folder whose path has spaces and accents.
+- Chrome opening Gmail or Outlook compose links of a long email (Chrome's own path from
+  `PROGRAMFILES`/`LOCALAPPDATA`), and the default browser when Chrome is missing or will not start.
+- The Outlook on the web compose link (`outlook.live.com/mail/0/deeplink/compose`) filling the
+  address, subject and text for an Outlook/Hotmail address. Microsoft has been turning off app
+  passwords for IMAP/SMTP on personal Outlook.com accounts; check whether "Test the connection"
+  still succeeds there.
+- Watching Sent in a mailbox whose folders are in another language (Gesendete Elemente,
+  Éléments envoyés) on a real server.
 - The changes made on the Mac on 15–16 December 2026 (job boards that send you on, forms after
   a sign-in, SmartRecruiters' components, refused answers corrected, filling in a minimised
   window, typed answers kept at once, the open form's AI retried and switched between writers,

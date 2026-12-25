@@ -40,6 +40,7 @@ RANK = {"submitted": 0, "acknowledged": 1, "assessment": 2, "interview": 3, "off
 TERMINAL = {"offer", "rejected", "withdrawn"}
 ATS_SENDERS = (
     "greenhouse.io",
+    "greenhouse-mail.io",
     "lever.co",
     "ashbyhq.com",
     "myworkday.com",
@@ -50,10 +51,24 @@ ATS_SENDERS = (
     "teamtailor.com",
     "recruitee.com",
     "workable.com",
+    "workablemail.com",
+    "jobvite.com",
+    "breezy.hr",
+    "pinpointhq.com",
+    "join.com",
     "bamboohr.com",
     "successfactors.com",
     "icims.com",
     "taleo.net",
+    "applytojob.com",
+    "jazzhr.com",
+    "softgarden.de",
+    "softgarden.io",
+    "jobylon.com",
+    "homerun.co",
+    "freshteam.com",
+    "zohorecruit.com",
+    "indeedemail.com",
 )
 RULES = (
     (
@@ -64,7 +79,11 @@ RULES = (
             r"(?:will not|won.t) be (?:progressing|proceeding|moving)|decided not to (?:proceed|move|"
             r"progress)|position has (?:now )?been filled|(?:pursue|pursuing) other candidates|"
             r"not (?:been )?(?:successful|selected|shortlisted)|other candidates whose|unable to offer "
-            r"you|absage|nicht berücksichtigen|afwijzing|niet verder|pas donner suite|ne pas retenir",
+            r"you|absage|nicht berücksichtigen|afwijzing|niet verder|pas donner suite|ne pas retenir|"
+            r"(?:entschieden|entscheiden)[^.]{0,80}\bander(?:e|en) (?:kandidat|bewerber)|"
+            r"\bander(?:e|en) (?:kandidat|bewerber)\w*[^.]{0,40}entschieden|"
+            r"voor een andere kandida|(?:retenu|retenir) (?:une autre candidature|un autre candidat)|"
+            r"(?:otro|otra) (?:candidato|candidata|candidatura)|(?:altro|altra) (?:candidato|candidatura)",
             re.IGNORECASE,
         ),
     ),
@@ -100,15 +119,24 @@ RULES = (
         "acknowledged",
         re.compile(
             r"(?:received|receipt of) your application|thank(?:s| you) for (?:applying|your application)|"
-            r"application (?:has been )?(?:received|submitted)|bewerbung (?:ist )?eingegangen|"
-            r"sollicitatie (?:is )?ontvangen|candidature (?:a bien été )?reçue",
+            r"application (?:has been )?(?:received|submitted)|bewerbung (?:ist )?(?:bei uns )?"
+            r"eingegangen|(?:vielen )?dank für ihre bewerbung|ihre bewerbung erhalten|"
+            r"sollicitatie (?:is )?ontvangen|bedankt voor (?:je|uw) sollicitatie|"
+            r"candidature (?:a bien été )?reçue|(?:bien )?reçu votre candidature|"
+            r"merci pour votre candidature|(?:hemos recibido|gracias por) (?:tu|su) (?:solicitud|"
+            r"candidatura|postulación)|(?:abbiamo ricevuto|grazie per) la (?:tua|sua) candidatura",
             re.IGNORECASE,
         ),
     ),
 )
+# Where the earlier messages of a thread begin. Bodies are read as one line, so Outlook's
+# "From: ... Sent: ... To:" header counts as well as Gmail's "On ... wrote:".
 QUOTED = re.compile(
-    r"(?m)^>|-{2,}\s*(?:Original Message|Forwarded message)|\bOn .{5,80} wrote:|"
-    r"\bAm .{5,80} schrieb|\bOp .{5,80} schreef|\bLe .{5,80} a écrit"
+    r"(?m)^>|-{2,}\s*(?:Original Message|Forwarded message|Ursprüngliche Nachricht|"
+    r"Message d'origine)|\bOn .{5,80} wrote:|\bAm .{5,80} schrieb|\bOp .{5,80} schreef|"
+    r"\bLe .{5,80} a écrit|\bEl .{5,80} escribió|\bIl .{5,80} ha scritto|_{8,}|"
+    r"\b(?:From|Von|Van|De) ?:\s.{1,200}?\b(?:Sent|Date|Gesendet|Datum|Verzonden|Envoyé|Enviado)"
+    r" ?:\s.{1,200}?\b(?:To|An|Aan|À|Para) ?:\s"
 )
 ALERTS = re.compile(
     r"job alert|jobs? (?:for you|you may like|matching)|recommended jobs|new jobs|newsletter|"
@@ -292,7 +320,8 @@ end run
 """
 ABOUT_APPLYING = re.compile(
     r"application|applying|applied|candidat|interview|recruit|talent|hiring|careers?|position|"
-    r"vacancy|your interest|bewerbung|sollicitatie|candidature|colloquio|entretien", re.IGNORECASE)
+    r"vacancy|your interest|bewerbung|sollicitatie|candidature|colloquio|entretien|solicitud|"
+    r"postulaci|vacature|応募|採用|面接", re.IGNORECASE)
 MAX_SOURCES = 60
 
 
@@ -375,7 +404,12 @@ def parse(raw):
         try:
             content = part.get_content()
         except (LookupError, ValueError):
-            continue
+            # a character set Python does not know ("unknown-8bit", a misspelt one): the text
+            # is still read, as UTF-8 where it can be
+            raw_part = part.get_payload(decode=True)
+            if not isinstance(raw_part, bytes):
+                continue
+            content = raw_part.decode("utf-8", "replace")
         if kind == "text/plain" and plain is None:
             plain = content
         elif kind == "text/html" and html_text is None:
@@ -383,8 +417,10 @@ def parse(raw):
     body = " ".join((plain or "").split()) or strip_html(html_text or "")
     name, address = parseaddr(str(message.get("From", "")))
     try:
-        received = parsedate_to_datetime(str(message.get("Date"))).astimezone(UTC).isoformat()
-    except (TypeError, ValueError):
+        sent = parsedate_to_datetime(str(message.get("Date")))
+        # "-0000" (no zone given) is UTC, not this computer's own time zone
+        received = (sent if sent.tzinfo else sent.replace(tzinfo=UTC)).astimezone(UTC).isoformat()
+    except (TypeError, ValueError, OverflowError):
         received = None
     message_id = str(message.get("Message-ID", "")).strip()
     return {
@@ -416,8 +452,8 @@ def open_applications(connection):
         result.append(
             {
                 "id": row["id"],
-                "company": job["company"],
-                "title": job["title"],
+                "company": str(job.get("company") or ""),
+                "title": str(job.get("title") or ""),
                 "submitted_at": row["submitted_at"],
                 "latest": row["latest"],
             }
@@ -432,28 +468,96 @@ def domain_label(address):
     parts = host.split(".")
     return (
         parts[-3]
-        if len(parts) >= 3 and parts[-2] in {"co", "com"}
+        if len(parts) >= 3 and parts[-2] in SECOND_LEVEL
         else parts[-2]
         if len(parts) > 1
         else host
     )
 
 
-def mentions(name, haystack):
-    key = core(name)
-    return len(key) >= 3 and re.search(rf"\b{re.escape(key)}\b", haystack) is not None
+# northwind.co.uk, northwind.org.uk, northwind.com.au, northwind.ne.jp: the name is one further in
+SECOND_LEVEL = {"co", "com", "org", "net", "ac", "gov", "ltd", "plc", "ne", "or", "edu", "gen"}
+
+
+def _german(value):
+    return str(value or "").translate(str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae",
+                                                     "Ö": "Oe", "Ü": "Ue", "ß": "ss"}))
+
+
+def own_domain(address, company):
+    """The sender writes from the employer's own domain: fallow-transit.com and
+    fallowtransit.co.uk for Fallow Transit, cafemueller.de as well as cafemuller.de for Café
+    Müller."""
+    label = fold(domain_label(address or "")).replace(" ", "")
+    if not label or not str(company or "").strip():
+        return False
+    return label in {core(company).replace(" ", ""), core(_german(company)).replace(" ", "")}
+
+
+# Words around a one-word name that show it is the employer's ("applying to Signal", "the Signal
+# team"); a one-word name may otherwise be any word in a receipt from someone else
+NAMED_AT = r"(?:\b(?:at|to|in|with|from|join|joining|for|of|by|bei|chez|bij|presso)\s+(?:the\s+)?{key}\b|" \
+           r"\b{key}\s+(?:team|talent|recruit\w*|hiring|careers?|hr|people|jobs?|ltd|limited|inc|gmbh)\b)"
+
+
+def mentions(name, haystack, strict=False):
+    key = core(str(name or ""))
+    if len(key) < 3 or not re.search(rf"\b{re.escape(key)}\b", haystack):
+        return False
+    if strict and " " not in key:
+        return re.search(NAMED_AT.format(key=re.escape(key)), haystack) is not None
+    return True
+
+
+def hiring_system(address):
+    host = (address or "").rsplit("@", 1)[-1].lower()
+    return any(host == s or host.endswith("." + s) for s in ATS_SENDERS)
+
+
+def about_applying(message):
+    """Whether an email is about a job application at all, before any company is looked for:
+    its subject says so, it comes from a hiring system, or a personal (not mailing-list) email
+    speaks of applying. Newsletters, offers and notifications that only name a company
+    ("anthropic" in a news digest, "Signal" in a code review) are not."""
+    if hiring_system(message.get("sender")) or ABOUT_APPLYING.search(message.get("subject") or ""):
+        return True
+    return not message.get("list") and bool(ABOUT_APPLYING.search((message.get("body") or "")[:3000]))
+
+
+def retire_unclear(connection):
+    """Emails kept as 'read yourself' that the matching now sees are not about an
+    application (a newsletter that named a company) are set aside. Only the sender and
+    subject are kept, so those decide. Returns how many."""
+    rows = connection.execute(
+        "SELECT m.message_key, m.sender, m.subject, j.job_json FROM mail_seen m "
+        "LEFT JOIN applications a ON a.id = m.application_id LEFT JOIN jobs j ON j.id = a.job_id "
+        "WHERE m.action = 'unclear'").fetchall()
+    gone = []
+    for row in rows:
+        company = (json.loads(row["job_json"]).get("company") or "") if row["job_json"] else ""
+        own = own_domain(row["sender"], company)
+        if hiring_system(row["sender"]) or ABOUT_APPLYING.search(row["subject"] or "") or own:
+            continue
+        gone.append(row["message_key"])
+    connection.executemany(
+        "UPDATE mail_seen SET action = 'skipped', application_id = NULL WHERE message_key = ?",
+        [(key,) for key in gone])
+    return len(gone)
 
 
 def match(message, applications):
     """Return (application, reason) for exactly one plausible application, else (None, reason)."""
-    folded = fold(" ".join((message["sender_name"], message["subject"], message["body"][:6000])))
-    domain = fold(domain_label(message["sender"]))
+    head = fold(" ".join((message.get("sender_name") or "", message.get("subject") or "")))
+    folded = fold(" ".join((head, (message.get("body") or "")[:6000])))
+    applying = about_applying(message)
     hits = [
         app
         for app in applications
         if (
-            mentions(app["company"], folded)
-            or (domain and domain == core(app["company"]).replace(" ", ""))
+            # a one-word name in the body ("Signal", "Side") must read as the employer's
+            (applying and (mentions(app["company"], head)
+                           or mentions(app["company"], folded, strict=True)))
+            or own_domain(message.get("sender"), app["company"])
         )
         and (
             not message["received"]
@@ -464,7 +568,8 @@ def match(message, applications):
     if not hits:
         return None, "unmatched"
     if len(hits) > 1:
-        titled = [app for app in hits if fold(app["title"]) in folded]
+        titled = [app for app in hits
+                  if fold(app.get("title") or "") and fold(app.get("title") or "") in folded]
         if len(titled) != 1:
             return None, "ambiguous"
         hits = titled
@@ -568,6 +673,7 @@ def check(folder, *, host=None, invoker=hosts.invoke, client_factory=connect):
     via_app = settings.get("via") == "mailapp"
     mailbox = MAILAPP if via_app else settings.get("folder", "INBOX")
     with transaction(folder) as connection:
+        retire_unclear(connection)
         cursor = connection.execute(
             "SELECT * FROM mail_cursor WHERE mailbox = ?", (mailbox,)
         ).fetchone()
@@ -599,6 +705,7 @@ def check(folder, *, host=None, invoker=hosts.invoke, client_factory=connect):
         summary["in_inbox"] = in_inbox
     pending_model = []
     decisions = []
+    own_address = str(settings.get("user") or "").strip().lower()
     with transaction(folder) as connection:
         applications = open_applications(connection)
         seen = {row[0] for row in connection.execute("SELECT message_key FROM mail_seen")}
@@ -609,6 +716,10 @@ def check(folder, *, host=None, invoker=hosts.invoke, client_factory=connect):
             if message["key"] in seen:
                 continue
             message["uid"] = uid
+            if "@" in own_address and message["sender"] == own_address:
+                # the candidate's own email (a copy of an application): never a reply
+                decisions.append((message, None, None, "skipped"))
+                continue
             if message["list"] and ALERTS.search(message["subject"] + " " + message["body"][:2000]):
                 decisions.append((message, None, None, "skipped"))
                 continue

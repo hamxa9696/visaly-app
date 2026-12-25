@@ -285,10 +285,19 @@ def looks_limited(text, markers):
     return any(marker in lowered for marker in markers)
 
 
+def searches(prompt, config):
+    """Only the tasks routing.yaml names may search the web (finding an employer's site)."""
+    task = prompt.split("\n", 1)[0].removeprefix("TASK: ").strip()
+    return task in (config.get("web_tasks") or [])
+
+
 def command(host, tier, prompt, config, output_file):
     settings = config["hosts"][host][tier]
+    web = searches(prompt, config)
     if host == "claude":
         args = [binary("claude") or "claude", "-p", prompt, "--output-format", "json", "--permission-mode", "dontAsk"]
+        if web:
+            args += ["--allowedTools", "WebSearch", "WebFetch"]
         if settings.get("model"):
             args += ["--model", settings["model"]]
         return args
@@ -308,6 +317,8 @@ def command(host, tier, prompt, config, output_file):
         "-o",
         str(output_file),
     ]
+    if web:
+        args += ["-c", 'web_search="live"']
     if settings.get("effort"):
         args += ["-c", f'model_reasoning_effort="{settings["effort"]}"']
     if settings.get("model"):

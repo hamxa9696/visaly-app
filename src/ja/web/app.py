@@ -52,6 +52,9 @@ async def lifespan(_app):
                 pass
 
     threading.Thread(target=tidy, name="visaly-library", daemon=True).start()
+    from . import emailsent  # noqa: PLC0415
+
+    emailsent.start(stop)  # an email sent from the candidate's mailbox is marked sent
     yield
     stop.set()
 
@@ -600,8 +603,10 @@ def applications():
     with state.db() as connection:
         report = tracking.report(connection)
         rows = {r["id"]: r for r in connection.execute(
-            "SELECT a.id, a.job_id, a.park_reason, j.job_json FROM applications a "
-            "JOIN jobs j ON j.id=a.job_id")}
+            "SELECT a.id, a.job_id, a.park_reason, j.job_json, "
+            "(SELECT evidence_json FROM application_outcomes o WHERE o.application_id = a.id "
+            " AND o.status = 'submitted' ORDER BY o.id DESC LIMIT 1) AS sent_evidence "
+            "FROM applications a JOIN jobs j ON j.id=a.job_id")}
     queue = autopilot.status()
     where = {}  # application id -> (section, plain line), most specific last
     for n in queue["retry_next_run"]:
@@ -628,7 +633,14 @@ def applications():
             section, line = where.get(item["application_id"], (
                 "you" if status in ("parked", "uncertain") else "queue",
                 autopilot.plain_reason(row["park_reason"]) if row and row["park_reason"] else None))
-        items.append({**item, "job_id": row["job_id"] if row else None,
+        evidence = state.loads(row["sent_evidence"], {}) if row and row["sent_evidence"] else {}
+        seen = str((evidence if isinstance(evidence, dict) else {}).get("observed") or "")
+        # how it went: an email Visaly sent, a form Visaly sent, or one the candidate sent
+        how = ("email" if seen.startswith("Emailed to") else "you"
+               if seen.startswith("You submitted") or desk.STAMP.fullmatch(seen.strip())
+               else "form" if seen else None)
+        items.append({**item, "job_id": row["job_id"] if row else None, "sent_how": how,
+                      "sent_to": seen.split(" ", 3)[2] if how == "email" else None,
                       "park_reason": row["park_reason"] if row else None,
                       "country": job_data.get("country"), "url": job_data.get("apply_url"),
                       "section": section, "line": line})
@@ -1249,6 +1261,22 @@ def handoff_fill(app_id: str):
     return {"application_id": app_id, "task": tasks.add("handover", app_id)}
 
 
+@app.post("/api/applications/{app_id}/posting")
+def open_posting(app_id: str):
+    """Open the job's posting in Visaly's browser, next to the filled forms."""
+    from . import handoff  # noqa: PLC0415
+
+    with state.db() as connection:
+        try:
+            package = tracking.ready_package(connection, state.folder(), app_id)
+        except ValueError as error:
+            fail(str(error), 404)
+    try:
+        return {"url": handoff.open_page(package.get("apply_url"))}
+    except ValueError as error:
+        fail(str(error))
+
+
 @app.post("/api/applications/{app_id}/reveal")
 def reveal_files(app_id: str):
     """Show the CV and cover letter in Finder under their readable names, ready to drag in."""
@@ -1484,24 +1512,66 @@ def email_auto_set(body: dict = Body(...)):
     return email_auto()
 
 
+@app.get("/api/email/connection")
+def email_connection():
+    """Whether the candidate's mailbox is connected, and the steps to connect it."""
+    from . import emailsetup  # noqa: PLC0415
+
+    return emailsetup.status()
+
+
+@app.post("/api/email/connection/test")
+def email_connection_test():
+    """Sign in to the mailbox with the stored app password; changes nothing in it."""
+    from . import emailsetup  # noqa: PLC0415
+
+    return emailsetup.test()
+
+
 @app.post("/api/run/mail")
 def run_mail(body: dict = Body(...)):
-    """Open the prepared application email as a Mail draft, attachments included. Mail shows
-    it; the candidate reads it and presses Send. Nothing is sent from here."""
-    app_id = str(body.get("app_id", ""))
+    """Open the prepared application email for the candidate to read and send: in their
+    mailbox's Drafts, in Gmail or Outlook, or in Mail (mailer.open_draft). Nothing is sent
+    from here."""
+    app_id = str(body.get("app_id", "")).strip()
     root = (state.folder() / "applications").resolve()
     path = (root / app_id / "email.json").resolve()
-    if not path.is_relative_to(root) or not path.is_file():
+    if not app_id or not path.is_relative_to(root) or not path.is_file():
         fail("No email is ready for this application.", 404)
     from . import mailer  # noqa: PLC0415
 
-    email = json.loads(path.read_text("utf-8"))
     try:
-        opened = mailer.open_draft(email, root)
-    except RuntimeError as error:
-        fail(str(error))
+        email = json.loads(path.read_text("utf-8"))
+    except (OSError, ValueError):
+        email = None
+    if not isinstance(email, dict) or not all(
+            isinstance(email.get(k), str) and email[k].strip() for k in ("to", "subject", "body")) \
+            or "@" not in email["to"]:
+        fail("The email for this application could not be read. Prepare it again from its card.",
+             422)
+    notes = []
+    try:
+        opened = mailer.open_draft(email, root, notes)
+    except (RuntimeError, OSError, ValueError) as error:
+        fail(str(error).removeprefix("Mail: ") or "The email could not be opened.")
+    store = None
+    if opened == "drafts":  # watched in Sent from now: marked sent once they send it
+        from . import emailsent  # noqa: PLC0415
+
+        try:
+            emailsent.note_drafted(path, mailer._sender())  # noqa: SLF001
+        except (OSError, ValueError):
+            notes.append("Visaly could not note the draft, so mark it sent yourself once you "
+                         "send it.")
+    if opened == "compose":  # the line that stores the app password, for the PDFs next time
+        from .. import keystore, mail  # noqa: PLC0415
+
+        own = (mailer._sender() or "").strip().lower()  # noqa: SLF001 - as imap_for looks it up
+        store = keystore.store_command(mail.KEYCHAIN_SERVICE, own) if own else None
+    attached = len(mailer._files(email, root)) if opened != "compose" else 0  # noqa: SLF001
     return {"ok": True, "opened": opened, "to": email.get("to"), "subject": email.get("subject"),
-            "attached": len(email.get("attachments") or [])}
+            "attached": attached, "store": store, "note": " ".join(notes) or None,
+            "system": "windows" if sys.platform == "win32" else "other"}
 
 
 # --- applying runs ---------------------------------------------------------------------------

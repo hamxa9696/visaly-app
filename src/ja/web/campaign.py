@@ -25,7 +25,10 @@ from . import autopilot, fit, fresh, places, state, tasks
 
 DEFAULT_PER_COUNTRY = 10
 ACTIVE = ("picked", "reading", "writing", "sending")
-HUMAN = {"robot", "signin", "question", "check", "email", "form"}  # stops only the candidate can clear
+# stops only the candidate can clear. "stuck" (an email waiting in the Outbox) and "posting"
+# (no way to apply named) were missing: the next batch picked the job again, wrote the email
+# a second time beside the one in the Outbox, or stopped the same way again
+HUMAN = {"robot", "signin", "question", "check", "email", "form", "stuck", "posting"}
 _lock = threading.Lock()
 
 
@@ -44,6 +47,47 @@ def _save(data):
     from .. import desktop  # noqa: PLC0415
 
     desktop.write_private(_path(), json.dumps(data, indent=1))
+    remember_batches(data)
+
+
+def _batches_path():
+    return state.folder() / "batches.json"
+
+
+def batch_of():
+    """{application: the batch it was prepared in}: kept after a new run replaces the last."""
+    try:
+        known = json.loads(_batches_path().read_text("utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(known, dict):  # not the file Visaly writes: no batches known
+        return {}
+    out = {}
+    for app_id, batch in known.items():  # a batch is a whole number; anything else is dropped
+        try:
+            number = int(batch)
+        except (TypeError, ValueError, OverflowError):
+            continue
+        if number > 0 and not isinstance(batch, bool):
+            out[str(app_id)] = number
+    return out
+
+
+def remember_batches(data):
+    """Note the batch of each application this run has, so its card keeps its batch later."""
+    from .. import desktop  # noqa: PLC0415
+
+    if not isinstance(data, dict) or not data.get("batch"):
+        return
+    try:
+        batch = int(data["batch"])
+    except (TypeError, ValueError, OverflowError):
+        return
+    known = batch_of()
+    new = {i["app_id"]: batch for i in data.get("items") or []
+           if isinstance(i, dict) and i.get("app_id") and i["app_id"] not in known}
+    if new:
+        desktop.write_private(_batches_path(), json.dumps({**known, **new}, indent=1))
 
 
 def _log(data, text, level="info", country=None):

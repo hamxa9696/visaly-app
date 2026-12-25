@@ -2,6 +2,7 @@ import { ArrowRight, CalendarCheck, CircleSlash, ClipboardCheck, Inbox, MailChec
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ago, api, useApi } from "../api";
+import EmailConnect from "../components/EmailConnect";
 import { CountUp, Rise, Stagger } from "../components/motion";
 import { Empty, PageHeader, Spinner, flag, useToast } from "../components/ui";
 
@@ -95,26 +96,16 @@ function MailBar({ box, reload }: { box: Mailbox; reload: () => void }) {
       <MailCheck className="size-4 shrink-0 text-teal-700" />
       <p className="min-w-[220px] flex-1 text-ink/80">
         {box.error ? `Visaly could not read your inbox: ${box.error.replace(/^MAIL_APP:\s*/, "")}`
-          : box.mailapp === false && box.via !== "imap" ? "Visaly reads replies straight from your mailbox once you store an app password for it (steps below). Until then, paste an employer's email below."
+          : box.mailapp === false && box.via !== "imap" ? "Visaly reads replies straight from your mailbox once you connect your email (steps below). Until then, paste an employer's email below."
           : empty ? "The Mail app on this Mac shows an empty inbox, so there is nothing to read yet. Open Mail and let your email account finish signing in and downloading."
           : box.checked_at ? `Replies are read from your ${box.via === "imap" ? "mailbox" : "Mail inbox"} automatically, every 30 minutes. Last read ${ago(box.checked_at)}.`
           : "Replies are read from your Mail inbox automatically, every 30 minutes. It has not been read yet."}
       </p>
       <button onClick={check} disabled={busy} className="btn btn-ghost h-9">{busy ? "Reading…" : "Read inbox now"}</button>
-      {box.via !== "imap" && box.keychain && (
+      {box.via !== "imap" && (
         <details className="w-full text-ink/80" open={box.mailapp === false}>
-          <summary className="cursor-pointer font-medium text-teal-800">{box.mailapp === false ? "Read your mailbox directly" : "Read Gmail directly instead (faster and more reliable)"}</summary>
-          <ol className="mt-2 list-decimal space-y-1 pl-5">
-            <li>In your Google Account, open Security, turn on 2-Step Verification if it is off, then open App passwords and create one named Visaly. (Outlook, iCloud and Yahoo offer app passwords too.)</li>
-            {box.system === "windows" ? (
-              <li>Open PowerShell (press the Windows key, type PowerShell, press Enter), paste this line and press Enter. When it asks for a password, paste the app password (it is stored in Windows Credential Manager; Visaly never sees it):
-                <code className="mt-1 block select-all break-all rounded-lg bg-black/[.04] px-2 py-1 text-xs">{box.keychain}</code></li>
-            ) : (
-            <li>Open Terminal, paste this line and press Return. When it asks for a password, paste the app password (it is stored in your Mac's Keychain; Visaly never sees it):
-              <code className="mt-1 block select-all break-all rounded-lg bg-black/[.04] px-2 py-1 text-xs">{box.keychain}</code></li>
-            )}
-            <li>Press Read inbox now. Visaly then reads {box.address} directly, without changing anything in it.</li>
-          </ol>
+          <summary className="cursor-pointer font-medium text-teal-800">Connect your email (replies are read faster, and application emails get your CV and letter attached)</summary>
+          <div className="mt-3"><EmailConnect compact /></div>
         </details>
       )}
     </div>

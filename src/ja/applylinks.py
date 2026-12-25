@@ -96,8 +96,9 @@ def eures_how(url, details=None):
     if not job_id:
         return None
     data = _eures_details(job_id) if details is None else details
-    links, emails, texts = [], [], []
+    links, emails, texts, employer = [], [], [], {}
     for profile in (data.get("jvProfiles") or {}).values():
+        employer = employer or (profile.get("employer") or {})
         for note in profile.get("applicationInstructions") or []:
             note = str(note or "")
             links += [link.rstrip(".,;") for link in LINK.findall(note)]
@@ -115,7 +116,9 @@ def eures_how(url, details=None):
     https = [link for link in https if not home(link)] or ([] if emails else https)
     unique = lambda items: list(dict.fromkeys(i for i in items if i))  # noqa: E731
     return {"link": (https or [None])[0], "emails": unique(e.lower() for e in emails),
-            "text": " ".join(unique(texts))[:600]}
+            "text": " ".join(unique(texts))[:600],
+            "employer": {"name": employer.get("name"), "website": employer.get("website"),
+                         "about": str(employer.get("description") or "")[:600]}}
 
 
 RECRUITEE_JOB = re.compile(r"^/o/[^/]+/?$")

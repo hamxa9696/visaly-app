@@ -1,7 +1,9 @@
 """What sent applications got back: counted in code, reviewed by the best model, and the
 changes the candidate applies reaching the writer, the batches and the strategy."""
 
+import calendar
 import json
+import os
 import tempfile
 import time
 import unittest
@@ -202,8 +204,10 @@ class CollarTests(unittest.TestCase):
         why = results.ready(rows, entry)
         self.assertIn("5 more employers", why)
         self.assertIn("Send more applications", why)  # only 3 are waiting: no date to give
-        # two more silences: a8 (sent 10 days ago) and then a6 (3 days ago), in 11 days
-        day = time.localtime(time.time() + 11 * 86400)
+        # two more silences: a8 (sent 10 days ago) and then a6 (3 days ago), in 11 days: the
+        # day a6's own stamp (UTC) turns 14 days old, on the candidate's own calendar
+        sent = calendar.timegm(time.strptime(ago(3)[:19], "%Y-%m-%dT%H:%M:%S"))
+        day = time.localtime(sent + 14 * 86400)
         self.assertEqual(f"about {day.tm_mday} {time.strftime('%B', day)}", results.ready_on(rows, 2))
         self.assertIsNone(results.ready(rows, {**entry, "counts": {"answered": 0}}))
 
@@ -244,6 +248,49 @@ class CollarTests(unittest.TestCase):
         self.assertEqual(1, len(results.active_list(self.folder)))
         with self.assertRaises(ValueError):
             results.keep(self.folder, "white")
+
+
+class ClockTests(unittest.TestCase):
+    """Outcomes are stamped in UTC: the days since one, and the day a silence counts, are the
+    same at any hour and in any time zone (they changed just after midnight)."""
+
+    def at(self, zone, hour, minute, check):
+        if not hasattr(time, "tzset"):
+            self.skipTest("time zones are set this way only on Mac and Linux")
+        before = os.environ.get("TZ")
+        os.environ["TZ"] = zone
+        time.tzset()
+        try:
+            now = calendar.timegm((2026, 12, 25, hour, minute, 0, 0, 0, 0))
+            with mock.patch.object(results.time, "time", return_value=now):
+                check(now)
+        finally:
+            if before is None:
+                os.environ.pop("TZ", None)
+            else:
+                os.environ["TZ"] = before
+            time.tzset()
+
+    def test_days_and_dates_do_not_move_with_the_hour_or_the_zone(self):
+        for zone in ("Pacific/Kiritimati", "America/Los_Angeles", "Asia/Karachi", "UTC"):
+            for hour, minute in ((23, 59), (0, 1), (12, 0)):
+                def check(now):
+                    stamp = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(now - 3 * 86400 - 60))
+                    self.assertEqual(3, results._days(stamp))  # noqa: SLF001
+                    self.assertEqual(0, results._days(time.strftime(  # noqa: SLF001
+                        "%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - 60))))
+                    rows = [{"sent": stamp, "status": "waiting"}]
+                    day = time.localtime(now - 3 * 86400 - 60 + 14 * 86400)
+                    self.assertEqual(f"about {day.tm_mday} {time.strftime('%B', day)}",
+                                     results.ready_on(rows, 1))
+                with self.subTest(zone=zone, at=f"{hour:02}:{minute:02}"):
+                    self.at(zone, hour, minute, check)
+
+    def test_a_stamp_with_no_zone_is_local_and_a_bad_one_counts_nothing(self):
+        self.assertEqual(0, results._days("not a date"))  # noqa: SLF001
+        self.assertEqual(0, results._days(None))  # noqa: SLF001
+        self.assertIsNone(results.ready_on([{"sent": "garbage", "status": "waiting"}], 1))
+        self.assertGreaterEqual(results._days("2026-01-01"), 0)  # noqa: SLF001
 
 
 if __name__ == "__main__":

@@ -183,14 +183,63 @@ def notify(title, text, runner=subprocess.run):
 
 
 def reveal(path, runner=subprocess.run):
-    """Show a file selected in its folder (Finder, File Explorer, or the folder on Linux)."""
+    """Show a file selected in its folder (Finder, File Explorer, or the folder on Linux).
+    False when nothing could show it (nothing is raised: the email it goes with is open)."""
     path = str(path)
-    if windows():
-        runner(["explorer", f"/select,{path}"], check=False, timeout=15)  # noqa: S607
-    elif sys.platform == "darwin":
-        runner(["/usr/bin/open", "-R", path], check=False, timeout=15)  # noqa: S603
-    elif shutil.which("xdg-open"):
-        runner(["xdg-open", os.path.dirname(path)], check=False, timeout=15)  # noqa: S607
+    try:
+        if windows():
+            # one command line: explorer reads /select,"C:\\My files\\CV.pdf" itself; a quoted
+            # whole argument ("/select,C:\\My files\\CV.pdf") opened Documents instead
+            runner(f'explorer /select,"{path}"', check=False, timeout=15)  # noqa: S607
+        elif sys.platform == "darwin":
+            runner(["/usr/bin/open", "-R", path], check=False, timeout=15)  # noqa: S603
+        elif shutil.which("xdg-open"):
+            runner(["xdg-open", os.path.dirname(path)], check=False, timeout=15)  # noqa: S607
+        else:
+            return False
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return True
+
+
+CHROME_MAC = "/Applications/Google Chrome.app"
+
+
+def _chrome_mac():
+    """Chrome on a Mac: in Applications, or in the candidate's own Applications folder."""
+    for path in (CHROME_MAC, os.path.expanduser("~/Applications/Google Chrome.app")):
+        if os.path.isdir(path):
+            return path
+    return None
+
+
+def _chrome_windows():
+    for base in (os.environ.get("PROGRAMFILES"), os.environ.get("PROGRAMFILES(X86)"),
+                 os.environ.get("LOCALAPPDATA")):
+        path = os.path.join(base or "", "Google", "Chrome", "Application", "chrome.exe")
+        if base and os.path.isfile(path):
+            return path
+    return None
+
+
+def browse(url, runner=subprocess.run, opener=None, starter=None):
+    """Open a web page in Google Chrome, where the candidate is signed in to their mailbox,
+    when it is installed (a Mac's default is often Safari); else in the default browser. A
+    Chrome that would not start (moved, half uninstalled, blocked) is passed over, not raised."""
+    try:
+        if sys.platform == "darwin" and _chrome_mac():
+            done = runner(["/usr/bin/open", "-a", "Google Chrome", url], check=False, timeout=15)  # noqa: S603
+            if getattr(done, "returncode", 0) == 0:
+                return "chrome"
+        elif windows() and (chrome := _chrome_windows()):
+            (starter or subprocess.Popen)([chrome, url])  # noqa: S603 - the page as one argument
+            return "chrome"
+    except (OSError, subprocess.SubprocessError):
+        pass
+    import webbrowser  # noqa: PLC0415
+
+    (opener or webbrowser.open)(url)
+    return "default"
 
 
 def _windows_memory():

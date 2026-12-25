@@ -11,6 +11,7 @@
 import json
 import re
 from datetime import date
+from urllib.parse import urlsplit
 
 from .. import formtypes, policy, run
 from . import state, tasks
@@ -39,9 +40,14 @@ def plain_reason(detail):
                 "The form is waiting in a tab, filled in: press Submit there yourself.")
     if "CAPTCHA" in upper or "ANTI_BOT" in upper:
         return "A robot check appeared on the form."
+    if "EMAIL_STUCK" in upper:
+        return ("The email is still waiting in your mail program's Outbox: nothing went to the "
+                "employer yet.")
     if "EMAIL_APPLY" in upper:
         return ("The employer takes applications by email. The email is ready in Visaly with your "
                 "CV and letter: open it in Mail and press Send.")
+    if "NO_ROUTE" in upper:
+        return _no_route(text)
     if "JOB BANK DIRECT APPLY" in upper:
         return "This job is applied for on Job Bank itself, which needs your own Job Bank sign-in."
     if "ACCOUNT" in upper:
@@ -79,6 +85,47 @@ def questions_of(detail):
         return []
 
 
+# job boards that list a job and take no application themselves: host, path under it
+BOARDS = (("jobbank.gc.ca", "/jobsearch"), ("europa.eu", "/eures"))
+
+
+def board_only(url):
+    """A job board that lists the job and takes no application itself (Job Bank, EURES). Read
+    from the address's own host: jobbank.gc.ca.example.com, or a link that only names Job Bank
+    in its path or query, is another site."""
+    try:
+        parts = urlsplit(str(url or "").strip())
+        host = (parts.hostname or "").lower().rstrip(".")
+    except ValueError:  # not a web address at all ("http://[")
+        return False
+    if parts.scheme.lower() not in ("http", "https"):
+        return False
+    path = parts.path.lower()
+    return any((host == site or host.endswith("." + site))
+               and (path == under or path.startswith(under + "/")) for site, under in BOARDS)
+
+
+def _no_route(text):
+    """The sentence a NO_ROUTE stop gives (written for the candidate), else a plain one."""
+    said = text.split(":", 1)[1].strip() if ":" in text else ""
+    return said or ("The job board lists this job but says nothing about how to apply: no form, "
+                    "no email address, no web page. Nothing was sent.")
+
+
+JOB_BANK_APPLY = "Apply on Job Bank"  # the card for Job Bank's Direct Apply (own sign-in)
+
+
+# what an application on such a board may show; anything else (a slow page, a mail program
+# that failed, an old "open the form") is tried again from the posting
+BOARD_KINDS = ("email", "stuck", "posting", "question", "check")
+BOARD_STOP = ("board", "Let Visaly try again",
+              ["This job board has no form to fill: the posting says how to apply, usually by "
+               "email (on Job Bank, under How to apply).",
+               "Press Let Visaly try again. Visaly reads the posting again, writes the email for "
+               "this job and prepares it with your CV and cover letter attached.",
+               "Or press Open the posting to look yourself."], ["retry", "posting"])
+
+
 def _help(kind, detail):
     """Plain steps for what stopped an application. Returns (type, title, steps, actions)."""
     text = str(detail or "").split("\nQUESTIONS ", 1)[0]
@@ -91,14 +138,27 @@ def _help(kind, detail):
                 ["The form was submitted but the site showed no clear confirmation.",
                  "Look for a confirmation email or open the posting to check.",
                  "Then tell Visaly whether it went through."], ["sent", "retry"])
+    if "EMAIL_STUCK" in upper:
+        return ("stuck", "The email is waiting in Mail's Outbox",
+                ["Visaly gave the email to Mail, but Mail did not send it: it is still in the "
+                 "Outbox. Nothing went to the employer.",
+                 "Open Mail and see what it says about your account (often: sign in again).",
+                 "Then send it from Mail and press I already sent it, or delete it from the "
+                 "Outbox and press Send now."], ["retry", "sent"])
     if "EMAIL_APPLY" in upper:
         return ("email", "Send the application email",
                 ["The employer asked for applications by email.",
-                 "Press Open in Mail: the email opens with your CV and cover letter attached and "
+                 "Press Open the email: it opens written, with your CV and cover letter, and "
                  "the employer's screening questions answered.",
-                 "Read it, press Send in Mail, then mark it as sent here."], ["mail", "sent"])
+                 "Read it, press Send, then mark it as sent here."], ["mail", "sent"])
+    if "NO_ROUTE" in upper:
+        return ("posting", "Find how to apply",
+                [_no_route(text),
+                 "Open the posting, or look for the job on the employer's own website, and apply "
+                 "there with the CV and cover letter Visaly wrote.",
+                 "Then mark it as sent here, or decline it."], ["posting", "sent"])
     if "JOB BANK DIRECT APPLY" in upper:
-        return ("signin", "Apply on Job Bank",
+        return ("signin", JOB_BANK_APPLY,
                 ["Open the posting and press Apply on Job Bank.",
                  "Sign in to your Job Bank Plus account (or create one with your own email). "
                  "Visaly never signs in for you.",
@@ -161,6 +221,17 @@ def _help(kind, detail):
             ["retry", "own"])
 
 
+def _draft(app_id):
+    """The ready application email, or None when there is none or it no longer reads (a
+    half-written or hand-edited email.json once emptied the whole desk)."""
+    path = state.folder() / "applications" / app_id / "email.json"
+    try:
+        draft = json.loads(path.read_text("utf-8"))
+    except (OSError, ValueError):
+        return None
+    return draft if isinstance(draft, dict) else None
+
+
 def _last_events(connection):
     """The latest submission event of each ready application."""
     rows = connection.execute(
@@ -208,16 +279,21 @@ def status():
                 continue
             kind, title, steps, actions = _help(event["kind"], event["detail"])
             who = _who(connection, app_id)
+            if board_only(who.get("url")) and kind not in BOARD_KINDS \
+                    and "NEEDS_ACCOUNT" not in str(event["detail"] or "").upper():
+                # Job Bank and EURES have no form Visaly fills: the posting says how to apply
+                # (an email under "How to apply"), so trying again reads it and writes the email
+                kind, title, steps, actions = BOARD_STOP
             asked, coded = readable(questions_of(event["detail"]))
             if kind == "question" and not asked:  # the questions were not kept: collect them
                 actions = ["retry", "own", "sent"]
-            email = state.folder() / "applications" / app_id / "email.json"
-            draft = json.loads(email.read_text("utf-8")) if kind == "email" and email.is_file() else None
+            draft = _draft(app_id) if kind == "email" else None
             needs.append({**who, "job_title": who["title"], "type": kind, "questions": asked, "coded": coded, "title": title,
                           "steps": steps, "actions": actions, "at": event["at"],
                           "form": {k: kind_of[k] for k in ("id", "name", "shape", "handling")}
                           if (kind_of := formtypes.of(who["url"]))["id"] != "generic" else None,
-                          "email": {k: draft[k] for k in ("to", "subject", "body", "include")}
+                          "email": {k: draft.get(k) for k in ("to", "subject", "body", "include",
+                                                               "found_on")}
                           if draft else None})
         recent = [{**_who(connection, r["ref"]), "at": r["at"]} for r in connection.execute(
             "SELECT ref, at FROM run_events WHERE kind = 'submitted' ORDER BY id DESC LIMIT 6")]

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { KeyRound, PenLine, ShieldCheck } from "lucide-react";
+import { KeyRound, PenLine, ShieldCheck, Mail } from "lucide-react";
+import EmailConnect from "../components/EmailConnect";
 import { api, useApi } from "../api";
 import { PageHeader, Spinner, useToast } from "../components/ui";
 import WriterPicker from "../components/WriterPicker";
@@ -81,12 +82,17 @@ export default function SettingsPage() {
         <label className="mt-4 flex cursor-pointer items-start justify-between gap-4 rounded-xl bg-white/50 px-4 py-3 ring-1 ring-inset ring-black/[.05]">
           <span>
             <span className="block text-sm font-medium">Send email applications automatically</span>
-            <span className="block text-xs text-muted">When an employer takes applications by email (most Job Bank jobs), Visaly sends the email from your own mailbox with your CV and cover letter attached (on a Mac through the Mail app; on Windows with the app password you stored on the Replies page). Off: it opens the email for you to send.</span>
+            <span className="block text-xs text-muted">When an employer takes applications by email (most Job Bank jobs), Visaly sends the email from your own mailbox with your CV and cover letter attached (connect your email below so they go from your own mailbox). Off: it opens the email for you to send.</span>
           </span>
           <input type="checkbox" className="mt-1 size-4 accent-teal-600" checked={!!email?.on}
             onChange={async (e) => { setEmail(await api("/email-auto", { on: e.target.checked })); toast(e.target.checked ? "Email applications are sent automatically" : "Email applications open for you to send"); }} />
         </label>
         <p className="mt-2 text-xs text-faint">Changing consent is deliberately not a button: ask the assistant in Claude Code to switch to review mode, so it's always your explicit choice.</p>
+      </section>
+      <section className="card mb-4 p-5">
+        <h2 className="mb-1 flex items-center gap-2 font-semibold"><Mail className="size-4 text-teal" />Your email</h2>
+        <p className="mb-4 text-sm text-muted">Connect the mailbox you apply from, so application emails arrive in your Drafts with your CV and cover letter attached.</p>
+        <EmailConnect />
       </section>
       <section className="card mb-4 p-5">
         <h2 className="mb-1 flex items-center gap-2 font-semibold"><PenLine className="size-4 text-azure" />Writer</h2>

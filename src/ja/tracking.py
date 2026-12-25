@@ -45,6 +45,9 @@ def ready_package(connection, folder, app_id):
         "title": job["title"],
         "company": job["company"],
         "apply_url": job.get("apply_url"),
+        "country": job.get("country"),
+        "city": job.get("city"),
+        "region": job.get("region"),
         "documents": files,
     }
 
@@ -104,8 +107,15 @@ def take_back_self_report(connection, app_id):
         "WHERE application_id = ? ORDER BY id", (app_id,)).fetchall()
     if not rows:
         return {"application_id": app_id, "removed": False}
-    observed = str(json.loads(rows[0]["evidence_json"] or "{}").get("observed", ""))
-    stamped = re.fullmatch(r"\d{4}-\d\d-\d\dT[\d:.+Z-]+", observed.strip())
+    try:
+        evidence = json.loads(rows[0]["evidence_json"] or "{}")
+    except (TypeError, ValueError):  # unreadable: not a mark by hand, so it stays as sent
+        evidence = {}
+    observed = str((evidence if isinstance(evidence, dict) else {}).get("observed", ""))
+    # marked by hand, or an email Visaly handed to the mail program: neither is the employer's
+    # own word, and an email can stay unsent in the mail program's Outbox
+    stamped = re.fullmatch(r"\d{4}-\d\d-\d\dT[\d:.+Z-]+", observed.strip()) \
+        or observed.startswith("Emailed to ")
     if len(rows) != 1 or rows[0]["status"] != "submitted" or rows[0]["reference"] or not stamped:
         raise ValueError("This one has the employer's own confirmation or a later reply on "
                          "record, so it stays as sent.")

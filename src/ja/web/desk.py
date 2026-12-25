@@ -18,11 +18,14 @@ CODES = {
     "answer": ("Answer needed", "amber"), "signin": ("Sign in", "amber"),
     "robot": ("Robot check", "amber"), "submit": ("Check and submit", "amber"),
     "email": ("Send email", "amber"), "confirm": ("Confirm it went", "amber"),
+    "posting": ("Find how to apply", "amber"), "ready": ("Ready to send", "amber"),
+    "stuck": ("Stuck in Mail", "amber"), "board": ("Try again", "amber"),
     "sent": ("Sent by Visaly", "green"), "sent_you": ("Sent by you", "green"),
     "skipped": ("Skipped", "grey"), "failed": ("Failed", "red"),
 }
 CODE_OF = {"question": "answer", "signin": "signin", "robot": "robot", "email": "email",
-           "check": "confirm"}  # every other stop: open the filled form and submit
+           "check": "confirm", "posting": "posting", "ready": "ready",
+           "stuck": "stuck", "board": "board"}  # every other stop: open the filled form and submit
 STEPS = [("read", "Read the ad"), ("write", "Write CV and letter"), ("send", "Fill the form"),
          ("submit", "Submit")]
 STEP_OF = {"handover": "send", "prepare": "read", "read_ads": "read", "write": "write", "write_ahead": "write",
@@ -86,6 +89,12 @@ def _todo(code, need, tab, company):
                 if count else "Answer the employer's questions",
                 "Type your answer and press Save and send. Visaly sends the application and "
                 "keeps the answer for every future form.")
+    if code == "signin" and (need or {}).get("title") == autopilot.JOB_BANK_APPLY:
+        return ("Apply on Job Bank with your own sign-in",
+                "This employer takes applications only through Job Bank's Direct Apply. Press "
+                "Open the posting, press Apply on Job Bank and sign in to your own Job Bank "
+                "account (Visaly never signs in for you). Upload the CV Visaly wrote, send it, "
+                "then press I already sent it.")
     if code == "signin":
         return (f"Sign in on {form.get('name') or 'the employer’s site'}",
                 "Open the form, sign in with your own account, then press Open the filled "
@@ -100,10 +109,40 @@ def _todo(code, need, tab, company):
         return ("Press Submit yourself",
                 "This employer's robot check turns automatic sends away. The form is filled "
                 "in: open it, check it and press Submit.")
+    found_on = ((need or {}).get("email") or {}).get("found_on")
+    if code == "email" and found_on:
+        to = ((need or {}).get("email") or {}).get("to")
+        return ("Send the application email",
+                f"The job board named no way to apply, so Visaly found {to} on the employer's "
+                f"own website ({found_on}). Check it is the right company, then press Open in "
+                "Mail: the email opens with your CV and letter attached; read it and press Send.")
     if code == "email":
         return ("Send the application email",
-                "The employer takes applications by email. It opens in Mail with your CV and "
+                "The employer takes applications by email. It opens with your CV and "
                 "letter attached: read it and press Send.")
+    if code == "board":
+        return ("Let Visaly try again",
+                "This job board has no form to fill: the posting says how to apply, usually by "
+                "email. Press Let Visaly try again: it reads the posting, writes the email for "
+                "this job and prepares it with your CV and cover letter attached.")
+    if code == "stuck":
+        return ("The email is waiting in Mail's Outbox",
+                "Mail did not send it, so nothing went to the employer. Open Mail and see what it "
+                "says about your account (often: sign in again). Then send it from Mail and press "
+                "I already sent it, or delete it from the Outbox and press Send now.")
+    if code == "ready":
+        why = str((need or {}).get("title") or "").rstrip(".")
+        return ("Ready to send",
+                f"Your CV and cover letter are written. Visaly could not send it on its own"
+                f"{f' ({why.lower()})' if why else ''}. Press Send now to try again, or open the "
+                "filled form and send it yourself.")
+    if code == "posting":
+        why = str(((need or {}).get("steps") or [""])[0] or "").strip()
+        return ("Find how to apply",
+                (why + " " if why else "The job board lists this job but names no form, email "
+                 "address or web page to apply on. ")
+                + "Open the posting or the employer's own website, apply there with the CV and "
+                "cover letter Visaly wrote, then press I already sent it.")
     if code == "confirm":
         return ("Did it go through?",
                 f"Visaly pressed Submit but the page showed no confirmation. Look for a "
@@ -126,7 +165,9 @@ def _answers(app_id):
         record = json.loads(path.read_text("utf-8"))
     except (OSError, ValueError):
         return []
-    seen = set(record.get("fields") or [])  # the form's fields at the last look
+    if not isinstance(record, dict) or not isinstance(record.get("answers") or {}, dict):
+        return []
+    seen = {str(f) for f in record.get("fields") or [] if isinstance(f, str)}  # the form's fields at the last look
     saved = {label: value for label, value in (record.get("answers") or {}).items()
              if not seen or label in seen}
     return [{"label": re.sub(r"^\*|\*\s*$", "", str(label)).strip(), "value": str(value)}
@@ -137,23 +178,51 @@ def _answers(app_id):
 ACTIONS = {
     "answer": ["answer", "own"], "signin": ["own"], "robot": ["own"],
     "submit": ["own", "retry"], "email": ["mail"], "confirm": ["sent", "retry", "own"],
+    "posting": ["posting"], "ready": ["retry", "own"], "stuck": ["retry"],
+    "board": ["retry", "posting"],
 }
+# what opening the form said when a job board lists the job and has no form to fill
+NO_FORM = ("EURES only lists this job", "This job is applied for by email")
+
+
+def _json(text, default=None):
+    """A stored JSON object, or `default` when it is missing, broken or not an object."""
+    try:
+        value = json.loads(text) if text else None
+    except (TypeError, ValueError):
+        value = None
+    return value if isinstance(value, dict) else ({} if default is None else default)
+
+
+class Sent(list):
+    """The newest submissions to show (at most SHOWN), with the count and the ids of all of
+    them: with hundreds sent, the count said 60 and older ones came back as waiting."""
+
+    def __init__(self, rows, total=None, ids=None):
+        super().__init__(rows)
+        self.total = len(rows) if total is None else total
+        self.ids = {row["app_id"] for row in rows} if ids is None else ids
+
+
+SHOWN = 60
 
 
 def _sent(connection):
     """Every application with a recorded submission, newest first."""
+    ids = {row[0] for row in connection.execute(
+        "SELECT DISTINCT o.application_id FROM application_outcomes o WHERE o.status = 'submitted'")}
     rows = connection.execute(
         "SELECT o.application_id, o.at, o.reference, o.evidence_json, j.job_json, "
         "(SELECT status FROM application_outcomes l WHERE l.application_id = o.application_id "
         " ORDER BY l.id DESC LIMIT 1) AS latest, "
         "(SELECT COUNT(*) FROM application_outcomes l WHERE l.application_id = o.application_id) "
         " AS n FROM application_outcomes o JOIN applications a ON a.id = o.application_id "
-        "JOIN jobs j ON j.id = a.job_id WHERE o.status = 'submitted' ORDER BY o.at DESC LIMIT 60"
-    ).fetchall()
+        "JOIN jobs j ON j.id = a.job_id WHERE o.status = 'submitted' ORDER BY o.at DESC LIMIT ?",
+        (SHOWN,)).fetchall()
     out = []
     for row in rows:
-        job = json.loads(row["job_json"])
-        seen = str(json.loads(row["evidence_json"] or "{}").get("observed", "")).strip()
+        job = _json(row["job_json"])
+        seen = str(_json(row["evidence_json"]).get("observed", "")).strip()
         marked = bool(STAMP.fullmatch(seen))  # pressed 'I already sent it': no proof on file
         mine = marked or seen.startswith("You submitted")
         out.append({
@@ -161,9 +230,12 @@ def _sent(connection):
             "title": job.get("title") or "Application", "country": job.get("country"),
             "at": row["at"], "code": "sent_you" if mine else "sent", "status": row["latest"],
             "proof": None if marked else seen[:220],
-            "can_take_back": marked and row["n"] == 1 and not row["reference"],
+            # marked by hand, or an email handed to the mail program (it can sit unsent in
+            # the Outbox): the same ones tracking.take_back_self_report lets go
+            "can_take_back": (marked or seen.startswith("Emailed to ")) and row["n"] == 1
+                             and not row["reference"],
         })
-    return out
+    return Sent(out, len(ids), ids)
 
 
 def view():
@@ -189,7 +261,7 @@ def view():
             handed[row["ref"]] = dict(row)
         who = {}
         for task in active:
-            payload = json.loads(task["payload_json"] or "{}")
+            payload = _json(task["payload_json"])
             app_id = task["ref"] if task["kind"] in ("submit", "handover") \
                 else payload.get("app_id")
             task["app_id"] = app_id
@@ -210,7 +282,7 @@ def view():
                 in_line.append({**card, "app_id": found.get("app_id"),
                                 "written": found.get("state") == "docs_ready"})
     # declined applications leave every list, as sent ones leave the waiting lists
-    sent_ids = {row["app_id"] for row in sent} | gone
+    sent_ids = {row["app_id"] for row in sent} | set(getattr(sent, "ids", ())) | gone
 
     def base(item=None, app_id=None):
         person = who.get(app_id) or needs.get(app_id) or {}
@@ -230,7 +302,7 @@ def view():
                "step": STEP_OF[task["kind"]], "progress": task["progress"] if running else None,
                "since": task["started_at"] or task["created_at"]}
         if task["kind"] in ("read_ads", "write_ahead"):
-            count = len(json.loads(task["payload_json"] or "{}").get("ids") or [])
+            count = len(_json(task["payload_json"]).get("ids") or [])
             row.update(app_id=None, vacancy_id=None, documents=[], url=None, country=None,
                        company=f"Batch {(run or {}).get('batch') or ''}".strip(),
                        title=(f"Reading all {count} job ads in one call"
@@ -277,7 +349,7 @@ def view():
         actions = ["own"] if own else list(ACTIONS[code])
         if "own" in actions and app_id in handed:  # what the last opening of the filled form did
             last = handed[app_id]
-            done = json.loads(last["result_json"] or "{}") if last["status"] == "done" else {}
+            done = _json(last["result_json"]) if last["status"] == "done" else {}
             tab = {"state": "ready" if done else "failed", "filled": done.get("filled", 0),
                    "missing": done.get("left") or [], "reasons": done.get("reasons") or {},
                    "home": done.get("home"),
@@ -285,8 +357,20 @@ def view():
                            + str(last["error"] or "try once more")[:160]}
             if done.get("needs_cv"):
                 actions.append("files")  # the form took no file from Visaly: attach it by hand
+            if not done and str(last["error"] or "").startswith(NO_FORM):
+                # there is no form to open: trying again reads how this job is applied for
+                actions = ["retry", *[a for a in actions if a not in ("own", "retry")]]
+                headline = "Let Visaly try again"
+                todo = ("There is no form to open for this job. Press Let Visaly try again: it "
+                        "reads how the posting says to apply and prepares the email, or tells "
+                        "you where to apply.")
         if code == "answer" and not (need or {}).get("questions"):
             actions = ["retry", "own"]
+        if code == "signin" and (need or {}).get("title") == autopilot.JOB_BANK_APPLY:
+            actions = ["posting"]  # no filled form: Apply on Job Bank is on the posting
+        if autopilot.board_only(basis.get("url")) and code != "signin" and "own" in actions:
+            # Job Bank and EURES: no form to open, only the posting to read
+            actions = [*[a for a in actions if a != "own"], "posting"]
         return {**basis, "code": code, "headline": headline, "todo": todo, "actions": actions,
                 "questions": (need or {}).get("questions") or [],
                 "email": (need or {}).get("email"), "form": (need or {}).get("form"),
@@ -304,16 +388,20 @@ def view():
         seen.add(app_id)
         yours.append(need_row(base(item), needs.get(app_id), item.get("at")))
     earlier = []
-    for need in queue["needs_you"]:  # from earlier runs
+    # set aside for "the next run": shown as cards to send now, never only as a line of text
+    waiting = [{**n, "type": "ready"} for n in queue["retry_next_run"]]
+    for need in [*queue["needs_you"], *waiting]:  # from earlier runs
         app_id = need["application_id"]
         if app_id in seen or app_id in busy or app_id in sent_ids or need["type"] == "prep":
             continue
         seen.add(app_id)
         earlier.append(need_row(base(None, app_id), need, need.get("at")))
     yours += earlier
-    later = [{"app_id": n["application_id"], "company": n.get("company") or ""}
-             for n in queue["retry_next_run"]
-             if n["application_id"] not in seen | busy | sent_ids]
+    later = []  # every one is a card under Needs you now
+    batches, current = campaign.batch_of(), (run or {}).get("batch")
+    in_run = {i.get("app_id") for i in items}
+    for row in yours:
+        row["batch"] = batches.get(row["app_id"]) or (current if row["app_id"] in in_run else None)
 
     over = [item for item in reversed(items)
             if item["stage"] == "skipped" and item.get("app_id") not in seen | busy | sent_ids
@@ -333,6 +421,7 @@ def view():
                         "started_at": run.get("started_at"), "sent": run.get("sent", 0)},
         "now": now, "needs_you": yours, "later": later, "sent": sent, "skipped": skipped, "failed": failed,
         "log": ((run or {}).get("log") or [])[:40],
-        "counts": {"working": len(now), "needs_you": len(yours), "sent": len(sent),
+        "counts": {"working": len(now), "needs_you": len(yours),
+                   "sent": max(getattr(sent, "total", 0), len(sent)),
                    "skipped": len(skipped), "failed": len(failed)},
     }

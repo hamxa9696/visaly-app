@@ -20,7 +20,7 @@ with a CV and cover letter; "Direct Apply" needs the candidate's own Job Bank si
 import html
 import re
 import time
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 from . import sources
@@ -54,11 +54,17 @@ def _get(url, data=None, headers=None):
     if wait > 0:
         time.sleep(wait)
     request = Request(url, data=data, headers={"User-Agent": AGENT, **(headers or {})})
-    try:
-        with urlopen(request, timeout=60) as response:  # noqa: S310 - fixed https host
-            return response.read(sources.MAX_BYTES).decode("utf-8", "replace")
-    finally:
-        _last[0] = time.time()
+    for attempt in (1, 2):  # Job Bank is slow at times: once more before giving up
+        try:
+            with urlopen(request, timeout=60) as response:  # noqa: S310 - fixed https host
+                return response.read(sources.MAX_BYTES).decode("utf-8", "replace")
+        except (TimeoutError, OSError) as error:
+            if attempt == 2 or "timed out" not in str(error).lower():
+                raise
+            time.sleep(DELAY)
+        finally:
+            _last[0] = time.time()
+    return ""
 
 
 def _text(fragment):
@@ -123,11 +129,25 @@ def posting(job_id, path="jobpostingtfw"):
     }
 
 
+OTHER_WAYS = ("By mail", "In person", "By fax", "By phone")
+
+
+def _on_job_bank(url):
+    """A link to Job Bank itself (any of its pages), by the link's own host."""
+    try:
+        host = (urlsplit(str(url or "")).hostname or "").lower().rstrip(".")
+    except ValueError:  # not a web address: not Job Bank
+        return False
+    return host == "jobbank.gc.ca" or host.endswith(".jobbank.gc.ca")
+
+
 def how_to_apply(job_id, path="jobpostingtfw"):
     """What Job Bank shows behind "Show how to apply": email address, website, Direct Apply,
     and what the employer asks applicants to include."""
     url = f"{BASE}/jobsearch/{path}/{job_id}"
-    _get(url)  # Job Bank answers the request below only within a visit to the posting
+    page = _get(url)  # Job Bank answers the request below only within a visit to the posting
+    # the employer's own website, linked from its name at the top of the posting
+    site = re.search(r'property="hiringOrganization".{0,400}?<a href="(https?://[^"]+)"', page, re.S)
     fields = {
         "seekeractivity:jobid": job_id, "seekeractivity_SUBMIT": "1",
         "jakarta.faces.ViewState": "stateless", "jakarta.faces.source": "seekeractivity",
@@ -141,15 +161,22 @@ def how_to_apply(job_id, path="jobpostingtfw"):
                  "Content-Type": "application/x-www-form-urlencoded"})
     text = " ".join(_text(body).split())
     email = re.search(r"By email\s+([\w.+-]+@[\w-]+(?:\.[\w-]+)+)", text)
-    website = re.search(r'href="(https?://(?!www\.jobbank)[^"]+)"[^>]*>[^<]*</a>', body)
+    # the employer's own page: a link that leaves Job Bank, the first after "By website"
+    links = re.findall(r'href="(https?://[^"]+)"[^>]*>', body[max(body.find("By website"), 0):])
+    links += re.findall(r'href="(https?://[^"]+)"[^>]*>', body)
+    website = next((link for link in links if not _on_job_bank(html.unescape(link))), None)
     include = re.search(r"What you must include in your application:(.*?)(?:What might be required|"
                         r"Advertised until|$)", text)
     questions = re.search(r"screening questions:(.*?)(?:What might be required|Advertised until|$)",
                           text)
     return {
         "email": email.group(1) if email else None,
-        "website": website.group(1) if website and "By website" in text else None,
+        "website": html.unescape(website) if website and "By website" in text else None,
         "direct_apply": "Direct Apply" in text,
+        # the ways that are not online ("By mail", "In person"): said on the card, never sent
+        "other": [way for way in OTHER_WAYS if re.search(rf"\b{way}\b", text, re.I)],
+        "number": (re.search(r"Job Bank\s*#\s*(\d+)", " ".join(_text(page).split())) or [None, None])[1],
+        "employer_site": site.group(1) if site and not _on_job_bank(site.group(1)) else None,
         "include": " ".join(include.group(1).split())[:600] if include else "",
         "questions": [q.strip() + "?" for q in (questions.group(1) if questions else "").split("?")
                       if q.strip()][:12],

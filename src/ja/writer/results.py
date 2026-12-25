@@ -31,6 +31,7 @@ import sqlite3
 import sys
 import time
 from contextlib import closing
+from datetime import datetime
 from pathlib import Path
 
 from .. import hosts
@@ -51,10 +52,24 @@ SAY = {"offer": "offer", "interview": "interview", "assessment": "test or assess
        "silent": f"no answer after {QUIET_DAYS} days", "waiting": "sent recently"}
 
 
+def _moment(at):
+    """The instant a stamp names, in seconds. Outcomes are stamped in UTC ("...T10:00:00+00:00"):
+    reading only their date as local midnight put them up to a day off, so a count or a date
+    changed with the hour and the computer's time zone. A stamp with no zone is local time."""
+    text = str(at or "").strip().replace("Z", "+00:00")
+    try:
+        moment = datetime.fromisoformat(text)
+    except ValueError:
+        moment = datetime.strptime(text[:10], "%Y-%m-%d")  # a date only: its local midnight
+    if moment.tzinfo is None:
+        return time.mktime(moment.timetuple())
+    return moment.timestamp()
+
+
 def _days(at):
     try:
-        return int((time.time() - time.mktime(time.strptime(str(at)[:10], "%Y-%m-%d"))) // 86400)
-    except (TypeError, ValueError):
+        return int((time.time() - _moment(at)) // 86400)
+    except (TypeError, ValueError, OverflowError):
         return 0
 
 
@@ -147,8 +162,11 @@ def ready_on(rows, needed):
     waiting = sorted(r["sent"] for r in rows if r["status"] == "waiting")
     if needed <= 0 or len(waiting) < needed:
         return None
-    day = time.mktime(time.strptime(str(waiting[needed - 1])[:10], "%Y-%m-%d")) + QUIET_DAYS * 86400
-    when = time.localtime(max(day, time.time()))
+    try:
+        day = _moment(waiting[needed - 1]) + QUIET_DAYS * 86400
+    except (TypeError, ValueError, OverflowError):
+        return None
+    when = time.localtime(max(day, time.time()))  # the candidate's own calendar day
     return f"about {when.tm_mday} {time.strftime('%B', when)}"
 
 
