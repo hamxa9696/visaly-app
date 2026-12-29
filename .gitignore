@@ -7,3 +7,5 @@ build/
 dist/
 web/node_modules/
 web/dist/
+# Local test candidate data must not be committed.
+.test-data/
