@@ -712,7 +712,8 @@ class BrowserTests(unittest.TestCase):
         home = Path(tempfile.mkdtemp())
         (home / "Applications" / "Google Chrome.app").mkdir(parents=True)
         runner = mock.Mock(return_value=mock.Mock(returncode=0))
-        with on("darwin"), mock.patch.dict(os.environ, {"HOME": str(home)}), \
+        with on("darwin"), mock.patch.object(desktop.os.path, "expanduser",
+                                             return_value=str(home / "Applications" / "Google Chrome.app")), \
                 mock.patch.object(desktop, "CHROME_MAC", str(home / "none")):
             self.assertEqual("chrome", desktop.browse("https://x.example/", runner=runner))
 
