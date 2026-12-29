@@ -21,6 +21,9 @@ class EuresRouteTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.docs = Path(tmp.name) / "applications" / "APP-1"
         self.docs.mkdir(parents=True)
+        candidate = mock.patch.object(submit.state, "folder", return_value=self.docs.parent.parent)
+        candidate.start()
+        self.addCleanup(candidate.stop)
         letter = mock.patch("ja.screening.letter_text", return_value="")
         letter.start()
         self.addCleanup(letter.stop)
@@ -35,6 +38,8 @@ class EuresRouteTests(unittest.TestCase):
         self.assertEqual(how["link"], self.route(how)["apply_url"])
 
     def test_an_email_address_gets_an_email_ready_to_send(self):
+        (self.docs.parent.parent / "answers.json").write_text(
+            json.dumps({"sponsorship_support": "I can help with sponsorship paperwork."}), "utf-8")
         with self.assertRaises(submit.EmailReady) as caught:
             self.route({"link": None, "emails": ["jobs@example.com"], "text": "jobs@example.com"})
         email = caught.exception.email
@@ -42,6 +47,7 @@ class EuresRouteTests(unittest.TestCase):
         self.assertIn("on EURES", email["body"])
         self.assertNotIn("Job Bank", email["body"] + email["subject"])
         self.assertIn("relocate to Ireland", email["body"])  # the job's country, not Canada
+        self.assertIn("I can help with sponsorship paperwork.", email["body"])
         self.assertTrue((self.docs / "email.json").is_file())
         kind, _, _, actions = autopilot._help("submit_blocked", str(caught.exception))
         self.assertEqual(("email", ["mail", "sent"]), (kind, actions))
@@ -90,6 +96,7 @@ class JobBankTests(unittest.TestCase):
             return {"site": "https://northwindbrokers.com/", "careers": None, "job": None,
                     "emails": ["office@northwindbrokers.com"], "pages": []}
         with mock.patch("ja.screening.letter_text", return_value=""), \
+                mock.patch.object(submit.state, "folder", return_value=Path(tmp.name)), \
                 self.assertRaises(submit.EmailReady) as caught:
             submit.job_bank(package, lambda fields: GIVEN, docs, how_of=lambda *a: how,
                             find=find, ask=False)
@@ -306,6 +313,7 @@ class BatchCardTests(unittest.TestCase):
                                   return_value={"retry_next_run": [waiting], "needs_you": []}), \
                 mock.patch.object(desk.state, "db", tasks_db([])), \
                 mock.patch.object(desk, "_sent", return_value=[]), \
+                mock.patch.object(desk, "_answers", return_value=[]), \
                 mock.patch.object(desk.autopilot, "_who", return_value={}):
             view = desk.view()
         [card] = view["needs_you"]

@@ -88,6 +88,9 @@ class JobBankRouteTests(unittest.TestCase):
     def setUp(self):
         self.docs = folder_with_spaces(self) / "applications" / "APP-1"
         self.docs.mkdir(parents=True)
+        candidate = mock.patch.object(submit.state, "folder", return_value=self.docs.parent.parent)
+        candidate.start()
+        self.addCleanup(candidate.stop)
         letter = mock.patch("ja.screening.letter_text", return_value="")
         letter.start()
         self.addCleanup(letter.stop)
@@ -276,6 +279,9 @@ class EuresRouteTests(unittest.TestCase):
     def setUp(self):
         self.docs = folder_with_spaces(self) / "applications" / "APP-1"
         self.docs.mkdir(parents=True)
+        candidate = mock.patch.object(submit.state, "folder", return_value=self.docs.parent.parent)
+        candidate.start()
+        self.addCleanup(candidate.stop)
         letter = mock.patch("ja.screening.letter_text", return_value="")
         letter.start()
         self.addCleanup(letter.stop)
