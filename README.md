@@ -1,5 +1,7 @@
 # Visaly
 
+**Repository status:** This is the source-of-truth repository for Visaly. The independent [Muse working repository](https://github.com/hamxa9696/muse-visaly) has its own history and may contain different changes. Existing Muse installations should keep their current update path until a tested migration is published. Do not change a checkout's Git remote or replace its data folder as an update.
+
 Visaly finds jobs that can sponsor a work visa, writes a CV and cover letter for each one to that
 country's standard, fills in the application forms, and tracks the replies employers send.
 It runs on your own computer (Mac, Windows or Linux). The writing is done by **Claude** or
